@@ -39,19 +39,14 @@ page.on('requestfailed', (r) => {
 page.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes('/tiles/')) problems.push(`${r.status()}: ${r.url()}`); });
 
 await page.goto(base, { waitUntil: 'load' });
-// A first opening asks which start-up intro to play, with both playing side by side. Pick one as a
-// person would; the splash waits for the answer and then plays it.
-const chooser = page.locator('.intro-pick');
-if (await chooser.waitFor({ timeout: 15000 }).then(() => true, () => false)) {
+// A first opening plays the entry screen (artwork cut into panels), with nothing to choose first.
+const entry = page.locator('#splash .entry .entry-slide').first();
+if (await entry.waitFor({ state: 'attached', timeout: 15000 }).then(() => true, () => false)) {
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `${out}/intro-chooser.png` });
-  await chooser.locator('[data-intro="classic"]').click();
-  // The choice is saved in the background; give it a moment.
-  const saved = await page.waitForFunction(async () => (await (await fetch('/api/settings')).json()).intro === 'classic', null, { timeout: 5000, polling: 250 }).then(() => true, () => false);
-  const picked = saved ? 'classic' : await page.evaluate(async () => (await (await fetch('/api/settings')).json()).intro);
-  if (picked !== 'classic') problems.push(`the start-up choice was not saved (got ${JSON.stringify(picked)})`);
+  await page.screenshot({ path: `${out}/entry-screen.png` });
+  if (await page.locator('.intro-pick').count()) problems.push('a first opening still asks which intro to play');
 } else {
-  problems.push('a first opening did not ask which start-up intro to play');
+  problems.push('a first opening did not show the entry screen');
 }
 // The splash screen plays for a few seconds; wait for it to leave by itself, as a person would.
 await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 30000 })
@@ -99,13 +94,13 @@ await visit('#/', 'home', ['Grand Theft Auto VI', 'section.hero .hero-title'], a
   console.log('home video:', JSON.stringify(video));
   if (video && video.error === 2) problems.push('the home video could not be downloaded');
 });
-await visit('#/wiki', 'encyclopedia', ['Encyclopedia', '.index']);
+await visit('#/wiki', 'encyclopedia', ['Encyclopedia', '.gm-wiki .gm-list li']);
 await visit('#/characters', 'characters', ['Characters', '.grid-portrait a[href^="#/characters/"]']);
 await visit('#/map', 'map', ['Leonida', '#leonida-map .leaflet-marker-icon']);
 await visit('#/locations', 'locations', ['Locations', '.list a[href^="#/locations/"]']);
 await visit('#/vehicles', 'vehicles', ['Vehicles', '.list a[href^="#/wiki/vehicles/"]']);
-await visit('#/wiki/businesses', 'businesses', ['Businesses', '.list a[href^="#/wiki/businesses/"]']);
-await visit('#/wiki/activities', 'activities', ['Activities', '.list a[href^="#/wiki/activities/"]']);
+await visit('#/wiki/businesses', 'businesses', ['Encyclopedia / Businesses', '.gm-wiki .gm-list li']);
+await visit('#/wiki/activities', 'activities', ['Encyclopedia / Activities', '.gm-wiki .gm-list li']);
 await visit('#/tracker', 'tracker', ['Collectible Tracker', '.tracker'], async () => {
   if (!(await page.locator('.tracker input[type="checkbox"]').count())) problems.push('the collectible tracker lists nothing');
 });
@@ -132,7 +127,7 @@ await visit('#/arsenal', 'weapon-locker', ['Weapon Locker', '.gm-locker .gm-list
 await visit('#/cards', 'card-collections', ['Progress / Collections', '.gm-cover-grid li']);
 await visit('#/cheats', 'cheats', ['Progress / Cheats', '.gm-tabs [role="tab"]']);
 await visit('#/trophies', 'trophies', ['Progress / Trophies', '.gm-list li']);
-await visit('#/controls', 'controls', ['Settings', '.cs-groups li']);
+await visit('#/controls', 'controls', ['Controls', '.cs-groups li']);
 await visit('#/help', 'help', ['Help', '.gm-list li']);
 await visit('#/media', 'media', ['Media', '#view .chips button']);
 // Entry pages and the not-found page.

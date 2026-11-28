@@ -2332,8 +2332,12 @@ function frameEntryPage(section) {
   const frame = holder.firstElementChild;
   frame.classList.add('gm-entry');
   wikiCrumbs(frame, [['Encyclopedia', '#/wiki'], [cat.label, categoryHref(section)]]);
-  const crumbs = frame.querySelector('.gm-crumbs');
+  // The frame's title is the way back here, not the page's heading: the entry's own name is the one
+  // h1, so the window title and screen readers name the entry and not "Encyclopedia / Weapons".
+  const crumbs = document.createElement('p');
+  crumbs.className = frame.querySelector('.gm-crumbs').className;
   crumbs.innerHTML = `<span><a href="#/wiki">Encyclopedia</a> / </span><a href="${categoryHref(section)}">${esc(cat.label)}</a>`;
+  frame.querySelector('.gm-crumbs').replaceWith(crumbs);
   const body = frame.querySelector('.gm-body');
   while (view.firstChild) body.appendChild(view.firstChild);
   view.appendChild(frame);

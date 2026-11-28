@@ -121,16 +121,16 @@ await sleep(500);
 // not-found page ("Wasted") has a heading too, so a heading alone would not prove the page opened.
 const PAGES = {
   '#/': ['Grand Theft Auto VI', 'section.hero .hero-title'],
-  '#/wiki': ['Encyclopedia', '.index'],
+  '#/wiki': ['Encyclopedia', '.gm-wiki .gm-list li'],
   '#/characters': ['Characters', '.grid-portrait a[href^="#/characters/"]'],
   '#/locations': ['Locations', '.list a[href^="#/locations/"]'],
   '#/vehicles': ['Vehicles', '.list a[href^="#/wiki/vehicles/"]'],
   '#/map': ['Leonida', '#leonida-map .leaflet-marker-icon'],
   '#/manual': ['Field Manual', '.manual .m-book'],
   '#/tracker': ['Collectible Tracker', '.tracker input[type="checkbox"]'],
-  '#/wiki/businesses': ['Businesses', '.list a[href^="#/wiki/businesses/"]'],
-  '#/wiki/activities': ['Activities', '.list a[href^="#/wiki/activities/"]'],
-  '#/wiki/collectibles': ['Collectibles', '.list a[href^="#/wiki/collectibles/"]'],
+  '#/wiki/businesses': ['Encyclopedia / Businesses', '.gm-wiki .gm-list li'],
+  '#/wiki/activities': ['Encyclopedia / Activities', '.gm-wiki .gm-list li'],
+  '#/wiki/collectibles': ['Encyclopedia / Collectibles', '.gm-wiki .gm-list li'],
   '#/saved': ['Saved', '.saved-page'],
   '#/journal': ['Discovery Journal', '.journal-note textarea'],
   '#/progress': ['Progress', '.progress-page .stat-grid'],
@@ -139,7 +139,7 @@ const PAGES = {
   '#/cards': ['Progress / Collections', '.gm-cover-grid li'],
   '#/cheats': ['Progress / Cheats', '.gm-tabs [role="tab"]'],
   '#/trophies': ['Progress / Trophies', '.gm-list li'],
-  '#/controls': ['Settings', '.cs-groups li'],
+  '#/controls': ['Controls', '.cs-groups li'],
   '#/help': ['Help', '.gm-list li'],
   '#/media': ['Media', '#view .chips button'],
   '#/intel': ['Intel', 'section.block.split'],
@@ -465,56 +465,45 @@ await check('News runs newest first wherever it is listed (it comes from several
   return sorted && dates[0] === newest ? `newest ${newest}` : false;
 });
 
-await check('Intel: the timeline is grouped (month, week or day) with a jump bar, and no item is lost', async () => {
+await check('Intel: the timeline is grouped with a jump bar, loads a batch at a time, and no item is lost', async () => {
   await go('#/intel', 1300);
+  const first = await run(`document.querySelectorAll('.tl-group .timeline > li').length`);
+  for (let i = 0; i < 60 && !(await run(`document.querySelector('.tl-older').hidden`)); i++) await run(`document.querySelector('.tl-older').click(); true`);
   return run(`(() => {
     const groups = [...document.querySelectorAll('.tl-group')];
     const counted = groups.reduce((n, g) => n + Number(g.querySelector('.type-count').textContent), 0);
     const items = document.querySelectorAll('.tl-group .timeline > li').length;
     const chips = document.querySelectorAll('.tl-jump [data-tl]').length;
-    return groups.length > 1 && counted === items && items === state.wiki.news.length && chips === groups.length
-      ? groups.length + ' groups, ' + items + ' items' : false;
+    return groups.length > 1 && ${first} > 0 && ${first} < items && counted === items && items === state.wiki.news.length && chips === groups.length
+      ? groups.length + ' groups, ${first} items at first, ' + items + ' in all' : false;
   })()`);
 });
 
-await check('Missions: a chapter jump bar, one button per chapter, scrolls to that chapter', async () => {
+await check('Missions: the list holds every mission with type tabs, and a mission shows its steps', async () => {
   await go('#/wiki/missions', 1300);
-  const n = await run(`document.querySelectorAll('.story-jump [data-story-ch]').length === document.querySelectorAll('.story-chapter').length ? document.querySelectorAll('.story-chapter').length : 0`);
-  if (n < 2) return false;
-  await run(`document.querySelector('.story-jump [data-story-ch="${n - 1}"]').click(); true`); await sleep(1200);
-  const top = await run(`Math.round(document.getElementById('story-ch-${n - 1}').getBoundingClientRect().top)`);
-  return top < 400 ? `${n} chapters` : false;
+  const rows = await run(`document.querySelectorAll('.gm-wiki .gm-list li[data-i]').length`);
+  const total = await run('state.wiki.missions.length');
+  const tabs = await run(`document.querySelectorAll('.gm-wiki .gm-tabs [role="tab"]').length`);
+  const steps = await waitFor(`document.querySelectorAll('.gm-wiki .gm-detail .mission-steps li, .gm-wiki .gm-detail .gm-steps li').length > 1`, 6000);
+  return rows === total && tabs > 1 && steps ? `${rows} missions, ${tabs} tabs` : false;
 });
 
-await check('Grouped views (by manufacturer, grade, lead, county and habitat) list every entry under a heading', async () => {
-  const grouped = async (hash, key) => {
-    await go(hash, 1200);
-    return run(`(() => {
-      const select = document.querySelector('.list-sort select');
-      if (![...select.options].some((o) => o.value === '${key}')) return null;
-      select.value = '${key}'; select.dispatchEvent(new Event('change', { bubbles: true }));
-      return new Promise((r) => setTimeout(() => r([...document.querySelectorAll('.type-group .hub-title')]
-        .map((h) => [h.firstChild.textContent.trim(), Number(h.querySelector('.type-count').textContent)])), 400));
-    })()`);
-  };
-  const makers = await grouped('#/vehicles', 'maker');
-  const grades = await grouped('#/wiki/achievements', 'grade');
+await check('Grouped views: vehicles by manufacturer list every entry under a heading, and trophies are filed by grade', async () => {
+  await go('#/vehicles', 1200);
+  const makers = await run(`(() => {
+    const select = document.querySelector('.list-sort select');
+    if (![...select.options].some((o) => o.value === 'maker')) return null;
+    select.value = 'maker'; select.dispatchEvent(new Event('change', { bubbles: true }));
+    return new Promise((r) => setTimeout(() => r([...document.querySelectorAll('.type-group .hub-title')]
+      .map((h) => [h.firstChild.textContent.trim(), Number(h.querySelector('.type-count').textContent)])), 400));
+  })()`);
+  if (!makers) throw new Error('"By manufacturer" is missing from the sort menu');
   const vehicles = await run('state.wiki.vehicles.length');
-  const achievements = await run('state.wiki.achievements.length');
-  const sum = (g) => g.reduce((n, [, c]) => n + c, 0);
-  const order = grades?.map(([t]) => t).filter((t) => ['Platinum', 'Gold', 'Silver', 'Bronze'].includes(t)).join(',');
-  if (!makers || !grades) throw new Error('a grouped view is missing from the sort menu');
-  if (sum(makers) !== vehicles || sum(grades) !== achievements) throw new Error(`counted ${sum(makers)}/${vehicles} vehicles, ${sum(grades)}/${achievements} achievements`);
-  if (order !== 'Platinum,Gold,Silver,Bronze' || makers.at(-1)[0] !== 'Other or unlisted makers') return false;
-  // Missions by lead, and businesses by county: every entry once, the unlisted group last.
-  const leads = await grouped('#/wiki/missions', 'lead');
-  const counties = await grouped('#/wiki/businesses', 'county');
-  if (!leads || !counties) throw new Error('"By lead" or "By county" is missing');
-  const habitats = await grouped('#/wiki/wildlife', 'habitat');
-  if (!habitats) throw new Error('"By habitat" is missing');
-  if (sum(leads) !== await run('state.wiki.missions.length') || sum(counties) !== await run('state.wiki.businesses.length')
-    || sum(habitats) !== await run('state.wiki.wildlife.length')) throw new Error('a lead, county or habitat group lost entries');
-  return leads[0][0] === 'Jason' && counties.at(-1)[0] === 'Place not listed' ? `${makers.length} makers, ${counties.length} county groups` : false;
+  const sum = makers.reduce((n, [, c]) => n + c, 0);
+  if (sum !== vehicles) throw new Error(`counted ${sum}/${vehicles} vehicles`);
+  await go('#/trophies', 1200);
+  const grades = await run(`[...document.querySelectorAll('.gm-tabs [role="tab"]')].map((t) => t.textContent.trim()).join(',')`);
+  return grades === 'All,Platinum,Gold,Silver,Bronze' && makers.at(-1)[0] === 'Other or unlisted makers' ? `${makers.length} makers; ${grades}` : false;
 });
 
 await check('Characters and missions link both ways (Missions from, and the giver on a mission)', async () => {
@@ -636,7 +625,7 @@ await check('Card Collections: 18 sets; a card ticked in a set is saved with the
   await run(`document.querySelector('.gm-card-detail [data-tick]').click(); true`); await sleep(300);
   return sets === 18 && saved && /^1 \//.test(found) ? `${sets} sets, ticked ${slug}` : false;
 });
-await check('Cheats: every group lists its cheats, codes are D-pad glyphs, the Controls tab has the layout', async () => {
+await check('Cheats: every group lists its cheats, codes are D-pad glyphs, and the layout is one link away on Controls', async () => {
   await run(`setSpoilers(true); true`);
   await go('#/cheats', 1400);
   const counts = [];
@@ -646,10 +635,10 @@ await check('Cheats: every group lists its cheats, codes are D-pad glyphs, the C
   }
   await run(`document.querySelector('[role="tab"][data-tab="0"]').click(); true`); await sleep(250);
   const pads = await run(`document.querySelectorAll('.gm-detail .gm-code .gm-dpad').length`);
-  await run(`document.querySelector('[role="tab"][data-tab="5"]').click(); true`); await sleep(400);
-  const controls = await run(`document.querySelectorAll('.gm-ctable tbody tr').length`);
+  const tabs = await run(`document.querySelectorAll('.gm-tabs [role="tab"]').length`);
+  const link = await run(`!!document.querySelector('.gm-rules a[href="#/controls"]')`);
   const total = counts.reduce((a, b) => a + b, 0);
-  return total === 61 && pads >= 5 && controls > 0 ? `${counts.join('+')} = ${total} cheats, ${pads}-press code, ${controls} control rows` : false;
+  return total === 61 && pads >= 5 && tabs === 5 && link ? `${counts.join('+')} = ${total} cheats, ${pads}-press code, Controls linked` : false;
 });
 await check('Weapon Locker: stat bars, a price with its payment mark, compare two side by side, owned list saved', async () => {
   await go('#/arsenal', 1400);
