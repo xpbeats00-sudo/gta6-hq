@@ -264,7 +264,7 @@
   /** Summary entries that describe a whole kind of collectible rather than one item to find. */
   const OVERVIEW_TYPES = new Set(['card set', 'waink scan group', 'stunt jumps by county', 'stunts', 'style group', 'scan group',
     'checklist', 'cards', 'scans', 'destructibles', 'spots', 'reading', 'treasure sets', 'underwater treasure', 'wrecks',
-    'discoveries', 'hunting tasks', 'styles', 'vehicles', 'meteorite chunk']);
+    'discoveries', 'hunting tasks', 'styles', 'vehicles', 'meteorite chunk', 'cocaine flamingos by area']);
   /** Families the tracker groups types into (by the start of the type's name). */
   const FAMILIES = [
     [/^collectible card/i, 'Collectible cards'], [/^under the bridge/i, 'Under the Bridge'], [/^stunt jump/i, 'Stunt jumps'],

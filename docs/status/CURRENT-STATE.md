@@ -1,12 +1,12 @@
 # GTA 6 HQ: current state
 
-Generated 2026-11-28 12:55 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-11-28 13:54 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
 | App version | 0.3.0 (`Cargo.toml`) |
-| Version control | Commit 0dcc609 on release/0.3.0, 7 uncommitted paths. |
-| Encyclopedia | 3395 entries in 13 categories; 0 categories empty |
+| Version control | Commit a65917f on main, 7 uncommitted paths. |
+| Encyclopedia | 3508 entries in 13 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
 | Media records | 2687: 35 approved, 2632 permission_required, 20 unknown |
 | Map | 6585 markers; tile cache 834 files, 135.3 MB; never pruned, limited to 1,365 tiles by the zoom limit |

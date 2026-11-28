@@ -1,12 +1,12 @@
 # Repository inventory
 
-Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 13:54 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 14 | 0.3 MB |
 | `ui/` | 33 | 2.8 MB |
-| `data/` | 115 | 9.9 MB |
+| `data/` | 116 | 10.0 MB |
 | `images/` | 2651 | 315.8 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 314 | 112.3 MB |
@@ -33,11 +33,11 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `src/userdata.rs` | 236 |
 | `src/validate.rs` | 1740 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 5258 |
+| `ui/app.js` | 5262 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
 | `ui/explore.js` | 800 |
-| `ui/hundred.js` | 180 |
+| `ui/hundred.js` | 228 |
 | `ui/icons.js` | 55 |
 | `ui/journal.js` | 275 |
 | `ui/manual.js` | 681 |
@@ -53,7 +53,7 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 523 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 401 |
+| `ui/shell.css` | 433 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1435 |
 | `ui/themes.css` | 129 |
@@ -89,7 +89,8 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/characters.night-r5.json` | 268 |
 | `data/wiki/characters.r16.json` | 99 |
 | `data/wiki/characters.r17.json` | 33 |
-| `data/wiki/collectibles.json` | 214 |
+| `data/wiki/collectibles.flamingos.json` | 3247 |
+| `data/wiki/collectibles.json` | 213 |
 | `data/wiki/collectibles.launch-items.json` | 2603 |
 | `data/wiki/collectibles.launch-world2.json` | 1244 |
 | `data/wiki/collectibles.night-ign.json` | 17701 |
@@ -121,7 +122,7 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/locations.night-r8map.json` | 621 |
 | `data/wiki/locations.night-sites.json` | 40 |
 | `data/wiki/locations.night-world.json` | 42 |
-| `data/wiki/map.gtabase.json` | 48408 |
+| `data/wiki/map.gtabase.json` | 48521 |
 | `data/wiki/missions.json` | 245 |
 | `data/wiki/missions.launch-each.json` | 6459 |
 | `data/wiki/missions.launch-each2.json` | 87 |
@@ -176,7 +177,7 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 169 |
+| `scripts/ci_pages.mjs` | 164 |
 | `scripts/current_state.py` | 215 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -205,8 +206,8 @@ Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/start_stream.cmd` | 15 |
 | `scripts/suite_data.mjs` | 57 |
 | `scripts/test_assistant.py` | 291 |
-| `scripts/ui_features.mjs` | 518 |
-| `scripts/ui_phase2.mjs` | 777 |
+| `scripts/ui_features.mjs` | 511 |
+| `scripts/ui_phase2.mjs` | 766 |
 | `scripts/web_map_check.mjs` | 175 |
 
 ## Top level

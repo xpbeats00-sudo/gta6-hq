@@ -11466,7 +11466,8 @@
   "x": 0.48341,
   "y": 0.77492,
   "via": "gtabase",
-  "summary": "Destroy the flamingo to find two half cocaine bricks"
+  "summary": "Destroy the flamingo to find two half cocaine bricks",
+  "entry": "collectibles/cocaine-flamingo-mariana-county"
  },
  {
   "name": "Cocaine Flamingo (beach party)",
@@ -11475,7 +11476,8 @@
   "x": 0.35052,
   "y": 0.83227,
   "via": "gtabase",
-  "summary": "At the beach party"
+  "summary": "At the beach party",
+  "entry": "collectibles/cocaine-flamingo-near-goose-key-1-beach-party"
  },
  {
   "name": "Cocaine Flamingo: Hamlet",
@@ -11483,7 +11485,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.5568,
   "y": 0.68478,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-hamlet"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn",
@@ -11491,7 +11494,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.29551,
   "y": 0.35098,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #3",
@@ -11500,7 +11504,8 @@
   "x": 0.47591,
   "y": 0.68478,
   "via": "gtabase",
-  "summary": "In the corner"
+  "summary": "In the corner",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-3"
  },
  {
   "name": "Cocaine Flamingo: Key Lento",
@@ -11509,7 +11514,8 @@
   "x": 0.54728,
   "y": 0.84954,
   "via": "gtabase",
-  "summary": "There's a unique house here with a lot of weird decoration. There is a cocaine flamingo here with some cocaine (1 of 32)"
+  "summary": "There's a unique house here with a lot of weird decoration. There is a cocaine flamingo here with some cocaine (1 of 32)",
+  "entry": "collectibles/cocaine-flamingo-key-lento"
  },
  {
   "name": "Cocaine Flamingo: Goose Key",
@@ -11518,7 +11524,8 @@
   "x": 0.33468,
   "y": 0.87043,
   "via": "gtabase",
-  "summary": "Inside a small building, on the table."
+  "summary": "Inside a small building, on the table.",
+  "entry": "collectibles/cocaine-flamingo-goose-key"
  },
  {
   "name": "Cocaine Flamingo: Key Lento #2",
@@ -11527,7 +11534,8 @@
   "x": 0.59779,
   "y": 0.78553,
   "via": "gtabase",
-  "summary": "Lying on the ground in the corner between two trees, left of the fire hydrant."
+  "summary": "Lying on the ground in the corner between two trees, left of the fire hydrant.",
+  "entry": "collectibles/cocaine-flamingo-key-lento-2"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #2",
@@ -11536,7 +11544,8 @@
   "x": 0.21273,
   "y": 0.33371,
   "via": "gtabase",
-  "summary": "On top of the garbage mountain, under the fridge."
+  "summary": "On top of the garbage mountain, under the fridge.",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-2"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #4",
@@ -11545,7 +11554,8 @@
   "x": 0.19181,
   "y": 0.55334,
   "via": "gtabase",
-  "summary": "Next to the sunken ship, among a group of flamingos: use Focus to make it light up."
+  "summary": "Next to the sunken ship, among a group of flamingos: use Focus to make it light up.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-4"
  },
  {
   "name": "Cocaine Flamingos (dock)",
@@ -11554,7 +11564,8 @@
   "x": 0.21547,
   "y": 0.56357,
   "via": "gtabase",
-  "summary": "3 cocaine flamingos: 1 on the dock next to the dead man, the other 2 closer to the music. Use Focus to find them."
+  "summary": "3 cocaine flamingos: 1 on the dock next to the dead man, the other 2 closer to the music. Use Focus to find them.",
+  "entry": "collectibles/cocaine-flamingos-near-belpoint-1-dock"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #5",
@@ -11563,7 +11574,8 @@
   "x": 0.16581,
   "y": 0.51479,
   "via": "gtabase",
-  "summary": "Under the dock."
+  "summary": "Under the dock.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-5"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #6",
@@ -11572,7 +11584,8 @@
   "x": 0.46575,
   "y": 0.89161,
   "via": "gtabase",
-  "summary": "Among the flamingos on the beach. Use focus to spot the right one."
+  "summary": "Among the flamingos on the beach. Use focus to spot the right one.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-6"
  },
  {
   "name": "Cocaine Flamingo: Key Lento #3",
@@ -11580,7 +11593,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.55634,
   "y": 0.8286,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-key-lento-3"
  },
  {
   "name": "Cocaine Flamingo: Rockridge",
@@ -11589,7 +11603,8 @@
   "x": 0.65828,
   "y": 0.50513,
   "via": "gtabase",
-  "summary": "In the store lockup."
+  "summary": "In the store lockup.",
+  "entry": "collectibles/cocaine-flamingo-rockridge"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #3",
@@ -11597,7 +11612,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.31128,
   "y": 0.3614,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-3"
  },
  {
   "name": "Cocaine Flamingo: Goose Key #2",
@@ -11606,7 +11622,8 @@
   "x": 0.33377,
   "y": 0.87105,
   "via": "gtabase",
-  "summary": "Near the one inside the house: walk out, go straight to the damaged wall and look far right."
+  "summary": "Near the one inside the house: walk out, go straight to the damaged wall and look far right.",
+  "entry": "collectibles/cocaine-flamingo-goose-key-2"
  },
  {
   "name": "Cocaine Flamingo: Gellhorn International Raceway",
@@ -11615,7 +11632,8 @@
   "x": 0.31584,
   "y": 0.40362,
   "via": "gtabase",
-  "summary": "At the front of the house."
+  "summary": "At the front of the house.",
+  "entry": "collectibles/cocaine-flamingo-gellhorn-international-raceway"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #4",
@@ -11624,7 +11642,8 @@
   "x": 0.32503,
   "y": 0.32728,
   "via": "gtabase",
-  "summary": "On the roof (white beak)."
+  "summary": "On the roof (white beak).",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-4"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #7",
@@ -11633,7 +11652,8 @@
   "x": 0.42599,
   "y": 0.65294,
   "via": "gtabase",
-  "summary": "In the small cave off the side of the road."
+  "summary": "In the small cave off the side of the road.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-7"
  },
  {
   "name": "Cocaine Flamingo: Capri",
@@ -11642,7 +11662,8 @@
   "x": 0.26657,
   "y": 0.50813,
   "via": "gtabase",
-  "summary": "White beak, behind the grill."
+  "summary": "White beak, behind the grill.",
+  "entry": "collectibles/cocaine-flamingo-capri"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #8",
@@ -11651,7 +11672,8 @@
   "x": 0.17298,
   "y": 0.55538,
   "via": "gtabase",
-  "summary": "Near the shipping containers, by the burning pile. Lots of flamingos here: you can get more than one."
+  "summary": "Near the shipping containers, by the burning pile. Lots of flamingos here: you can get more than one.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-8"
  },
  {
   "name": "Cocaine Flamingo: Capri #2",
@@ -11660,7 +11682,8 @@
   "x": 0.30268,
   "y": 0.53601,
   "via": "gtabase",
-  "summary": "Among the flamingos in the middle of the Halloween House's front yard."
+  "summary": "Among the flamingos in the middle of the Halloween House's front yard.",
+  "entry": "collectibles/cocaine-flamingo-capri-2"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #5",
@@ -11669,7 +11692,8 @@
   "x": 0.31421,
   "y": 0.37863,
   "via": "gtabase",
-  "summary": "In front of the house by the highway."
+  "summary": "In front of the house by the highway.",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-5"
  },
  {
   "name": "Cocaine Flamingo: Southside",
@@ -11678,7 +11702,8 @@
   "x": 0.62445,
   "y": 0.62958,
   "via": "gtabase",
-  "summary": "In front of the brick and white house with the hearts."
+  "summary": "In front of the brick and white house with the hearts.",
+  "entry": "collectibles/cocaine-flamingo-southside"
  },
  {
   "name": "Cocaine Flamingo: Hamlet #2",
@@ -11686,7 +11711,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.55999,
   "y": 0.70786,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-hamlet-2"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #9",
@@ -11695,7 +11721,8 @@
   "x": 0.21169,
   "y": 0.86168,
   "via": "gtabase",
-  "summary": "In the house."
+  "summary": "In the house.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-9"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #6",
@@ -11704,7 +11731,8 @@
   "x": 0.31552,
   "y": 0.33947,
   "via": "gtabase",
-  "summary": "In the backyard full of flamingos: use focus to find the right one."
+  "summary": "In the backyard full of flamingos: use focus to find the right one.",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-6"
  },
  {
   "name": "Cocaine Flamingo (floating)",
@@ -11713,7 +11741,8 @@
   "x": 0.48145,
   "y": 0.47248,
   "via": "gtabase",
-  "summary": "Floating plastic flamingos: shoot one of them to reveal packs of cocaine."
+  "summary": "Floating plastic flamingos: shoot one of them to reveal packs of cocaine.",
+  "entry": "collectibles/cocaine-flamingo-near-vice-dale-county-1-floating"
  },
  {
   "name": "Cocaine Flamingo: La Perle",
@@ -11722,7 +11751,8 @@
   "x": 0.67894,
   "y": 0.46825,
   "via": "gtabase",
-  "summary": "Hidden in the alley."
+  "summary": "Hidden in the alley.",
+  "entry": "collectibles/cocaine-flamingo-la-perle"
  },
  {
   "name": "Cocaine Flamingo: Capri #3",
@@ -11731,7 +11761,8 @@
   "x": 0.27739,
   "y": 0.53283,
   "via": "gtabase",
-  "summary": "In the garden at the hotel entrance."
+  "summary": "In the garden at the hotel entrance.",
+  "entry": "collectibles/cocaine-flamingo-capri-3"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #7",
@@ -11740,7 +11771,8 @@
   "x": 0.32627,
   "y": 0.36583,
   "via": "gtabase",
-  "summary": "Two flamingos: shoot one of them for the cocaine."
+  "summary": "Two flamingos: shoot one of them for the cocaine.",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-7"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #8",
@@ -11749,7 +11781,8 @@
   "x": 0.31793,
   "y": 0.34584,
   "via": "gtabase",
-  "summary": "At the middle building."
+  "summary": "At the middle building.",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-8"
  },
  {
   "name": "Cocaine Flamingo: Lummox County",
@@ -11758,7 +11791,8 @@
   "x": 0.39536,
   "y": 0.15205,
   "via": "gtabase",
-  "summary": "Two of them: one in the water and one on top of a shipping crate. The ones standing upright have cocaine inside."
+  "summary": "Two of them: one in the water and one on top of a shipping crate. The ones standing upright have cocaine inside.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #10",
@@ -11767,7 +11801,8 @@
   "x": 0.62953,
   "y": 0.7693,
   "via": "gtabase",
-  "summary": "Among the real flamingos."
+  "summary": "Among the real flamingos.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-10"
  },
  {
   "name": "Cocaine Flamingo: Key Lento #4",
@@ -11776,7 +11811,8 @@
   "x": 0.54096,
   "y": 0.83907,
   "via": "gtabase",
-  "summary": "The flamingo standing on the shore, near several flamingos drifting on the water."
+  "summary": "The flamingo standing on the shore, near several flamingos drifting on the water.",
+  "entry": "collectibles/cocaine-flamingo-key-lento-4"
  },
  {
   "name": "Cocaine Flamingo: Watson Bay",
@@ -11785,7 +11821,8 @@
   "x": 0.41445,
   "y": 0.67998,
   "via": "gtabase",
-  "summary": "Next to the palm tree in front of the house."
+  "summary": "Next to the palm tree in front of the house.",
+  "entry": "collectibles/cocaine-flamingo-watson-bay"
  },
  {
   "name": "Cocaine Flamingo (lighthouse)",
@@ -11794,7 +11831,8 @@
   "x": 0.21645,
   "y": 0.56205,
   "via": "gtabase",
-  "summary": "At the top of the light tower."
+  "summary": "At the top of the light tower.",
+  "entry": "collectibles/cocaine-flamingo-near-belpoint-2-lighthouse"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #11",
@@ -11803,7 +11841,8 @@
   "x": 0.22395,
   "y": 0.56186,
   "via": "gtabase",
-  "summary": "In the dock."
+  "summary": "In the dock.",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-11"
  },
  {
   "name": "Cocaine Flamingo: Capri #4",
@@ -11812,7 +11851,8 @@
   "x": 0.27204,
   "y": 0.51722,
   "via": "gtabase",
-  "summary": "In the yard of the blue house, among a large group of flamingos: the coke flamingo is in the centre."
+  "summary": "In the yard of the blue house, among a large group of flamingos: the coke flamingo is in the centre.",
+  "entry": "collectibles/cocaine-flamingo-capri-4"
  },
  {
   "name": "Cocaine Flamingo: Waning Sands",
@@ -11821,7 +11861,8 @@
   "x": 0.78915,
   "y": 0.3714,
   "via": "gtabase",
-  "summary": "Behind the car in the garage."
+  "summary": "Behind the car in the garage.",
+  "entry": "collectibles/cocaine-flamingo-waning-sands"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #3",
@@ -11830,7 +11871,8 @@
   "x": 0.38226,
   "y": 0.14749,
   "via": "gtabase",
-  "summary": "A short distance from the yellow loot box."
+  "summary": "A short distance from the yellow loot box.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-3"
  },
  {
   "name": "Cocaine Flamingos (2)",
@@ -11839,7 +11881,8 @@
   "x": 0.73082,
   "y": 0.26599,
   "via": "gtabase",
-  "summary": "Two flamingos: one outside the ruins of the ship and one inside (use Focus to find the real ones among the other flamingos)."
+  "summary": "Two flamingos: one outside the ruins of the ship and one inside (use Focus to find the real ones among the other flamingos).",
+  "entry": "collectibles/cocaine-flamingos-near-waning-sands-1-2"
  },
  {
   "name": "Cocaine Flamingo (shipwreck container)",
@@ -11848,7 +11891,8 @@
   "x": 0.3919,
   "y": 0.15172,
   "via": "gtabase",
-  "summary": "On top of a container that fell off the shipwreck. Destroy the flamingo that is still standing."
+  "summary": "On top of a container that fell off the shipwreck. Destroy the flamingo that is still standing.",
+  "entry": "collectibles/cocaine-flamingo-near-lummox-county-1-shipwreck-container"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #2",
@@ -11857,7 +11901,8 @@
   "x": 0.46066,
   "y": 0.09066,
   "via": "gtabase",
-  "summary": "At the very top of the island. Just the one flamingo."
+  "summary": "At the very top of the island. Just the one flamingo.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-2"
  },
  {
   "name": "Cocaine Flamingo: Vice City",
@@ -11866,7 +11911,8 @@
   "x": 0.73655,
   "y": 0.53563,
   "via": "gtabase",
-  "summary": "Right in front of the cabana, on the boardwalk."
+  "summary": "Right in front of the cabana, on the boardwalk.",
+  "entry": "collectibles/cocaine-flamingo-vice-city"
  },
  {
   "name": "Cocaine Flamingo: Belville",
@@ -11875,7 +11921,8 @@
   "x": 0.65059,
   "y": 0.3961,
   "via": "gtabase",
-  "summary": "In front of the house."
+  "summary": "In front of the house.",
+  "entry": "collectibles/cocaine-flamingo-belville"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #4",
@@ -11884,7 +11931,8 @@
   "x": 0.37958,
   "y": 0.14744,
   "via": "gtabase",
-  "summary": "Near the washed-up plastic flamingos."
+  "summary": "Near the washed-up plastic flamingos.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-4"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #5",
@@ -11893,7 +11941,8 @@
   "x": 0.38141,
   "y": 0.14225,
   "via": "gtabase",
-  "summary": "Lying on the beach."
+  "summary": "Lying on the beach.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-5"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #6",
@@ -11902,7 +11951,8 @@
   "x": 0.48778,
   "y": 0.18418,
   "via": "gtabase",
-  "summary": "Lying flat on a rock next to the river."
+  "summary": "Lying flat on a rock next to the river.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-6"
  },
  {
   "name": "Cocaine Flamingo: Ambrosia",
@@ -11911,7 +11961,8 @@
   "x": 0.58476,
   "y": 0.35693,
   "via": "gtabase",
-  "summary": "Next to the woman vendor."
+  "summary": "Next to the woman vendor.",
+  "entry": "collectibles/cocaine-flamingo-ambrosia"
  },
  {
   "name": "Cocaine Flamingos",
@@ -11920,7 +11971,8 @@
   "x": 0.77944,
   "y": 0.48838,
   "via": "gtabase",
-  "summary": "Just below the For Sale / For Lease sign."
+  "summary": "Just below the For Sale / For Lease sign.",
+  "entry": "collectibles/cocaine-flamingos-near-waxman-island-1"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #7",
@@ -11929,7 +11981,8 @@
   "x": 0.37763,
   "y": 0.20635,
   "via": "gtabase",
-  "summary": "In front of the house."
+  "summary": "In front of the house.",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-7"
  },
  {
   "name": "Cocaine Flamingo: Capri #5",
@@ -11938,7 +11991,8 @@
   "x": 0.27231,
   "y": 0.51065,
   "via": "gtabase",
-  "summary": "Under the east side of the bridge."
+  "summary": "Under the east side of the bridge.",
+  "entry": "collectibles/cocaine-flamingo-capri-5"
  },
  {
   "name": "Cocaine Flamingo: Ambrosia #2",
@@ -11946,7 +12000,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.52108,
   "y": 0.34746,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-ambrosia-2"
  },
  {
   "name": "Cocaine Flamingo: Lake Leonida",
@@ -11955,7 +12010,8 @@
   "x": 0.60242,
   "y": 0.29568,
   "via": "gtabase",
-  "summary": "Lying next to the old boat."
+  "summary": "Lying next to the old boat.",
+  "entry": "collectibles/cocaine-flamingo-lake-leonida"
  },
  {
   "name": "Cocaine Flamingo: Decor District",
@@ -11964,7 +12020,8 @@
   "x": 0.71856,
   "y": 0.4355,
   "via": "gtabase",
-  "summary": "On the rooftop of the Art District building with the Nola clothes shop; use the ramp to the east. Among a few other flamingos."
+  "summary": "On the rooftop of the Art District building with the Nola clothes shop; use the ramp to the east. Among a few other flamingos.",
+  "entry": "collectibles/cocaine-flamingo-decor-district"
  },
  {
   "name": "Cocaine Flamingo (restrooms)",
@@ -11973,7 +12030,8 @@
   "x": 0.42149,
   "y": 0.52792,
   "via": "gtabase",
-  "summary": "Right in front of the restrooms."
+  "summary": "Right in front of the restrooms.",
+  "entry": "collectibles/cocaine-flamingo-near-vice-dale-county-2-restrooms"
  },
  {
   "name": "Cocaine Flamingo",
@@ -11982,7 +12040,8 @@
   "x": 0.42938,
   "y": 0.15705,
   "via": "gtabase",
-  "summary": "$200 of cocaine."
+  "summary": "$200 of cocaine.",
+  "entry": "collectibles/cocaine-flamingo-near-lummox-county-2"
  },
  {
   "name": "Cocaine Flamingo (island)",
@@ -11991,7 +12050,8 @@
   "x": 0.35827,
   "y": 0.30649,
   "via": "gtabase",
-  "summary": "On the west side of the small island. Beware of alligators."
+  "summary": "On the west side of the small island. Beware of alligators.",
+  "entry": "collectibles/cocaine-flamingo-near-red-apple-orchard-1-island"
  },
  {
   "name": "Cocaine Flamingos (2)",
@@ -12000,7 +12060,8 @@
   "x": 0.53711,
   "y": 0.13944,
   "via": "gtabase",
-  "summary": "Two cocaine flamingos."
+  "summary": "Two cocaine flamingos.",
+  "entry": "collectibles/cocaine-flamingos-near-lummox-county-3-2"
  },
  {
   "name": "Cocaine Flamingo",
@@ -12008,7 +12069,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.73727,
   "y": 0.61692,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-near-tequesta-retreat-1"
  },
  {
   "name": "Cocaine Flamingo (beach)",
@@ -12017,7 +12079,8 @@
   "x": 0.38864,
   "y": 0.15348,
   "via": "gtabase",
-  "summary": "On the beach near the container."
+  "summary": "On the beach near the container.",
+  "entry": "collectibles/cocaine-flamingo-near-lummox-county-4-beach"
  },
  {
   "name": "Cocaine Flamingo (yellow house)",
@@ -12026,7 +12089,8 @@
   "x": 0.67672,
   "y": 0.47971,
   "via": "gtabase",
-  "summary": "In front of the white house. In front of the yellow house with a white roof."
+  "summary": "In front of the white house. In front of the yellow house with a white roof.",
+  "entry": "collectibles/cocaine-flamingo-near-bayside-1-yellow-house"
  },
  {
   "name": "Cocaine Flamingo (river)",
@@ -12035,7 +12099,8 @@
   "x": 0.62178,
   "y": 0.49409,
   "via": "gtabase",
-  "summary": "On the edge of the river."
+  "summary": "On the edge of the river.",
+  "entry": "collectibles/cocaine-flamingo-near-balsero-1-river"
  },
  {
   "name": "Cocaine Flamingo (garbage bins)",
@@ -12044,7 +12109,8 @@
   "x": 0.68924,
   "y": 0.49304,
   "via": "gtabase",
-  "summary": "By the garbage bins."
+  "summary": "By the garbage bins.",
+  "entry": "collectibles/cocaine-flamingo-near-future-leonida-art-museum-1-garbage-bins"
  },
  {
   "name": "Cocaine Flamingo (front of the house)",
@@ -12053,7 +12119,8 @@
   "x": 0.61474,
   "y": 0.64181,
   "via": "gtabase",
-  "summary": "In front of the house."
+  "summary": "In front of the house.",
+  "entry": "collectibles/cocaine-flamingo-near-southside-1-front-of-the-house"
  },
  {
   "name": "Cocaine Flamingo (front of the house)",
@@ -12062,7 +12129,8 @@
   "x": 0.56051,
   "y": 0.69444,
   "via": "gtabase",
-  "summary": "In front of the house."
+  "summary": "In front of the house.",
+  "entry": "collectibles/cocaine-flamingo-near-hamlet-1-front-of-the-house"
  },
  {
   "name": "Cocaine Flamingo (fence)",
@@ -12071,7 +12139,8 @@
   "x": 0.69947,
   "y": 0.48947,
   "via": "gtabase",
-  "summary": "Behind the fence by the road."
+  "summary": "Behind the fence by the road.",
+  "entry": "collectibles/cocaine-flamingo-near-future-leonida-art-museum-2-fence"
  },
  {
   "name": "Cocaine Flamingo (trailer)",
@@ -12080,7 +12149,8 @@
   "x": 0.29551,
   "y": 0.35103,
   "via": "gtabase",
-  "summary": "Next to a trailer."
+  "summary": "Next to a trailer.",
+  "entry": "collectibles/cocaine-flamingo-near-port-gellhorn-1-trailer"
  },
  {
   "name": "Cocaine Flamingo (Little Cuba)",
@@ -12089,7 +12159,8 @@
   "x": 0.65293,
   "y": 0.53958,
   "via": "gtabase",
-  "summary": "Two flamingos in front of the house: the right one."
+  "summary": "Two flamingos in front of the house: the right one.",
+  "entry": "collectibles/cocaine-flamingo-near-salton-1-little-cuba"
  },
  {
   "name": "Cocaine Flamingo (floating)",
@@ -12098,7 +12169,8 @@
   "x": 0.54956,
   "y": 0.39905,
   "via": "gtabase",
-  "summary": "Several are floating in the water: only one is real (white with a black beak)."
+  "summary": "Several are floating in the water: only one is real (white with a black beak).",
+  "entry": "collectibles/cocaine-flamingo-near-leonard-county-1-floating"
  },
  {
   "name": "Cocaine Flamingo (Zotico's)",
@@ -12107,7 +12179,8 @@
   "x": 0.55184,
   "y": 0.49913,
   "via": "gtabase",
-  "summary": "In front of Zotico's Bar."
+  "summary": "In front of Zotico's Bar.",
+  "entry": "collectibles/cocaine-flamingo-near-balsero-2-zotico-s"
  },
  {
   "name": "Cocaine Flamingo (porch)",
@@ -12116,7 +12189,8 @@
   "x": 0.56234,
   "y": 0.3349,
   "via": "gtabase",
-  "summary": "At the front left corner of the house's porch."
+  "summary": "At the front left corner of the house's porch.",
+  "entry": "collectibles/cocaine-flamingo-near-ambrosia-1-porch"
  },
  {
   "name": "Cocaine Flamingo (swamp camp)",
@@ -12125,7 +12199,8 @@
   "x": 0.48589,
   "y": 0.47405,
   "via": "gtabase",
-  "summary": "Next to a chair."
+  "summary": "Next to a chair.",
+  "entry": "collectibles/cocaine-flamingo-near-vice-dale-county-3-swamp-camp"
  },
  {
   "name": "Cocaine Flamingo (use Focus)",
@@ -12134,7 +12209,8 @@
   "x": 0.56873,
   "y": 0.15343,
   "via": "gtabase",
-  "summary": "Use Focus to find the breakable flamingo with drugs among the plastic ones."
+  "summary": "Use Focus to find the breakable flamingo with drugs among the plastic ones.",
+  "entry": "collectibles/cocaine-flamingo-near-tallaloko-lakeside-resort-1-use-focus"
  },
  {
   "name": "Cocaine Flamingo (waterfall)",
@@ -12143,7 +12219,8 @@
   "x": 0.50459,
   "y": 0.22549,
   "via": "gtabase",
-  "summary": "Behind the waterfall at the wooden bridge, on a ledge to the left."
+  "summary": "Behind the waterfall at the wooden bridge, on a ledge to the left.",
+  "entry": "collectibles/cocaine-flamingo-near-lummox-county-5-waterfall"
  },
  {
   "name": "Cocaine Flamingo",
@@ -12152,7 +12229,8 @@
   "x": 0.55061,
   "y": 0.50399,
   "via": "gtabase",
-  "summary": "South of the bathroom."
+  "summary": "South of the bathroom.",
+  "entry": "collectibles/cocaine-flamingo-near-balsero-3"
  },
  {
   "name": "Cocaine Flamingo (Little Hardin Island)",
@@ -12161,7 +12239,8 @@
   "x": 0.77813,
   "y": 0.247,
   "via": "gtabase",
-  "summary": "Between the two water holes."
+  "summary": "Between the two water holes.",
+  "entry": "collectibles/cocaine-flamingo-near-waning-sands-2-little-hardin-island"
  },
  {
   "name": "Cocaine Flamingo (roadside shop)",
@@ -12170,7 +12249,8 @@
   "x": 0.27993,
   "y": 0.51008,
   "via": "gtabase",
-  "summary": "Outside the shop by the road: use Focus to see it."
+  "summary": "Outside the shop by the road: use Focus to see it.",
+  "entry": "collectibles/cocaine-flamingo-near-capri-1-roadside-shop"
  },
  {
   "name": "Cocaine Flamingo (front door)",
@@ -12179,7 +12259,8 @@
   "x": 0.42495,
   "y": 0.68045,
   "via": "gtabase",
-  "summary": "To the right of the front door."
+  "summary": "To the right of the front door.",
+  "entry": "collectibles/cocaine-flamingo-near-watson-bay-1-front-door"
  },
  {
   "name": "Cocaine Flamingo (Emory Ave)",
@@ -12188,7 +12269,8 @@
   "x": 0.64589,
   "y": 0.6489,
   "via": "gtabase",
-  "summary": "On Emory Ave."
+  "summary": "On Emory Ave.",
+  "entry": "collectibles/cocaine-flamingo-near-peacock-bay-1-emory-ave"
  },
  {
   "name": "Cocaine Flamingo (alley)",
@@ -12197,7 +12279,8 @@
   "x": 0.40109,
   "y": 0.7062,
   "via": "gtabase",
-  "summary": "At the side of the alley by the candy shop."
+  "summary": "At the side of the alley by the candy shop.",
+  "entry": "collectibles/cocaine-flamingo-near-watson-bay-2-alley"
  },
  {
   "name": "Cocaine Flamingo (Bayside, chess game)",
@@ -12206,7 +12289,8 @@
   "x": 0.7099,
   "y": 0.50027,
   "via": "gtabase",
-  "summary": "Take the elevator in the building up to the chess game."
+  "summary": "Take the elevator in the building up to the chess game.",
+  "entry": "collectibles/cocaine-flamingo-near-future-leonida-art-museum-3-bayside-chess-game"
  },
  {
   "name": "Cocaine Flamingo: Balsero",
@@ -12215,7 +12299,8 @@
   "x": 0.55569,
   "y": 0.50979,
   "via": "gtabase",
-  "summary": "In the back of the plant nursery."
+  "summary": "In the back of the plant nursery.",
+  "entry": "collectibles/cocaine-flamingo-balsero"
  },
  {
   "name": "Cocaine Flamingo: Washington Beach",
@@ -12224,7 +12309,8 @@
   "x": 0.84038,
   "y": 0.44212,
   "via": "gtabase",
-  "summary": "On Bonita Court, behind the bush."
+  "summary": "On Bonita Court, behind the bush.",
+  "entry": "collectibles/cocaine-flamingo-washington-beach"
  },
  {
   "name": "Cocaine Flamingo: Leonard County",
@@ -12233,7 +12319,8 @@
   "x": 0.79339,
   "y": 0.37007,
   "via": "gtabase",
-  "summary": "In the maze."
+  "summary": "In the maze.",
+  "entry": "collectibles/cocaine-flamingo-leonard-county"
  },
  {
   "name": "Cocaine Flamingo: Salton",
@@ -12241,7 +12328,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.66101,
   "y": 0.56633,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-salton"
  },
  {
   "name": "Cocaine Flamingo: Hamlet #3",
@@ -12249,7 +12337,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.61011,
   "y": 0.72057,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-hamlet-3"
  },
  {
   "name": "Cocaine Flamingo: Watson Bay #2",
@@ -12257,7 +12346,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.42534,
   "y": 0.70111,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-watson-bay-2"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #12",
@@ -12265,7 +12355,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.50642,
   "y": 0.69925,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-12"
  },
  {
   "name": "Cocaine Flamingo: Mariana County #13",
@@ -12273,7 +12364,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.50805,
   "y": 0.69882,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-mariana-county-13"
  },
  {
   "name": "Cocaine Flamingo: Southside #2",
@@ -12281,7 +12373,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.59147,
   "y": 0.65347,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-southside-2"
  },
  {
   "name": "Cocaine Flamingo: Southside #3",
@@ -12289,7 +12382,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.6092,
   "y": 0.63172,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-southside-3"
  },
  {
   "name": "Cocaine Flamingo: Peacock Bay",
@@ -12297,7 +12391,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.66264,
   "y": 0.62896,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-peacock-bay"
  },
  {
   "name": "Cocaine Flamingo: Gloriana Key",
@@ -12305,7 +12400,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.78954,
   "y": 0.60968,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-gloriana-key"
  },
  {
   "name": "Cocaine Flamingo: Tequesta",
@@ -12313,7 +12409,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.6891,
   "y": 0.59398,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-tequesta"
  },
  {
   "name": "Cocaine Flamingo: Salton #2",
@@ -12321,7 +12418,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.64817,
   "y": 0.57637,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-salton-2"
  },
  {
   "name": "Cocaine Flamingo: Vice-Dale County",
@@ -12329,7 +12427,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.49058,
   "y": 0.53735,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-vice-dale-county"
  },
  {
   "name": "Cocaine Flamingo: Ocean Beach",
@@ -12337,7 +12436,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.84631,
   "y": 0.53321,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-ocean-beach"
  },
  {
   "name": "Cocaine Flamingo: Vice Beach",
@@ -12345,7 +12445,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.84546,
   "y": 0.50684,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-vice-beach"
  },
  {
   "name": "Cocaine Flamingo: Vice Beach #2",
@@ -12353,7 +12454,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.83842,
   "y": 0.485,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-vice-beach-2"
  },
  {
   "name": "Cocaine Flamingo: La Perle #2",
@@ -12361,7 +12463,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.65645,
   "y": 0.46239,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-la-perle-2"
  },
  {
   "name": "Cocaine Flamingo: La Perle #3",
@@ -12369,7 +12472,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.69106,
   "y": 0.45092,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-la-perle-3"
  },
  {
   "name": "Cocaine Flamingo: Belville #2",
@@ -12377,7 +12481,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.64433,
   "y": 0.40947,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-belville-2"
  },
  {
   "name": "Cocaine Flamingo: Waning Sands #2",
@@ -12385,7 +12490,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.74359,
   "y": 0.38168,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-waning-sands-2"
  },
  {
   "name": "Cocaine Flamingo: Leonard County #2",
@@ -12393,7 +12499,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.58743,
   "y": 0.37868,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-leonard-county-2"
  },
  {
   "name": "Cocaine Flamingo: Waning Sands #3",
@@ -12401,7 +12508,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.73747,
   "y": 0.37544,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-waning-sands-3"
  },
  {
   "name": "Cocaine Flamingo: Waning Sands #4",
@@ -12409,7 +12517,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.73701,
   "y": 0.3754,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-waning-sands-4"
  },
  {
   "name": "Cocaine Flamingo: Waning Sands #5",
@@ -12417,7 +12526,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.74398,
   "y": 0.35674,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-waning-sands-5"
  },
  {
   "name": "Cocaine Flamingo: Port Gellhorn #9",
@@ -12425,7 +12535,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.28306,
   "y": 0.36121,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-port-gellhorn-9"
  },
  {
   "name": "Cocaine Flamingo: Lummox County #8",
@@ -12433,7 +12544,8 @@
   "kind": "Cocaine Flamingos",
   "x": 0.47083,
   "y": 0.13188,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/cocaine-flamingo-lummox-county-8"
  },
  {
   "name": "Cocaine Flamingo (by the fire pit)",
@@ -12442,7 +12554,8 @@
   "x": 0.48204,
   "y": 0.18251,
   "via": "gtabase",
-  "summary": "Sitting next to the white wooden lounge chair by the fire pit."
+  "summary": "Sitting next to the white wooden lounge chair by the fire pit.",
+  "entry": "collectibles/cocaine-flamingo-near-lummox-county-6-by-the-fire-pit"
  },
  {
   "name": "Un Extraño Rescate",
