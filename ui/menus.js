@@ -301,7 +301,7 @@
     ['Progress', 'trophy', [['Progress', '#/progress'], ['100% Checklist', '#/hundred'], ['Card Collections', '#/cards'], ['Trophy Guides', '#/trophies'], ['Cheats', '#/cheats'], ['Discovery Journal', '#/journal']]],
     ['Garage and locker', 'car', [['Garage', '#/garage'], ['Weapon Locker', '#/arsenal'], ['Saved places', '#/saved']]],
     ['Field Manual', 'guide', [['Open the Field Manual', '#/manual'], ['Help topics', '#/help']]],
-    ['Help', 'compass', [['Help', '#/help'], ['Controls', '#/controls'], ['Questions', '#/wiki/faq']]],
+    ['Help', 'compass', [['Help', '#/help'], ['Controls', '#/controls'], ['Questions', '#/intel?show=faq']]],
     ['Settings', 'settings', [['Settings', '#/settings'], ['Control scheme', '#/controls']]],
   ];
   let pauseEl = null;

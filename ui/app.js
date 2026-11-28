@@ -1323,7 +1323,7 @@ function mountList(root, { items, text, sorts, render, page: basePage = LIST_PAG
     if (sort.compare) current.sort(sort.compare);
     const visible = current.slice(0, shown);
     body.innerHTML = current.length
-      ? render(visible, sort.key)
+      ? render(visible, sort.key, current)
       : `<p class="muted">${input.value.trim() ? `Nothing here matches “${esc(input.value.trim())}”.` : 'Nothing here.'}</p>`;
     count.textContent = current.length === items.length && visible.length === items.length
       ? `${items.length} ${items.length === 1 ? 'entry' : 'entries'}`
@@ -2517,21 +2517,46 @@ function renderCharacter(slug) {
   fillGuideLinks();
 }
 
+/** The county tab last chosen on Locations ('' is every region), kept while the app is open. */
+let locationsCounty = '';
+/** Places drawn at a time on Locations: the cards are large, so half the usual page. */
+const LOCATIONS_PAGE = 30;
 function renderLocations() {
   view.innerHTML = `
     ${pageHead('Locations', 'Vice City and the wider State of Leonida, region by region.', 'locations')}
-    <section class="block">${listShell('locations')}</section>`;
-  const county = new Map(state.wiki.locations.map((l) => [l, countyOf(l)]));
+    <section class="block"><div class="chips" id="loc-regions" role="group" aria-label="Region"></div><div id="loc-list"></div></section>`;
+  const all = state.wiki.locations;
+  const county = new Map(all.map((l) => [l, countyOf(l) || 'Other places']));
   const byRegion = (a, b) => countyRank(county.get(a)) - countyRank(county.get(b)) || county.get(a).localeCompare(county.get(b), 'en') || byName(a, b);
-  mountList(view.querySelector('[data-list]'), {
-    items: state.wiki.locations,
-    text: (l) => filterText('locations', l),
-    sorts: [{ key: 'region', label: 'By region', compare: byRegion }, ...ENTRY_SORTS],
-    pageFor: (sort) => (sort === 'region' ? 1000 : null),
-    render: (visible, sort) => (sort === 'region'
-      ? groupedGrid('locations', visible, (l) => l.region, (l) => county.get(l) ?? countyOf(l))
-      : entryGrid('locations', visible, (l) => l.region, sort === 'default' ? 'grid-feature' : '')),
+  const counties = [...new Set(all.map((l) => county.get(l)))]
+    .sort((a, b) => (a === 'Other places') - (b === 'Other places') || countyRank(a) - countyRank(b) || a.localeCompare(b, 'en'));
+  if (!counties.includes(locationsCounty)) locationsCounty = '';
+  const chips = view.querySelector('#loc-regions');
+  const holder = view.querySelector('#loc-list');
+  // One tab per county, so a region is a page of its own instead of a stretch of one very long page.
+  const mount = () => {
+    const typed = holder.querySelector('.list-filter')?.value || '';
+    chips.innerHTML = ['', ...counties].map((c) => `<button type="button" aria-pressed="${c === locationsCounty}" class="${c === locationsCounty ? 'is-active' : ''}" data-county="${esc(c)}">${esc(c || 'All regions')} <span class="chip-count">${c ? all.filter((l) => county.get(l) === c).length : all.length}</span></button>`).join('');
+    holder.innerHTML = listShell('locations');
+    holder.querySelector('.list-filter').value = typed;
+    mountList(holder.querySelector('[data-list]'), {
+      items: locationsCounty ? all.filter((l) => county.get(l) === locationsCounty) : all,
+      text: (l) => filterText('locations', l),
+      sorts: [{ key: 'region', label: 'By region', compare: byRegion }, ...ENTRY_SORTS],
+      page: LOCATIONS_PAGE,
+      render: (visible, sort, matching) => (sort === 'region' && !locationsCounty
+        ? groupedGrid('locations', visible, (l) => l.region, (l) => county.get(l), 'Other places', matching)
+        : entryGrid('locations', visible, (l) => l.region, sort === 'default' ? 'grid-feature' : '')),
+    });
+  };
+  chips.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-county]');
+    if (!button || button.dataset.county === locationsCounty) return;
+    locationsCounty = button.dataset.county;
+    mount();
+    chips.querySelector('.is-active')?.focus();
   });
+  mount();
 }
 
 /** The county a place is filed under: the last part of its region, without "North" or "South".
@@ -2558,15 +2583,19 @@ function namedPlaceRegion(place) {
 const countyRank = (county) => { const i = COUNTY_ORDER.indexOf(county); return i < 0 ? (county ? COUNTY_ORDER.length : COUNTY_ORDER.length + 1) : i; };
 
 /** Cards filed under a heading per group, each with its count. groupOf gives '' for the last, "Other" group. */
-function groupedGrid(section, entries, kicker, groupOf, other = 'Other places') {
+function groupedGrid(section, entries, kicker, groupOf, other = 'Other places', matching = entries) {
   const groups = [];
   for (const entry of entries) {
     const key = groupOf(entry);
     if (groups.at(-1)?.key !== key) groups.push({ key, items: [] });
     groups.at(-1).items.push(entry);
   }
+  // A group the page cuts short still shows how many it holds in all ("12 of 40").
+  const total = new Map();
+  for (const entry of matching) total.set(groupOf(entry), (total.get(groupOf(entry)) || 0) + 1);
+  const countOf = (key, n) => ((total.get(key) || n) > n ? `${n} of ${total.get(key)}` : n);
   return groups.map(({ key, items }) => `<section class="type-group">
-    <h2 class="hub-title">${esc(key || other)} <span class="type-count">${items.length}</span></h2>
+    <h2 class="hub-title">${esc(key || other)} <span class="type-count">${countOf(key, items.length)}</span></h2>
     ${entryGrid(section, items, kicker, '')}
   </section>`).join('');
 }
@@ -2618,7 +2647,9 @@ function renderVehicles() {
   mountEntryList(view.querySelector('[data-list]'), 'vehicles', state.wiki.vehicles, kickerOf, 'grid-feature by-three');
 }
 
-function renderIntel() {
+/** Timeline items drawn at a time on Intel. A busy day holds 45, so a batch can stop inside a group. */
+const INTEL_BATCH = 12;
+function renderIntel(params) {
   const { news, editions, faq } = state.wiki;
   const groups = newsGroups(news);
   view.innerHTML = `
@@ -2627,8 +2658,8 @@ function renderIntel() {
       <div>
         <div class="block-head"><h2>Timeline</h2></div>
         ${groups.length > 1 ? `<nav class="tl-jump" aria-label="Jump to">${groups.map((g, i) => `<button type="button" class="chip-btn" data-tl="${i}">${esc(g.short)} <span class="chip-count">${g.items.length}</span></button>`).join('')}</nav>` : ''}
-        ${groups.map((g, i) => `<section class="tl-group" id="tl-${i}"><h3 class="hub-title">${esc(g.label)} <span class="type-count">${g.items.length}</span></h3>
-          <ol class="timeline">${g.items.map((item) => timelineItem(item, true, i === 0)).join('')}</ol></section>`).join('')}
+        <div class="tl-groups"></div>
+        <button type="button" class="btn list-more tl-older" hidden></button>
       </div>
       <div>
         <div class="block-head"><h2>Editions</h2></div>
@@ -2636,14 +2667,59 @@ function renderIntel() {
           <div class="panel">${e.image && !STORE ? `<img class="edition-cover" src="${esc(e.image)}" alt="${esc(e.name)} cover art" loading="lazy">` : ''}<span class="price">${esc(e.price)}</span><h3>${esc(e.name)}</h3>
             <p>${esc(e.summary)}</p><p class="muted">${esc((e.body || []).join(' '))}</p>${badge(e.confidence)}</div>`)).join('')}
         </div>
-        <div class="block-head"><h2>FAQ</h2></div>
+        <div class="block-head" id="intel-faq" tabindex="-1"><h2>FAQ</h2></div>
         <div class="faq">${faq.map((q) => closable('faq', q, `<details><summary>${esc(q.name)}</summary><p>${esc(q.summary)} ${badge(q.confidence)}</p></details>`)).join('')}</div>
       </div>
     </section>`;
+  // The newest news first, and older news a batch at a time: the whole timeline is 25 screens long.
+  const list = view.querySelector('.tl-groups');
+  const older = view.querySelector('.tl-older');
+  let g = 0; // the group being drawn, and how many of its items are drawn already
+  let k = 0;
+  const addBatch = (through = -1) => {
+    let n = 0;
+    let first = null;
+    while (g < groups.length && (n < INTEL_BATCH || g < through || (g === through && k === 0))) {
+      const group = groups[g];
+      if (!k) {
+        list.insertAdjacentHTML('beforeend', `<section class="tl-group" id="tl-${g}"><h3 class="hub-title">${esc(group.label)} <span class="type-count">${group.items.length}</span></h3>
+          <ol class="timeline"></ol></section>`);
+      }
+      const ol = list.lastElementChild.querySelector('.timeline');
+      const room = g < through ? group.items.length : (n < INTEL_BATCH ? INTEL_BATCH - n : INTEL_BATCH);
+      const take = group.items.slice(k, k + room);
+      ol.insertAdjacentHTML('beforeend', take.map((item) => timelineItem(item, true, g === 0)).join(''));
+      first ??= ol.children[k];
+      k += take.length;
+      n += take.length;
+      if (k >= group.items.length) { g += 1; k = 0; }
+    }
+    const left = groups.slice(g).reduce((sum, group) => sum + group.items.length, 0) - k;
+    older.hidden = left <= 0;
+    older.textContent = `Show ${Math.min(INTEL_BATCH, left)} earlier (${left} left)`;
+    return first;
+  };
+  addBatch();
+  older.addEventListener('click', () => {
+    const first = addBatch();
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+  });
   view.querySelector('.tl-jump')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tl]');
-    if (b) document.getElementById(`tl-${b.dataset.tl}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!b) return;
+    if (!document.getElementById(`tl-${b.dataset.tl}`)) addBatch(Number(b.dataset.tl));
+    document.getElementById(`tl-${b.dataset.tl}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  // #/intel?show=faq opens at the questions (the pause menu's Help, Questions). The router scrolls
+  // to the top once the page is drawn, so this goes after it.
+  if (params?.get('show') === 'faq') {
+    setTimeout(() => {
+      const faqHead = document.getElementById('intel-faq');
+      if (!faqHead) return;
+      window.scrollTo(0, faqHead.getBoundingClientRect().top + window.scrollY - 76);
+      faqHead.focus({ preventScroll: true });
+    }, 0);
+  }
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -2711,9 +2787,13 @@ const originLabel = (item) => {
 
 async function renderMedia() {
   view.innerHTML = `${pageHead('Media', "Artwork and live wallpapers. Each one is labelled Official (Rockstar's own) or Community, with where it came from.")}
-    <div class="chips" id="media-filter"></div><div class="gallery" id="gallery"><p class="muted">Loading the gallery…</p></div>`;
+    <div class="chips" id="media-filter"></div><p class="gallery-count muted" id="media-count" role="status"></p>
+    <div class="gallery" id="gallery"><p class="muted">Loading the gallery…</p></div>
+    <button type="button" class="btn list-more gallery-more" id="media-more" hidden></button>`;
   const filter = document.getElementById('media-filter');
   const gallery = document.getElementById('gallery');
+  const count = document.getElementById('media-count');
+  const more = document.getElementById('media-more');
 
   let media;
   try {
@@ -2737,6 +2817,31 @@ async function renderMedia() {
   const groupName = (g) => (g === 'all' ? 'All' : sectionLabel(g) !== g ? sectionLabel(g)
     : g.replace(/[-_]+/g, ' ').replace(/^\p{L}/u, (c) => c.toUpperCase()));
 
+  // A page of tiles at a time: the gallery holds some 2,600 pictures, and drawing them all made a
+  // page over two hundred screens long.
+  const indexOf = new Map(items.map((item, i) => [item, i]));
+  const tileHtml = (item) => `
+      <button type="button" class="tile ${item.type === 'video' ? 'tile-video' : ''}" data-index="${indexOf.get(item)}" aria-label="Open ${esc(item.title)}">
+        ${item.type === 'video'
+          ? `${videoTile(item, 'loop')}<span class="play" aria-hidden="true"></span>`
+          : `<img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy">`}
+        <span class="tile-title">${esc(item.title)}</span>${isOfficialPicture(item) ? '<span class="tile-origin">Official</span>' : ''}
+      </button>`;
+  let shown = [];
+  let drawn = 0;
+  const addPage = () => {
+    const next = shown.slice(drawn, drawn + LIST_PAGE);
+    gallery.insertAdjacentHTML('beforeend', next.map(tileHtml).join(''));
+    const first = gallery.children[drawn];
+    drawn += next.length;
+    const left = shown.length - drawn;
+    count.textContent = left > 0 ? `Showing ${drawn} of ${shown.length}` : `${shown.length} ${shown.length === 1 ? 'item' : 'items'}`;
+    more.hidden = left <= 0;
+    more.textContent = `Show ${Math.min(LIST_PAGE, left)} more (${left} left)`;
+    return first;
+  };
+  more.addEventListener('click', () => addPage()?.focus({ preventScroll: true }));
+
   let group = 'all';
   const draw = (active) => {
     group = active;
@@ -2745,14 +2850,10 @@ async function renderMedia() {
     const countOf = (g) => (g === 'all' ? pool.length : pool.filter((i) => i.group === g).length);
     filter.innerHTML = groups.map((g) => `<button type="button" aria-pressed="${g === active}" class="${g === active ? 'is-active' : ''}" data-group="${esc(g)}">${esc(groupName(g))} <span class="chip-count">${countOf(g)}</span></button>`).join('')
       + `<button type="button" class="toggle official-toggle${officialOnly ? ' is-on' : ''}" data-official aria-pressed="${officialOnly}" title="Show only Rockstar Games' own pictures">Official only (${officialCount})</button>`;
-    const shown = items.filter((i) => (active === 'all' || i.group === active) && (!officialOnly || isOfficialPicture(i)));
-    gallery.innerHTML = shown.map((item) => `
-      <button type="button" class="tile ${item.type === 'video' ? 'tile-video' : ''}" data-index="${items.indexOf(item)}" aria-label="Open ${esc(item.title)}">
-        ${item.type === 'video'
-          ? `${videoTile(item, 'loop')}<span class="play" aria-hidden="true"></span>`
-          : `<img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy">`}
-        <span class="tile-title">${esc(item.title)}</span>${isOfficialPicture(item) ? '<span class="tile-origin">Official</span>' : ''}
-      </button>`).join('') || '<p class="muted">Nothing here yet.</p>';
+    shown = items.filter((i) => (active === 'all' || i.group === active) && (!officialOnly || isOfficialPicture(i)));
+    drawn = 0;
+    gallery.innerHTML = shown.length ? '' : '<p class="muted">Nothing here yet.</p>';
+    addPage();
   };
   draw('all');
 
@@ -4643,7 +4744,7 @@ function route() {
     vehicles: renderVehicles,
     media: renderMedia,
     map: () => renderMap(params),
-    intel: renderIntel,
+    intel: () => renderIntel(params),
     search: () => renderSearch(params),
     // The Field Manual is its own reader (ui/manual.js).
     manual: () => Manual.render(view, a, b, params, state.wiki),

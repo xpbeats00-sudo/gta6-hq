@@ -53,6 +53,29 @@
   document.querySelector('.topbar').after(side);
   document.body.classList.add('has-sidebar');
 
+  // On a short window the list scrolls. Its own scrollbar is thin and only shows on hover, so the
+  // sidebar is also marked with which way there is more: a fade and an arrow at that edge (shell.css).
+  const scroller = side.querySelector('.side-scroll');
+  const body = document.createElement('div');
+  body.className = 'side-body';
+  scroller.before(body);
+  body.append(scroller);
+  scroller.insertAdjacentHTML('beforebegin', '<button type="button" class="side-more side-more-up" tabindex="-1" aria-hidden="true" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>');
+  scroller.insertAdjacentHTML('afterend', '<button type="button" class="side-more side-more-down" tabindex="-1" aria-hidden="true" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>');
+  const up = side.querySelector('.side-more-up');
+  const down = side.querySelector('.side-more-down');
+  const markScroll = () => {
+    up.hidden = scroller.scrollTop < 4;
+    down.hidden = scroller.scrollTop + scroller.clientHeight > scroller.scrollHeight - 4;
+  };
+  scroller.addEventListener('scroll', markScroll, { passive: true });
+  new ResizeObserver(markScroll).observe(scroller);
+  window.addEventListener('resize', markScroll);
+  window.addEventListener('load', markScroll);
+  markScroll();
+  up.addEventListener('click', () => scroller.scrollBy({ top: -scroller.clientHeight * 0.8, behavior: 'smooth' }));
+  down.addEventListener('click', () => scroller.scrollBy({ top: scroller.clientHeight * 0.8, behavior: 'smooth' }));
+
   // Collapsed to icons, by choice or because the window is narrow (shell.css). The choice is kept with
   // the app's other preferences (app.js prefs), which outlast the window; they are read once loaded.
   const button = side.querySelector('.side-collapse');

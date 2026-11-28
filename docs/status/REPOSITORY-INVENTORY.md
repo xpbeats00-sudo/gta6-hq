@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 02:40 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 12:37 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -9,7 +9,7 @@ Generated 2026-11-28 02:40 by `scripts/current_state.py`. Do not edit by hand.
 | `data/` | 115 | 9.9 MB |
 | `images/` | 2651 | 315.8 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 301 | 111.0 MB |
+| `docs/` | 314 | 112.3 MB |
 | `scripts/` | 41 | 0.6 MB |
 | `cache/` | 834 | 135.3 MB |
 | `backups/` | 1 | 0.0 MB |
@@ -33,7 +33,7 @@ Generated 2026-11-28 02:40 by `scripts/current_state.py`. Do not edit by hand.
 | `src/userdata.rs` | 236 |
 | `src/validate.rs` | 1740 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 5147 |
+| `ui/app.js` | 5248 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
 | `ui/explore.js` | 800 |
@@ -46,14 +46,14 @@ Generated 2026-11-28 02:40 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/more.js` | 282 |
 | `ui/research.js` | 664 |
 | `ui/routes.js` | 247 |
-| `ui/shell.js` | 94 |
+| `ui/shell.js` | 117 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 523 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 378 |
+| `ui/shell.css` | 389 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1435 |
 | `ui/themes.css` | 129 |

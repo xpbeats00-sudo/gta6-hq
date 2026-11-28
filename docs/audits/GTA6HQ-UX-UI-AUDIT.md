@@ -276,6 +276,17 @@ In this order, lowest perception layer first:
 3. **Fluency:** F-08 type scale, F-09 flatten cards, F-16 capitals.
 4. **Feedback:** F-12 (with a data merge), F-13, F-14, F-15.
 
+## Fixed since this audit
+
+28 November 2026, measured at 1440 by 900 in the running app:
+
+- **F-01:** Media draws 60 tiles at a time (5.9 screens, was 213). Intel draws 12 timeline items
+  at a time (4.4 screens, was 24.8); a date chip still jumps to any day. Locations has a tab per
+  county and pages of 30 (4.9 screens, was 21.6).
+- **F-02:** the sidebar shows a fade and an arrow at whichever edge has more rows, and its
+  scrollbar appears on hover.
+- **F-03:** pause menu, Help, "Questions" opens the FAQ on the Intel page (`#/intel?show=faq`).
+
 ## 13. Remaining uncertainties
 
 - No user research, analytics or usability tests exist. Every judgement of "what users want" is
