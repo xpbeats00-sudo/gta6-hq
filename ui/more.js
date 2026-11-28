@@ -176,12 +176,15 @@
     const rows = () => shown.map((e) => ({ html: isHidden('missions', e) ? `<span class="gm-row-giver">${esc2(giverOf(e))}</span>Spoiler: open it to read` : `<span class="gm-row-giver">${esc2(giverOf(e))}</span>${esc2(e.name)}`, locked: isHidden('missions', e) }));
     const detail = (i) => {
       const e = shown[i];
+      // The map pin for where the mission starts, if the map has one (data/wiki.json, kind "Strangers and Freaks").
+      const pin = mapPins().find((p) => p.ref === `missions/${e.slug}`);
       const inner = `${e.image ? `<div class="gm-wiki-pic"><img src="${esc2(e.image)}" alt="" loading="lazy"></div>` : ''}
         <h2 class="gm-title">${esc2(e.name)}</h2>
         <p class="gm-tags"><span>${esc2(giverOf(e))}</span>${e.facts?.chapter ? `<span>${esc2(String(e.facts.chapter).replace(/^(?!chapter)/i, 'Chapter '))}</span>` : ''}${e.facts?.region ? `<span>${esc2(e.facts.region)}</span>` : ''}</p>
         <p>${esc2(e.summary || '')}</p>
+        ${e.facts?.location ? `<p><span class="gm-label">Where it starts</span>${esc2(e.facts.location)}${pin?.summary ? `. ${esc2(pin.summary)}` : ''}</p>` : ''}
         ${missionStepsSlot(e)}
-        <p class="gm-wiki-actions"><a class="gm-open" href="${entryLink('missions', e.slug)}">Open entry <kbd class="gm-key">Enter</kbd></a></p>`;
+        <p class="gm-wiki-actions"><a class="gm-open" href="${entryLink('missions', e.slug)}">Open entry <kbd class="gm-key">Enter</kbd></a>${pin ? ` <a class="gm-open" href="#/map?focus=${encodeURIComponent(`missions/${e.slug}`)}">Show on map</a>` : ''}</p>`;
       return isHidden('missions', e) ? veil('missions', e, inner) : inner;
     };
     const summary = () => { root.querySelector('.gm-summary').textContent = `${shown.length} of ${ms.length} side, stranger and optional missions, listed by who gives them.`; };

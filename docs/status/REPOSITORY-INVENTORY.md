@@ -1,13 +1,13 @@
 # Repository inventory
 
-Generated 2026-11-28 14:20 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 14:42 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 14 | 0.3 MB |
 | `ui/` | 33 | 2.8 MB |
 | `data/` | 116 | 10.3 MB |
-| `images/` | 3046 | 342.2 MB |
+| `images/` | 3044 | 342.1 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 314 | 112.5 MB |
 | `scripts/` | 41 | 0.6 MB |
@@ -43,7 +43,7 @@ Generated 2026-11-28 14:20 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/manual.js` | 681 |
 | `ui/map3d.js` | 296 |
 | `ui/menus.js` | 421 |
-| `ui/more.js` | 282 |
+| `ui/more.js` | 285 |
 | `ui/research.js` | 633 |
 | `ui/routes.js` | 247 |
 | `ui/shell.js` | 126 |
@@ -60,9 +60,9 @@ Generated 2026-11-28 14:20 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 184 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3087 |
+| `data/media.json` | 3085 |
 | `data/update.json` | 4 |
-| `data/wiki.json` | 2231 |
+| `data/wiki.json` | 2255 |
 | `data/wiki/achievements.json` | 2918 |
 | `data/wiki/activities.json` | 60 |
 | `data/wiki/activities.launch-detail.json` | 1027 |
