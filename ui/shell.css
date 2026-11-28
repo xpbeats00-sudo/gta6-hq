@@ -399,3 +399,20 @@ body.reduce-motion .rail.rain-col { display: none !important; }
 .az-fold > summary:focus-visible .btn { outline: 2px solid var(--accent); outline-offset: 2px; }
 .az-fold[open] > summary { margin-bottom: 16px; }
 .gm-more-link { margin: 10px 0 0; }
+
+/* ---------- 100% Checklist: bars coloured by progress ---------- */
+
+/* Red under a quarter, yellow under half, green from there. A band of light runs along each bar from
+   left to right and the colour swells and settles; a bar slides to its width instead of jumping.
+   The owner asked for this motion, so it plays on a computer that asks for less; the app's own
+   Motion: Off setting stops it. */
+.meter-tier { height: 8px; border-radius: 4px; }
+.meter-tier.is-low { --m1: #d92c44; --m2: #ff7a85; }
+.meter-tier.is-mid { --m1: #e0a20c; --m2: #ffe27a; }
+.meter-tier.is-high { --m1: #1fae62; --m2: #86f2b4; }
+.meter-tier > span { background: linear-gradient(90deg, var(--m1) 0%, var(--m1) 35%, var(--m2) 50%, var(--m1) 65%, var(--m1) 100%) 100% 0 / 220% 100% !important;
+  transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+  animation: meter-flow 2.2s linear infinite, meter-pulse 1.8s ease-in-out infinite !important; }
+@keyframes meter-flow { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+@keyframes meter-pulse { 0%, 100% { filter: brightness(0.92) saturate(1); } 50% { filter: brightness(1.28) saturate(1.25); } }
+body.reduce-motion .meter-tier > span { animation: none !important; transition: none !important; background-position: 50% 0 !important; }

@@ -93,12 +93,27 @@
     if (UserStore.ticked('guide-checks', `check-${line.key}`) !== done) UserStore.tick('guide-checks', `check-${line.key}`, done);
   }
 
-  function meter(done, need) {
+  /** A bar coloured by how far along it is: red under a quarter, yellow under half, green from there.
+      It is drawn at the width it had last (nothing, the first time) and then slid to its new width
+      by slideMeters, so a bar fills from the left as the page opens and moves when a count changes. */
+  const lastWidth = new Map();
+  function meter(done, need, id) {
     const pct = need ? Math.min(100, Math.round((done / need) * 100)) : 0;
-    return `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pct}% done"><span style="width:${pct}%"></span></div>`;
+    const tier = pct < 25 ? 'low' : pct < 50 ? 'mid' : 'high';
+    return `<div class="meter meter-tier is-${tier}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pct}% done"><span data-meter="${esc(id)}" data-to="${pct}" style="width:${lastWidth.get(id) || 0}%"></span></div>`;
+  }
+  function slideMeters(root) {
+    const bars = [...root.querySelectorAll('[data-meter]')];
+    if (!bars.length) return;
+    void bars[0].offsetWidth; // the starting widths are laid out before they change, so the change is a slide
+    for (const bar of bars) {
+      bar.style.width = `${bar.dataset.to}%`;
+      lastWidth.set(bar.dataset.meter, Number(bar.dataset.to));
+    }
   }
 
   EXTRA_PAGES.hundred = function renderHundred() {
+    lastWidth.clear(); // the bars fill from empty each time the page opens
     view.innerHTML = `${pageHead('100% Checklist', 'Every line the game counts toward 100%, with what each needs, how much it is worth and where the guide explains it. Type in the numbers from the game\'s own checklist, or let the Collectible Tracker count them for you.')}
       <div class="block hundred"><p class="muted">Loading the checklist…</p></div>`;
     const box = view.querySelector('.hundred');
@@ -107,7 +122,7 @@
       if (!view.contains(box)) return;
       if (!all.length) { box.innerHTML = '<p class="muted">The checklist could not be read from the guide.</p>'; return; }
       let hideDone = false;
-      const draw = () => {
+      let draw = () => {
         const counts = UserStore.get(STORE, {});
         const guideTicks = UserStore.get('guide-checks', {});
         const rows = all.map((line) => ({ line, n: countOf(line, counts, guideTicks) }));
@@ -120,8 +135,8 @@
           .sort((a, b) => b.line.weight * (1 - b.n / b.line.need) - a.line.weight * (1 - a.n / a.line.need)).slice(0, 4);
         box.innerHTML = `
           <div class="hundred-head"><div class="stat-grid hundred-top">
-            <div class="stat-card stat-wide"><b>${overall}%</b><span>Your 100%, weighted the way the game counts it (GTABase's weights). The story alone is half.</span>${meter(score, totalWeight)}</div>
-            <div class="stat-card"><b>${finished} / ${all.length}</b><span>Lines finished</span>${meter(finished, all.length)}</div>
+            <div class="stat-card stat-wide"><b>${overall}%</b><span>Your 100%, weighted the way the game counts it (GTABase's weights). The story alone is half.</span>${meter(score, totalWeight, '*overall')}</div>
+            <div class="stat-card"><b>${finished} / ${all.length}</b><span>Lines finished</span>${meter(finished, all.length, '*lines')}</div>
           </div>
           ${next.length ? `<section class="hundred-next"><h2>Worth doing next</h2><ol>${next.map(({ line, n }) => `<li><a href="#hl-${esc(line.key)}">${esc(line.name)}</a> <span class="muted">${esc(show(line, n))} of ${esc(show(line, line.need))} · worth ${line.weight}%</span></li>`).join('')}</ol></section>` : '<section class="hundred-next"><h2>Every line is finished</h2><p>That is 100% by this checklist.</p></section>'}</div>
           <div class="hundred-tools"><label class="hundred-hide"><input type="checkbox" data-hide${hideDone ? ' checked' : ''}> Hide finished lines</label>
@@ -139,7 +154,7 @@
                   <button type="button" class="chip-btn" data-step="${step}" aria-label="One more ${esc(line.name)}">+</button>
                   <span class="muted">/ ${esc(show(line, line.need))}</span>
                   <button type="button" class="chip-btn" data-max>${done ? 'Done' : 'Mark done'}</button>`}</div>
-              ${meter(n, line.need)}
+              ${meter(n, line.need, line.key)}
               <div class="hundred-links"><a href="${esc(line.guide)}">How to do it</a>
                 ${t ? t.byFamily.map((f) => `<a href="#/tracker?family=${encodeURIComponent(f.family)}&show=todo">${esc(f.family)} <b>${f.got}/${f.listed}</b></a>`).join('') : ''}
                 ${t && line.ticks ? '<span class="muted">Counted from your ticks in the tracker.</span>' : ''}
@@ -148,6 +163,8 @@
           }).join('')}</ol>
           <p class="muted hundred-note">Lines and targets are from PowerPyx's and Push Square's 100% lists, weights from GTABase, as the guide's Full Checklist gives them. Counts are kept on this computer, per profile.</p>`;
       };
+      const drawBare = draw;
+      draw = () => { drawBare(); slideMeters(box); };
       const save = (key, value) => {
         const line = all.find((l) => l.key === key);
         const n = Math.max(0, Math.min(line.money ? 1e9 : 100000, Math.round(Number(value) || 0)));
