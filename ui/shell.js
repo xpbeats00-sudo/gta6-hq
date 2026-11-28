@@ -16,8 +16,14 @@
   const GROUPS = [
     ['', ['home', 'map', 'wiki', 'manual', 'saved']],
     ['Browse', ['characters', 'locations', 'vehicles', 'wiki/businesses', 'wiki/activities', 'intel', 'media']],
-    ['Track', ['tracker', 'hundred', 'progress', 'journal']],
-    ['Game menus', ['garage', 'arsenal', 'cards', 'trophies', 'cheats', 'controls']],
+    ['Track', ['tracker', 'hundred', 'trophies', 'cards', 'progress', 'journal']],
+    ['Guides and gear', ['garage', 'arsenal', 'strangers', 'properties', 'cheats', 'controls', 'icons']],
+  ];
+  // Pages the top bar's menu never listed (only the More page did): they get a row here too.
+  const EXTRA = [
+    ['strangers', 'Strangers and Freaks', '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3-6.4 7-6.4s7 2.500 7 6.400"/><path d="M12 15.500v2.200M12 19.700v.2"/>'],
+    ['properties', 'Properties', '<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.700V20h13V9.700"/><path d="M10 20v-5.500h4V20"/>'],
+    ['icons', 'Icons Explained', '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><circle cx="17" cy="7" r="3.500"/><path d="M7 13.500l3.500 7h-7z"/><path d="M13.500 14h7v6.500h-7z"/>'],
   ];
   const FOOT = ['help', 'settings'];
   // Shorter names where the menu's own would wrap in the sidebar.
@@ -28,6 +34,9 @@
     if (links.has(a.dataset.route)) continue;
     const svg = a.querySelector('svg');
     links.set(a.dataset.route, { href: a.getAttribute('href'), label: LABEL[a.dataset.route] || a.textContent.trim(), icon: svg ? svg.outerHTML.replace(/class="[^"]*"/, 'class="i side-ico"') : '' });
+  }
+  for (const [route, label, paths] of EXTRA) {
+    if (!links.has(route)) links.set(route, { href: `#/${route}`, label, icon: `<svg class="i side-ico" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>` });
   }
   const item = (route) => {
     const l = links.get(route);

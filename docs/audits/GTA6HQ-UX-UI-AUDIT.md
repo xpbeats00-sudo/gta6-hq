@@ -287,6 +287,22 @@ In this order, lowest perception layer first:
   scrollbar appears on hover.
 - **F-03:** pause menu, Help, "Questions" opens the FAQ on the Intel page (`#/intel?show=faq`).
 
+Second group, the same day:
+
+- **F-05:** each kind of thing has one browsing screen. The Encyclopedia's Characters, Locations
+  and Vehicles open the card pages, Weapons opens the Weapon Locker and Trophies opens Trophy
+  Guides. The old list addresses (`#/wiki/characters`, `#/wiki/locations`, `#/wiki/vehicles`,
+  `#/wiki/weapons`, `#/wiki/achievements`) redirect there, and with a row picked (`?e=`) to that
+  entry. The card pages were kept because the sidebar already led to them and the Vehicles page
+  carries the owner's banner. Compare Vehicles stays (it has the best-of-each-class lists the
+  Garage lacks) and is linked from Vehicles and the Garage. Strangers and Freaks, Properties and
+  Icons Explained have sidebar rows, so nothing is reachable only through the More page.
+- **F-04:** the Controls screen is titled Controls, and Cheats no longer carries a copy of it.
+- **F-11:** the Encyclopedia's A to Z is folded behind "Browse all entries A to Z" (the page is
+  1.7 screens, was 5.6).
+- **F-10 is not done.** Help was built to mirror the game's own Help menu; replacing it with an
+  index is the owner's decision.
+
 ## 13. Remaining uncertainties
 
 - No user research, analytics or usability tests exist. Every judgement of "what users want" is

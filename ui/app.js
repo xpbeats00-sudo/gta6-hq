@@ -2085,11 +2085,11 @@ function renderEncyclopedia() {
   view.innerHTML = wikiShell({ crumbs: ['Encyclopedia'], body: `
     <p class="gm-summary">${all.length} entries in ${categories.length} categories. Every entry carries a confidence label and its sources.</p>
     <div class="gm-pane" data-cats></div>
-    <section class="block" id="az">
-      <div class="block-head"><h2>A–Z</h2></div>
+    <details class="block az-fold" id="az">
+      <summary><span class="btn">Browse all ${all.length} entries A to Z</span></summary>
       <nav class="letters" aria-label="Jump to letter">${letters.map((l) => `<a href="#/wiki" data-letter="${esc(l)}">${esc(l)}</a>`).join('')}</nav>
       ${listShell('all entries')}
-    </section>
+    </details>
     <section class="block"><div class="block-head"><h2>Data health</h2></div><div id="health" class="panel muted">Checking the data…</div></section>` });
   wikiCategoryMenu(view.querySelector('.gm'));
 
@@ -2233,7 +2233,10 @@ const wikiCrumbs = (root, parts) => {
   const h = root.querySelector('.gm-crumbs');
   if (h) h.innerHTML = parts.map(([label, href], i) => (i < parts.length - 1 ? `<span><a href="${esc(href)}">${esc(label)}</a> / </span>` : esc(label))).join('');
 };
-const categoryHref = (key) => (key === 'vehicles' ? '#/vehicles' : `#/wiki/${key}`);
+/** Kinds of thing with one browsing screen of their own outside the Encyclopedia's lists. The
+    Encyclopedia opens that screen, and the list address it used to have (#/wiki/characters) goes there. */
+const CATEGORY_HOME = { vehicles: '#/vehicles', characters: '#/characters', locations: '#/locations', weapons: '#/arsenal', achievements: '#/trophies' };
+const categoryHref = (key) => CATEGORY_HOME[key] || `#/wiki/${key}`;
 /** Enter (or a double click) on a menu list opens what its selected row points at. */
 function wireOpen(pane, hrefOf) {
   const list = pane.querySelector('.gm-list');
@@ -2371,9 +2374,9 @@ function renderEntry(key, slug) {
   const lead = illustrated(key, entry);
   const page = `
     <article class="profile ${lead ? 'profile-wide' : 'profile-text'}">
-      ${lead ? `<a class="back back-top" href="${key === 'vehicles' ? '#/vehicles' : `#/wiki/${key}`}">${icon('back')}${esc(cat.label)}</a><div class="profile-portrait">${picture(entry, artKind(key, entry), key)}</div>` : ''}
+      ${lead ? `<a class="back back-top" href="${categoryHref(key)}">${icon('back')}${esc(cat.label)}</a><div class="profile-portrait">${picture(entry, artKind(key, entry), key)}</div>` : ''}
       <div class="profile-body">
-        <a class="back${lead ? ' back-side' : ''}" href="${key === 'vehicles' ? '#/vehicles' : `#/wiki/${key}`}">${icon('back')}${esc(cat.label)}</a>
+        <a class="back${lead ? ' back-side' : ''}" href="${categoryHref(key)}">${icon('back')}${esc(cat.label)}</a>
         ${key === 'achievements' && entry.image && !STORE ? `<img class="trophy-icon" src="${esc(entry.image)}" alt="" width="96" height="96">` : ''}
         <span class="kicker">${esc(kickerOf(entry) || cat.label)}</span>
         <h1>${esc(entry.name)}</h1>
@@ -2643,6 +2646,7 @@ function renderVehicles() {
   const cat = category('vehicles');
   view.innerHTML = `
     ${pageHead('Vehicles', cat?.blurb, 'vehicles', STORE ? '' : cat?.image)}
+    <p class="block page-links"><a class="btn" href="#/garage">Garage: stat bars and my vehicles</a><a class="btn" href="#/compare">Compare vehicles</a></p>
     <section class="block">${listShell('vehicles')}</section>`;
   mountEntryList(view.querySelector('[data-list]'), 'vehicles', state.wiki.vehicles, kickerOf, 'grid-feature by-three');
 }
@@ -4725,6 +4729,12 @@ function route() {
   const [section, a, b] = path.split('/').map(decodeURIComponent);
   const params = new URLSearchParams(queryString || '');
   const name = section || 'home';
+  // A retired list address goes to that kind's one screen; with a row picked (?e=), to that entry.
+  if (name === 'wiki' && a && !b && CATEGORY_HOME[a]) {
+    const picked = params.get('e');
+    location.replace(!picked ? CATEGORY_HOME[a] : a === 'achievements' ? `#/trophies/${encodeURIComponent(picked)}` : entryLink(a, picked));
+    return;
+  }
 
   document.body.dataset.page = name;
   const navName = name === 'wiki' && a === 'vehicles' ? 'vehicles' : name === 'wiki' && a === 'collectibles' ? 'tracker' : name;

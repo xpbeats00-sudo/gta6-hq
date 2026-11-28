@@ -1,7 +1,7 @@
 // GTA 6 HQ — research tools built on the encyclopedia's own entries, drawn like the game's own menus
 // (a purple Progress screen for cheats, cards and trophies; the dark weapon locker and garage):
 //   #/cards     Card Collections: the 18 card sets, each card with a tick (shared with the Collectible Tracker)
-//   #/cheats    Cheats and Controls: every cheat with its D-pad code and unlock, and the control layout
+//   #/cheats    Cheats: every cheat with its D-pad code and unlock (the control layout is #/controls)
 //   #/arsenal   Weapon Locker: every weapon with its stat bars, side-by-side compare and an owned list
 //   #/garage    Garage: every vehicle with its stat bars, compare and a personal garage
 //   #/trophies  Trophy Guides: each trophy as a step-by-step guide with pictures
@@ -296,7 +296,7 @@
     });
   };
 
-  // ---------- Cheats and Controls ----------
+  // ---------- Cheats ----------
 
   const CHEAT_GROUPS = [
     ['cheats-player', 'Player'], ['cheats-combat', 'Combat'], ['cheats-spawn-vehicle', 'Spawn vehicle'],
@@ -331,49 +331,17 @@
     const g = state.wiki.gameplay || [];
     const find = (slug) => g.find((e) => e.slug === slug);
     const groups = CHEAT_GROUPS.map(([slug, label]) => ({ slug, label, entry: find(slug) })).filter((x) => x.entry).map((x) => ({ ...x, rows: parseCheats(x.entry) }));
-    const controls = ['controls', 'assist-toggles-and-control-options'].map(find).filter(Boolean);
-    const tabs = [...groups.map((x) => x.label), 'Controls'];
+    const tabs = groups.map((x) => x.label);
     // The rules the guides agree on, before any code: cheats come after the story, and cost trophies and saving.
     const rules = `<div class="gm-rules" role="note"><b>Before you use a cheat</b>
       <span>Cheats work only after the story is finished and each one's unlock condition is met.</span>
       <span>The same codes work on PlayStation 5 and Xbox Series X|S: hold L1 + R1 (PlayStation) or LB + RB (Xbox) on the phone.</span>
-      <span>While a cheat is on, trophies and achievements are switched off and the game will not save until you reload.</span></div>`;
+      <span>While a cheat is on, trophies and achievements are switched off and the game will not save until you reload.</span>
+      <span>Button layouts are on the <a href="#/controls">Controls</a> screen.</span></div>`;
     view.innerHTML = shell({ crumbs: ['Progress', 'Cheats'], tabs, body: `${rules}<div class="gm-pane"></div>` });
     const pane = view.querySelector('.gm-pane');
     const done = () => UserStore.get('cheats-done', {});
     const show = (t) => {
-      if (t === groups.length) {
-        // Lines "Group — Action: PlayStation / Xbox" become one table per group; "Scheme — Name: text" the schemes.
-        const sections = new Map();
-        const schemes = [];
-        const other = [];
-        for (const e of controls) {
-          for (const raw of e.body || []) {
-            const line = plain(raw);
-            const sc = /^Scheme — ([^:]+): (.+)$/.exec(line);
-            const m = /^(.+?) — (.+?): (.+?) \/ (.+)$/.exec(line);
-            if (sc) schemes.push([sc[1], sc[2]]);
-            else if (m) { if (!sections.has(m[1])) sections.set(m[1], []); sections.get(m[1]).push(m.slice(2)); } else other.push(line);
-          }
-        }
-        const names = [...sections.keys()];
-        const rowsOf = (n) => sections.get(n) || [];
-        if (!names.length) {
-          pane.innerHTML = `<section class="gm-detail"><ul>${other.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></section>`;
-          return;
-        }
-        listDetail(pane, [...names.map((n) => ({ html: esc(n) })), ...(schemes.length || other.length ? [{ html: 'Control schemes and options' }] : [])], (i) => {
-          if (i >= names.length) {
-            return `<h2 class="gm-title">Control schemes and options</h2>${schemes.map(([n, txt]) => `<p><span class="gm-label">${esc(n)}</span>${esc(txt)}</p>`).join('')}${other.map((b) => `<p>${esc(b)}</p>`).join('')}
-              <p class="gm-note">${controls.map((e) => `<a href="${entryLink('gameplay', e.slug)}">${esc(e.name)}: sources</a>`).join(' · ')}</p>`;
-          }
-          return `<h2 class="gm-title">${esc(names[i])}</h2>
-            <table class="gm-ctable"><thead><tr><th scope="col">Action</th><th scope="col">PlayStation</th><th scope="col">Xbox</th></tr></thead>
-            <tbody>${rowsOf(names[i]).map(([a, ps, xb]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(ps)}</td><td>${esc(xb)}</td></tr>`).join('')}</tbody></table>
-            <p class="gm-note">A "?" means no source we use gives that button yet.</p>`;
-        });
-        return;
-      }
       const grp = groups[t];
       if (isHidden('gameplay', grp.entry)) {
         pane.innerHTML = veil('gameplay', grp.entry, `<div class="gm-split"><div class="gm-left"><ul class="gm-list">${grp.rows.map((r) => `<li>${esc(r.name)}</li>`).join('')}</ul></div><section class="gm-detail"></section></div>`);
@@ -456,6 +424,7 @@
         <label class="gm-switch"><input type="checkbox" data-owned-only><span>Only ${esc(o.ownShort)}</span></label>
         <span class="gm-owned-n"></span></div>
       <div class="gm-pane"></div>
+      ${o.section === 'vehicles' ? '<p class="gm-note gm-more-link"><a href="#/compare">Compare Vehicles: the fastest and best of each class</a></p>' : ''}
       <div class="gm-tray" hidden><span class="gm-tray-items"></span><button type="button" class="gm-btn" data-compare-open>Compare</button><button type="button" class="gm-link" data-compare-clear>Clear</button></div>
       <section class="gm-compare" hidden aria-label="Comparison"></section>` });
     const root = view.querySelector('.gm');

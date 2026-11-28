@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 12:37 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 12:41 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -33,7 +33,7 @@ Generated 2026-11-28 12:37 by `scripts/current_state.py`. Do not edit by hand.
 | `src/userdata.rs` | 236 |
 | `src/validate.rs` | 1740 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 5248 |
+| `ui/app.js` | 5258 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
 | `ui/explore.js` | 800 |
@@ -44,16 +44,16 @@ Generated 2026-11-28 12:37 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/map3d.js` | 296 |
 | `ui/menus.js` | 421 |
 | `ui/more.js` | 282 |
-| `ui/research.js` | 664 |
+| `ui/research.js` | 633 |
 | `ui/routes.js` | 247 |
-| `ui/shell.js` | 117 |
+| `ui/shell.js` | 126 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 523 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 389 |
+| `ui/shell.css` | 401 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1435 |
 | `ui/themes.css` | 129 |

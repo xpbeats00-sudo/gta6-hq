@@ -175,7 +175,7 @@
     let scheme = 0;
     let pad = prefs.get('pad') === 'xbox' ? 'xbox' : 'ps';
     let sel = 0;
-    view.innerHTML = shell({ crumbs: ['Settings'], tabs: ['Control scheme', 'Schemes and options'], theme: 'settings', body: '<div class="gm-pane"></div>' });
+    view.innerHTML = shell({ crumbs: ['Controls'], tabs: ['Control scheme', 'Schemes and options'], theme: 'settings', body: '<div class="gm-pane"></div>' });
     const root = view.querySelector('.gm');
     const pane = root.querySelector('.gm-pane');
     const picker = (label, value, i, n, key) => `<div class="cs-pick"><span class="cs-pick-label">${esc(label)}</span><div class="cs-pick-row"><span>${esc(value)}</span><em>${i + 1} / ${n}</em>
