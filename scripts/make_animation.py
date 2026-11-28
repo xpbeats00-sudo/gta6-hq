@@ -5,6 +5,9 @@
 GitHub pauses GIFs for visitors whose system has animation effects turned off, and shows a
 play button. It does not do that to animated WebP, which is also several times smaller, so
 the page's animations play for everyone. Needs ffmpeg built with libwebp. Standard library only.
+
+The Official start-up clip (docs/media/intro-official.webp) is made at the video's own 60 frames a
+second, since at 12 it stuttered:  wallpapers/gta6startup.mp4 --length 16 --fps 60 --quality 55
 """
 import argparse, os, subprocess
 
