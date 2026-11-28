@@ -150,8 +150,23 @@ await check('First launch: after the intro the spoiler notice asks once, and the
   if (!(await skipIntro())) throw new Error('the intro never gave way to the app on the second opening');
   await sleep(800);
   const again = await run(`!!document.querySelector('dialog.spoiler-ask')`);
+  // The collaborator note was closed by the reload, not by the reader, so it is still owed: it is checked next.
   if (!/spoiler/i.test(title)) throw new Error(`unexpected notice title "${title}"`);
   return unticked && closed && saved && blurred && !again ? 'asked once; spoilers hidden; not asked again' : false;
+});
+await check('First launch: the collaborator note shows once, links to the collaborator, and closing it is saved', async () => {
+  const shown = await waitFor(`!!document.querySelector('dialog.collab-note[open]')`, 8000);
+  if (!shown) throw new Error('no collaborator note after the spoiler notice');
+  const look = await run(`(() => { const d = document.querySelector('dialog.collab-note'); return { title: d.querySelector('h2').textContent, link: d.querySelector('a.btn')?.href || '', blank: d.querySelector('a.btn')?.target === '_blank' }; })()`);
+  await shot('first-launch-collaborator-note');
+  await run(`document.querySelector('dialog.collab-note form button').click(); true`);
+  const closed = await waitFor(`!document.querySelector('dialog.collab-note')`, 5000);
+  const saved = await waitFor(`fetch('/api/settings').then((r) => r.json()).then((s) => s['collab-seen'] === 'the-gta-wiki')`, 5000);
+  await call('Page.reload', { ignoreCache: true });
+  if (!(await skipIntro())) throw new Error('the intro never gave way to the app after the note');
+  await sleep(800);
+  const again = await run(`!!document.querySelector('dialog.collab-note')`);
+  return look.title === 'The GTA Wiki' && look.link.startsWith('https://thegtawiki.com') && look.blank && closed && saved && !again ? 'shown once; closing it saved' : false;
 });
 // Whatever happened above, the rest of the suite starts with the notice answered and the app open.
 await resetSaved(base);

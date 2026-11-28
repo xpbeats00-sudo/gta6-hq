@@ -431,3 +431,21 @@ body.reduce-motion .rail.rain-col { display: none !important; }
 :root[data-theme='light'] .meter-pct.is-high { color: #0f7a41; }
 body.reduce-motion .meter-tier > span { animation: none !important; }
 body.reduce-motion .meter-tier > span::after { display: none; }
+
+/* ---------- The collaborator note (app.js showCollaborator) ---------- */
+
+.collab-note { width: min(540px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-panel); color: var(--text-primary); overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55); }
+.collab-note::backdrop { background: rgba(8, 7, 19, 0.82); backdrop-filter: blur(6px); }
+.collab-art { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 132px; padding: 20px 24px; background: linear-gradient(120deg, #2a1150 0%, #6a1d6e 46%, #e0457f 100%); color: #fff; }
+.collab-side { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.collab-side img { width: 46px; height: 46px; object-fit: contain; }
+.collab-side b { font: 800 1.25rem/1.1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.collab-art i { font: 300 2rem/1 var(--font-body); font-style: normal; opacity: 0.85; }
+.collab-mark { padding: 8px 12px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 8px; }
+.collab-note form { display: grid; gap: 14px; padding: 22px 24px 24px; }
+.collab-kicker { color: var(--accent); font: 700 0.75rem/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+.collab-note h2 { margin: -6px 0 0; font-size: 1.5rem; }
+.collab-note p { margin: 0; line-height: 1.55; }
+.collab-note .muted { font-size: 0.8125rem; }
+.collab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+@media (max-width: 480px) { .collab-art { flex-direction: column; gap: 6px; } }

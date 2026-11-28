@@ -68,6 +68,21 @@ if (await ask.count()) {
   if (saved['spoiler-notice'] !== '1') problems.push('a first opening did not show the spoiler warning');
 }
 
+// After the spoiler warning a first opening introduces the app's collaborator, once. Close it as a
+// person would (it covers the page until then) and check that it is not shown again.
+const collab = page.locator('dialog.collab-note');
+if (await collab.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
+  await collab.screenshot({ path: `${out}/collaborator-note.png` });
+  if (!(await collab.locator('a[href^="https://thegtawiki.com"]').count())) problems.push('the collaborator note has no link to the collaborator');
+  await collab.locator('button').click();
+  await page.waitForTimeout(600);
+  if (await collab.count()) problems.push('the collaborator note did not close');
+  const saved = await page.evaluate(async () => (await fetch('/api/settings')).json());
+  if (saved['collab-seen'] !== 'the-gta-wiki') problems.push('closing the collaborator note was not saved');
+} else {
+  problems.push('a first opening did not show the collaborator note');
+}
+
 // Each page must show its own heading (`heading`: the exact text of #view h1, or null for a page
 // whose heading is its entry's name) and an element only that page draws (`selector`). The not-found
 // page ("Wasted") has a heading and text too, so neither alone proves the right page opened.

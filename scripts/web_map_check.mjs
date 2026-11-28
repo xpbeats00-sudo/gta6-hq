@@ -81,7 +81,7 @@ const named = markers.find((p) => !p.spoiler && p.name && markers.filter((q) => 
 
 // The first visit's spoiler question is answered once, as a reader would.
 await open('/', '!!state.wiki');
-await run(`localStorage.setItem('gta6hq-settings', JSON.stringify({ 'spoiler-notice': '1' })); true`);
+await run(`localStorage.setItem('gta6hq-settings', JSON.stringify({ 'spoiler-notice': '1', 'collab-seen': 'the-gta-wiki' })); true`);
 
 await check('An old /map/ link opens the app\'s own map straight away, at that kind', async () => {
   if (!await open('/map/?kind=Gang+Operations')) return false;
@@ -130,13 +130,19 @@ await check('The scroll wheel zooms in and out', async () => {
   return z1 > z0 && z2 < z1 ? `${z0.toFixed(2)} → ${z1.toFixed(2)} → ${z2.toFixed(2)}` : false;
 });
 await check('The + and − buttons zoom, and Reset shows the whole map', async () => {
+  // The map's own buttons (a place's card can hold a small map with buttons of its own). Each press is
+  // waited for until the zoom has settled, since a press made while the map is still zooming is ignored.
+  const settled = () => waitFor(`!state.map._animatingZoom`, 4000);
+  await settled();
   const z0 = (await view()).z;
-  await run(`document.querySelector('.leaflet-control-zoom-in').click(); true`); await sleep(700);
+  await run(`document.querySelector('#leonida-map .leaflet-control-zoom-in').click(); true`);
+  await waitFor(`state.map.getZoom() > ${z0}`, 4000); await settled();
   const z1 = (await view()).z;
-  await run(`document.querySelector('.leaflet-control-zoom-out').click(); true`); await sleep(700);
+  await run(`document.querySelector('#leonida-map .leaflet-control-zoom-out').click(); true`);
+  await waitFor(`state.map.getZoom() < ${z1}`, 4000); await settled();
   const z2 = (await view()).z;
-  await run(`document.querySelector('.map-tool[data-reset]').click(); true`); await sleep(1500);
-  const whole = await run(`(() => { const b = state.map.getBounds(); const c = state.map.getCenter(); return state.map.getZoom() <= ${z0} + 0.01 && b.contains(c); })()`);
+  await run(`document.querySelector('.map-tool[data-reset]').click(); true`);
+  const whole = await waitFor(`(() => { const b = state.map.getBounds(); const c = state.map.getCenter(); return !state.map._animatingZoom && state.map.getZoom() <= ${z0} + 0.01 && b.contains(c); })()`, 5000);
   if (!(z1 > z0 && z2 < z1 && whole)) throw new Error(JSON.stringify({ z0, z1, z2, whole }));
   return 'zoomed in, out and reset';
 });

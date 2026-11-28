@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 15:32 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -9,11 +9,11 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `data/` | 118 | 10.3 MB |
 | `images/` | 3044 | 342.1 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 314 | 112.5 MB |
+| `docs/` | 315 | 112.5 MB |
 | `scripts/` | 41 | 0.6 MB |
 | `cache/` | 834 | 135.3 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 2025 | 897.8 MB |
+| `target/release/` | 2049 | 913.0 MB |
 
 ## Source files
 
@@ -33,7 +33,7 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `src/userdata.rs` | 236 |
 | `src/validate.rs` | 1740 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 5262 |
+| `ui/app.js` | 5307 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
 | `ui/explore.js` | 800 |
@@ -53,7 +53,7 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 523 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 433 |
+| `ui/shell.css` | 451 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1435 |
 | `ui/themes.css` | 129 |
@@ -62,7 +62,7 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `data/manual.json` | 51191 |
 | `data/media.json` | 3085 |
 | `data/update.json` | 4 |
-| `data/wiki.json` | 2255 |
+| `data/wiki.json` | 2275 |
 | `data/wiki/achievements.json` | 2918 |
 | `data/wiki/activities.json` | 60 |
 | `data/wiki/activities.launch-detail.json` | 1027 |
@@ -179,7 +179,7 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 164 |
+| `scripts/ci_pages.mjs` | 179 |
 | `scripts/current_state.py` | 215 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -206,12 +206,12 @@ Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/readme_shots.mjs` | 58 |
 | `scripts/rights_report.py` | 315 |
 | `scripts/start_stream.cmd` | 15 |
-| `scripts/suite_data.mjs` | 57 |
+| `scripts/suite_data.mjs` | 59 |
 | `scripts/test_assistant.py` | 291 |
-| `scripts/ui_features.mjs` | 511 |
-| `scripts/ui_phase2.mjs` | 766 |
-| `scripts/web_map_check.mjs` | 175 |
+| `scripts/ui_features.mjs` | 526 |
+| `scripts/ui_phase2.mjs` | 768 |
+| `scripts/web_map_check.mjs` | 181 |
 
 ## Top level
 
-`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `rustfmt.toml`, `scripts`, `src`, `store`, `ui`, `wallpapers`, `web`
+`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `rustfmt.toml`, `scripts`, `site`, `src`, `store`, `ui`, `wallpapers`, `web`
