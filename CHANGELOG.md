@@ -2,6 +2,18 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.1 (28 November 2026)
+
+A new collaborator, far more to find on the map, and a 100% Checklist that shows how far along you are.
+
+- **A new collaborator, The GTA Wiki:** the app introduces it once when it opens, with a link. The GTA Wiki is a directory of sourced Grand Theft Auto facts for people and for AI assistants.
+- **100% Checklist bars:** each bar is red for its first quarter, yellow to the half and green beyond, and counts up one percent at a time to where you are, with the number beside it.
+- **Cocaine Flamingos:** 113 spots (at least 115 flamingos) to tick in the Collectible Tracker, each on the map. The tracker listed three before, so the checklist's flamingo line could not be counted.
+- **Stunts on the map:** 383 of the 396 stunts in the tracker now open on the map, past the 300 the checklist asks for.
+- **Stunt pictures:** 393 stunts show an in-game view of the spot (from IGN's guides) in place of a map.
+- **Strangers and Freaks:** 22 missions the app lacked are added from GTABase's list, among them Randy's, Papa Audacity's last two, Dodos Rising and Jose Bermudez. 44 of the 67 stranger missions have a start pin on the map, and the Strangers and Freaks screen shows where each starts.
+- **Fixes:** an entry page had two main headings, and the window title read "Encyclopedia / Weapons" instead of the entry's name.
+
 ## 0.3.0 (28 November 2026)
 
 A redesigned app: a sidebar, a new look for every page, and guides that read step by step.

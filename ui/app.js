@@ -327,9 +327,49 @@ function askAboutSpoilers() {
     const top = window.scrollY;
     route();
     window.scrollTo(0, top);
+    showCollaborator(); // the next thing a first opening shows
   });
   document.body.append(box);
   box.showModal();
+}
+
+/** The collaborator the app introduces when it opens. A new one gets a new `id`, so it is shown once
+    to everybody, including readers who closed the note about the one before. */
+const COLLABORATOR = {
+  id: 'the-gta-wiki',
+  name: 'The GTA Wiki',
+  url: 'https://thegtawiki.com',
+  site: 'TheGTAWiki.com',
+  what: 'A directory of Grand Theft Auto facts for every game in the series, each one with its source. It is built to be read two ways: browsed by people, and queried by AI assistants such as ChatGPT and Claude, so that what they say about the games is correct and up to date.',
+  who: 'It is run by Inertia, a moderator of r/grandtheftauto.',
+  together: 'GTA 6 HQ and The GTA Wiki now work together, starting with a guide to this app on the wiki.',
+};
+
+/** Shown once, when the app opens (after the intro and the spoiler notice): who the app is working with. */
+function showCollaborator() {
+  if (prefs.get('collab-seen') === COLLABORATOR.id || document.documentElement.classList.contains('is-stream')) return;
+  if (document.querySelector('dialog.collab-note, dialog.spoiler-ask')) return;
+  const c = COLLABORATOR;
+  const box = document.createElement('dialog');
+  box.className = 'collab-note';
+  box.setAttribute('aria-labelledby', 'collab-note-title');
+  box.innerHTML = `<div class="collab-art" aria-hidden="true"><span class="collab-side"><img src="/images/gta6.png" alt=""><b>GTA 6 HQ</b></span><i>&times;</i><span class="collab-side"><b class="collab-mark">${esc(c.name)}</b></span></div>
+    <form method="dialog">
+      <span class="collab-kicker">New collaborator</span>
+      <h2 id="collab-note-title">${esc(c.name)}</h2>
+      <p>${esc(c.what)}</p>
+      <p>${esc(c.who)} ${esc(c.together)}</p>
+      <div class="collab-actions">
+        <a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Visit ${esc(c.site)}</a>
+        <button class="btn">Continue</button>
+      </div>
+      <p class="muted">${esc(c.name)} is its own site. Like this app, it is not affiliated with Rockstar Games.</p>
+    </form>`;
+  // Closing it any way (Continue, Enter, Escape) is enough: it is not shown again.
+  box.addEventListener('close', () => { prefs.set('collab-seen', c.id); box.remove(); });
+  document.body.append(box);
+  box.showModal();
+  box.querySelector('button').focus();
 }
 
 /** The line above an open spoiler entry, with the way to close it again. */
@@ -5247,6 +5287,11 @@ const ready = Promise.all([getJson('/api/wiki'), prefsReady, UserStore.load()])
     if (prefs.get('spoiler-notice') !== '1') {
       if (document.getElementById('splash')) document.addEventListener('app-arrived', askAboutSpoilers, { once: true });
       else askAboutSpoilers();
+    } else if (document.getElementById('splash')) {
+      // Readers who have answered that already get the collaborator note once the intro is over.
+      document.addEventListener('app-arrived', showCollaborator, { once: true });
+    } else {
+      showCollaborator();
     }
   })
   .catch((error) => {

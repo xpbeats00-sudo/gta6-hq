@@ -501,7 +501,9 @@ await check('Grouped views: vehicles by manufacturer list every entry under a he
   const vehicles = await run('state.wiki.vehicles.length');
   const sum = makers.reduce((n, [, c]) => n + c, 0);
   if (sum !== vehicles) throw new Error(`counted ${sum}/${vehicles} vehicles`);
-  await go('#/trophies', 1200);
+  await go('#/trophies', 0);
+  // The tabs are read once they are drawn (a slow runner can take longer than a fixed pause).
+  await waitFor(`document.querySelectorAll('.gm-tabs [role="tab"]').length >= 5 && /Trophies/.test(document.querySelector('#view h1')?.textContent || '')`, 10000);
   const grades = await run(`[...document.querySelectorAll('.gm-tabs [role="tab"]')].map((t) => t.textContent.trim()).join(',')`);
   return grades === 'All,Platinum,Gold,Silver,Bronze' && makers.at(-1)[0] === 'Other or unlisted makers' ? `${makers.length} makers; ${grades}` : false;
 });
