@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 12:41 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 12:55 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -13,7 +13,7 @@ Generated 2026-11-28 12:41 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/` | 41 | 0.6 MB |
 | `cache/` | 834 | 135.3 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 2001 | 882.7 MB |
+| `target/release/` | 2025 | 897.8 MB |
 
 ## Source files
 
