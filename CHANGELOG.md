@@ -7,6 +7,7 @@ Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-h
 A new collaborator, far more to find on the map, and a 100% Checklist that shows how far along you are.
 
 - **A new collaborator, The GTA Wiki:** the app introduces it once when it opens, with a link. The GTA Wiki is a directory of sourced Grand Theft Auto facts for people and for AI assistants.
+- **Discord Rich Presence:** the status now carries a party, "1 of 2" for Jason and Lucia, and a **Download** button that other people see on your profile. Both can be changed or removed in `data/discord.json`.
 - **100% Checklist bars:** each bar is red for its first quarter, yellow to the half and green beyond, and counts up one percent at a time to where you are, with the number beside it.
 - **Cocaine Flamingos:** 113 spots (at least 115 flamingos) to tick in the Collectible Tracker, each on the map. The tracker listed three before, so the checklist's flamingo line could not be counted.
 - **Stunts on the map:** 383 of the 396 stunts in the tracker now open on the map, past the 300 the checklist asks for.

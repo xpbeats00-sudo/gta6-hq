@@ -35,6 +35,13 @@ pub struct Config {
     pub large_text: String,
     /// Show which page is open. Off shows only that the app is running.
     pub show_page: bool,
+    /// The button under the status, which other people see (Discord does not show a person
+    /// their own buttons). An empty label or address leaves it out.
+    pub button_label: String,
+    pub button_url: String,
+    /// The party shown beside the status line, as "(1 of 2)". An empty name leaves it out.
+    pub party_id: String,
+    pub party_size: [i32; 2],
 }
 
 impl Default for Config {
@@ -45,6 +52,10 @@ impl Default for Config {
             large_image: String::new(),
             large_text: "GTA 6 HQ".to_string(),
             show_page: true,
+            button_label: "Download".to_string(),
+            button_url: "https://github.com/xpbeats00-sudo/gta6-hq".to_string(),
+            party_id: "Jason & Lucia".to_string(),
+            party_size: [1, 2],
         }
     }
 }
@@ -183,6 +194,19 @@ fn build<'a>(config: &'a Config, presence: &'a Presence, started: i64) -> activi
         }
         activity = activity.assets(assets);
     }
+    // Discord takes a party only with a size of at least one that does not pass its maximum.
+    if !config.party_id.is_empty() && config.party_size[0] >= 1 && config.party_size[0] <= config.party_size[1] {
+        activity = activity.party(
+            activity::Party::new()
+                .id(config.party_id.as_str())
+                .size(config.party_size),
+        );
+    }
+    // A button needs a label of 1 to 32 characters and a web address.
+    let label = config.button_label.as_str();
+    if (1..=32).contains(&label.chars().count()) && config.button_url.starts_with("https://") {
+        activity = activity.buttons(vec![activity::Button::new(label, config.button_url.as_str())]);
+    }
     activity
 }
 
@@ -223,6 +247,36 @@ mod tests {
             ..on
         }
         .usable());
+    }
+
+    #[test]
+    fn the_status_carries_a_party_and_a_download_button_unless_they_are_emptied() {
+        let config = Config::default();
+        let presence = Presence::new("Exploring the map of Leonida", "Interactive map");
+        let sent = serde_json::to_value(build(&config, &presence, 1)).unwrap();
+        assert_eq!(sent["party"]["id"], "Jason & Lucia");
+        assert_eq!(sent["party"]["size"], serde_json::json!([1, 2]));
+        assert_eq!(sent["buttons"][0]["label"], "Download");
+        assert_eq!(sent["buttons"][0]["url"], "https://github.com/xpbeats00-sudo/gta6-hq");
+
+        let bare = Config {
+            button_label: String::new(),
+            party_id: String::new(),
+            ..Config::default()
+        };
+        let sent = serde_json::to_value(build(&bare, &presence, 1)).unwrap();
+        assert!(sent.get("party").is_none() || sent["party"].is_null());
+        assert!(sent.get("buttons").is_none() || sent["buttons"].is_null());
+
+        // A size Discord would refuse, or an address that is not a web address, is left out too.
+        let wrong = Config {
+            party_size: [3, 2],
+            button_url: "javascript:alert(1)".into(),
+            ..Config::default()
+        };
+        let sent = serde_json::to_value(build(&wrong, &presence, 1)).unwrap();
+        assert!(sent.get("party").is_none() || sent["party"].is_null());
+        assert!(sent.get("buttons").is_none() || sent["buttons"].is_null());
     }
 
     #[test]

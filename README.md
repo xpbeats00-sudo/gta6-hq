@@ -332,7 +332,8 @@ For adding a lot at once, read `docs/Raw/LAUNCH-READINESS.md`.
 ### Discord Rich Presence
 
 While the app window is open, your Discord status shows GTA 6 HQ, the page
-you are on and how long the app has been open. Settings are in
+you are on and how long the app has been open, with a party of "1 of 2" and a
+Download button that other people can press (Discord does not show you your own). Settings are in
 `data/discord.json`:
 
 | Setting | Meaning |
@@ -341,6 +342,8 @@ you are on and how long the app has been open. Settings are in
 | `application_id` | The Application ID from the Discord Developer Portal |
 | `large_image` | Name of an image uploaded under Rich Presence → Art Assets for that application |
 | `show_page` | `false` shows only that the app is open, not which page |
+| `button_label`, `button_url` | The button under the status, which other people see: "Download", linking to this repository. Empty text leaves it out |
+| `party_id`, `party_size` | The party shown beside the status, "Jason & Lucia" as `[1, 2]` (1 of 2). An empty name leaves it out |
 
 Search terms are never sent. Discord must be running on the same computer;
 if it is not, the app works as normal and retries every 15 seconds.
