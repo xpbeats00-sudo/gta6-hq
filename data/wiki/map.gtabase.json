@@ -3540,7 +3540,8 @@
   "kind": "BASE Jumps",
   "x": 0.53694,
   "y": 0.1984,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-kalaga-outcrop"
  },
  {
   "name": "Mount Kalaga Base Jump",
@@ -3548,7 +3549,8 @@
   "kind": "BASE Jumps",
   "x": 0.51074,
   "y": 0.22984,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-mount-kalaga"
  },
  {
   "name": "Providence Canyon Antenna Mast Base Jump",
@@ -3556,7 +3558,8 @@
   "kind": "BASE Jumps",
   "x": 0.39482,
   "y": 0.2733,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-providence-canyon-antenna-mast"
  },
  {
   "name": "Crimson Palms Base Jump",
@@ -3564,7 +3567,8 @@
   "kind": "BASE Jumps",
   "x": 0.84304,
   "y": 0.4185,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-crimson-palms"
  },
  {
   "name": "La Villette Base Jump",
@@ -3572,7 +3576,8 @@
   "kind": "BASE Jumps",
   "x": 0.85773,
   "y": 0.44571,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-la-villette"
  },
  {
   "name": "Archipelago Apartments North Base Jump",
@@ -3580,7 +3585,8 @@
   "kind": "BASE Jumps",
   "x": 0.70516,
   "y": 0.48463,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-archipelago-apartments-north"
  },
  {
   "name": "One Stracathro Tower Base Jump",
@@ -3588,7 +3594,8 @@
   "kind": "BASE Jumps",
   "x": 0.70989,
   "y": 0.48602,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-one-stracathro-tower"
  },
  {
   "name": "The Sumerian Base Jump",
@@ -3596,7 +3603,8 @@
   "kind": "BASE Jumps",
   "x": 0.71761,
   "y": 0.49774,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-the-sumerian"
  },
  {
   "name": "Maven Residences Base Jump",
@@ -3604,7 +3612,8 @@
   "kind": "BASE Jumps",
   "x": 0.70275,
   "y": 0.5119,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-maven-residences"
  },
  {
   "name": "Arcadia Towers East Base Jump",
@@ -3612,7 +3621,8 @@
   "kind": "BASE Jumps",
   "x": 0.70026,
   "y": 0.53294,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-arcadia-towers-east"
  },
  {
   "name": "Arcadia Towers South Base Jump",
@@ -3620,7 +3630,8 @@
   "kind": "BASE Jumps",
   "x": 0.69474,
   "y": 0.53456,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-arcadia-towers-south"
  },
  {
   "name": "Vice Civic Center Base Jump",
@@ -3628,7 +3639,8 @@
   "kind": "BASE Jumps",
   "x": 0.67675,
   "y": 0.53563,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-vice-civic-center"
  },
  {
   "name": "Valdemar on the River Base Jump",
@@ -3636,7 +3648,8 @@
   "kind": "BASE Jumps",
   "x": 0.66404,
   "y": 0.55198,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-valdemar-on-the-river"
  },
  {
   "name": "High Life Hotel Base Jump",
@@ -3644,7 +3657,8 @@
   "kind": "BASE Jumps",
   "x": 0.86621,
   "y": 0.55456,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-high-life-hotel"
  },
  {
   "name": "Heath Bank Base Jump",
@@ -3652,7 +3666,8 @@
   "kind": "BASE Jumps",
   "x": 0.68478,
   "y": 0.55863,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-heath-bank"
  },
  {
   "name": "Pike Financial Center Base Jump",
@@ -3660,7 +3675,8 @@
   "kind": "BASE Jumps",
   "x": 0.70432,
   "y": 0.56105,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-pike-financial-center"
  },
  {
   "name": "Rico Huxley Hotels Base Jump",
@@ -3668,7 +3684,8 @@
   "kind": "BASE Jumps",
   "x": 0.69881,
   "y": 0.56454,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-rico-huxley-hotels"
  },
  {
   "name": "Tequesta Tides Hotel & Spa North Base Jump",
@@ -3676,7 +3693,8 @@
   "kind": "BASE Jumps",
   "x": 0.70846,
   "y": 0.57583,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-tequesta-tides-hotel-and-spa-north"
  },
  {
   "name": "Tequesta Tides Hotel & Spa West Base Jump",
@@ -3684,7 +3702,8 @@
   "kind": "BASE Jumps",
   "x": 0.70413,
   "y": 0.57643,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-tequesta-tides-hotel-and-spa-west"
  },
  {
   "name": "Tequesta Tides Hotel & Spa South Base Jump",
@@ -3692,7 +3711,8 @@
   "kind": "BASE Jumps",
   "x": 0.70478,
   "y": 0.57944,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-tequesta-tides-hotel-and-spa-south"
  },
  {
   "name": "Fenestra Plaza Base Jump",
@@ -3700,7 +3720,8 @@
   "kind": "BASE Jumps",
   "x": 0.69406,
   "y": 0.58278,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-fenestra-plaza"
  },
  {
   "name": "Sahara Tower Base Jump",
@@ -3708,7 +3729,8 @@
   "kind": "BASE Jumps",
   "x": 0.68473,
   "y": 0.59135,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-sahara-tower"
  },
  {
   "name": "Eternity Apartments Base Jump",
@@ -3716,7 +3738,8 @@
   "kind": "BASE Jumps",
   "x": 0.6587,
   "y": 0.60514,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-eternity-apartments"
  },
  {
   "name": "The Borough Condominiums Base Jump",
@@ -3724,7 +3747,8 @@
   "kind": "BASE Jumps",
   "x": 0.68158,
   "y": 0.61123,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-the-borough-condominiums"
  },
  {
   "name": "Bluegrass Antenna Mast Base Jump",
@@ -3732,7 +3756,8 @@
   "kind": "BASE Jumps",
   "x": 0.57012,
   "y": 0.64937,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/base-jump-bluegrass-antenna-mast"
  },
  {
   "name": "Hoop 98 - Lummox County",
@@ -17853,7 +17878,8 @@
   "kind": "Knife Flights",
   "x": 0.83688,
   "y": 0.41639,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-brandy-carmine"
  },
  {
   "name": "Maison Estaque Knife Flight",
@@ -17861,7 +17887,8 @@
   "kind": "Knife Flights",
   "x": 0.84446,
   "y": 0.42087,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-maison-estaque"
  },
  {
   "name": "The Wash Haus Knife Flight",
@@ -17869,7 +17896,8 @@
   "kind": "Knife Flights",
   "x": 0.84661,
   "y": 0.42704,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-wash-haus"
  },
  {
   "name": "Jia Luxury Condos Knife Flight",
@@ -17877,7 +17905,8 @@
   "kind": "Knife Flights",
   "x": 0.85345,
   "y": 0.43611,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-jia-luxury-condos"
  },
  {
   "name": "The Zaffre Knife Flight",
@@ -17885,7 +17914,8 @@
   "kind": "Knife Flights",
   "x": 0.85569,
   "y": 0.43902,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-zaffre"
  },
  {
   "name": "Lampedusa Knife Flight",
@@ -17893,7 +17923,8 @@
   "kind": "Knife Flights",
   "x": 0.86242,
   "y": 0.44575,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-lampedusa"
  },
  {
   "name": "Tidemark Knife Flight",
@@ -17901,7 +17932,8 @@
   "kind": "Knife Flights",
   "x": 0.71272,
   "y": 0.47162,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-tidemark"
  },
  {
   "name": "Archipelago Apartments Knife Flight",
@@ -17909,7 +17941,8 @@
   "kind": "Knife Flights",
   "x": 0.70692,
   "y": 0.48433,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-archipelago-apartments"
  },
  {
   "name": "The Amalfi Knife Flight",
@@ -17917,7 +17950,8 @@
   "kind": "Knife Flights",
   "x": 0.86866,
   "y": 0.4893,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-amalfi"
  },
  {
   "name": "Aida Towers Knife Flight",
@@ -17925,7 +17959,8 @@
   "kind": "Knife Flights",
   "x": 0.70747,
   "y": 0.49561,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-aida-towers"
  },
  {
   "name": "Flora Hotel Knife Flight",
@@ -17933,7 +17968,8 @@
   "kind": "Knife Flights",
   "x": 0.70498,
   "y": 0.51259,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-flora-hotel"
  },
  {
   "name": "Derwent Towers Knife Flight",
@@ -17941,7 +17977,8 @@
   "kind": "Knife Flights",
   "x": 0.70441,
   "y": 0.51389,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-derwent-towers"
  },
  {
   "name": "Nauticus Condominiums Knife Flight",
@@ -17949,7 +17986,8 @@
   "kind": "Knife Flights",
   "x": 0.7043,
   "y": 0.51668,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-nauticus-condominiums"
  },
  {
   "name": "Harrison Harbor Knife Flight",
@@ -17957,7 +17995,8 @@
   "kind": "Knife Flights",
   "x": 0.82346,
   "y": 0.52458,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-harrison-harbor"
  },
  {
   "name": "Arcadia Towers Apartments Knife Flight",
@@ -17965,7 +18004,8 @@
   "kind": "Knife Flights",
   "x": 0.69809,
   "y": 0.53355,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-arcadia-towers-apartments"
  },
  {
   "name": "Leonida Point Apartments Knife Flight",
@@ -17973,7 +18013,8 @@
   "kind": "Knife Flights",
   "x": 0.70576,
   "y": 0.54754,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-leonida-point-apartments"
  },
  {
   "name": "Positano Towers Knife Flight",
@@ -17981,7 +18022,8 @@
   "kind": "Knife Flights",
   "x": 0.85302,
   "y": 0.54943,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-positano-towers"
  },
  {
   "name": "LNB HQ Knife Flight",
@@ -17989,7 +18031,8 @@
   "kind": "Knife Flights",
   "x": 0.70389,
   "y": 0.55233,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-lnb-hq"
  },
  {
   "name": "PJ Butlin Baron Knife Flight",
@@ -17997,7 +18040,8 @@
   "kind": "Knife Flights",
   "x": 0.69497,
   "y": 0.55993,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-pj-butlin-baron"
  },
  {
   "name": "Moon Knife Flight",
@@ -18005,7 +18049,8 @@
   "kind": "Knife Flights",
   "x": 0.68285,
   "y": 0.5615,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-moon"
  },
  {
   "name": "Shorefront HQ Knife Flight",
@@ -18013,7 +18058,8 @@
   "kind": "Knife Flights",
   "x": 0.70706,
   "y": 0.56179,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-shorefront-hq"
  },
  {
   "name": "The Clarissa Hotel North Knife Flight",
@@ -18021,7 +18067,8 @@
   "kind": "Knife Flights",
   "x": 0.72027,
   "y": 0.56315,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-clarissa-hotel-north"
  },
  {
   "name": "Rico Huxley Hotels Knife Flight",
@@ -18029,7 +18076,8 @@
   "kind": "Knife Flights",
   "x": 0.70272,
   "y": 0.56317,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-rico-huxley-hotels"
  },
  {
   "name": "The Clarissa Hotel East Knife Flight",
@@ -18037,7 +18085,8 @@
   "kind": "Knife Flights",
   "x": 0.71126,
   "y": 0.56537,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-clarissa-hotel-east"
  },
  {
   "name": "The Clarissa Hotel South Knife Flight",
@@ -18045,7 +18094,8 @@
   "kind": "Knife Flights",
   "x": 0.71606,
   "y": 0.56585,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-clarissa-hotel-south"
  },
  {
   "name": "Knife Flight: BAM1 Condominiums",
@@ -18053,7 +18103,8 @@
   "kind": "Knife Flights",
   "x": 0.69601,
   "y": 0.56586,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-bam1-condominiums"
  },
  {
   "name": "Tequesta on the Water Apartments Knife Flight",
@@ -18061,7 +18112,8 @@
   "kind": "Knife Flights",
   "x": 0.69067,
   "y": 0.57594,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-tequesta-on-the-water-apartments"
  },
  {
   "name": "Tequesta Tides Hotel & Spa North Knife Flight",
@@ -18069,7 +18121,8 @@
   "kind": "Knife Flights",
   "x": 0.70498,
   "y": 0.57607,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-tequesta-tides-hotel-and-spa-north"
  },
  {
   "name": "Neo Paloma Apartments Knife Flight",
@@ -18077,7 +18130,8 @@
   "kind": "Knife Flights",
   "x": 0.6767,
   "y": 0.5761,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-neo-paloma-apartments"
  },
  {
   "name": "Knife Flight: Aurum Condominums",
@@ -18085,7 +18139,8 @@
   "kind": "Knife Flights",
   "x": 0.69419,
   "y": 0.57653,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-aurium-condominiums"
  },
  {
   "name": "Tequesta Tides Hotel & Spa South Knife Flight",
@@ -18093,7 +18148,8 @@
   "kind": "Knife Flights",
   "x": 0.70428,
   "y": 0.57768,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-tequesta-tides-hotel-and-spa-south"
  },
  {
   "name": "One Stracathro Tower Knife Flight",
@@ -18101,7 +18157,8 @@
   "kind": "Knife Flights",
   "x": 0.68453,
   "y": 0.59897,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-one-stracathro-tower"
  },
  {
   "name": "Dock of the Bay Condominiums Knife Flights",
@@ -18109,7 +18166,8 @@
   "kind": "Knife Flights",
   "x": 0.69478,
   "y": 0.6017,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-dock-of-the-bay-condominiums"
  },
  {
   "name": "Grand Majestic Aparthotel Knife Flight",
@@ -18117,7 +18175,8 @@
   "kind": "Knife Flights",
   "x": 0.66938,
   "y": 0.60246,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-grand-majestic-aparthotel"
  },
  {
   "name": "The Fitz-Gerald North Knife Flight",
@@ -18125,7 +18184,8 @@
   "kind": "Knife Flights",
   "x": 0.65828,
   "y": 0.63228,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-fitz-gerald-north"
  },
  {
   "name": "Peacock Bay Luxury Condominiums East Knife Flight",
@@ -18133,7 +18193,8 @@
   "kind": "Knife Flights",
   "x": 0.66206,
   "y": 0.63441,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-peacock-bay-luxury-condominiums-east"
  },
  {
   "name": "The Fitz-Gerald Knife Flight",
@@ -18141,7 +18202,8 @@
   "kind": "Knife Flights",
   "x": 0.65498,
   "y": 0.63446,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-fitz-gerald"
  },
  {
   "name": "Peacock Bay Luxury Condominiums North Knife Flight",
@@ -18149,7 +18211,8 @@
   "kind": "Knife Flights",
   "x": 0.64847,
   "y": 0.63631,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-peacock-bay-luxury-condominiums-north"
  },
  {
   "name": "The Fitz-Gerald South Knife Flight",
@@ -18157,7 +18220,8 @@
   "kind": "Knife Flights",
   "x": 0.65195,
   "y": 0.63696,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-the-fitz-gerald-south"
  },
  {
   "name": "Peacock Bay Luxury Condominiums South Knife Flight",
@@ -18165,7 +18229,8 @@
   "kind": "Knife Flights",
   "x": 0.64866,
   "y": 0.63982,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/knife-flight-peacock-bay-luxury-condominiums-south"
  },
  {
   "name": "Ambrosia Raceway Park",
@@ -34038,7 +34103,8 @@
   "kind": "Stunt Jumps",
   "x": 0.55523,
   "y": 0.7594,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-southpoint-airfield"
  },
  {
   "name": "Bonanza Harbor Stunt Jump",
@@ -34046,7 +34112,8 @@
   "kind": "Stunt Jumps",
   "x": 0.47738,
   "y": 0.13488,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-bonanza-harbor"
  },
  {
   "name": "North Moreau Broken Bridge Stunt Jump",
@@ -34054,7 +34121,8 @@
   "kind": "Stunt Jumps",
   "x": 0.51404,
   "y": 0.14089,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-north-moreau-broken-bridge"
  },
  {
   "name": "Macalister Gold Mine Stunt Jump",
@@ -34062,7 +34130,8 @@
   "kind": "Stunt Jumps",
   "x": 0.48505,
   "y": 0.15984,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-macalister-gold-mine"
  },
  {
   "name": "US Route 628 Stunt Jump",
@@ -34070,7 +34139,8 @@
   "kind": "Stunt Jumps",
   "x": 0.53635,
   "y": 0.17013,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-us-route-628"
  },
  {
   "name": "Moreau Coal Mound Stunt Jump",
@@ -34078,7 +34148,8 @@
   "kind": "Stunt Jumps",
   "x": 0.5299,
   "y": 0.17181,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-moreau-coal-mound"
  },
  {
   "name": "Moreau Broken Bridge Stunt Jump",
@@ -34086,7 +34157,8 @@
   "kind": "Stunt Jumps",
   "x": 0.54088,
   "y": 0.17282,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-moreau-broken-bridge"
  },
  {
   "name": "Dock Coal Company Freeway Stunt Jump",
@@ -34094,7 +34166,8 @@
   "kind": "Stunt Jumps",
   "x": 0.51916,
   "y": 0.18427,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-dock-coal-company-freeway"
  },
  {
   "name": "Grayson Rail Tunnel Stunt Jump",
@@ -34102,7 +34175,8 @@
   "kind": "Stunt Jumps",
   "x": 0.40849,
   "y": 0.20352,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-grayson-rail-tunnel"
  },
  {
   "name": "Kalaga Pond Stunt Jump",
@@ -34110,7 +34184,8 @@
   "kind": "Stunt Jumps",
   "x": 0.5014,
   "y": 0.20809,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kalaga-pond"
  },
  {
   "name": "Mount Kalaga Visitor Center Stunt Jump",
@@ -34118,7 +34193,8 @@
   "kind": "Stunt Jumps",
   "x": 0.52384,
   "y": 0.21245,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mount-kalaga-visitor-center"
  },
  {
   "name": "West Kalaga Logging Stunt Jump",
@@ -34126,7 +34202,8 @@
   "kind": "Stunt Jumps",
   "x": 0.506,
   "y": 0.2134,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-west-kalaga-logging"
  },
  {
   "name": "Millport Harbor Stunt Jump",
@@ -34134,7 +34211,8 @@
   "kind": "Stunt Jumps",
   "x": 0.68018,
   "y": 0.21404,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-millport-harbor"
  },
  {
   "name": "Kalaga Ramp Stunt Jump",
@@ -34142,7 +34220,8 @@
   "kind": "Stunt Jumps",
   "x": 0.46992,
   "y": 0.21747,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kalaga-ramp"
  },
  {
   "name": "Kalaga Roadside Stunt Jump",
@@ -34150,7 +34229,8 @@
   "kind": "Stunt Jumps",
   "x": 0.60627,
   "y": 0.23735,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kalaga-roadside"
  },
  {
   "name": "Kalaga Ridge Stunt Jump",
@@ -34158,7 +34238,8 @@
   "kind": "Stunt Jumps",
   "x": 0.43196,
   "y": 0.23936,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kalaga-ridge"
  },
  {
   "name": "Mount Kalaga Lookout Point Stunt Jump",
@@ -34166,7 +34247,8 @@
   "kind": "Stunt Jumps",
   "x": 0.56596,
   "y": 0.24616,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mount-kalaga-lookout-point"
  },
  {
   "name": "The Free State of Henry Perculay Stunt Jump",
@@ -34174,7 +34256,8 @@
   "kind": "Stunt Jumps",
   "x": 0.57685,
   "y": 0.25215,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-the-free-state-of-henry-perculay"
  },
  {
   "name": "Kalaga River Stunt Jump",
@@ -34182,7 +34265,8 @@
   "kind": "Stunt Jumps",
   "x": 0.55897,
   "y": 0.26042,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kalaga-river"
  },
  {
   "name": "Richard Barebone Overpass North Stunt Jump",
@@ -34190,7 +34274,8 @@
   "kind": "Stunt Jumps",
   "x": 0.70479,
   "y": 0.26278,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-richard-barebone-overpass-north"
  },
  {
   "name": "Richard Barebone Overpass South Stunt Jump",
@@ -34198,7 +34283,8 @@
   "kind": "Stunt Jumps",
   "x": 0.71075,
   "y": 0.27336,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-richard-barebone-overpass-south"
  },
  {
   "name": "Lake Leonida Lock Northwest Stunt Jump",
@@ -34206,7 +34292,8 @@
   "kind": "Stunt Jumps",
   "x": 0.57094,
   "y": 0.28854,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-leonida-lock-northwest"
  },
  {
   "name": "Manifest Canyon Stunt Jump",
@@ -34214,7 +34301,8 @@
   "kind": "Stunt Jumps",
   "x": 0.39063,
   "y": 0.29127,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-manifest-canyon"
  },
  {
   "name": "Axiom House Stunt Jump",
@@ -34222,7 +34310,8 @@
   "kind": "Stunt Jumps",
   "x": 0.23241,
   "y": 0.2949,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-axiom-house"
  },
  {
   "name": "Draper Island Stunt Jump",
@@ -34230,7 +34319,8 @@
   "kind": "Stunt Jumps",
   "x": 0.25856,
   "y": 0.29621,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-draper-island"
  },
  {
   "name": "North Kelly County Ledge Stunt Jump",
@@ -34238,7 +34328,8 @@
   "kind": "Stunt Jumps",
   "x": 0.4576,
   "y": 0.30356,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-north-kelly-county-ledge"
  },
  {
   "name": "Manifest Canyon Trail East Stunt Jump",
@@ -34246,7 +34337,8 @@
   "kind": "Stunt Jumps",
   "x": 0.39723,
   "y": 0.3074,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-manifest-canyon-trail-east"
  },
  {
   "name": "North Kelly County Railroad Stunt Jump",
@@ -34254,7 +34346,8 @@
   "kind": "Stunt Jumps",
   "x": 0.43897,
   "y": 0.3078,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-north-kelly-county-railroad"
  },
  {
   "name": "Manifest Canyon Trail West Stunt Jump",
@@ -34262,7 +34355,8 @@
   "kind": "Stunt Jumps",
   "x": 0.38619,
   "y": 0.31041,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-manifest-canyon-trail-west"
  },
  {
   "name": "Lake Leonida Lock West Stunt Jump",
@@ -34270,7 +34364,8 @@
   "kind": "Stunt Jumps",
   "x": 0.56721,
   "y": 0.31219,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-leonida-lock-west"
  },
  {
   "name": "Mud Club Pond Stunt Jump",
@@ -34278,7 +34373,8 @@
   "kind": "Stunt Jumps",
   "x": 0.48428,
   "y": 0.31511,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mud-club-pond"
  },
  {
   "name": "Lake Leonida Lock East Stunt Jump",
@@ -34286,7 +34382,8 @@
   "kind": "Stunt Jumps",
   "x": 0.64674,
   "y": 0.31744,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-leonida-lock-east"
  },
  {
   "name": "Thundergolf Stunt Jump",
@@ -34294,7 +34391,8 @@
   "kind": "Stunt Jumps",
   "x": 0.72768,
   "y": 0.33401,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-thundergolf"
  },
  {
   "name": "Lake Leonida Lock Southwest Stunt Jump",
@@ -34302,7 +34400,8 @@
   "kind": "Stunt Jumps",
   "x": 0.58042,
   "y": 0.34453,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-leonida-lock-southwest"
  },
  {
   "name": "Gellhorn Drive-In Theatre Stunt Jump",
@@ -34310,7 +34409,8 @@
   "kind": "Stunt Jumps",
   "x": 0.31217,
   "y": 0.34702,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gellhorn-drive-in-theatre"
  },
  {
   "name": "Port Gellhorn Center of Praise & Purpose Stunt Jump",
@@ -34318,7 +34418,8 @@
   "kind": "Stunt Jumps",
   "x": 0.32982,
   "y": 0.34745,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-port-gellhorn-center-of-praise-and-purpose"
  },
  {
   "name": "Lake Leonida Lock South Stunt Jump",
@@ -34326,7 +34427,8 @@
   "kind": "Stunt Jumps",
   "x": 0.59633,
   "y": 0.34892,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-leonida-lock-south"
  },
  {
   "name": "Gellhorn Roadworks West Stunt Jump",
@@ -34334,7 +34436,8 @@
   "kind": "Stunt Jumps",
   "x": 0.34547,
   "y": 0.35164,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gellhorn-roadworks-west"
  },
  {
   "name": "South Ambrosia Water Treatment Stunt Jump",
@@ -34342,7 +34445,8 @@
   "kind": "Stunt Jumps",
   "x": 0.51558,
   "y": 0.35439,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-south-ambrosia-water-treatment"
  },
  {
   "name": "Prairie Court Stunt Jump",
@@ -34351,7 +34455,8 @@
   "x": 0.31252,
   "y": 0.35788,
   "via": "gtabase",
-  "summary": "Stunt Jump Challenge: complete the jump with 2 wanted stars on a Maibatsu Sanchez."
+  "summary": "Stunt Jump Challenge: complete the jump with 2 wanted stars on a Maibatsu Sanchez.",
+  "entry": "collectibles/stunt-jump-prairie-court"
  },
  {
   "name": "Gellhorn Roadworks East Stunt Jump",
@@ -34359,7 +34464,8 @@
   "kind": "Stunt Jumps",
   "x": 0.37863,
   "y": 0.36302,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gellhorn-roadworks-east"
  },
  {
   "name": "Lake Bonner Construction West Stunt Jump",
@@ -34367,7 +34473,8 @@
   "kind": "Stunt Jumps",
   "x": 0.72805,
   "y": 0.37417,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-bonner-construction-west"
  },
  {
   "name": "Abandoned Radio Station Stunt Jump",
@@ -34375,7 +34482,8 @@
   "kind": "Stunt Jumps",
   "x": 0.25075,
   "y": 0.38393,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-abandoned-radio-station"
  },
  {
   "name": "Lake Bonner Construction East Stunt Jump",
@@ -34383,7 +34491,8 @@
   "kind": "Stunt Jumps",
   "x": 0.74552,
   "y": 0.38596,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-lake-bonner-construction-east"
  },
  {
   "name": "Kelly River Stunt Jump",
@@ -34391,7 +34500,8 @@
   "kind": "Stunt Jumps",
   "x": 0.50696,
   "y": 0.38722,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-kelly-river"
  },
  {
   "name": "County Route 62 Roadworks Stunt Jump",
@@ -34399,7 +34509,8 @@
   "kind": "Stunt Jumps",
   "x": 0.49959,
   "y": 0.38984,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-county-route-62-roadworks"
  },
  {
   "name": "Gellhorn Hilltop Stunt Jump",
@@ -34407,7 +34518,8 @@
   "kind": "Stunt Jumps",
   "x": 0.34806,
   "y": 0.39525,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gellhorn-hilltop"
  },
  {
   "name": "South Ambrosia Broken Bridge Stunt Jump",
@@ -34415,7 +34527,8 @@
   "kind": "Stunt Jumps",
   "x": 0.53156,
   "y": 0.39685,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-south-ambrosia-broken-bridge"
  },
  {
   "name": "Gellhorn Campsite Stunt Jump",
@@ -34423,7 +34536,8 @@
   "kind": "Stunt Jumps",
   "x": 0.36987,
   "y": 0.39764,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gellhorn-campsite"
  },
  {
   "name": "Waste Transfer Services Lake Stunt Jump",
@@ -34431,7 +34545,8 @@
   "kind": "Stunt Jumps",
   "x": 0.60677,
   "y": 0.42159,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-waste-transfer-services-lake"
  },
  {
   "name": "Waste Transfer Services Pond Stunt Jump",
@@ -34439,7 +34554,8 @@
   "kind": "Stunt Jumps",
   "x": 0.58511,
   "y": 0.42405,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-waste-transfer-services-pond"
  },
  {
   "name": "Opulence Construction Stunt Jump",
@@ -34447,7 +34563,8 @@
   "kind": "Stunt Jumps",
   "x": 0.74056,
   "y": 0.42996,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-opulence-construction"
  },
  {
   "name": "Interstate 97 West Stunt Jump",
@@ -34455,7 +34572,8 @@
   "kind": "Stunt Jumps",
   "x": 0.69899,
   "y": 0.43691,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-interstate-97-west"
  },
  {
   "name": "Waste Transfer Services North Stunt Jump",
@@ -34463,7 +34581,8 @@
   "kind": "Stunt Jumps",
   "x": 0.58523,
   "y": 0.4377,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-waste-transfer-services-north"
  },
  {
   "name": "Interstate 97 East Stunt Jump",
@@ -34471,7 +34590,8 @@
   "kind": "Stunt Jumps",
   "x": 0.7011,
   "y": 0.43935,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-interstate-97-east"
  },
  {
   "name": "Dolly and Darrel Zimmermann Parking Stunt Jump",
@@ -34479,7 +34599,8 @@
   "kind": "Stunt Jumps",
   "x": 0.81403,
   "y": 0.44451,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-dolly-and-darrel-zimmermann-parking"
  },
  {
   "name": "Waste Transfer Services South Stunt Jump",
@@ -34487,7 +34608,8 @@
   "kind": "Stunt Jumps",
   "x": 0.58684,
   "y": 0.45238,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-waste-transfer-services-south"
  },
  {
   "name": "Hoopla Construction Stunt Jump",
@@ -34495,7 +34617,8 @@
   "kind": "Stunt Jumps",
   "x": 0.87037,
   "y": 0.45481,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-hoopla-construction"
  },
  {
   "name": "Mastodon U.S.A Stunt jump",
@@ -34503,7 +34626,8 @@
   "kind": "Stunt Jumps",
   "x": 0.7043,
   "y": 0.45789,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mastodon-u-s-a"
  },
  {
   "name": "Ocean Beach MVP Park North Stunt Jump",
@@ -34511,7 +34635,8 @@
   "kind": "Stunt Jumps",
   "x": 0.83792,
   "y": 0.46761,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-ocean-beach-mvp-park-north"
  },
  {
   "name": "Blackwell Sandrock Stunt Jump",
@@ -34519,7 +34644,8 @@
   "kind": "Stunt Jumps",
   "x": 0.70587,
   "y": 0.477,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-blackwell-sandrock"
  },
  {
   "name": "The Hog House Stunt Jump",
@@ -34535,7 +34661,8 @@
   "kind": "Stunt Jumps",
   "x": 0.60195,
   "y": 0.48931,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-leone-street"
  },
  {
   "name": "Apollo Aggregates South Stunt Jump",
@@ -34543,7 +34670,8 @@
   "kind": "Stunt Jumps",
   "x": 0.60977,
   "y": 0.49968,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-apollo-aggregates-south"
  },
  {
   "name": "Vice-Dale Police Parking Stunt Jump",
@@ -34551,7 +34679,8 @@
   "kind": "Stunt Jumps",
   "x": 0.68241,
   "y": 0.50176,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vice-dale-police-parking"
  },
  {
   "name": "Cruda Y Asi Stunt Jump",
@@ -34559,7 +34688,8 @@
   "kind": "Stunt Jumps",
   "x": 0.8331,
   "y": 0.51519,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-cruda-y-asi"
  },
  {
   "name": "Schlott Construction West Vice-Dale County Stunt Jump",
@@ -34567,7 +34697,8 @@
   "kind": "Stunt Jumps",
   "x": 0.47415,
   "y": 0.51721,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-schlott-construction-west-vice-dale-county"
  },
  {
   "name": "Sixth & Harper Parking Stunt Jump",
@@ -34575,7 +34706,8 @@
   "kind": "Stunt Jumps",
   "x": 0.84179,
   "y": 0.52093,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-sixth-and-harper-parking"
  },
  {
   "name": "Vice Beach Police Headquarters Stunt Jump",
@@ -34583,7 +34715,8 @@
   "kind": "Stunt Jumps",
   "x": 0.83132,
   "y": 0.52129,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vice-beach-police-headquarters"
  },
  {
   "name": "Ocean Beach Plus Parking Stunt Jump",
@@ -34591,7 +34724,8 @@
   "kind": "Stunt Jumps",
   "x": 0.84609,
   "y": 0.52345,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-ocean-beach-plus-parking"
  },
  {
   "name": "Harrison Harbor Parking Stunt Jump",
@@ -34599,7 +34733,8 @@
   "kind": "Stunt Jumps",
   "x": 0.82904,
   "y": 0.52348,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-harrison-harbor-parking"
  },
  {
   "name": "Interstate 404 Stunt Jump",
@@ -34607,7 +34742,8 @@
   "kind": "Stunt Jumps",
   "x": 0.50631,
   "y": 0.52592,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-interstate-404"
  },
  {
   "name": "West Vice-Dale County Broken Bridge Stunt Jump",
@@ -34615,7 +34751,8 @@
   "kind": "Stunt Jumps",
   "x": 0.40927,
   "y": 0.53157,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-west-vice-dale-county-broken-bridge"
  },
  {
   "name": "West Vice-Dale County Landfill Stunt Jump",
@@ -34623,7 +34760,8 @@
   "kind": "Stunt Jumps",
   "x": 0.49028,
   "y": 0.53843,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-west-vice-dale-county-landfill"
  },
  {
   "name": "VCIA North Central Gate Stunt Jump",
@@ -34631,7 +34769,8 @@
   "kind": "Stunt Jumps",
   "x": 0.55815,
   "y": 0.54288,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vcia-north-central-gate"
  },
  {
   "name": "Shoreline Park Amphitheater Stunt Jump",
@@ -34639,7 +34778,8 @@
   "kind": "Stunt Jumps",
   "x": 0.7265,
   "y": 0.54782,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-shoreline-park-amphitheater"
  },
  {
   "name": "Valdemar on the River Parking South Stunt Jump",
@@ -34647,7 +34787,8 @@
   "kind": "Stunt Jumps",
   "x": 0.66631,
   "y": 0.55176,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-valdemar-on-the-river-parking-south"
  },
  {
   "name": "Valdemar on the River Parking North Stunt Jump",
@@ -34655,7 +34796,8 @@
   "kind": "Stunt Jumps",
   "x": 0.66437,
   "y": 0.55179,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-valdemar-on-the-river-parking-north"
  },
  {
   "name": "Ocean Beach Marina Stunt Jump",
@@ -34663,7 +34805,8 @@
   "kind": "Stunt Jumps",
   "x": 0.83579,
   "y": 0.55186,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-ocean-beach-marina"
  },
  {
   "name": "Nehrling River Stunt Jump",
@@ -34671,7 +34814,8 @@
   "kind": "Stunt Jumps",
   "x": 0.40949,
   "y": 0.55226,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-nehrling-river"
  },
  {
   "name": "Port Vice City Plus Parking Stunt Jump",
@@ -34679,7 +34823,8 @@
   "kind": "Stunt Jumps",
   "x": 0.75139,
   "y": 0.5617,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-port-vice-city-plus-parking"
  },
  {
   "name": "Mariner's Highway Stunt Jump",
@@ -34687,7 +34832,8 @@
   "kind": "Stunt Jumps",
   "x": 0.73576,
   "y": 0.56304,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mariners-highway"
  },
  {
   "name": "Vice City Parking Department Downtown Stunt Jump",
@@ -34695,7 +34841,8 @@
   "kind": "Stunt Jumps",
   "x": 0.67209,
   "y": 0.56353,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vice-city-parking-department-downtown"
  },
  {
   "name": "Downtown MVP Park Stunt Jump",
@@ -34703,7 +34850,8 @@
   "kind": "Stunt Jumps",
   "x": 0.70767,
   "y": 0.56382,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-downtown-mvp-park"
  },
  {
   "name": "Goliath Global Quarry Conveyor Stunt Jump",
@@ -34711,7 +34859,8 @@
   "kind": "Stunt Jumps",
   "x": 0.46245,
   "y": 0.57057,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-goliath-global-quarry-conveyor"
  },
  {
   "name": "Banner Hotel & Spa Parking Stunt Jump",
@@ -34719,7 +34868,8 @@
   "kind": "Stunt Jumps",
   "x": 0.62802,
   "y": 0.57253,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-banner-hotel-and-spa-parking"
  },
  {
   "name": "SW 4th Avenue Construction Stunt Jump",
@@ -34727,7 +34877,8 @@
   "kind": "Stunt Jumps",
   "x": 0.6723,
   "y": 0.57408,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-sw-4th-avenue-construction"
  },
  {
   "name": "VCIA Gator Parking Stunt Jump",
@@ -34735,7 +34886,8 @@
   "kind": "Stunt Jumps",
   "x": 0.59593,
   "y": 0.57602,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vcia-gator-parking"
  },
  {
   "name": "VCIA Concourse Stunt Jump",
@@ -34743,7 +34895,8 @@
   "kind": "Stunt Jumps",
   "x": 0.61156,
   "y": 0.58202,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vcia-concourse"
  },
  {
   "name": "Tequesta Park In Stunt Jump",
@@ -34751,7 +34904,8 @@
   "kind": "Stunt Jumps",
   "x": 0.72026,
   "y": 0.5857,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-tequesta-park-in"
  },
  {
   "name": "Goliath Global Quarry Lakeside Stunt Jump",
@@ -34759,7 +34913,8 @@
   "kind": "Stunt Jumps",
   "x": 0.42777,
   "y": 0.5878,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-goliath-global-quarry-lakeside"
  },
  {
   "name": "Go Postal Stunt Jump",
@@ -34767,7 +34922,8 @@
   "kind": "Stunt Jumps",
   "x": 0.52671,
   "y": 0.58801,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-go-postal"
  },
  {
   "name": "Vice City Parking Department Salton Stunt Jump",
@@ -34775,7 +34931,8 @@
   "kind": "Stunt Jumps",
   "x": 0.64356,
   "y": 0.58995,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vice-city-parking-department-salton"
  },
  {
   "name": "Goliath Global Quarry Storage Stunt Jump",
@@ -34783,7 +34940,8 @@
   "kind": "Stunt Jumps",
   "x": 0.47715,
   "y": 0.59242,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-goliath-global-quarry-storage"
  },
  {
   "name": "Tequesta MVP Park Stunt Jump",
@@ -34791,7 +34949,8 @@
   "kind": "Stunt Jumps",
   "x": 0.68551,
   "y": 0.59544,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-tequesta-mvp-park"
  },
  {
   "name": "Goliath Global Quarry Heap Stunt Jump",
@@ -34799,7 +34958,8 @@
   "kind": "Stunt Jumps",
   "x": 0.45754,
   "y": 0.59547,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-goliath-global-quarry-heap"
  },
  {
   "name": "DTH Depot Parking Stunt Jump",
@@ -34807,7 +34967,8 @@
   "kind": "Stunt Jumps",
   "x": 0.61765,
   "y": 0.59731,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-dth-depot-parking"
  },
  {
   "name": "VCIA Storage Facility Stunt Jump",
@@ -34815,7 +34976,8 @@
   "kind": "Stunt Jumps",
   "x": 0.63017,
   "y": 0.59766,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vcia-storage-facility"
  },
  {
   "name": "Dalton Island Sculpture Park Stunt Jump",
@@ -34823,7 +34985,8 @@
   "kind": "Stunt Jumps",
   "x": 0.85833,
   "y": 0.60202,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-dalton-island-sculpture-park"
  },
  {
   "name": "Vice City Parking Department Tequesta Stunt Jump",
@@ -34831,7 +34994,8 @@
   "kind": "Stunt Jumps",
   "x": 0.66851,
   "y": 0.61139,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-vice-city-parking-department-tequesta"
  },
  {
   "name": "Cargo Road Construction Stunt Jump",
@@ -34839,7 +35003,8 @@
   "kind": "Stunt Jumps",
   "x": 0.62257,
   "y": 0.61459,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-cargo-road-construction"
  },
  {
   "name": "Goliath Global Quarry Railroad Stunt Jump",
@@ -34847,7 +35012,8 @@
   "kind": "Stunt Jumps",
   "x": 0.4712,
   "y": 0.61873,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-goliath-global-quarry-railroad"
  },
  {
   "name": "Skorpen Brothers Recycling Stunt Jump",
@@ -34855,7 +35021,8 @@
   "kind": "Stunt Jumps",
   "x": 0.59383,
   "y": 0.6307,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-skorpen-brothers-recycling"
  },
  {
   "name": "US Route 82 Construction Stunt Jump",
@@ -34863,7 +35030,8 @@
   "kind": "Stunt Jumps",
   "x": 0.45008,
   "y": 0.63415,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-us-route-82-construction"
  },
  {
   "name": "Gator Plaza Parking Stunt Jump",
@@ -34871,7 +35039,8 @@
   "kind": "Stunt Jumps",
   "x": 0.61314,
   "y": 0.65416,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-gator-plaza-parking"
  },
  {
   "name": "Peacock Estate Stunt Jump",
@@ -34879,7 +35048,8 @@
   "kind": "Stunt Jumps",
   "x": 0.65034,
   "y": 0.66271,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-peacock-estate"
  },
  {
   "name": "Apollo Aggregates Quarry Stunt Jump",
@@ -34887,7 +35057,8 @@
   "kind": "Stunt Jumps",
   "x": 0.60783,
   "y": 0.66842,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-apollo-aggregates-quarry"
  },
  {
   "name": "Anderson Murphy Construction Stunt Jump",
@@ -34895,7 +35066,8 @@
   "kind": "Stunt Jumps",
   "x": 0.59154,
   "y": 0.67828,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-anderson-murphy-construction"
  },
  {
   "name": "Hamlet Backyard Stunt Jump",
@@ -34903,7 +35075,8 @@
   "kind": "Stunt Jumps",
   "x": 0.54505,
   "y": 0.68792,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-hamlet-backyard"
  },
  {
   "name": "Peregrine Bay Coastal Stunt Jump",
@@ -34911,7 +35084,8 @@
   "kind": "Stunt Jumps",
   "x": 0.61536,
   "y": 0.73032,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-peregrine-bay-coastal"
  },
  {
   "name": "Ocean Sound Road Stunt Jump",
@@ -34919,7 +35093,8 @@
   "kind": "Stunt Jumps",
   "x": 0.64514,
   "y": 0.76136,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-ocean-sound-road"
  },
  {
   "name": "Longneck Trail Stunt Jump",
@@ -34927,7 +35102,8 @@
   "kind": "Stunt Jumps",
   "x": 0.52568,
   "y": 0.773,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-longneck-trail"
  },
  {
   "name": "Schlott Construction Key Lento Stunt Jump",
@@ -34935,7 +35111,8 @@
   "kind": "Stunt Jumps",
   "x": 0.55882,
   "y": 0.83324,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-schlott-construction-key-lento"
  },
  {
   "name": "Saltrock Bridge West Stunt Jump",
@@ -34943,7 +35120,8 @@
   "kind": "Stunt Jumps",
   "x": 0.34075,
   "y": 0.87103,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-saltrock-bridge-west"
  },
  {
   "name": "Mile Zero Air Station Southeast Stunt Jump",
@@ -34951,7 +35129,8 @@
   "kind": "Stunt Jumps",
   "x": 0.30337,
   "y": 0.87151,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mile-zero-air-station-southeast"
  },
  {
   "name": "Mile Zero Air Station South Stunt Jump",
@@ -34959,7 +35138,8 @@
   "kind": "Stunt Jumps",
   "x": 0.26538,
   "y": 0.8794,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-mile-zero-air-station-south"
  },
  {
   "name": "Saltrock Bridge East Stunt Jump",
@@ -34967,7 +35147,8 @@
   "kind": "Stunt Jumps",
   "x": 0.376,
   "y": 0.8829,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/stunt-jump-saltrock-bridge-east"
  },
  {
   "name": "Tattoo Magazine: Home Street Home",
@@ -36573,7 +36754,8 @@
   "kind": "Under the Bridge",
   "x": 0.60488,
   "y": 0.17132,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-macalister-river-north"
  },
  {
   "name": "Under the Bridge: Interstate 297 Overpass",
@@ -36581,7 +36763,8 @@
   "kind": "Under the Bridge",
   "x": 0.63202,
   "y": 0.18122,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-interstate-297-overpass"
  },
  {
   "name": "Under the Bridge: West Moreau Overpass",
@@ -36589,7 +36772,8 @@
   "kind": "Under the Bridge",
   "x": 0.47996,
   "y": 0.18154,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-moreau-overpass"
  },
  {
   "name": "Under the Bridge: Macalister River Central",
@@ -36597,7 +36781,8 @@
   "kind": "Under the Bridge",
   "x": 0.5755,
   "y": 0.18194,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-macalister-river-central"
  },
  {
   "name": "Under the Bridge: West Moreau Railroad North",
@@ -36605,7 +36790,8 @@
   "kind": "Under the Bridge",
   "x": 0.44664,
   "y": 0.18496,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-moreau-railroad-north"
  },
  {
   "name": "Under the Bridge: Macalister Gold Mine",
@@ -36613,7 +36799,8 @@
   "kind": "Under the Bridge",
   "x": 0.51161,
   "y": 0.18553,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-macalister-gold-mine"
  },
  {
   "name": "North Kalaga Bridge",
@@ -36621,7 +36808,8 @@
   "kind": "Under the Bridge",
   "x": 0.56398,
   "y": 0.18563,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-kalaga-bridge"
  },
  {
   "name": "Under the Bridge: East Lummox County Overpass",
@@ -36629,7 +36817,8 @@
   "kind": "Under the Bridge",
   "x": 0.65578,
   "y": 0.1893,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-east-lummox-county-overpass"
  },
  {
   "name": "Under the Bridge: West Moreau Railroad South",
@@ -36637,7 +36826,8 @@
   "kind": "Under the Bridge",
   "x": 0.44981,
   "y": 0.19374,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-moreau-railroad-south"
  },
  {
   "name": "Under the Bridge: West Kalaga Overpass North",
@@ -36645,7 +36835,8 @@
   "kind": "Under the Bridge",
   "x": 0.45043,
   "y": 0.19625,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-kalaga-overpass-north"
  },
  {
   "name": "Under the Bridge: West Kalaga Overpass South",
@@ -36653,7 +36844,8 @@
   "kind": "Under the Bridge",
   "x": 0.45166,
   "y": 0.19882,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-kalaga-overpass-south"
  },
  {
   "name": "Under the Bridge: Kalaga River South",
@@ -36661,7 +36853,8 @@
   "kind": "Under the Bridge",
   "x": 0.5569,
   "y": 0.20397,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kalaga-river-south"
  },
  {
   "name": "Under the Bridge: Tallaloko River",
@@ -36669,7 +36862,8 @@
   "kind": "Under the Bridge",
   "x": 0.65534,
   "y": 0.20959,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tallaloko-river"
  },
  {
   "name": "Under the Bridge: Kalaga Reservoir",
@@ -36677,7 +36871,8 @@
   "kind": "Under the Bridge",
   "x": 0.54761,
   "y": 0.21425,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kalaga-reservoir"
  },
  {
   "name": "Under the Bridge: Millport Overpass",
@@ -36685,7 +36880,8 @@
   "kind": "Under the Bridge",
   "x": 0.66713,
   "y": 0.21519,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-millport-overpass"
  },
  {
   "name": "Under the Bridge: South Kalaga Overpass",
@@ -36693,7 +36889,8 @@
   "kind": "Under the Bridge",
   "x": 0.57099,
   "y": 0.2212,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-kalaga-overpass"
  },
  {
   "name": "Under the Bridge: North Leonard County Overpass",
@@ -36701,7 +36898,8 @@
   "kind": "Under the Bridge",
   "x": 0.64619,
   "y": 0.24379,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-leonard-county-overpass"
  },
  {
   "name": "Under the Bridge: North Leonard County Railway",
@@ -36709,7 +36907,8 @@
   "kind": "Under the Bridge",
   "x": 0.62253,
   "y": 0.24656,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-leonard-county-railway"
  },
  {
   "name": "Under the Bridge: West Kalaga Overpass West",
@@ -36717,7 +36916,8 @@
   "kind": "Under the Bridge",
   "x": 0.40234,
   "y": 0.25046,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-kalaga-overpass-west"
  },
  {
   "name": "Under the Bridge: North Kelly County Overpass West",
@@ -36725,7 +36925,8 @@
   "kind": "Under the Bridge",
   "x": 0.4754,
   "y": 0.25853,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-kelly-county-overpass-west"
  },
  {
   "name": "Under the Bridge: Richard Barebone Overpass East",
@@ -36733,7 +36934,8 @@
   "kind": "Under the Bridge",
   "x": 0.70623,
   "y": 0.2648,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-richard-barebone-overpass-east"
  },
  {
   "name": "Under the Bridge: Richard Barebone Overpass West",
@@ -36741,7 +36943,8 @@
   "kind": "Under the Bridge",
   "x": 0.70429,
   "y": 0.2665,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-richard-barebone-overpass-west"
  },
  {
   "name": "Under the Bridge: North Leonard County Overpass North",
@@ -36749,7 +36952,8 @@
   "kind": "Under the Bridge",
   "x": 0.55658,
   "y": 0.26835,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-leonard-county-overpass-north"
  },
  {
   "name": "Under the Bridge: Kalaga River",
@@ -36757,7 +36961,8 @@
   "kind": "Under the Bridge",
   "x": 0.5586,
   "y": 0.27065,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kalaga-river"
  },
  {
   "name": "Under the Bridge: Draper Island East",
@@ -36765,7 +36970,8 @@
   "kind": "Under the Bridge",
   "x": 0.31541,
   "y": 0.28354,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-draper-island-east"
  },
  {
   "name": "Under the Bridge: Kalaga River Railroad",
@@ -36773,7 +36979,8 @@
   "kind": "Under the Bridge",
   "x": 0.56625,
   "y": 0.28402,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kalaga-river-railroad"
  },
  {
   "name": "Under the Bridge: Kalaga River Mouth",
@@ -36781,7 +36988,8 @@
   "kind": "Under the Bridge",
   "x": 0.5712,
   "y": 0.28693,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kalaga-river-mouth"
  },
  {
   "name": "Under the Bridge: North Kelly County Overpass East",
@@ -36789,7 +36997,8 @@
   "kind": "Under the Bridge",
   "x": 0.55849,
   "y": 0.29173,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-kelly-county-overpass-east"
  },
  {
   "name": "Under the Bridge: Saputka River Railroad East",
@@ -36797,7 +37006,8 @@
   "kind": "Under the Bridge",
   "x": 0.49735,
   "y": 0.29481,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-railroad-east"
  },
  {
   "name": "Under the Bridge: Waning Sands Railroad",
@@ -36805,7 +37015,8 @@
   "kind": "Under the Bridge",
   "x": 0.72029,
   "y": 0.29563,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-waning-sands-railroad"
  },
  {
   "name": "Under the Bridge: Providence Canyon Railroad",
@@ -36813,7 +37024,8 @@
   "kind": "Under the Bridge",
   "x": 0.40662,
   "y": 0.29594,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-providence-canyon-railroad"
  },
  {
   "name": "Under the Bridge: Waning Sands Overpass",
@@ -36821,7 +37033,8 @@
   "kind": "Under the Bridge",
   "x": 0.72506,
   "y": 0.29623,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-waning-sands-overpass"
  },
  {
   "name": "Under the Bridge: Leith River North",
@@ -36829,7 +37042,8 @@
   "kind": "Under the Bridge",
   "x": 0.73755,
   "y": 0.29633,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leith-river-north"
  },
  {
   "name": "Under the Bridge: Saputka River Railroad North",
@@ -36837,7 +37051,8 @@
   "kind": "Under the Bridge",
   "x": 0.32396,
   "y": 0.30066,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-railroad-north"
  },
  {
   "name": "Draper Island Bridge",
@@ -36845,7 +37060,8 @@
   "kind": "Under the Bridge",
   "x": 0.31057,
   "y": 0.30208,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-draper-island-bridge"
  },
  {
   "name": "Under the Bridge: North Frogswater Railroad",
@@ -36853,7 +37069,8 @@
   "kind": "Under the Bridge",
   "x": 0.5098,
   "y": 0.30378,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-frogswater-railroad"
  },
  {
   "name": "Under the Bridge: Saputka River West",
@@ -36861,7 +37078,8 @@
   "kind": "Under the Bridge",
   "x": 0.33849,
   "y": 0.3062,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-west"
  },
  {
   "name": "Under the Bridge: Saputka River",
@@ -36869,7 +37087,8 @@
   "kind": "Under the Bridge",
   "x": 0.35199,
   "y": 0.30649,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river"
  },
  {
   "name": "Under the Bridge: Saputka River Railroad West",
@@ -36877,7 +37096,8 @@
   "kind": "Under the Bridge",
   "x": 0.32853,
   "y": 0.30662,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-railroad-west"
  },
  {
   "name": "Under the Bridge: Saputka River Mouth",
@@ -36885,7 +37105,8 @@
   "kind": "Under the Bridge",
   "x": 0.55684,
   "y": 0.30738,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-mouth"
  },
  {
   "name": "Under the Bridge: Tybee Channel North",
@@ -36893,7 +37114,8 @@
   "kind": "Under the Bridge",
   "x": 0.65345,
   "y": 0.31864,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-north"
  },
  {
   "name": "Under the Bridge: Tybee Channel Railroad North",
@@ -36901,7 +37123,8 @@
   "kind": "Under the Bridge",
   "x": 0.65592,
   "y": 0.31899,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-railroad-north"
  },
  {
   "name": "Under the Bridge: Draper Island South",
@@ -36909,7 +37132,8 @@
   "kind": "Under the Bridge",
   "x": 0.2974,
   "y": 0.32132,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-draper-island-south"
  },
  {
   "name": "Under the Bridge: Saputka River Railroad",
@@ -36917,7 +37141,8 @@
   "kind": "Under the Bridge",
   "x": 0.38819,
   "y": 0.32205,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-railroad"
  },
  {
   "name": "Under the Bridge: Saputka River East",
@@ -36925,7 +37150,8 @@
   "kind": "Under the Bridge",
   "x": 0.40773,
   "y": 0.32209,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saputka-river-east"
  },
  {
   "name": "Gowing Railroad Bridge",
@@ -36933,7 +37159,8 @@
   "kind": "Under the Bridge",
   "x": 0.2733,
   "y": 0.33244,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gowing-railroad-bridge"
  },
  {
   "name": "Under the Bridge: Kelly River North",
@@ -36941,7 +37168,8 @@
   "kind": "Under the Bridge",
   "x": 0.39426,
   "y": 0.33339,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kelly-river-north"
  },
  {
   "name": "Under the Bridge: Leith River Central",
@@ -36949,7 +37177,8 @@
   "kind": "Under the Bridge",
   "x": 0.7509,
   "y": 0.33649,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leith-river-central"
  },
  {
   "name": "Under the Bridge: Leith River South",
@@ -36957,7 +37186,8 @@
   "kind": "Under the Bridge",
   "x": 0.75622,
   "y": 0.34515,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leith-river-south"
  },
  {
   "name": "Under the Bridge: Tybee Channel Central",
@@ -36965,7 +37195,8 @@
   "kind": "Under the Bridge",
   "x": 0.69284,
   "y": 0.34537,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-central"
  },
  {
   "name": "Under the Bridge: Waning Sands Central",
@@ -36973,7 +37204,8 @@
   "kind": "Under the Bridge",
   "x": 0.74568,
   "y": 0.34874,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-waning-sands-central"
  },
  {
   "name": "Graffiti Bridge",
@@ -36981,7 +37213,8 @@
   "kind": "Under the Bridge",
   "x": 0.40655,
   "y": 0.35167,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-graffiti-bridge"
  },
  {
   "name": "Under the Bridge: Allied Crystal Pipeline",
@@ -36989,7 +37222,8 @@
   "kind": "Under the Bridge",
   "x": 0.57579,
   "y": 0.35433,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-allied-crystal-pipeline"
  },
  {
   "name": "Under the Bridge: Belville Canal North",
@@ -36997,7 +37231,8 @@
   "kind": "Under the Bridge",
   "x": 0.59486,
   "y": 0.35618,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-canal-north"
  },
  {
   "name": "Under the Bridge: West Mall Drive",
@@ -37005,7 +37240,8 @@
   "kind": "Under the Bridge",
   "x": 0.70463,
   "y": 0.35744,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-mall-drive"
  },
  {
   "name": "Under the Bridge: Belville Canal Railroad",
@@ -37013,7 +37249,8 @@
   "kind": "Under the Bridge",
   "x": 0.59471,
   "y": 0.36052,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-canal-railroad"
  },
  {
   "name": "Under the Bridge: Ambrosia East Railroad North",
@@ -37021,7 +37258,8 @@
   "kind": "Under the Bridge",
   "x": 0.578,
   "y": 0.36084,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-ambrosia-east-railroad-north"
  },
  {
   "name": "Under the Bridge: Kelly River South",
@@ -37029,7 +37267,8 @@
   "kind": "Under the Bridge",
   "x": 0.44143,
   "y": 0.36305,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kelly-river-south"
  },
  {
   "name": "Under the Bridge: Tybee Channel Railroad South",
@@ -37037,7 +37276,8 @@
   "kind": "Under the Bridge",
   "x": 0.72041,
   "y": 0.37142,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-railroad-south"
  },
  {
   "name": "Evergreen Mall Bridge",
@@ -37045,7 +37285,8 @@
   "kind": "Under the Bridge",
   "x": 0.72459,
   "y": 0.37408,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-evergreen-mall-bridge"
  },
  {
   "name": "Under the Bridge: North Gellhorn Overpass",
@@ -37053,7 +37294,8 @@
   "kind": "Under the Bridge",
   "x": 0.39507,
   "y": 0.3783,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-gellhorn-overpass"
  },
  {
   "name": "Under the Bridge: Flamingo Parkway North",
@@ -37061,7 +37303,8 @@
   "kind": "Under the Bridge",
   "x": 0.79533,
   "y": 0.38355,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-flamingo-parkway-north"
  },
  {
   "name": "Under the Bridge: Belville North Railroad",
@@ -37069,7 +37312,8 @@
   "kind": "Under the Bridge",
   "x": 0.71312,
   "y": 0.38631,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-north-railroad"
  },
  {
   "name": "Under the Bridge: Tybee Channel South",
@@ -37077,7 +37321,8 @@
   "kind": "Under the Bridge",
   "x": 0.74568,
   "y": 0.38843,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-south"
  },
  {
   "name": "Under the Bridge: Tybee Channel Mouth East",
@@ -37085,7 +37330,8 @@
   "kind": "Under the Bridge",
   "x": 0.74946,
   "y": 0.39092,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tybee-channel-mouth-east"
  },
  {
   "name": "Under the Bridge: Atlantic Causeway",
@@ -37093,7 +37339,8 @@
   "kind": "Under the Bridge",
   "x": 0.7606,
   "y": 0.39577,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-atlantic-causeway"
  },
  {
   "name": "Under the Bridge: Kelly River Railroad West",
@@ -37101,7 +37348,8 @@
   "kind": "Under the Bridge",
   "x": 0.53361,
   "y": 0.39697,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kelly-river-railroad-west"
  },
  {
   "name": "Under the Bridge: Leonida Canal North",
@@ -37109,7 +37357,8 @@
   "kind": "Under the Bridge",
   "x": 0.55596,
   "y": 0.39767,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal-north"
  },
  {
   "name": "Under the Bridge: Kelly River Railroad East",
@@ -37117,7 +37366,8 @@
   "kind": "Under the Bridge",
   "x": 0.53933,
   "y": 0.39814,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-kelly-river-railroad-east"
  },
  {
   "name": "Under the Bridge: Belville Canal South",
@@ -37125,7 +37375,8 @@
   "kind": "Under the Bridge",
   "x": 0.59587,
   "y": 0.39936,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-canal-south"
  },
  {
   "name": "Delamore Bridge",
@@ -37133,7 +37384,8 @@
   "kind": "Under the Bridge",
   "x": 0.78169,
   "y": 0.39988,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-delamore-bridge"
  },
  {
   "name": "Under the Bridge: Belville East Railroad",
@@ -37141,7 +37393,8 @@
   "kind": "Under the Bridge",
   "x": 0.71309,
   "y": 0.40161,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-east-railroad"
  },
  {
   "name": "Under the Bridge: Tidal Avenue",
@@ -37149,7 +37402,8 @@
   "kind": "Under the Bridge",
   "x": 0.80595,
   "y": 0.40212,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tidal-avenue"
  },
  {
   "name": "Under the Bridge: Flamingo Parkway South",
@@ -37157,7 +37411,8 @@
   "kind": "Under the Bridge",
   "x": 0.81538,
   "y": 0.40308,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-flamingo-parkway-south"
  },
  {
   "name": "Under the Bridge: Leonida Canal",
@@ -37165,7 +37420,8 @@
   "kind": "Under the Bridge",
   "x": 0.556,
   "y": 0.40607,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal"
  },
  {
   "name": "Under the Bridge: Belville East Overpass",
@@ -37173,7 +37429,8 @@
   "kind": "Under the Bridge",
   "x": 0.73596,
   "y": 0.40623,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-east-overpass"
  },
  {
   "name": "Under the Bridge: Ambrosia East Railroad South",
@@ -37181,7 +37438,8 @@
   "kind": "Under the Bridge",
   "x": 0.56425,
   "y": 0.40653,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-ambrosia-east-railroad-south"
  },
  {
   "name": "Under the Bridge: County Route 62",
@@ -37189,7 +37447,8 @@
   "kind": "Under the Bridge",
   "x": 0.59972,
   "y": 0.40681,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-county-route-62"
  },
  {
   "name": "Under the Bridge: Raceway Overpass East",
@@ -37197,7 +37456,8 @@
   "kind": "Under the Bridge",
   "x": 0.35703,
   "y": 0.40802,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-overpass-east"
  },
  {
   "name": "Under the Bridge: Atlantic Avenue",
@@ -37205,7 +37465,8 @@
   "kind": "Under the Bridge",
   "x": 0.80851,
   "y": 0.40978,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-atlantic-avenue"
  },
  {
   "name": "Under the Bridge: Gellhorn International Raceway",
@@ -37213,7 +37474,8 @@
   "kind": "Under the Bridge",
   "x": 0.32591,
   "y": 0.4174,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gellhorn-international-raceway"
  },
  {
   "name": "Raceway Paddock Bridge",
@@ -37221,7 +37483,8 @@
   "kind": "Under the Bridge",
   "x": 0.30758,
   "y": 0.41905,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-paddock-bridge"
  },
  {
   "name": "Oleander Bridge",
@@ -37229,7 +37492,8 @@
   "kind": "Under the Bridge",
   "x": 0.80582,
   "y": 0.4221,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-oleander-bridge"
  },
  {
   "name": "Under the Bridge: Catalan Boulevard",
@@ -37237,7 +37501,8 @@
   "kind": "Under the Bridge",
   "x": 0.73146,
   "y": 0.42358,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-catalan-boulevard"
  },
  {
   "name": "Under the Bridge: Mariposa Avenue",
@@ -37245,7 +37510,8 @@
   "kind": "Under the Bridge",
   "x": 0.81968,
   "y": 0.42366,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-mariposa-avenue"
  },
  {
   "name": "Under the Bridge: Belville Town Overpass",
@@ -37253,7 +37519,8 @@
   "kind": "Under the Bridge",
   "x": 0.68782,
   "y": 0.42377,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-town-overpass"
  },
  {
   "name": "Under the Bridge: Del Rio Boulevard",
@@ -37261,7 +37528,8 @@
   "kind": "Under the Bridge",
   "x": 0.70775,
   "y": 0.42672,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-del-rio-boulevard"
  },
  {
   "name": "Under the Bridge: Caledonia Boulevard",
@@ -37269,7 +37537,8 @@
   "kind": "Under the Bridge",
   "x": 0.65463,
   "y": 0.42861,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-caledonia-boulevard"
  },
  {
   "name": "Under the Bridge: South Leonard County Railroad North",
@@ -37277,7 +37546,8 @@
   "kind": "Under the Bridge",
   "x": 0.56426,
   "y": 0.43147,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-leonard-county-railroad-north"
  },
  {
   "name": "Under the Bridge: Leonida Canal South",
@@ -37285,7 +37555,8 @@
   "kind": "Under the Bridge",
   "x": 0.55583,
   "y": 0.43179,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal-south"
  },
  {
   "name": "S-17 Canal Drawbridge North",
@@ -37293,7 +37564,8 @@
   "kind": "Under the Bridge",
   "x": 0.6929,
   "y": 0.43335,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-s-17-canal-drawbridge-north"
  },
  {
   "name": "Under the Bridge: Vineyard Drive East",
@@ -37301,7 +37573,8 @@
   "kind": "Under the Bridge",
   "x": 0.84114,
   "y": 0.43607,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-vineyard-drive-east"
  },
  {
   "name": "Under the Bridge: Belville Canal East",
@@ -37309,7 +37582,8 @@
   "kind": "Under the Bridge",
   "x": 0.68302,
   "y": 0.43744,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-belville-canal-east"
  },
  {
   "name": "Under the Bridge: Raceway Overpass North",
@@ -37317,7 +37591,8 @@
   "kind": "Under the Bridge",
   "x": 0.32318,
   "y": 0.43849,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-overpass-north"
  },
  {
   "name": "Under the Bridge: Raceway Parking",
@@ -37325,7 +37600,8 @@
   "kind": "Under the Bridge",
   "x": 0.30949,
   "y": 0.43902,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-parking"
  },
  {
   "name": "Under the Bridge: Vineyard Drive West",
@@ -37333,7 +37609,8 @@
   "kind": "Under the Bridge",
   "x": 0.82607,
   "y": 0.44129,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-vineyard-drive-west"
  },
  {
   "name": "Bonita Court Footbridge",
@@ -37341,7 +37618,8 @@
   "kind": "Under the Bridge",
   "x": 0.84837,
   "y": 0.44198,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bonita-court-footbridge"
  },
  {
   "name": "Under the Bridge: Washington Beach West",
@@ -37349,7 +37627,8 @@
   "kind": "Under the Bridge",
   "x": 0.77246,
   "y": 0.44443,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-washington-beach-west"
  },
  {
   "name": "Under the Bridge: South Leonard County Railroad South",
@@ -37357,7 +37636,8 @@
   "kind": "Under the Bridge",
   "x": 0.56451,
   "y": 0.44482,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-leonard-county-railroad-south"
  },
  {
   "name": "Under the Bridge: Oleander Boulevard",
@@ -37365,7 +37645,8 @@
   "kind": "Under the Bridge",
   "x": 0.8401,
   "y": 0.44653,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-oleander-boulevard"
  },
  {
   "name": "Under the Bridge: Gellhorn Rally X",
@@ -37373,7 +37654,8 @@
   "kind": "Under the Bridge",
   "x": 0.27285,
   "y": 0.44897,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gellhorn-rally-x"
  },
  {
   "name": "Under the Bridge: Ajax Gym / Lawton Theater",
@@ -37381,7 +37663,8 @@
   "kind": "Under the Bridge",
   "x": 0.82633,
   "y": 0.45305,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-ajax-gym-lawton-theater"
  },
  {
   "name": "S-17 Canal Drawbridge Central",
@@ -37389,7 +37672,8 @@
   "kind": "Under the Bridge",
   "x": 0.67561,
   "y": 0.45333,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-s-17-canal-drawbridge-central"
  },
  {
   "name": "Under the Bridge: Buckskin Swamp Channels",
@@ -37397,7 +37681,8 @@
   "kind": "Under the Bridge",
   "x": 0.44571,
   "y": 0.45728,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-buckskin-swamp-channels"
  },
  {
   "name": "Under the Bridge: Leonida Canal Railroad",
@@ -37405,7 +37690,8 @@
   "kind": "Under the Bridge",
   "x": 0.55562,
   "y": 0.4575,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal-railroad"
  },
  {
   "name": "Washington Beach Footbridge",
@@ -37413,7 +37699,8 @@
   "kind": "Under the Bridge",
   "x": 0.85247,
   "y": 0.45855,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-washington-beach-footbridge"
  },
  {
   "name": "Under the Bridge: Raceway Stands",
@@ -37421,7 +37708,8 @@
   "kind": "Under the Bridge",
   "x": 0.27898,
   "y": 0.46113,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-stands"
  },
  {
   "name": "S-17 Canal Drawbridge South",
@@ -37429,7 +37717,8 @@
   "kind": "Under the Bridge",
   "x": 0.65761,
   "y": 0.46228,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-s-17-canal-drawbridge-south"
  },
  {
   "name": "Under the Bridge: Xero Billboard",
@@ -37437,7 +37726,8 @@
   "kind": "Under the Bridge",
   "x": 0.30136,
   "y": 0.46364,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-xero-billboard"
  },
  {
   "name": "Under the Bridge: Raceway Overpass Central",
@@ -37445,7 +37735,8 @@
   "kind": "Under the Bridge",
   "x": 0.32059,
   "y": 0.46375,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-overpass-central"
  },
  {
   "name": "Under the Bridge: Chepalle Billboard",
@@ -37453,7 +37744,8 @@
   "kind": "Under the Bridge",
   "x": 0.33,
   "y": 0.46382,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-chepalle-billboard"
  },
  {
   "name": "Under the Bridge: Leonida Canal Southwest",
@@ -37461,7 +37753,8 @@
   "kind": "Under the Bridge",
   "x": 0.55589,
   "y": 0.46758,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal-southwest"
  },
  {
   "name": "Casanova Island Bridge",
@@ -37469,7 +37762,8 @@
   "kind": "Under the Bridge",
   "x": 0.81789,
   "y": 0.46895,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-casanova-island-bridge"
  },
  {
   "name": "Under the Bridge: Leonida Canal Southeast",
@@ -37477,7 +37771,8 @@
   "kind": "Under the Bridge",
   "x": 0.55836,
   "y": 0.47613,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-canal-southeast"
  },
  {
   "name": "Under the Bridge: Balsero Overpass East",
@@ -37485,7 +37780,8 @@
   "kind": "Under the Bridge",
   "x": 0.60379,
   "y": 0.47799,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-balsero-overpass-east"
  },
  {
   "name": "Under the Bridge: Raceway Overpass South",
@@ -37493,7 +37789,8 @@
   "kind": "Under the Bridge",
   "x": 0.32158,
   "y": 0.4796,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-raceway-overpass-south"
  },
  {
   "name": "Under the Bridge: Leonida Power and Light",
@@ -37501,7 +37798,8 @@
   "kind": "Under the Bridge",
   "x": 0.57245,
   "y": 0.48649,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-power-and-light"
  },
  {
   "name": "Under the Bridge: RON Gas - Balsero",
@@ -37509,7 +37807,8 @@
   "kind": "Under the Bridge",
   "x": 0.6067,
   "y": 0.48662,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-ron-gas-balsero"
  },
  {
   "name": "Rivo Bridge",
@@ -37517,7 +37816,8 @@
   "kind": "Under the Bridge",
   "x": 0.73073,
   "y": 0.48685,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-rivo-bridge"
  },
  {
   "name": "Under the Bridge: Fleeca Field Stadium",
@@ -37525,7 +37825,8 @@
   "kind": "Under the Bridge",
   "x": 0.61325,
   "y": 0.49016,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-fleeca-field-stadium"
  },
  {
   "name": "Under the Bridge: Balsero Overpass North",
@@ -37533,7 +37834,8 @@
   "kind": "Under the Bridge",
   "x": 0.54242,
   "y": 0.49096,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-balsero-overpass-north"
  },
  {
   "name": "S-17 Canal Swing Bridge",
@@ -37541,7 +37843,8 @@
   "kind": "Under the Bridge",
   "x": 0.58295,
   "y": 0.49114,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-s-17-canal-swing-bridge"
  },
  {
   "name": "Under the Bridge: Buckskin Swamp Southeast",
@@ -37549,7 +37852,8 @@
   "kind": "Under the Bridge",
   "x": 0.51984,
   "y": 0.49467,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-buckskin-swamp-southeast"
  },
  {
   "name": "Under the Bridge: Buckskin Swamp Southwest",
@@ -37557,7 +37861,8 @@
   "kind": "Under the Bridge",
   "x": 0.42001,
   "y": 0.4956,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-buckskin-swamp-southwest"
  },
  {
   "name": "Under the Bridge: Omega Parkway",
@@ -37565,7 +37870,8 @@
   "kind": "Under the Bridge",
   "x": 0.5743,
   "y": 0.49575,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-omega-parkway"
  },
  {
   "name": "Under the Bridge: Tisha-Wocka Flea Market East",
@@ -37573,7 +37879,8 @@
   "kind": "Under the Bridge",
   "x": 0.54673,
   "y": 0.49796,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tisha-wocka-flea-market-east"
  },
  {
   "name": "Under the Bridge: Tisha-Wocka Flea Market Central",
@@ -37581,7 +37888,8 @@
   "kind": "Under the Bridge",
   "x": 0.54417,
   "y": 0.49818,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tisha-wocka-flea-market-central"
  },
  {
   "name": "Under the Bridge: Tish-Wocka Flea Market West",
@@ -37589,7 +37897,8 @@
   "kind": "Under the Bridge",
   "x": 0.54232,
   "y": 0.49848,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tisha-wocka-flea-market-west"
  },
  {
   "name": "Under the Bridge: Balsero Overpass Central",
@@ -37597,7 +37906,8 @@
   "kind": "Under the Bridge",
   "x": 0.53707,
   "y": 0.49876,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-balsero-overpass-central"
  },
  {
   "name": "Under the Bridge: Balsero Overpass West",
@@ -37605,7 +37915,8 @@
   "kind": "Under the Bridge",
   "x": 0.53461,
   "y": 0.49923,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-balsero-overpass-west"
  },
  {
   "name": "Under the Bridge: Capri Bay Railroad",
@@ -37613,7 +37924,8 @@
   "kind": "Under the Bridge",
   "x": 0.29113,
   "y": 0.5029,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-capri-bay-railroad"
  },
  {
   "name": "Under the Bridge: Leonida Auto World",
@@ -37621,7 +37933,8 @@
   "kind": "Under the Bridge",
   "x": 0.56566,
   "y": 0.50314,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-leonida-auto-world"
  },
  {
   "name": "Under the Bridge: South Kelly County Overpass",
@@ -37629,7 +37942,8 @@
   "kind": "Under the Bridge",
   "x": 0.35205,
   "y": 0.50921,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-kelly-county-overpass"
  },
  {
   "name": "Under the Bridge: Capri Island",
@@ -37637,7 +37951,8 @@
   "kind": "Under the Bridge",
   "x": 0.27145,
   "y": 0.51079,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-capri-island"
  },
  {
   "name": "Under the Bridge: Macalister Causeway",
@@ -37645,7 +37960,8 @@
   "kind": "Under the Bridge",
   "x": 0.73485,
   "y": 0.51307,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-macalister-causeway"
  },
  {
   "name": "Under the Bridge: Vice River North",
@@ -37653,7 +37969,8 @@
   "kind": "Under the Bridge",
   "x": 0.64041,
   "y": 0.51478,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-vice-river-north"
  },
  {
   "name": "Tisha-Wocka Flea Market Bridge",
@@ -37661,7 +37978,8 @@
   "kind": "Under the Bridge",
   "x": 0.5509,
   "y": 0.5148,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tisha-wocka-flea-market-bridge"
  },
  {
   "name": "Under the Bridge: Muspachee River East",
@@ -37669,7 +37987,8 @@
   "kind": "Under the Bridge",
   "x": 0.49528,
   "y": 0.51598,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-muspachee-river-east"
  },
  {
   "name": "Emerald Bridge",
@@ -37677,7 +37996,8 @@
   "kind": "Under the Bridge",
   "x": 0.33779,
   "y": 0.51985,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-emerald-bridge"
  },
  {
   "name": "Under the Bridge: Muspachee River West",
@@ -37685,7 +38005,8 @@
   "kind": "Under the Bridge",
   "x": 0.42086,
   "y": 0.52317,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-muspachee-river-west"
  },
  {
   "name": "Under the Bridge: Cargo Road",
@@ -37693,7 +38014,8 @@
   "kind": "Under the Bridge",
   "x": 0.49441,
   "y": 0.52319,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-cargo-road"
  },
  {
   "name": "Under the Bridge: Salton Overpass",
@@ -37701,7 +38023,8 @@
   "kind": "Under the Bridge",
   "x": 0.5605,
   "y": 0.5277,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-salton-overpass"
  },
  {
   "name": "Under the Bridge: West Vice-Dale County North",
@@ -37709,7 +38032,8 @@
   "kind": "Under the Bridge",
   "x": 0.54454,
   "y": 0.5287,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-vice-dale-county-north"
  },
  {
   "name": "Under the Bridge: West Vice-Dale County Northeast",
@@ -37717,7 +38041,8 @@
   "kind": "Under the Bridge",
   "x": 0.53631,
   "y": 0.52895,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-vice-dale-county-northeast"
  },
  {
   "name": "Under the Bridge: Starfish Island",
@@ -37725,7 +38050,8 @@
   "kind": "Under the Bridge",
   "x": 0.78021,
   "y": 0.52915,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-starfish-island"
  },
  {
   "name": "Under the Bridge: West Vice-Dale County South",
@@ -37733,7 +38059,8 @@
   "kind": "Under the Bridge",
   "x": 0.54413,
   "y": 0.53119,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-vice-dale-county-south"
  },
  {
   "name": "Under the Bridge: Waxman Island East",
@@ -37741,7 +38068,8 @@
   "kind": "Under the Bridge",
   "x": 0.81537,
   "y": 0.53364,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-waxman-island-east"
  },
  {
   "name": "Under the Bridge: Vice River South",
@@ -37749,7 +38077,8 @@
   "kind": "Under the Bridge",
   "x": 0.64424,
   "y": 0.53545,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-vice-river-south"
  },
  {
   "name": "Under the Bridge: Terrapin Road",
@@ -37757,7 +38086,8 @@
   "kind": "Under the Bridge",
   "x": 0.40874,
   "y": 0.53732,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-terrapin-road"
  },
  {
   "name": "Under the Bridge: West Royale Street",
@@ -37765,7 +38095,8 @@
   "kind": "Under the Bridge",
   "x": 0.65577,
   "y": 0.55174,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-west-royale-street"
  },
  {
   "name": "Under the Bridge: Nehrling River Railroad",
@@ -37773,7 +38104,8 @@
   "kind": "Under the Bridge",
   "x": 0.3265,
   "y": 0.55705,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-nehrling-river-railroad"
  },
  {
   "name": "Under the Bridge: Nehrling River West",
@@ -37781,7 +38113,8 @@
   "kind": "Under the Bridge",
   "x": 0.31913,
   "y": 0.55951,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-nehrling-river-west"
  },
  {
   "name": "Port VC Bridge",
@@ -37789,7 +38122,8 @@
   "kind": "Under the Bridge",
   "x": 0.73593,
   "y": 0.56198,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-port-vc-bridge"
  },
  {
   "name": "Under the Bridge: Nehrling River East",
@@ -37797,7 +38131,8 @@
   "kind": "Under the Bridge",
   "x": 0.34088,
   "y": 0.56297,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-nehrling-river-east"
  },
  {
   "name": "Under the Bridge: Caprice City Canal",
@@ -37805,7 +38140,8 @@
   "kind": "Under the Bridge",
   "x": 0.46217,
   "y": 0.56513,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-caprice-city-canal"
  },
  {
   "name": "Under the Bridge: Downtown Southeast",
@@ -37813,7 +38149,8 @@
   "kind": "Under the Bridge",
   "x": 0.70346,
   "y": 0.57048,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-downtown-southeast"
  },
  {
   "name": "Under the Bridge: Downtown Southwest",
@@ -37821,7 +38158,8 @@
   "kind": "Under the Bridge",
   "x": 0.68763,
   "y": 0.57164,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-downtown-southwest"
  },
  {
   "name": "Under the Bridge: Bobcat Key North",
@@ -37829,7 +38167,8 @@
   "kind": "Under the Bridge",
   "x": 0.31657,
   "y": 0.57829,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bobcat-key-north"
  },
  {
   "name": "Under the Bridge: Gloriana Key North",
@@ -37837,7 +38176,8 @@
   "kind": "Under the Bridge",
   "x": 0.79021,
   "y": 0.58487,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gloriana-key-north"
  },
  {
   "name": "Under the Bridge: Breakwater Quarry",
@@ -37845,7 +38185,8 @@
   "kind": "Under the Bridge",
   "x": 0.4444,
   "y": 0.58597,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-breakwater-quarry"
  },
  {
   "name": "Tequesta Bridge",
@@ -37853,7 +38194,8 @@
   "kind": "Under the Bridge",
   "x": 0.70554,
   "y": 0.59015,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-tequesta-bridge"
  },
  {
   "name": "Under the Bridge: Seabell Avenue",
@@ -37861,7 +38203,8 @@
   "kind": "Under the Bridge",
   "x": 0.52059,
   "y": 0.59473,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-seabell-avenue"
  },
  {
   "name": "Under the Bridge: North Mariana County Railroad West",
@@ -37869,7 +38212,8 @@
   "kind": "Under the Bridge",
   "x": 0.37482,
   "y": 0.60045,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-mariana-county-railroad-west"
  },
  {
   "name": "Under the Bridge: Catalan Key East",
@@ -37877,7 +38221,8 @@
   "kind": "Under the Bridge",
   "x": 0.75304,
   "y": 0.61058,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-catalan-key-east"
  },
  {
   "name": "Under the Bridge: Goliath Global Quarry",
@@ -37885,7 +38230,8 @@
   "kind": "Under the Bridge",
   "x": 0.47228,
   "y": 0.61693,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-goliath-global-quarry"
  },
  {
   "name": "Under the Bridge: Catalan Key West",
@@ -37893,7 +38239,8 @@
   "kind": "Under the Bridge",
   "x": 0.69161,
   "y": 0.61929,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-catalan-key-west"
  },
  {
   "name": "Under the Bridge: Fuzzard Drain Canal Railroad East",
@@ -37901,7 +38248,8 @@
   "kind": "Under the Bridge",
   "x": 0.58922,
   "y": 0.62804,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-fuzzard-drain-canal-railroad-east"
  },
  {
   "name": "Under the Bridge: Bluegrass North",
@@ -37909,7 +38257,8 @@
   "kind": "Under the Bridge",
   "x": 0.53197,
   "y": 0.62992,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bluegrass-north"
  },
  {
   "name": "SND Station Footbridge",
@@ -37917,7 +38266,8 @@
   "kind": "Under the Bridge",
   "x": 0.45103,
   "y": 0.6308,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-snd-station-footbridge"
  },
  {
   "name": "Under the Bridge: Southside West",
@@ -37925,7 +38275,8 @@
   "kind": "Under the Bridge",
   "x": 0.59487,
   "y": 0.63216,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-southside-west"
  },
  {
   "name": "Bluegrass Railroad Bridge",
@@ -37933,7 +38284,8 @@
   "kind": "Under the Bridge",
   "x": 0.55388,
   "y": 0.63452,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bluegrass-railroad-bridge"
  },
  {
   "name": "Under the Bridge: Gloriana Key West",
@@ -37941,7 +38293,8 @@
   "kind": "Under the Bridge",
   "x": 0.74877,
   "y": 0.63554,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gloriana-key-west"
  },
  {
   "name": "Under the Bridge: Fuzzard Drain Canal",
@@ -37949,7 +38302,8 @@
   "kind": "Under the Bridge",
   "x": 0.55461,
   "y": 0.63674,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-fuzzard-drain-canal"
  },
  {
   "name": "Under the Bridge: Fuzzard Drain Canal Railroad West",
@@ -37957,7 +38311,8 @@
   "kind": "Under the Bridge",
   "x": 0.52381,
   "y": 0.64009,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-fuzzard-drain-canal-railroad-west"
  },
  {
   "name": "Under the Bridge: North Mariana County Railroad Southeast",
@@ -37965,7 +38320,8 @@
   "kind": "Under the Bridge",
   "x": 0.4905,
   "y": 0.64472,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-mariana-county-railroad-southeast"
  },
  {
   "name": "Under the Bridge: North Mariana County Railroad Southwest",
@@ -37973,7 +38329,8 @@
   "kind": "Under the Bridge",
   "x": 0.47863,
   "y": 0.64507,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-mariana-county-railroad-southwest"
  },
  {
   "name": "Under the Bridge: Bobcat Key Central",
@@ -37981,7 +38338,8 @@
   "kind": "Under the Bridge",
   "x": 0.34223,
   "y": 0.64852,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bobcat-key-central"
  },
  {
   "name": "Under the Bridge: North Mariana County Overpass",
@@ -37989,7 +38347,8 @@
   "kind": "Under the Bridge",
   "x": 0.47491,
   "y": 0.64908,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-mariana-county-overpass"
  },
  {
   "name": "Under the Bridge: Bluegrass South",
@@ -37997,7 +38356,8 @@
   "kind": "Under the Bridge",
   "x": 0.52955,
   "y": 0.65193,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bluegrass-south"
  },
  {
   "name": "Under the Bridge: South Vice-Dale County Overpass",
@@ -38005,7 +38365,8 @@
   "kind": "Under the Bridge",
   "x": 0.6087,
   "y": 0.66533,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-vice-dale-county-overpass"
  },
  {
   "name": "Under the Bridge: North Watson Bay",
@@ -38013,7 +38374,8 @@
   "kind": "Under the Bridge",
   "x": 0.4125,
   "y": 0.66932,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-watson-bay"
  },
  {
   "name": "Under the Bridge: East Big Pine",
@@ -38021,7 +38383,8 @@
   "kind": "Under the Bridge",
   "x": 0.47946,
   "y": 0.67186,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-east-big-pine"
  },
  {
   "name": "Under the Bridge: Pelican River",
@@ -38029,7 +38392,8 @@
   "kind": "Under the Bridge",
   "x": 0.52199,
   "y": 0.67278,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-pelican-river"
  },
  {
   "name": "Under the Bridge: Catalan Key South",
@@ -38037,7 +38401,8 @@
   "kind": "Under the Bridge",
   "x": 0.70888,
   "y": 0.67605,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-catalan-key-south"
  },
  {
   "name": "Under the Bridge: Gavin's Creek West",
@@ -38045,7 +38410,8 @@
   "kind": "Under the Bridge",
   "x": 0.40736,
   "y": 0.67823,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gavins-creek-west"
  },
  {
   "name": "Under the Bridge: Bobcat Key South",
@@ -38053,7 +38419,8 @@
   "kind": "Under the Bridge",
   "x": 0.38668,
   "y": 0.68248,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bobcat-key-south"
  },
  {
   "name": "Under the Bridge: Atlee River",
@@ -38061,7 +38428,8 @@
   "kind": "Under the Bridge",
   "x": 0.51253,
   "y": 0.68598,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-atlee-river"
  },
  {
   "name": "Under the Bridge: Emory Avenue",
@@ -38069,7 +38437,8 @@
   "kind": "Under the Bridge",
   "x": 0.60037,
   "y": 0.68737,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-emory-avenue"
  },
  {
   "name": "Under the Bridge: Gavin's Creek East",
@@ -38077,7 +38446,8 @@
   "kind": "Under the Bridge",
   "x": 0.44052,
   "y": 0.68941,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-gavins-creek-east"
  },
  {
   "name": "Under the Bridge: East Watson Bay",
@@ -38085,7 +38455,8 @@
   "kind": "Under the Bridge",
   "x": 0.4788,
   "y": 0.68963,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-east-watson-bay"
  },
  {
   "name": "Under the Bridge: North Isla Maldia",
@@ -38093,7 +38464,8 @@
   "kind": "Under the Bridge",
   "x": 0.69395,
   "y": 0.6932,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-isla-maldia"
  },
  {
   "name": "Under the Bridge: Watson Bay",
@@ -38101,7 +38473,8 @@
   "kind": "Under the Bridge",
   "x": 0.46374,
   "y": 0.69414,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-watson-bay"
  },
  {
   "name": "Under the Bridge: Hamlet Overpass",
@@ -38109,7 +38482,8 @@
   "kind": "Under the Bridge",
   "x": 0.57616,
   "y": 0.70586,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-hamlet-overpass"
  },
  {
   "name": "Under the Bridge: Bright Maw Pass",
@@ -38117,7 +38491,8 @@
   "kind": "Under the Bridge",
   "x": 0.59796,
   "y": 0.70603,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-bright-maw-pass"
  },
  {
   "name": "Under the Bridge: Isla Maldia",
@@ -38125,7 +38500,8 @@
   "kind": "Under the Bridge",
   "x": 0.67883,
   "y": 0.72033,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-isla-maldia"
  },
  {
   "name": "Under the Bridge: South Isla Maldia",
@@ -38133,7 +38509,8 @@
   "kind": "Under the Bridge",
   "x": 0.63998,
   "y": 0.75399,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-south-isla-maldia"
  },
  {
   "name": "Under the Bridge: Lento Causeway",
@@ -38141,7 +38518,8 @@
   "kind": "Under the Bridge",
   "x": 0.5861,
   "y": 0.76411,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-lento-causeway"
  },
  {
   "name": "Old Fort Road Bridge",
@@ -38149,7 +38527,8 @@
   "kind": "Under the Bridge",
   "x": 0.53724,
   "y": 0.78057,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-old-fort-road-bridge"
  },
  {
   "name": "Under the Bridge: North Key Lento",
@@ -38157,7 +38536,8 @@
   "kind": "Under the Bridge",
   "x": 0.6201,
   "y": 0.78323,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-north-key-lento"
  },
  {
   "name": "Under the Bridge: Permit Causeway",
@@ -38165,7 +38545,8 @@
   "kind": "Under the Bridge",
   "x": 0.36549,
   "y": 0.87015,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-permit-causeway"
  },
  {
   "name": "Under the Bridge: Keylime Causeway",
@@ -38173,7 +38554,8 @@
   "kind": "Under the Bridge",
   "x": 0.48974,
   "y": 0.87177,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-keylime-causeway"
  },
  {
   "name": "Saltrock Bridge",
@@ -38181,7 +38563,8 @@
   "kind": "Under the Bridge",
   "x": 0.35904,
   "y": 0.8771,
-  "via": "gtabase"
+  "via": "gtabase",
+  "entry": "collectibles/under-the-bridge-saltrock-bridge"
  },
  {
   "name": "Burg Facility 2",
