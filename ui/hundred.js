@@ -94,26 +94,57 @@
   }
 
   /** A bar coloured by how far along it is: red under a quarter, yellow under half, green from there.
-      It is drawn at the width it had last (nothing, the first time) and then slid to its new width
-      by slideMeters, so a bar fills from the left as the page opens and moves when a count changes. */
-  const lastWidth = new Map();
-  function meter(done, need, id) {
+      It is drawn at the percent it showed last (nothing, the first time) and then counted up or down
+      to its own percent by climbMeters, one percent at a time: 0, 1, 2, 3 and on until it stops where
+      the reader is. The colour changes as the count crosses a quarter and a half. `label` adds the
+      counting percent beside the bar. */
+  const lastPct = new Map();
+  const tierOf = (pct) => (pct < 25 ? 'low' : pct < 50 ? 'mid' : 'high');
+  /** How long the count spends on each percent, so a full bar takes about two seconds. */
+  const MS_PER_PERCENT = 20;
+  function meter(done, need, id, label = false) {
     const pct = need ? Math.min(100, Math.round((done / need) * 100)) : 0;
-    const tier = pct < 25 ? 'low' : pct < 50 ? 'mid' : 'high';
-    return `<div class="meter meter-tier is-${tier}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pct}% done"><span data-meter="${esc(id)}" data-to="${pct}" style="width:${lastWidth.get(id) || 0}%"></span></div>`;
+    const from = lastPct.get(id) || 0;
+    const bar = `<div class="meter meter-tier is-${tierOf(from)}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${pct}% done"><span data-meter="${esc(id)}" data-from="${from}" data-to="${pct}" style="width:${from}%"></span></div>`;
+    return label ? `<div class="meter-row">${bar}<b class="meter-pct is-${tierOf(from)}" aria-hidden="true">${from}%</b></div>` : bar;
   }
-  function slideMeters(root) {
-    const bars = [...root.querySelectorAll('[data-meter]')];
-    if (!bars.length) return;
-    void bars[0].offsetWidth; // the starting widths are laid out before they change, so the change is a slide
-    for (const bar of bars) {
-      bar.style.width = `${bar.dataset.to}%`;
-      lastWidth.set(bar.dataset.meter, Number(bar.dataset.to));
-    }
+  let climbing = 0;
+  function climbMeters(root) {
+    cancelAnimationFrame(climbing);
+    const bars = [...root.querySelectorAll('[data-meter]')].map((fill) => ({
+      fill, track: fill.parentElement, label: fill.closest('.meter-row')?.querySelector('.meter-pct'),
+      from: Number(fill.dataset.from), to: Number(fill.dataset.to), shown: null,
+    }));
+    const show = (bar, pct) => {
+      if (bar.shown === pct) return;
+      bar.shown = pct;
+      bar.fill.style.width = `${pct}%`;
+      for (const el of [bar.track, bar.label]) {
+        if (!el) continue;
+        el.classList.remove('is-low', 'is-mid', 'is-high');
+        el.classList.add(`is-${tierOf(pct)}`);
+      }
+      if (bar.label) bar.label.textContent = `${pct}%`;
+      lastPct.set(bar.fill.dataset.meter, pct);
+    };
+    // Motion: Off (Settings) shows every bar where it ends.
+    if (document.body.classList.contains('reduce-motion')) { bars.forEach((bar) => show(bar, bar.to)); return; }
+    const start = performance.now();
+    const step = (now) => {
+      const moved = Math.floor((now - start) / MS_PER_PERCENT);
+      let busy = false;
+      for (const bar of bars) {
+        const pct = bar.to >= bar.from ? Math.min(bar.to, bar.from + moved) : Math.max(bar.to, bar.from - moved);
+        show(bar, pct);
+        if (pct !== bar.to) busy = true;
+      }
+      if (busy && root.isConnected) climbing = requestAnimationFrame(step);
+    };
+    climbing = requestAnimationFrame(step);
   }
 
   EXTRA_PAGES.hundred = function renderHundred() {
-    lastWidth.clear(); // the bars fill from empty each time the page opens
+    lastPct.clear(); // the bars count up from nothing each time the page opens
     view.innerHTML = `${pageHead('100% Checklist', 'Every line the game counts toward 100%, with what each needs, how much it is worth and where the guide explains it. Type in the numbers from the game\'s own checklist, or let the Collectible Tracker count them for you.')}
       <div class="block hundred"><p class="muted">Loading the checklist…</p></div>`;
     const box = view.querySelector('.hundred');
@@ -154,7 +185,7 @@
                   <button type="button" class="chip-btn" data-step="${step}" aria-label="One more ${esc(line.name)}">+</button>
                   <span class="muted">/ ${esc(show(line, line.need))}</span>
                   <button type="button" class="chip-btn" data-max>${done ? 'Done' : 'Mark done'}</button>`}</div>
-              ${meter(n, line.need, line.key)}
+              ${meter(n, line.need, line.key, true)}
               <div class="hundred-links"><a href="${esc(line.guide)}">How to do it</a>
                 ${t ? t.byFamily.map((f) => `<a href="#/tracker?family=${encodeURIComponent(f.family)}&show=todo">${esc(f.family)} <b>${f.got}/${f.listed}</b></a>`).join('') : ''}
                 ${t && line.ticks ? '<span class="muted">Counted from your ticks in the tracker.</span>' : ''}
@@ -164,7 +195,7 @@
           <p class="muted hundred-note">Lines and targets are from PowerPyx's and Push Square's 100% lists, weights from GTABase, as the guide's Full Checklist gives them. Counts are kept on this computer, per profile.</p>`;
       };
       const drawBare = draw;
-      draw = () => { drawBare(); slideMeters(box); };
+      draw = () => { drawBare(); climbMeters(box); };
       const save = (key, value) => {
         const line = all.find((l) => l.key === key);
         const n = Math.max(0, Math.min(line.money ? 1e9 : 100000, Math.round(Number(value) || 0)));
