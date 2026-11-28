@@ -1,15 +1,15 @@
 # Repository inventory
 
-Generated 2026-11-28 13:54 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 14:20 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 14 | 0.3 MB |
 | `ui/` | 33 | 2.8 MB |
-| `data/` | 116 | 10.0 MB |
-| `images/` | 2651 | 315.8 MB |
+| `data/` | 116 | 10.3 MB |
+| `images/` | 3046 | 342.2 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 314 | 112.3 MB |
+| `docs/` | 314 | 112.5 MB |
 | `scripts/` | 41 | 0.6 MB |
 | `cache/` | 834 | 135.3 MB |
 | `backups/` | 1 | 0.0 MB |
@@ -60,7 +60,7 @@ Generated 2026-11-28 13:54 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 184 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 2692 |
+| `data/media.json` | 3087 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 2231 |
 | `data/wiki/achievements.json` | 2918 |
@@ -122,7 +122,7 @@ Generated 2026-11-28 13:54 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/locations.night-r8map.json` | 621 |
 | `data/wiki/locations.night-sites.json` | 40 |
 | `data/wiki/locations.night-world.json` | 42 |
-| `data/wiki/map.gtabase.json` | 48521 |
+| `data/wiki/map.gtabase.json` | 48904 |
 | `data/wiki/missions.json` | 245 |
 | `data/wiki/missions.launch-each.json` | 6459 |
 | `data/wiki/missions.launch-each2.json` | 87 |
