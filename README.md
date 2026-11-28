@@ -122,6 +122,7 @@ When a new version is out, the app says so. In an installed copy, **Update now**
 <a id="whats-new"></a>
 <p align="center"><img src="docs/media/readme/h-new.svg" alt="What's new" width="860"></p>
 
+- **0.3.0**: a redesigned app with a sidebar and a new look for every page, a new entry screen, step-by-step mission guides, one browsing screen per kind of thing, and long pages that load in parts.
 - **0.2.51**: sharp card-set covers, pictures for 14 more Strangers and Freaks missions, the real stat bars, top speed and 0-60 for 446 vehicles, and More menu names at every window size.
 - **0.2.50**: all 480 collectible cards with their real fronts, the game's studio menu pictures for 594 vehicles, and clean, watermark-free pictures for 207 weapons.
 - **0.2.49**: the game's real icons for every kind of place, a picture for nearly every entry (map spots, card covers, radio dials), More laid out like the encyclopedia, and new Compare Vehicles, Strangers and Freaks, Properties and Icons Explained pages.

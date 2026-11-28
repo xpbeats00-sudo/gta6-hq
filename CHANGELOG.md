@@ -2,6 +2,25 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.0 (28 November 2026)
+
+A redesigned app: a sidebar, a new look for every page, and guides that read step by step.
+
+- **A new layout:** a grouped sidebar down the left replaces the top bar's five links and More menu, with the search in the title bar (Ctrl K or / from anywhere). The sidebar folds to icons, and shows a fade and an arrow when it has more rows than the window.
+- **A new look:** one set of colours, corners, buttons, cards and fields across every page, a charcoal default theme, and a picture banner at the top of the main pages.
+- **A new entry screen:** the app opens on its own Grand Theft Auto style screen of cut picture panels. The classic and official intros are still in Settings.
+- **The Encyclopedia as a game menu:** categories, lists and entries use the purple list-and-detail look of Progress and Trophies, with type tabs, a filter, and Enter and Esc that work.
+- **Mission guides, step by step:** 169 of 186 story, optional and stranger missions show the Field Manual's walkthrough as numbered steps, in the mission list, on each mission page and on a rebuilt Strangers and Freaks screen.
+- **One screen per kind of thing:** Characters, Locations and Vehicles each have one browsing page, Weapons opens the Weapon Locker and Trophies opens Trophy Guides. Old addresses redirect. Strangers and Freaks, Properties and Icons Explained have sidebar rows.
+- **Long pages load in parts:** Media shows 60 pictures at a time (it drew 2,629 at once), Intel shows 12 news items at a time, and Locations has a tab per county.
+- **Artwork rain:** the side columns are lanes of small artwork tiles falling slowly behind the page, and the footer is the app's wide logo banner.
+- **Real places on map pictures:** 56 of the 67 entries whose map picture had an approximate pin now show their real spot, and 42 locations with no picture show the map with their region ringed.
+- **Plan a run follows the roads:** the route planner draws each leg along the roads on a finer grid instead of cutting across land and water.
+- **The pause menu works from the keyboard:** Esc or Backspace goes back and Enter selects, wherever the focus is, and the real GTA VI logo turns in its corner.
+- **New pictures:** the owner's own captures lead Vehicles (a showroom) and Weapons (a gun store floor).
+- **A new glitch guide:** the stash bag duplication glitch, with step-by-step pictures, under Gameplay.
+- **Fixes:** the pause menu's Help, Questions link opened a missing page; the Controls screen was titled Settings; Motion: Off now stops every animation the redesign added; the entry screen no longer flashes black between pictures.
+
 ## 0.2.51 (27 November 2026)
 
 - **More menu names at every window size:** when the window was not full screen, the More menu showed only its pictures, because the top bar's icon-only rule hid the menu's link names too. They now always show.
