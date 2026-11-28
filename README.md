@@ -68,12 +68,12 @@ Everything you save stays on your computer.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/intro-chooser.jpg" alt="The first-opening box: the Classic and Official intros playing side by side"></td>
+<td width="50%" valign="top"><img src="docs/media/entry-screen.jpg" alt="The entry screen: artwork of the cast cut into slanted panels, with the GTA VI logo in the corner"></td>
 <td width="50%" valign="top"><img src="docs/media/intro-official.webp" alt="The Official start-up: a painted Leonida mural of flamingos, an eagle and oranges"></td>
 </tr>
 </table>
 
-The first time the app opens, both intros play side by side and you pick one: **Classic**, the character clips and the VI logo with its nine panels, or **Official**, the game's own start-up with its music. Change it any time in **Settings → Start-up**, and skip it with Esc or Enter.
+The app opens on its own **Entry** screen: artwork of the cast cut into panels, one picture after another. Two more start-ups are in **Settings → Start-up**: **Classic**, the character clips and the VI logo with its nine panels, and **Official**, the game's own start-up with its music. Skip any of them with Esc or Enter.
 
 <a id="the-field-manual"></a>
 <p align="center"><img src="docs/media/readme/h-manual.svg" alt="The Field Manual" width="860"></p>

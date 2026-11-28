@@ -25,10 +25,16 @@ await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, dev
 // Open once: skip the intro, then answer the first-run spoiler box (spoilers stay hidden).
 await call('Page.navigate', { url: `${base}/#/` });
 await sleep(3000);
+// The entry screen is what a first opening shows: photograph it before skipping it.
+if (await run(`!!document.querySelector('#splash .entry')`)) {
+  const first = await call('Page.captureScreenshot', { format: 'jpeg', quality: 86 });
+  writeFileSync('docs/media/entry-screen.jpg', Buffer.from(first.data, 'base64'));
+  console.log('wrote entry-screen');
+}
 for (let i = 0; i < 20; i++) {
   const state = await run(`(() => {
     if (document.getElementById('splash')) return 'splash';
-    const b = document.querySelector('dialog.spoiler-ask[open] button');
+    const b = document.querySelector('dialog.spoiler-ask[open] button, dialog.collab-note[open] button');
     if (b) { b.click(); return 'dialog'; }
     return 'ready';
   })()`);
@@ -47,6 +53,13 @@ const shoot = async (name, hash, prepare = '', wait = 1800) => {
   console.log('wrote', name);
 };
 
+// A game part-way through, so the trackers and the 100% Checklist show progress (throwaway data only).
+await run(`UserStore.set('hundred-counts', { 'g100-route-story-completion': 3, 'g100-route-optional-tasks': 65, 'g100-route-gang-operations': 4, 'g100-route-bank-jobs': 11, 'g100-route-payday-loans': 4, 'g100-route-smash-n-grabs': 12, 'g100-route-stick-ups': 50, 'g100-route-narcotics-fenced': 100000 }); 1`);
+await shoot('home', '#/home', 'window.scrollTo(0, 0);');
+await shoot('encyclopedia', '#/wiki');
+await shoot('entry', '#/wiki/vehicles/' + (await run(`(state.wiki.vehicles.find((v) => /Ganado/.test(v.name) && v.image && !v.spoiler) || state.wiki.vehicles.find((v) => v.image && !v.spoiler)).slug`)));
+await shoot('tracker', '#/tracker');
+await shoot('hundred', '#/hundred', `document.querySelector('.hundred-list')?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -260);`, 3200);
 await shoot('map', '#/map', `document.querySelector('[data-kind-open="crime::Gang Operations"]')?.click();
   await new Promise((r) => setTimeout(r, 400));
   const i = mapPins().findIndex((p) => p.kind === 'Gang Operations' && !p.hidden && p.name.includes('La Cascara'));
