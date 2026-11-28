@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-11-28 14:42 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-11-28 14:46 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
@@ -16,12 +16,12 @@ Generated 2026-11-28 14:42 by `scripts/current_state.py` from the live data file
 | Factions | 17 | 0 | 12 | 0 |
 | Music and Radio | 30 | 0 | 18 | 0 |
 | Weapons | 210 | 0 | 199 | 0 |
-| Missions and Story | 193 | 0 | 192 | 0 |
+| Missions and Story | 215 | 0 | 214 | 0 |
 | Collectibles | 1377 | 0 | 1377 | 0 |
 | Achievements | 55 | 0 | 55 | 0 |
-| **Total** | **3508** | 0 | 3238 | 1 |
+| **Total** | **3530** | 0 | 3260 | 1 |
 
-Sources in the registry: 1908. Map markers: 6609 in 12 categories.
+Sources in the registry: 1931. Map markers: 6609 in 12 categories.
 
 ## Field Manual
 

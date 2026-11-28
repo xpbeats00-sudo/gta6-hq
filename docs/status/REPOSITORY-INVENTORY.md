@@ -1,12 +1,12 @@
 # Repository inventory
 
-Generated 2026-11-28 14:42 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 14:46 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 14 | 0.3 MB |
 | `ui/` | 33 | 2.8 MB |
-| `data/` | 116 | 10.3 MB |
+| `data/` | 118 | 10.3 MB |
 | `images/` | 3044 | 342.1 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 314 | 112.5 MB |
@@ -123,6 +123,7 @@ Generated 2026-11-28 14:42 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/locations.night-sites.json` | 40 |
 | `data/wiki/locations.night-world.json` | 42 |
 | `data/wiki/map.gtabase.json` | 48904 |
+| `data/wiki/missions.gtabase-strangers.json` | 698 |
 | `data/wiki/missions.json` | 245 |
 | `data/wiki/missions.launch-each.json` | 6459 |
 | `data/wiki/missions.launch-each2.json` | 87 |
@@ -135,6 +136,7 @@ Generated 2026-11-28 14:42 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/music.launch-radio.json` | 607 |
 | `data/wiki/music.launch-world.json` | 96 |
 | `data/wiki/news.r16.json` | 184 |
+| `data/wiki/sources.gtabase-strangers.json` | 163 |
 | `data/wiki/sources.launch.json` | 9961 |
 | `data/wiki/sources.menu-captures.json` | 212 |
 | `data/wiki/sources.metaforge-cards.json` | 30 |

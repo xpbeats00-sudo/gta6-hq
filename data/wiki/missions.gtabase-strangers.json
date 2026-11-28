@@ -1,0 +1,698 @@
+[
+ {
+  "slug": "kenton-search-the-dive-sites",
+  "name": "Search the Dive Sites",
+  "summary": "Kenton's treasure hunt, for Jason only: seven more shipwrecks to dive after the story's first one, with 41 treasures between them.",
+  "body": [
+   "GTABase lists it as mission 2 for Kenton, after Maritime Disputes.",
+   "GTABase says it unlocks by completing Island Dreams.",
+   "GTABase's walkthrough has these steps, in order: \"Get the First Dive Sites\", \"Find the Treasures\", \"Unlock the Next Dive Sites\".",
+   "GTABase names the dive sites, among them: Nuestra Señora de la Ética Laxa, Nuestra Señora de la Noche, Urca de Cinco Torres, Nuestra Señora Lujuriosa, Urca de Santa Sierra, Bobcat Dive Site, Belpoint Strait.",
+   "GTABase says the questline is for Jason only."
+  ],
+  "tags": [
+   "chapter 1",
+   "kenton rees",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Kenton Rees",
+   "protagonist": "Jason",
+   "chapter": "Chapter 1",
+   "order": 2
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-search-the-dive-sites",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "freddie-retest-freddies-defenses",
+  "name": "Retest Freddie's Defenses",
+  "summary": "Freddie, a doomsday prepper, dares you to get back into his bunker once he has upgraded its defences.",
+  "body": [
+   "GTABase says it unlocks by breaking into Freddie's compound north of Lake Leonida once, then waiting a few in-game days for his text.",
+   "GTABase's walkthrough has these steps, in order: \"Break Into Freddie's Compound\", \"Wait for Freddie's Text\", \"Find a Way Into the Bunker\", \"Follow Freddie\", \"Stay or Leave\"."
+  ],
+  "tags": [
+   "chapter 1",
+   "freddie",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Freddie",
+   "location": "Freddie's compound, north of Lake Leonida",
+   "protagonist": "Either",
+   "chapter": "Chapter 1",
+   "reward": "$5,000 from Freddie (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-retest-freddies-defenses",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "alvan-west-gellhorns-missing-tourists",
+  "name": "Gellhorn's Missing Tourists",
+  "summary": "Tourists are vanishing in Port Gellhorn. A Missing Persons poster starts the trail, which leads to an abandoned warehouse in town.",
+  "body": [
+   "GTABase lists it as the first mission for Alvan West.",
+   "GTABase says it unlocks by inspecting one of the Missing Persons posters around Port Gellhorn, such as the one in the Starlet Motel office.",
+   "GTABase's walkthrough has these steps, in order: \"Find a Missing Persons Poster\", \"Get Into the Abandoned Warehouse\", \"Inspect the Trophy Room\", \"Junkyard Photo\", \"Trailer Park Photo\", \"Tree Photo\"."
+  ],
+  "tags": [
+   "alvan west",
+   "chapter 2",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Alvan West",
+   "location": "Port Gellhorn, Kelly County",
+   "protagonist": "Either",
+   "chapter": "Chapter 2",
+   "order": 1
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-gellhorns-missing-tourists",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "defeat-satan",
+  "name": "Defeat Satan",
+  "summary": "Two metalheads in Port Gellhorn invite you to a late-night party that turns into a ritual and a fight through demons to Satan himself.",
+  "body": [
+   "GTABase says it unlocks by visiting the Circles of Hell house in northern Port Gellhorn late at night, when its garage is open.",
+   "GTABase's walkthrough has these steps, in order: \"Find the Circles of Hell House\", \"Hang Out With Dave and Beelzebub\", \"Join the Ritual\", \"Fight Through the Demons\", \"Defeat Satan\", \"Collect Your Rewards\".",
+   "GTABase lists no giver for it: it starts from something found in the world."
+  ],
+  "tags": [
+   "chapter 2",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "location": "The Circles of Hell house, northern Port Gellhorn",
+   "protagonist": "Either",
+   "chapter": "Chapter 2"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-defeat-satan",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "manhunt-hyde-island",
+  "name": "Manhunt (Hyde Island)",
+  "summary": "You are taken to Hyde Island and hunted for sport: survive the game, deal with the dog and the hunter, and get out through the boathouse.",
+  "body": [
+   "GTABase says it unlocks by going to Hyde Island in north Lummox County, or helping a woman load a couch into her truck in Vice City.",
+   "GTABase's walkthrough has these steps, in order: \"Get Taken to Hyde Island\", \"Survive the Game\", \"Take Down the Dog\", \"Defeat the Hunter\", \"Escape From the Boathouse\".",
+   "GTABase lists no giver for it: it starts from something found in the world."
+  ],
+  "tags": [
+   "chapter 2",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "location": "Hyde Island, north Lummox County",
+   "protagonist": "Either",
+   "chapter": "Chapter 2",
+   "reward": "About $15,000 in cash in the boathouse bag (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-manhunt-hyde-island",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "mushroom-trip",
+  "name": "Mushroom Trip",
+  "summary": "Eating a mysterious package left in a shipping container by Lake Tallaloko starts a hallucinated obstacle course.",
+  "body": [
+   "GTABase says it unlocks by eating the mysterious package in the orange shipping container on the southeast shore of Lake Tallaloko, north of Millport.",
+   "GTABase's walkthrough has these steps, in order: \"Find the Mysterious Package\", \"Pull the Lever\", \"Through the Logs and the Pink Hallway\", \"Climb the Floating Containers\", \"Swim Through the Flooded Tunnel\", \"Escape the Trip\".",
+   "GTABase lists no giver for it: it starts from something found in the world."
+  ],
+  "tags": [
+   "chapter 2",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "location": "Lake Tallaloko, north of Millport",
+   "protagonist": "Either",
+   "chapter": "Chapter 2"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-mushroom-trip",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true,
+  "aliases": [
+   "Obstacle Course"
+  ]
+ },
+ {
+  "slug": "scarlet-sun-aura-reading",
+  "name": "Scarlet Sun: Aura Reading",
+  "summary": "After a first aura reading at her roadside stand in Grayson, the medium Scarlet Sun texts to ask you back for another.",
+  "body": [
+   "GTABase says it unlocks by getting an aura reading from Scarlet Sun at her roadside stand in Grayson, then waiting a few in-game days for her text.",
+   "GTABase's walkthrough has these steps, in order: \"Find Scarlet Sun\", \"Get Your First Aura Reading\", \"Wait for Her Text\", \"Sit on the Chair\"."
+  ],
+  "tags": [
+   "chapter 2",
+   "missions",
+   "scarlet sun",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Scarlet Sun",
+   "location": "Scarlet Sun's roadside stand, Grayson",
+   "protagonist": "Either",
+   "chapter": "Chapter 2"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-scarlet-sun",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "yasmani-steal-the-gold-blammer",
+  "name": "Steal the Gold Blammer",
+  "summary": "Yasmani wants a gold necklace stolen from a shop in Rockridge, but does not know which of four it is in.",
+  "body": [
+   "GTABase lists it as mission 3 for Yasmani, after Yasmani's Payday Loans Jobs.",
+   "GTABase says it unlocks by completing Yasmani's Payday Loans Jobs at least once, then asking Yasmani for a new tip at his shop in Little Cuba.",
+   "GTABase's walkthrough has these steps, in order: \"Get the Tip from Yasmani\", \"Find the Gold Blammer\", \"Dorado Pawn\", \"Emilio's Auto Center\", \"La Madre Cafeteria\", \"Vice City Gun & Pawn\", \"Sell the Gold Blammer\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "side mission",
+   "strangers and freaks",
+   "yasmani"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Yasmani",
+   "location": "Yasmani's shop, Little Cuba, Vice City",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 3,
+   "reward": "$15,000 (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-steal-the-gold-blammer",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "randy-dale-mamba",
+  "name": "Dale Mamba",
+  "summary": "Randy wants a Declasse Mamba GT parked at a mansion on Leaf Links. This one cannot be hot-wired: find its key first.",
+  "body": [
+   "GTABase lists it as mission 2 for Randy, after Randy's Wish List.",
+   "GTABase says it unlocks by delivering about five cars from Randy's Wish List and waiting for Randy to get in touch.",
+   "GTABase's walkthrough has these steps, in order: \"Go to Leaf Links\", \"Find the Key\", \"Deliver the Mamba GT\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "randy",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Randy",
+   "location": "Leaf Links",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 2,
+   "reward": "$12,110 plus a bonus for the car's condition (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-dale-mamba",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "randy-mansion-thrax",
+  "name": "Mansion Thrax",
+  "summary": "The rarest car on Randy's list, a Truffade Thrax, belongs to a guest at the spa on Dalton Island. Steal it and get it off the island by ferry.",
+  "body": [
+   "GTABase lists it as mission 3 for Randy, after Dale Mamba.",
+   "GTABase says it unlocks by delivering every car on Randy's Wish List and completing Dale Mamba, then waiting about a day for Randy's call.",
+   "GTABase's walkthrough has these steps, in order: \"Go to Dalton Island\", \"Find the Thrax\", \"Steal the Thrax\", \"Escape to the Ferry\", \"Deliver the Thrax\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "randy",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Randy",
+   "location": "Dalton Island",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 3,
+   "reward": "$31,510 (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-mansion-thrax",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "randy-delivery-day",
+  "name": "Delivery Day",
+  "summary": "Randy ships his stolen cars abroad and wants an escort: drive one to the port in convoy and defend the cars on the way.",
+  "body": [
+   "GTABase lists it as mission 4 for Randy, after Mansion Thrax.",
+   "GTABase says it unlocks by completing Randy's Wish List, Dale Mamba and Mansion Thrax, then waiting for Randy to get in touch.",
+   "GTABase's walkthrough has these steps, in order: \"Meet Randy at the Showroom\", \"Get in One of the Cars\", \"Follow Randy\", \"Defend the Cars\", \"Reach the Port\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "randy",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Randy",
+   "location": "Randy's showroom",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 4,
+   "reward": "$25,000 (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-delivery-day",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "randy-collect-the-tempesta",
+  "name": "Collect the Tempesta",
+  "summary": "Randy's thank-you for filling his export list: a Tempesta left for you in Balsero.",
+  "body": [
+   "GTABase lists it as mission 5 for Randy, after Delivery Day.",
+   "GTABase says it unlocks by completing Delivery Day and waiting for Randy's call about a reward.",
+   "GTABase's walkthrough has these steps, in order: \"Get Randy's Call\", \"Collect the Tempesta\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "randy",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Randy",
+   "location": "Balsero, Vice City",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 5
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-collect-the-tempesta",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "capri-cops-by-invitation-only",
+  "name": "Capri Cops",
+  "summary": "Get arrested by Capri's crooked police and you wake up in their cage: break out, get your gear back, deal with the officers and free the other prisoners.",
+  "body": [
+   "GTABase says it unlocks by getting arrested by the crooked Capri police at the Beacon Circle pavilion, or surrendering to them with a 1- or 2-star wanted level.",
+   "GTABase's walkthrough has these steps, in order: \"Get Arrested by the Capri Police\", \"Break Out of the Cage\", \"Get Your Gear Back\", \"Take Out the Crooked Cops\", \"Free the Prisoners and Escape\".",
+   "GTABase lists no giver for it: it starts from something found in the world."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "location": "The Beacon Circle pavilion, Capri",
+   "protagonist": "Either",
+   "chapter": "Chapter 3"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-by-invitation-only",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true,
+  "aliases": [
+   "By Invitation Only"
+  ]
+ },
+ {
+  "slug": "noah-bring-out-the-chimp",
+  "name": "Bring Out the Chimp",
+  "summary": "The activists of Dodos Rising want photographs from a monkey lab near the airport, and one chimp set free.",
+  "body": [
+   "GTABase says it unlocks by talking to the Dodos Rising protesters by the freeway in south VCIA, then waiting for Noah's message.",
+   "GTABase's walkthrough has these steps, in order: \"Find the Protest Near the VCIA\", \"Meet Noah at the Boat\", \"Photograph the Monkeys\", \"Photograph the Chimps\", \"Free the Chimp\", \"Back to the Boat\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "noah",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Noah",
+   "location": "The Dodos Rising protest by the freeway, south of VCIA",
+   "protagonist": "Either",
+   "chapter": "Chapter 3"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-bring-out-the-chimp",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "rosebud-sisters-of-the-sea",
+  "name": "Sisters of the Sea",
+  "summary": "Rosebud of Dodos Rising wants an orca out of the Vice City Oceanarium: sneak in, reach the orca and drive it to the sea.",
+  "body": [
+   "GTABase says it unlocks by meeting the Dodos Rising protesters outside the Vice City Oceanarium on Catalan Key, then waiting for Rosebud's message.",
+   "GTABase's walkthrough has these steps, in order: \"Find the Protest at the Oceanarium\", \"Meet Rosebud\", \"Sneak Into the Oceanarium\", \"Recover the Crystal\", \"Reach the Orca\", \"Drive the Orca to the Sea\", \"Lose the Police\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "rosebud",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Rosebud",
+   "location": "Vice City Oceanarium, Catalan Key",
+   "protagonist": "Either",
+   "chapter": "Chapter 3"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-sisters-of-the-sea",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "tyler-twin-flames",
+  "name": "Twin Flames",
+  "summary": "Tyler and Steve of Dodos Rising set out to shut down a fracking site in Watson Bay.",
+  "body": [
+   "GTABase says it unlocks by completing Sisters of the Sea and Bring Out the Chimp, then waiting for Tyler's message.",
+   "GTABase's walkthrough has these steps, in order: \"Meet Tyler in Watson Bay\", \"Get Into the Fracking Site\", \"Set Off the Fire Alarm\", \"Work the Christmas Tree\", \"Retract the Drill\", \"Help Steve\", \"Follow Tyler\", \"Escape the Site\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "side mission",
+   "strangers and freaks",
+   "tyler"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Tyler",
+   "location": "Watson Bay, Mariana County",
+   "protagonist": "Either",
+   "chapter": "Chapter 3"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-twin-flames",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "yvonne-dodo-rise",
+  "name": "Dodo, Rise!",
+  "summary": "The last Dodos Rising job is Lucia's own: steal a very special egg from a zoo, hatch it and look after what comes out.",
+  "body": [
+   "GTABase says it unlocks by completing Twin Flames, then waiting for a message from an unknown number.",
+   "GTABase's walkthrough has these steps, in order: \"Go to Emerald Springs\", \"Find the Egg\", \"Steal the Egg\", \"Hatch the Dodo\", \"Feed the Dodo\", \"Get the Dodo Back\", \"Visit the Vet in Capri\", \"Reach the Watchtower\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "side mission",
+   "strangers and freaks",
+   "yvonne"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Yvonne",
+   "location": "Emerald Springs",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "reward": "$5,000 from Yvonne (sent some time after the mission) (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-dodo-rise",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "jose-bermudez-president-russos-bunkers",
+  "name": "President Russo's Bunkers",
+  "summary": "An old man at a Vice City memorial says the official story of President Russo's assassination is a lie. His clues lead to two hidden bunkers.",
+  "body": [
+   "GTABase lists it as the first mission for Jose Bermudez.",
+   "GTABase says it unlocks by talking to Jose Bermudez at the Friends of Freedom memorial in Downtown Vice City and asking him what really happened.",
+   "GTABase's walkthrough has these steps, in order: \"Meet Jose Bermudez\", \"Search Jose's Apartment\", \"Open the Bunker on Sharktooth Island\", \"Crack the Safe\", \"Find the Hatch in Big Pine\", \"Explore the IAA Black Site\", \"Claim the Tank and the Rifle\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "jose bermudez",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Jose Bermudez",
+   "location": "The Friends of Freedom memorial, Downtown Vice City",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 1
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-president-russos-bunkers",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "jose-bermudez-project-rumba",
+  "name": "Project Rumba",
+  "summary": "Files in the Big Pine bunker describe a secret programme called Project Rumba. Pressing the new button in its control room puts you through it, loop by loop.",
+  "body": [
+   "GTABase lists it as mission 2 for Jose Bermudez, after President Russo's Bunkers.",
+   "GTABase says it unlocks by completing President Russo's Bunkers, then pressing the new button in the control room of the Big Pine bunker.",
+   "GTABase's walkthrough has these steps, in order: \"Start the Brainwashing Program\", \"Loop 1: The First Phone Call\", \"Loop 2: The Survivors\", \"Loop 3: The Control Room\", \"Loop 4: The Lab\", \"Loop 5: Break the Cycle\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "jose bermudez",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Jose Bermudez",
+   "location": "The bunker in Big Pine",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 2
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-project-rumba-brainwashing",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true,
+  "aliases": [
+   "Brainwashing"
+  ]
+ },
+ {
+  "slug": "no-paws-clause",
+  "name": "No Paws Clause",
+  "summary": "At night in Crosstown the police have a man in a fox costume cornered. Offer him a ride, lose the police and take the furries home.",
+  "body": [
+   "GTABase says it unlocks by finding the fox furry cornered by the police on Miramar Drive in Crosstown at night, from Chapter 3 onwards, and offering him a ride.",
+   "GTABase's walkthrough has these steps, in order: \"Find the Fox Cornered by the Police\", \"Offer Chase a Ride\", \"Lose the Police at the Garage\", \"Drive the Furries Home\", \"Choose Your Reward\".",
+   "GTABase lists no giver for it: it starts from something found in the world."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "location": "Miramar Drive, Crosstown, Vice City",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "reward": "$15,000 in cash, if you choose the money (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-no-paws-clause",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-catching-a-whale",
+  "name": "Catching a Whale",
+  "summary": "Papa Audacity needs a pilot for his next stunt: fly him past the landmarks and along the beach, then parachute onto a yacht.",
+  "body": [
+   "GTABase lists it as mission 5 for Papa Audacity, after AudaCity Stunts.",
+   "GTABase says it unlocks by completing all seven AudaCity Stunts, then going to Sundown Airfield in Waning Sands when Papa Audacity gets in touch.",
+   "GTABase's walkthrough has these steps, in order: \"Go to Sundown Airfield\", \"Fly Around the Landmarks\", \"Keep the Plane Level Along the Beach\", \"Parachute Onto the Yacht\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "papa audacity",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Papa Audacity",
+   "location": "Sundown Private Airfield, Leonard County",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 5
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-catching-a-whale",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-the-audacity",
+  "name": "The Audacity",
+  "summary": "The launch party for AudaCity and DacityCoin at Neo Paloma Apartments, with you on the guest list and one last jump to make.",
+  "body": [
+   "GTABase lists it as mission 6 for Papa Audacity, after Catching a Whale.",
+   "GTABase says it unlocks by completing Catching a Whale and waiting about an in-game day for the launch party invitation, then going to Neo Paloma Apartments in Tequesta.",
+   "GTABase's walkthrough has these steps, in order: \"Go to the Launch Party\", \"Follow the Engineer\", \"Sell Your DacityCoin at the Top of the Ramp\", \"Land in the Pool\", \"Escape From the Party\", \"Lose the Cops and Call Papa\"."
+  ],
+  "tags": [
+   "chapter 3",
+   "missions",
+   "papa audacity",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "type": "Stranger mission",
+   "giver": "Papa Audacity",
+   "location": "Neo Paloma Apartments, Tequesta, Vice City",
+   "protagonist": "Either",
+   "chapter": "Chapter 3",
+   "order": 6,
+   "reward": "Around $25,000 from selling your DacityCoin before the final jump (GTABase)"
+  },
+  "confidence": "community",
+  "sources": [
+   "gtb-strangers-the-audacity",
+   "gtb-strangers-list"
+  ],
+  "verified": "2026-11-28",
+  "spoiler": true
+ }
+]
