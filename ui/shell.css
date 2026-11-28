@@ -402,20 +402,24 @@ body.reduce-motion .rail.rain-col { display: none !important; }
 
 /* ---------- 100% Checklist: bars coloured by progress ---------- */
 
-/* Red under a quarter, yellow under half, green from there. A band of light runs along each bar from
-   left to right and the colour swells and settles. hundred.js counts each bar up a percent at a
-   time to where the reader is, with the number beside it.
-   The owner asked for this motion, so it plays on a computer that asks for less; the app's own
-   Motion: Off setting stops it. */
-.meter-tier { height: 8px; border-radius: 4px; }
-.meter-tier.is-low { --m1: #d92c44; --m2: #ff7a85; }
-.meter-tier.is-mid { --m1: #e0a20c; --m2: #ffe27a; }
-.meter-tier.is-high { --m1: #1fae62; --m2: #86f2b4; }
-.meter-tier > span { background: linear-gradient(90deg, var(--m1) 0%, var(--m1) 35%, var(--m2) 50%, var(--m1) 65%, var(--m1) 100%) 100% 0 / 220% 100% !important;
-  transition: none !important;
-  animation: meter-flow 2.2s linear infinite, meter-pulse 1.8s ease-in-out infinite !important; }
+/* One bar in three colours laid along the whole track: red for the first quarter, yellow up to half,
+   green from there. The fill uncovers them as it grows, so a bar at 60% is red, then yellow, then a
+   stretch of green. hundred.js counts each bar up a percent at a time to where the reader is, with
+   the number beside it. A band of light runs along the fill from left to right and the colours
+   swell and settle. The owner asked for this motion, so it plays on a computer that asks for less;
+   the app's own Motion: Off setting stops it. */
+.meter-tier { height: 8px; border-radius: 4px; container-type: inline-size; }
+.meter-tier > span { position: relative; overflow: hidden; background: none !important; transition: none !important;
+  animation: meter-pulse 1.8s ease-in-out infinite !important; }
+/* The colours, as wide as the track (100cqw) however short the fill is. */
+.meter-tier > span::before { content: ''; position: absolute; left: 0; top: 0; width: 100cqw; height: 100%;
+  background: linear-gradient(90deg, #ee2b3b 0%, #ee2b3b 24.5%, #ffd60a 25.5%, #ffd60a 49.5%, #2fd13f 50.5%, #2fd13f 100%); }
+/* The band of light. */
+.meter-tier > span::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 65%) 100% 0 / 220% 100% no-repeat;
+  animation: meter-flow 2.2s linear infinite !important; }
 @keyframes meter-flow { from { background-position: 100% 0; } to { background-position: -120% 0; } }
-@keyframes meter-pulse { 0%, 100% { filter: brightness(0.92) saturate(1); } 50% { filter: brightness(1.28) saturate(1.25); } }
+@keyframes meter-pulse { 0%, 100% { filter: brightness(0.92) saturate(1); } 50% { filter: brightness(1.22) saturate(1.2); } }
 .meter-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
 .meter-row .meter { flex: 1; min-width: 0; }
 .meter-pct { flex: none; min-width: 3.1em; text-align: right; font: 700 0.875rem var(--font-body); font-variant-numeric: tabular-nums; }
@@ -425,4 +429,5 @@ body.reduce-motion .rail.rain-col { display: none !important; }
 :root[data-theme='light'] .meter-pct.is-low { color: #b3182f; }
 :root[data-theme='light'] .meter-pct.is-mid { color: #8a5f00; }
 :root[data-theme='light'] .meter-pct.is-high { color: #0f7a41; }
-body.reduce-motion .meter-tier > span { animation: none !important; transition: none !important; background-position: 50% 0 !important; }
+body.reduce-motion .meter-tier > span { animation: none !important; }
+body.reduce-motion .meter-tier > span::after { display: none; }
