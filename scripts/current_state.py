@@ -13,6 +13,21 @@ OUT = os.path.join(ROOT, 'docs', 'status')
 NOW = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
 
 
+def save(name, lines):
+    """Write a report, unless nothing in it changed but the time it was made. That keeps the reports
+    out of commits that changed no fact."""
+    path = os.path.join(OUT, name)
+    text = '\n'.join(lines)
+    stamp = re.compile(r'(Generated|Run) \d{4}-\d{2}-\d{2} \d{2}:\d{2}')
+    try:
+        old = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    except OSError:
+        old = None
+    if old is not None and stamp.sub('', old) == stamp.sub('', text):
+        return
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+
+
 def read_json(path):
     return json.loads(open(os.path.join(ROOT, path), encoding='utf-8-sig').read())
 
@@ -162,7 +177,7 @@ def main():
     counts += ['', '## Media', '', f'Records in `data/media.json`: {len(media["assets"])}.', '', '| Rights status | Records |', '|---|---|']
     counts += [f'| {k} | {v} |' for k, v in sorted(rights.items())]
     counts += ['', f'Files on disk: `images/` {img_n} ({mb(img_s)}), `wallpapers/` {wall_n} ({mb(wall_s)}). Map tile cache: {cache_n} files ({mb(cache_s)}).', '']
-    open(os.path.join(OUT, 'DATA-AND-MANUAL-COUNTS.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(counts))
+    save('DATA-AND-MANUAL-COUNTS.md', counts)
 
     inv = ['# Repository inventory', '', f'Generated {NOW} by `scripts/current_state.py`. Do not edit by hand.', '', '| Folder | Files | Size |', '|---|---|---|']
     for rel in ['src', 'ui', 'data', 'images', 'wallpapers', 'docs', 'scripts', 'cache', 'backups', 'staging', 'zips', 'target/release']:
@@ -175,14 +190,14 @@ def main():
             if os.path.isfile(p):
                 inv.append(f'| `{os.path.relpath(p, ROOT).replace(os.sep, "/")}` | {sum(1 for _ in open(p, encoding="utf-8", errors="replace"))} |')
     inv += ['', '## Top level', '', ', '.join(f'`{n}`' for n in sorted(os.listdir(ROOT)) if not n.startswith('target')), '']
-    open(os.path.join(OUT, 'REPOSITORY-INVENTORY.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(inv))
+    save('REPOSITORY-INVENTORY.md', inv)
 
     if results is not None:
         t = ['# Baseline test results', '', f'Run {NOW} by `scripts/current_state.py --run-checks` against the live checkout.', '',
              '| Check | Command | Exit code | Result |', '|---|---|---|---|']
         t += [f'| {n} | `{c}` | {code} | {"Pass" if code == 0 else "FAIL"}{". " + d if d else ""} |' for n, c, code, d in results]
         t += ['', 'Not covered by this run: interface tests (none exist yet), accessibility, performance, clean-machine install.', '']
-        open(os.path.join(OUT, 'BASELINE-TEST-RESULTS.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(t))
+        save('BASELINE-TEST-RESULTS.md', t)
 
     cur = ['# GTA 6 HQ: current state', '',
            f'Generated {NOW} by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.', '',
@@ -205,7 +220,7 @@ def main():
     blockers = os.path.join(OUT, 'KNOWN-BLOCKERS.md')
     if os.path.exists(blockers):
         cur += [open(blockers, encoding='utf-8').read().rstrip(), '']
-    open(os.path.join(OUT, 'CURRENT-STATE.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(cur))
+    save('CURRENT-STATE.md', cur)
     print(f'entries {total}, manual pages {book}, media {len(media["assets"])}')
     if results is not None:
         for n, c, code, d in results:

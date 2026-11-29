@@ -1,19 +1,19 @@
 # Repository inventory
 
-Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 19:08 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
-| `src/` | 14 | 0.3 MB |
-| `ui/` | 33 | 2.8 MB |
-| `data/` | 119 | 10.4 MB |
+| `src/` | 18 | 0.3 MB |
+| `ui/` | 41 | 2.8 MB |
+| `data/` | 81 | 10.3 MB |
 | `images/` | 3059 | 343.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 207 | 66.2 MB |
 | `scripts/` | 44 | 0.6 MB |
 | `cache/` | 924 | 162.2 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 2057 | 925.0 MB |
+| `target/release/` | 3088 | 1093.1 MB |
 
 ## Source files
 
@@ -31,22 +31,28 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `src/tiles.rs` | 154 |
 | `src/update.rs` | 530 |
 | `src/userdata.rs` | 236 |
-| `src/validate.rs` | 1740 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 5317 |
+| `ui/app.js` | 571 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
+| `ui/core.js` | 1610 |
+| `ui/encyclopedia.js` | 731 |
 | `ui/explore.js` | 800 |
+| `ui/home.js` | 300 |
 | `ui/hundred.js` | 228 |
 | `ui/icons.js` | 55 |
 | `ui/journal.js` | 275 |
 | `ui/manual.js` | 681 |
+| `ui/map.js` | 1638 |
 | `ui/map3d.js` | 296 |
+| `ui/media.js` | 157 |
 | `ui/menus.js` | 421 |
 | `ui/more.js` | 285 |
 | `ui/research.js` | 633 |
 | `ui/routes.js` | 247 |
+| `ui/search.js` | 152 |
 | `ui/shell.js` | 126 |
+| `ui/splash.js` | 182 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/manual.css` | 539 |
@@ -57,7 +63,7 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1435 |
 | `ui/themes.css` | 129 |
-| `ui/index.html` | 184 |
+| `ui/index.html` | 191 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
 | `data/media.json` | 3099 |
@@ -68,26 +74,15 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/activities.02-drones-ranges-and-arcade.json` | 1027 |
 | `data/wiki/activities.03-races-and-pastimes.json` | 657 |
 | `data/wiki/activities.04-hoops-races-and-challenges.json` | 4496 |
-| `data/wiki/activities.05-house-repairs.json` | 35 |
-| `data/wiki/activities.06-hidden-stash.json` | 30 |
-| `data/wiki/activities.07-what-reviewers-found.json` | 39 |
-| `data/wiki/businesses.01-brands-fans-found.json` | 27 |
-| `data/wiki/businesses.02-official-shops.json` | 157 |
-| `data/wiki/businesses.03-stores-services-and-gang-operations.json` | 7346 |
-| `data/wiki/businesses.04-motels-and-dealers.json` | 179 |
-| `data/wiki/businesses.05-casino.json` | 29 |
-| `data/wiki/businesses.06-kitty-litter-labs.json` | 162 |
-| `data/wiki/businesses.07-car-dealerships.json` | 48 |
-| `data/wiki/businesses.08-clubs-and-junkyard.json` | 186 |
-| `data/wiki/businesses.09-more-gang-operations-and-stores.json` | 717 |
+| `data/wiki/activities.05-other-activities.json` | 100 |
+| `data/wiki/businesses.01-brands-and-official-shops.json` | 182 |
+| `data/wiki/businesses.02-stores-services-and-gang-operations.json` | 7346 |
+| `data/wiki/businesses.03-motels-dealers-labs-and-clubs.json` | 596 |
+| `data/wiki/businesses.04-more-gang-operations-and-stores.json` | 717 |
 | `data/wiki/categories.achievements.json` | 26 |
 | `data/wiki/characters.01-official-extras.json` | 56 |
 | `data/wiki/characters.02-cast.json` | 1473 |
-| `data/wiki/characters.03-late-story-contacts.json` | 70 |
-| `data/wiki/characters.04-minor-characters.json` | 82 |
-| `data/wiki/characters.05-supporting-cast.json` | 268 |
-| `data/wiki/characters.06-side-quest-figures.json` | 99 |
-| `data/wiki/characters.07-dr-merle.json` | 33 |
+| `data/wiki/characters.03-supporting-and-minor-characters.json` | 548 |
 | `data/wiki/collectibles.01-cocaine-flamingos.json` | 3247 |
 | `data/wiki/collectibles.02-overviews.json` | 213 |
 | `data/wiki/collectibles.03-sets-reading-and-meditation.json` | 2603 |
@@ -98,43 +93,27 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/collectibles.08-treasure-base-jumps-and-waink.json` | 3089 |
 | `data/wiki/collectibles.09-three-more-stunts.json` | 80 |
 | `data/wiki/collectibles.10-kenton-treasure.json` | 322 |
-| `data/wiki/factions.01-gangs-and-cartels.json` | 325 |
-| `data/wiki/factions.02-furverts.json` | 35 |
-| `data/wiki/factions.03-drumboyz.json` | 25 |
+| `data/wiki/factions.json` | 381 |
 | `data/wiki/gameplay.01-glitches.json` | 68 |
 | `data/wiki/gameplay.02-cheats-challenges-and-jobs.json` | 742 |
 | `data/wiki/gameplay.03-systems.json` | 1436 |
 | `data/wiki/gameplay.04-robbery-jobs.json` | 337 |
 | `data/wiki/gameplay.05-menus-and-options.json` | 339 |
-| `data/wiki/gameplay.06-interactions-and-wanted-level.json` | 178 |
-| `data/wiki/gameplay.07-red-dead-easter-eggs.json` | 59 |
-| `data/wiki/gameplay.08-ufo-and-police-loot.json` | 64 |
-| `data/wiki/gameplay.09-easter-eggs.json` | 97 |
-| `data/wiki/gameplay.10-travel-and-ownership.json` | 101 |
-| `data/wiki/gameplay.11-systems-from-previews.json` | 662 |
-| `data/wiki/gameplay.12-story-endings.json` | 60 |
-| `data/wiki/gameplay.13-vice-city-easter-egg.json` | 32 |
-| `data/wiki/gameplay.14-systems-from-reviews.json` | 311 |
-| `data/wiki/locations.01-leonida-penitentiary.json` | 32 |
-| `data/wiki/locations.02-regions-districts-and-landmarks.json` | 3442 |
-| `data/wiki/locations.03-islands-and-sites.json` | 175 |
-| `data/wiki/locations.04-marinas-stations-and-towers.json` | 621 |
-| `data/wiki/locations.05-easter-egg-apartment.json` | 40 |
-| `data/wiki/locations.06-jasons-safehouse.json` | 42 |
+| `data/wiki/gameplay.06-interactions-easter-eggs-and-travel.json` | 491 |
+| `data/wiki/gameplay.07-systems-from-previews.json` | 662 |
+| `data/wiki/gameplay.08-story-endings-and-vice-city-easter-egg.json` | 90 |
+| `data/wiki/gameplay.09-systems-from-reviews.json` | 311 |
+| `data/wiki/locations.01-regions-districts-and-landmarks.json` | 3472 |
+| `data/wiki/locations.02-islands-and-sites.json` | 175 |
+| `data/wiki/locations.03-marinas-stations-and-towers.json` | 621 |
+| `data/wiki/locations.04-apartment-and-safehouse.json` | 80 |
 | `data/wiki/map.01-hand-placed.json` | 1083 |
 | `data/wiki/map.02-gtabase.json` | 48904 |
 | `data/wiki/missions.01-more-strangers-and-freaks.json` | 698 |
 | `data/wiki/missions.02-chapter-lists.json` | 245 |
 | `data/wiki/missions.03-every-mission.json` | 6459 |
-| `data/wiki/missions.04-tyrone-and-heavy-lifting.json` | 87 |
-| `data/wiki/missions.05-ring-the-bell-and-got-pills.json` | 73 |
-| `data/wiki/missions.06-moses-gift-and-bigger-fish.json` | 70 |
-| `data/wiki/missions.07-side-missions.json` | 170 |
-| `data/wiki/missions.08-missing-persons.json` | 36 |
-| `data/wiki/missions.09-the-final-flush.json` | 37 |
-| `data/wiki/music.01-official-stations.json` | 239 |
-| `data/wiki/music.02-radio-stations.json` | 607 |
-| `data/wiki/music.03-vault-radio-and-on-demand.json` | 96 |
+| `data/wiki/missions.04-more-missions.json` | 463 |
+| `data/wiki/music.json` | 938 |
 | `data/wiki/news.json` | 184 |
 | `data/wiki/sources.gtabase-leonida-and-gta-scoop.json` | 2550 |
 | `data/wiki/sources.gtabase-strangers.json` | 163 |
@@ -151,37 +130,26 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/vehicles.03-marthas-vamos-and-standout-groups.json` | 85 |
 | `data/wiki/vehicles.04-garage-day-one.json` | 8202 |
 | `data/wiki/vehicles.05-garage-day-one-more.json` | 3658 |
-| `data/wiki/vehicles.06-huntress-and-two-standouts.json` | 105 |
-| `data/wiki/vehicles.07-vapid-standouts.json` | 178 |
-| `data/wiki/vehicles.08-intruder-and-dominators.json` | 144 |
-| `data/wiki/vehicles.09-classic-muscle.json` | 287 |
-| `data/wiki/vehicles.10-moses-sultan.json` | 42 |
-| `data/wiki/vehicles.11-rebel-gauntlet-sungrazer.json` | 155 |
-| `data/wiki/vehicles.12-standout-vehicles.json` | 2626 |
-| `data/wiki/vehicles.13-street-art-squalo.json` | 41 |
-| `data/wiki/vehicles.14-four-more-standouts.json` | 192 |
+| `data/wiki/vehicles.06-more-cars-and-standouts.json` | 901 |
+| `data/wiki/vehicles.07-standout-vehicles.json` | 2626 |
+| `data/wiki/vehicles.08-more-standouts.json` | 231 |
 | `data/wiki/weapons.01-fan-identified.json` | 25 |
 | `data/wiki/weapons.02-first-three-handguns.json` | 172 |
 | `data/wiki/weapons.03-arsenal.json` | 3142 |
 | `data/wiki/weapons.04-firearms-by-class.json` | 5610 |
-| `data/wiki/weapons.05-knives-explosives-and-variants.json` | 415 |
-| `data/wiki/weapons.06-adb-pd-90.json` | 52 |
+| `data/wiki/weapons.05-knives-explosives-variants-and-pd-90.json` | 465 |
 | `data/wiki/wildlife.01-fan-identified.json` | 42 |
 | `data/wiki/wildlife.02-animals-day-one.json` | 654 |
 | `data/wiki/wildlife.03-compendium-and-animals.json` | 672 |
 | `data/wiki/wildlife.04-dog-breeds-and-more.json` | 615 |
 | `data/wiki/wildlife.05-fish-and-gary.json` | 1043 |
-| `data/wiki/wildlife.06-seabirds.json` | 84 |
-| `data/wiki/wildlife.07-lionfish-stingray-carolina-dog.json` | 78 |
-| `data/wiki/wildlife.08-otter-duck-pit-bull.json` | 96 |
-| `data/wiki/wildlife.09-bigfoot-and-lucky-dog.json` | 77 |
-| `data/wiki/wildlife.10-how-many-animals.json` | 26 |
+| `data/wiki/wildlife.06-more-animals.json` | 353 |
 | `scripts/README.md` | 70 |
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 179 |
-| `scripts/current_state.py` | 215 |
+| `scripts/ci_pages.mjs` | 181 |
+| `scripts/current_state.py` | 230 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
 | `scripts/discord_cards.py` | 100 |
@@ -213,7 +181,7 @@ Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/test_assistant.py` | 291 |
 | `scripts/ui_features.mjs` | 526 |
 | `scripts/ui_pages.mjs` | 768 |
-| `scripts/web_map_check.mjs` | 181 |
+| `scripts/web_map_check.mjs` | 182 |
 
 ## Top level
 

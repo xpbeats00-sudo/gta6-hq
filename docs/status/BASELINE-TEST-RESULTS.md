@@ -1,6 +1,6 @@
 # Baseline test results
 
-Run 2026-11-28 18:52 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-11-28 19:08 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
@@ -12,17 +12,24 @@ Run 2026-11-28 18:52 by `scripts/current_state.py --run-checks` against the live
 | node --check ui/app.js | `node --check ui\app.js` | 0 | Pass |
 | node --check ui/appearance.js | `node --check ui\appearance.js` | 0 | Pass |
 | node --check ui/art.js | `node --check ui\art.js` | 0 | Pass |
+| node --check ui/core.js | `node --check ui\core.js` | 0 | Pass |
+| node --check ui/encyclopedia.js | `node --check ui\encyclopedia.js` | 0 | Pass |
 | node --check ui/explore.js | `node --check ui\explore.js` | 0 | Pass |
+| node --check ui/home.js | `node --check ui\home.js` | 0 | Pass |
 | node --check ui/hundred.js | `node --check ui\hundred.js` | 0 | Pass |
 | node --check ui/icons.js | `node --check ui\icons.js` | 0 | Pass |
 | node --check ui/journal.js | `node --check ui\journal.js` | 0 | Pass |
 | node --check ui/manual.js | `node --check ui\manual.js` | 0 | Pass |
+| node --check ui/map.js | `node --check ui\map.js` | 0 | Pass |
 | node --check ui/map3d.js | `node --check ui\map3d.js` | 0 | Pass |
+| node --check ui/media.js | `node --check ui\media.js` | 0 | Pass |
 | node --check ui/menus.js | `node --check ui\menus.js` | 0 | Pass |
 | node --check ui/more.js | `node --check ui\more.js` | 0 | Pass |
 | node --check ui/research.js | `node --check ui\research.js` | 0 | Pass |
 | node --check ui/routes.js | `node --check ui\routes.js` | 0 | Pass |
+| node --check ui/search.js | `node --check ui\search.js` | 0 | Pass |
 | node --check ui/shell.js | `node --check ui\shell.js` | 0 | Pass |
+| node --check ui/splash.js | `node --check ui\splash.js` | 0 | Pass |
 | node --check ui/stream.js | `node --check ui\stream.js` | 0 | Pass |
 
 Not covered by this run: interface tests (none exist yet), accessibility, performance, clean-machine install.
