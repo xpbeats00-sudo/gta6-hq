@@ -134,6 +134,9 @@ await check('The + and − buttons zoom, and Reset shows the whole map', async (
   // waited for until the zoom has settled, since a press made while the map is still zooming is ignored.
   const settled = () => waitFor(`!state.map._animatingZoom`, 4000);
   await settled();
+  // The zoom is made instant for this check. It is about the buttons, and on GitHub's Linux machine,
+  // which draws without a graphics card, the animated zoom took longer than any wait given here.
+  await run(`state.map._zoomAnimated = false; true`);
   const z0 = (await view()).z;
   await run(`document.querySelector('#leonida-map .leaflet-control-zoom-in').click(); true`);
   await waitFor(`state.map.getZoom() > ${z0}`, 4000); await settled();

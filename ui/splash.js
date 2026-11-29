@@ -73,6 +73,8 @@ function buildEntryScreen(splash) {
 
 async function runSplash(ready, prefsReady) {
   const splash = document.getElementById('splash');
+  // Already taken away (a test or an embedding page does that): there is nothing to play.
+  if (!splash) { document.body.classList.remove('is-loading'); return; }
   const percent = document.getElementById('splash-percent');
   const ring = document.getElementById('splash-ring');
   const RING = 2 * Math.PI * 46; // the ring's circumference, in its own units
