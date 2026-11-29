@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-11-28 19:19 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-11-28 20:00 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -42,7 +42,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3064)
+## Local personal use only (3069)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -1255,10 +1255,12 @@ Only files listed under "Approved" may go into a public release package.
 - `images/factions/m7.jpg`
 - `images/factions/raul-bautistas-crew.jpg`
 - `images/gameplay/after-the-story.jpg`
+- `images/gameplay/alien-building-light-puzzle.jpg`
 - `images/gameplay/arthur-morgan-cowboy-hat.jpg`
 - `images/gameplay/assist-toggles-and-control-options.jpg`
 - `images/gameplay/belville-simulation-house.jpg`
 - `images/gameplay/buckme-checking-and-family-savings.jpg`
+- `images/gameplay/bud-the-alien-hunter.jpg`
 - `images/gameplay/car-theft.jpg`
 - `images/gameplay/carrying-weapons.jpg`
 - `images/gameplay/cash-bank-and-loot.jpg`
@@ -1282,6 +1284,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/gameplay/heat-indicators-and-disguises.jpg`
 - `images/gameplay/loadout-and-lockers.jpg`
 - `images/gameplay/making-money.jpg`
+- `images/gameplay/old-gta-themes-on-a-piano.jpg`
 - `images/gameplay/owning-cars-reviewed.jpg`
 - `images/gameplay/pay-n-spray-services.jpg`
 - `images/gameplay/phone-apps-at-launch.jpg`
@@ -1292,10 +1295,12 @@ Only files listed under "Approved" may go into a public release package.
 - `images/gameplay/robbery-types.jpg`
 - `images/gameplay/safehouses.jpg`
 - `images/gameplay/sam-houser-cameo.jpg`
+- `images/gameplay/scarface-scene.jpg`
 - `images/gameplay/scooter-bros-delivery.jpg`
 - `images/gameplay/settings-menu-categories.jpg`
 - `images/gameplay/sleeping-and-the-clock.jpg`
 - `images/gameplay/smash-n-grabs.jpg`
+- `images/gameplay/spaceship-house-sighting.jpg`
 - `images/gameplay/stick-ups.jpg`
 - `images/gameplay/strength-cardio-and-focus-levels.jpg`
 - `images/gameplay/switching-in-the-released-game.jpg`
