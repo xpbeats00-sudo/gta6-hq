@@ -1,0 +1,100 @@
+[
+ {
+  "slug": "jasons-house-repairs",
+  "name": "Jason's house repairs",
+  "summary": "Five optional DIY jobs at Jason's Key Lento house, marked by paintbrush icons, that improve Lucia's homecoming in Coming Home.",
+  "body": [
+   "Eurogamer and Push Square both list five jobs, each marked with a small paintbrush icon: fix the bedroom wall, paint that wall, fix the outdoor steps, fix the leaky roof and fix the railing.",
+   "Push Square places the steps job at the planks at the foot of the stairs where Jason's car is parked, the roof job up the ladder beside the front door, and the railing job on the outdoor gym balcony between the squat rack and the ladder.",
+   "Eurogamer says painting the wall opens once the wall is fixed and offers Tropical Green, Stormy Blue or Pastel Peach, which differ only in looks.",
+   "Eurogamer says each job is a short button prompt followed by a brief scene, can be done at any time of day, and that finishing all five brings a 'house repairs complete' notice.",
+   "Eurogamer says doing the repairs boosts the relationship with Lucia and changes the scene when she arrives at the house in Coming Home; Push Square calls it an early optional task that is easy to miss if you rush into missions.",
+   "Disagreement: GameSpot, cited in the app's 'Homes and what they offer' entry, counts four projects; Eurogamer and Push Square list painting the wall as a fifth."
+  ],
+  "tags": [
+   "chapter 1",
+   "home improvement",
+   "jason",
+   "key lento",
+   "lucia",
+   "relationship"
+  ],
+  "facts": {
+   "type": "Home improvement (optional)",
+   "location": "Jason's house, Key Lento",
+   "players": "Jason"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-eg-home-improvements",
+   "r8-ps-repair-house"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "jasons-stash-key-lento",
+  "name": "Jason's stash at Key Lento",
+  "summary": "From Chapter 2 you can go back to Jason's burned-out house in Key Lento for the $5,000 he hid there.",
+  "body": [
+   "VGC and Output Lag say a metal lockbox in the house still holds a fixed $5,000 \"Rainy-Day Fund\" and Jason's photos. Output Lag says to go back as Lucia.",
+   "Cash you had hidden under the floor during Chapter 1 is lost.",
+   "VGC says police guard the house front and back and suggests coming in by water."
+  ],
+  "tags": [
+   "stash",
+   "key lento",
+   "money",
+   "missable",
+   "rainy-day fund"
+  ],
+  "facts": {
+   "type": "Hidden stash",
+   "location": "Key Lento, Mariana County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r17-vgc-stash",
+   "r17-ol-missables"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "activities-in-the-released-game",
+  "name": "Activities reviewers found",
+  "summary": "Launch reviews list gym workouts, meditation, shipwreck treasure hunting, fishing, hunting, street and off-road racing, shooting ranges, golf, collectible cards, and console and arcade games.",
+  "body": [
+   "TheSixthAxis's review says gym workouts raise stamina and health and meditation raises Focus. It adds that shops open and close on schedules, traffic changes with the time of day, people can be greeted, taunted or robbed at gunpoint, and a photo mode is there from the first day.",
+   "Push Square's review says Jason's home has a console with playable games, that his beach house can be decorated as an optional goal, and that the leads need to eat, exercise and refuel their cars."
+  ],
+  "related": [
+   "activities/sports-and-leisure",
+   "activities/hunting-and-fishing",
+   "activities/everyday-life",
+   "activities/racing"
+  ],
+  "tags": [
+   "gym",
+   "meditation",
+   "treasure",
+   "shipwreck",
+   "fishing",
+   "hunting",
+   "racing",
+   "shooting range",
+   "golf",
+   "cards",
+   "arcade",
+   "photo mode",
+   "beach house"
+  ],
+  "confidence": "corroborated",
+  "sources": [
+   "sixthaxis-review",
+   "pushsquare-review"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ }
+]

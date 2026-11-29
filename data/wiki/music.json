@@ -1,0 +1,938 @@
+[
+ {
+  "slug": "cocoteo-fm",
+  "name": "Cocoteo FM",
+  "aliases": [
+   "Cocoteo"
+  ],
+  "summary": "An in-game radio station playing modern Latin music, hosted by El Martillo and La Gata.",
+  "facts": {
+   "type": "Radio station",
+   "genre": "Modern Latin",
+   "host": [
+    "El Martillo",
+    "La Gata"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "latin"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-hub",
+   "r17-vgc-radio-djs",
+   "r17-ol-cast",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-25",
+  "body": [
+   "VGC's radio guide and Output Lag both say El Martillo is voiced by Bad Bunny and La Gata by RaiNao. The official cast list separately credits Bad Bunny as \"Mitico Mario\"; Output Lag says these are two roles, and no guide yet says who Mitico Mario is in the game.",
+   "Songs GameSpot reports hearing on it: Bad Bunny - EoO; Romeo Santos ft. El Chaval de la Bachata - Canalla; Axel Rulay ft. Farruko and El Alfa - Si Es Trucho Es Trucho (Remix); Myke Towers - Girl; Young Miko - Ni Le Cabe; Bad Bunny - Otra Noche en Miami; Chimbala & Omega - Se Me Nota (Agarrame); Don Omar - Intocable; Fuerza Regida - Suzuki; Rauw Alejandro - Macacoa 2000; Tainy & Bad Bunny - Mojabi Ghost; Calle 13 - Suave Mix (Blass Remix).",
+   "GTABase's radio guide adds two songs the app lacks: Anuel AA & Haze - Amanece; Rainao & El Laberinto del Coco - Mariposas en el Estómago."
+  ]
+ },
+ {
+  "slug": "back-country-radio",
+  "name": "Back Country Radio",
+  "aliases": [
+   "Back Country"
+  ],
+  "summary": "An in-game radio station playing renegade country, hosted by MW and Delta Dawne.",
+  "facts": {
+   "type": "Radio station",
+   "genre": "Country",
+   "host": [
+    "MW",
+    "Delta Dawne"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "country"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "rockstar-nw-radio",
+   "gamespot-radio",
+   "cultr-radio",
+   "nme-album-tracklist"
+  ],
+  "verified": "2026-11-18",
+  "body": [
+   "Rockstar also names Mud Dog Mike, the station's roving reporter and swamp meteorologist, who checks in from his Grassrivers airboat.",
+   "GameSpot, CULTR and NME report that MW is Morgan Wallen, Delta Dawne is Lana Del Rey and Mud Dog Mike is Jeremy Dufrene. Rockstar's own pages give only the character names.",
+   "Songs GameSpot reports hearing on it: David Allan Coe - Need a Little Time Off for Bad Behavior; Glen Campbell - Rhinestone Cowboy; Mel McDaniel - Louisiana Saturday Night; George Strait - The Fireman; Loretta Lynn - Don't Come Home A-Drinkin' (With Lovin' On Your Mind); Hank Williams Jr. ft. Waylon Jennings - The Conversation; Tony Joe White - Polk Salad Annie; The Kentucky Headhunters - Walk Softly On This Heart of Mine."
+  ]
+ },
+ {
+  "slug": "afrobank-fm",
+  "name": "AfroBank FM",
+  "aliases": [
+   "Afro Bank FM",
+   "AfroBank"
+  ],
+  "summary": "An in-game radio station playing amapiano, African classics and 3-step, hosted by Burna and Palmsy.",
+  "facts": {
+   "type": "Radio station",
+   "genre": "Amapiano, African classics and 3-step",
+   "host": [
+    "Burna",
+    "Palmsy"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "amapiano",
+   "african"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio"
+  ],
+  "verified": "2026-11-18",
+  "body": [
+   "GameSpot, CULTR and The Big Lead report that Burna is Burna Boy and Palmsy is the DJ and producer Palms Trax.",
+   "Songs GameSpot reports hearing on it: Tony Allen & The Afro Messengers - No Discrimination; Alafia - Assanssan; Uncle Waffles - Wadibusa; Asake - Joha; Pat Thomas ft. Ebo Taylor - Gye Wani; DJ Lag & Robot Boii ft. Kamo Mphela - Shay'sana; Hugh Masekela - Run No More; Manu Dibango - Goro City."
+  ]
+ },
+ {
+  "slug": "the-chamber",
+  "name": "The Chamber",
+  "aliases": [
+   "The Chamber 106.6"
+  ],
+  "summary": "An in-game radio station playing metal, hosted by DJ Kerry and DJ Tom.",
+  "body": [
+   "Rockstar's music page labels it The Chamber. The preview clip on the same page is named The Chamber 106.6.",
+   "GameSpot, CULTR and The Big Lead report that DJ Kerry and DJ Tom are Slayer's Kerry King and Tom Araya.",
+   "Songs GameSpot reports hearing on it: Slayer - Raining Blood; Black Sabbath - I; Pantera - I'm Broken; Megadeth - Symphony of Destruction; Metallica - Master of Puppets; Mastodon - Blood and Thunder; Anthrax - I Am The Law; Metallica - Battery; Metallica - Seek & Destroy; Sepultura - Territory; System of a Down - Sugar; TOOL - Sober; Overkill - Rotten to the Core.",
+   "Push Square's music guide lists Brian Posehn as a regular on The Chamber, alongside co-hosts Kerry King and Tom Araya."
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Metal",
+   "host": [
+    "DJ Kerry",
+    "DJ Tom"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "metal"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19"
+ },
+ {
+  "slug": "flash-fm",
+  "name": "Flash FM",
+  "summary": "An in-game radio station playing pop, hosted by Robyn and Alex. Rockstar bills it as a Vice City institution.",
+  "facts": {
+   "type": "Radio station",
+   "genre": "Pop",
+   "host": [
+    "Robyn",
+    "Alex"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "pop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-hub"
+  ],
+  "verified": "2026-11-19",
+  "body": [
+   "GameSpot, CULTR and The Big Lead report that the hosts are the singer Robyn and the model Alex Consani.",
+   "Songs GameSpot reports hearing on it: Charli XCX - Good Ones; MGMT - Electric Feel; Zara Larsson and PinkPantheress - Midnight Sun; Ciara and Justin Timberlake - Love Sex Magic; Kylie Minogue - Spinning Around; Drake - Hold On, We're Going Home; X-Press 2 ft. David Byrne - Lazy; Addison Rae - Fame Is a Gun; Katseye - Gabriela; Ariana Grande - Break Free; Chappell Roan - Hot To Go!; Dua Lipa - Houdini; Billie Eilish - Lunch; Gorillaz - Dare; Daft Punk - Around the World.",
+   "GameSpot's list for this station runs to more than thirty songs.",
+   "GTABase's radio guide lists 32 Flash FM songs. Ones the app does not yet have: PinkPantheress - Illegal; JISOO - Earthquake; The Weeknd - Wanderlust; Justin Bieber & Sexyy Red - Sweet Spot; Jennifer Paige - Crush; Moloko - Forever More; JENNIE - Mantra; LISA - Sawadika; Calvin Harris ft. Pharrell Williams, Katy Perry & Big Sean - Feels; Madonna ft. Nicki Minaj & M.I.A. - Give Me All Your Luvin'; Kodak Black - Skrilla; Frank Ocean - Lost; Tate McRae - Sports Car; Kelly Rowland ft. Lil Wayne - Motivation; Mariah Carey - Someday; Kenya Grace - Mr. Cool; Doechii & SZA - Persuasive."
+  ]
+ },
+ {
+  "slug": "dirty-south-classics",
+  "name": "Dirty South Classics",
+  "summary": "An in-game radio station playing regional rap and hip-hop classics, hosted by Trick and Trina.",
+  "facts": {
+   "type": "Radio station",
+   "genre": "Regional rap and hip-hop classics",
+   "host": [
+    "Trick",
+    "Trina"
+   ]
+  },
+  "related": [
+   "music/radio-stations"
+  ],
+  "tags": [
+   "radio",
+   "station",
+   "rap",
+   "hip-hop",
+   "southern"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "g6w-music",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-hub"
+  ],
+  "verified": "2026-11-19",
+  "body": [
+   "GameSpot, CULTR and The Big Lead report that the hosts are the Miami rappers Trick Daddy and Trina.",
+   "Songs GameSpot reports hearing on it: David Banner ft. Lil' Flip - Like a Pimp; JT Money ft. Solé - Who Dat; DJ Khaled ft. Trick Daddy, Rick Ross and Pitbull - Born N Raised; Juvenile ft. Soulja Slim - Slow Motion; Petey Pablo - Freek-A-Leek; Trick Daddy - I'm a Thug; Young Buck - Shorty Wanna Ride; Lil Wayne - A Milli; Chingy ft. Ludacris & Snoop Dogg - Holidae Inn; Dem Franchize Boyz - White Boy; Birdman ft. Lil Wayne - Pop Bottles; Outkast - Players Ball; 2Pac ft. Trick Daddy - Still Ballin'; Shawty Lo - Dew Know.",
+   "GTABase's radio guide adds three songs the app lacks: Three 6 Mafia - Hard Out Here for a Pimp; Trina - Da Baddest Bitch; Brisco - Bitch I'm Me.",
+   "GTABase gives two titles differently from the app's list: Dem Franchize Boyz - White Tee (the app has White Boy) and Shawty Lo - Dey Know (the app has Dew Know).",
+   "GTABase's station page says Trick Daddy and Trina voice themselves as hosts."
+  ]
+ },
+ {
+  "slug": "emotion-98-3",
+  "name": "Emotion 98.3",
+  "summary": "A soft rock station that returns from Grand Theft Auto: Vice City, found in the released game by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Rockstar did not announce this station before launch; it is reported by outlets playing the released game.",
+   "Songs GameSpot reports hearing on it: The Cars - Drive; Cliff Richard - Devil Woman; Phil Collins - In the Air Tonight; Roxette - Listen to Your Heart; Captain & Tennille - But I Think It's a Dream; Scritti Politti - Overnite; Carly Simon - Coming Around Again; Elton John - I Guess That's Why They Call It the Blues; Phil Collins - Against All Odds; Stevie Nicks ft. Tom Petty - Stop Draggin' My Heart Around; Dr. Hook - When You're In Love With A Beautiful Woman; Chris Rea - Fool (If You Think It's Over).",
+   "No host is named by any of the three outlets.",
+   "Dexerto's GTA 6 wiki (November 19, 2026) says the soft rock station returns from Vice City with Doug Van Dyke, voiced by Doug Stanhope, as its host."
+  ],
+  "tags": [
+   "radio",
+   "returning",
+   "soft rock",
+   "station",
+   "vice city"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Soft rock",
+   "frequency": "98.3"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-emotion-98-3"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true,
+  "image": "/images/web/tech-gta-6-all-radio-stations-you-can-listen-to.jpg"
+ },
+ {
+  "slug": "vice-city-fm",
+  "name": "Vice City FM",
+  "summary": "A station of 1980s pop and new wave, confirmed in the released game by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "GameSpot notes the station had been seen on a real-world advert before launch. Rockstar's own pre-launch pages did not list it.",
+   "Songs GameSpot reports hearing on it: Stevie Nicks - Wild Heart; Echo & The Bunnymen - Lips Like Sugar; Curiosity Killed the Cat - Name and Number; Feargal Sharkey - A Good Heart; New Order - Thieves Like Us; Bryan Ferry - Kiss and Tell; Billy Ocean - Loverboy; Johnny Hates Jazz - Shattered Dreams; Jermaine Stewart - We Don't Have To Take Our Clothes Off; Culture Club - Miss Me Blind.",
+   "No host is named by any of the three outlets.",
+   "Kotaku reports that one of its hosts is \"Weird Al\" Yankovic, and says its writer confirmed this with Rockstar.",
+   "Push Square's music guide (November 2026) lists Brigitte Nielsen and \"Weird Al\" Yankovic as the co-hosts of Vice City FM, which agrees with Kotaku's report about Yankovic."
+  ],
+  "tags": [
+   "80s",
+   "new wave",
+   "pop",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "1980s pop and new wave"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "kotaku-weirdal",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "stockyard-fm",
+  "name": "Stockyard FM",
+  "summary": "An indie and dance station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Songs GameSpot reports hearing on it: Justice & Tame Impala - One Night / All Night; Neil Frances - You Move Me; Fischerspooner - Emerge; Roisin Murphy - Overpowered; Tommy Richman - Million Dollar Baby; CMD/CTRL - No Stress; ANOTR - Paradise; Rampa & WhoMadeWho - Abu Simbel.",
+   "No host is named by any of the three outlets.",
+   "GTABase gives the station's short name as SFM.",
+   "GTABase files its genre as pop, where the app has indie and dance.",
+   "Dexerto's GTA 6 wiki describes the station as indie dance and electronic music and names its hosts as Harrison, voiced by The Dare, and Victoria, voiced by PinkPantheress.",
+   "Push Square's music guide lists the same people as the station's co-hosts."
+  ],
+  "tags": [
+   "dance",
+   "indie",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Indie and dance"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-stockyard",
+   "r11g-dex-stockyard-fm",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "vcrr",
+  "name": "VCRR",
+  "summary": "The modern rap station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Songs GameSpot reports hearing on it: BunnaB - Go Go Go; Drake - Nokia; Gunna - Count Up; Pooh Shiesty - Got Dat; Offset - I Just Came To Pop It; Denzel Curry - Fla Flow; Migos ft. Lil Uzi Vert - Bad and Boujee; Young Nudy - Don Da Da; French Montana & Swae Lee - Unforgettable; Cardi B - Don't Chart; Playboi Carti - Ahh Yea; Kodak Black & Don Toliver - Let's Rock; Travis Scott - RHYNO; Yung Lean ft. Future & Metro Boomin - That's It; Tee Grizzley - IKYFL.",
+   "Several of these are tracks from Grand Theft Auto VI: The Album. GameSpot's list for this station is longer than the fifteen given here.",
+   "No host is named by any of the three outlets.",
+   "GTABase's radio guide lists 34 VCRR songs. Ones the app does not yet have: Real Boston Richey - Help Me; Drake - Nonstop; Mustard ft. Quavo & Rob49 - One of Them Ones; Future - Xanny Family; Pop Smoke - Dior; BossMan Dlow - Mr. Pot Scraper; Nemzzz ft. Travis Scott - Gass; Kodak Black ft. XXXTentacion - Roll in Peace; DJ Khaled ft. Latto & City Girls - Bills Paid; GloRilla ft. Sexyy Red - Whatchu Kno About Me; Young Thug - Digits; Future, Metro Boomin, Travis Scott & Playboi Carti - Type Shit; Zoey Dollaz - Blow a Check; Central Cee - Rock N Roll; Famous Sally & YB - Wassup Gway; Latto ft. Flo Milli - Go Shorty; SoFaygo - Cashout; 310babii, Blueface & Tyga - Soak City; 21 Savage - Cookin.",
+   "Dexerto's GTA 6 wiki, which calls the station Vice City Rap Radio, says it plays current rap and trap and names its DJs as DJ JT (JT) and DJ Stevie (DJ Stevie J).",
+   "Dexerto adds that Charlamagne tha God and Ivy Rivera host a segment called Early AF on the station.",
+   "Push Square's music guide lists the same people as the station's co-hosts."
+  ],
+  "tags": [
+   "hip-hop",
+   "radio",
+   "rap",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Modern rap"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-hub",
+   "r11g-dex-vice-city-rap-radio",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "honey-fm",
+  "name": "Honey FM",
+  "summary": "An R&B and soul station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "GameSpot and CULTR describe it as 1990s R&B and soul.",
+   "Songs GameSpot reports hearing on it: D'Angelo - Lady; Sounds of Blackness - Optimistic; Zhané - Hey Mr. DJ; Montell Jordan - Get It On Tonite; T-Pain - Buy U a Drank; Color Me Badd - I Adore Mi Amor; Jagged Edge - Where the Party At; Akon ft. Styles P - Locked Up; Usher - Bad Girl; Next - Too Close; Tony! Toni! Toné! - Feels Good; 112 - Dance With Me; Groove Theory - Tell Me.",
+   "No host is named by any of the three outlets.",
+   "Dexerto's GTA 6 wiki (November 19, 2026) says Honey FM plays slow jams and 1990s R&B hosted by Chilli and T-Boz of TLC, appearing as themselves, with Liquid Wilson, voiced by Craig Robinson, taking calls on a segment called Liquid City.",
+   "Push Square's music guide also lists Chilli and T-Boz as the station's co-hosts."
+  ],
+  "tags": [
+   "90s",
+   "r&b",
+   "radio",
+   "soul",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "R&B and soul"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-honey-fm",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "radio-la-ola",
+  "name": "Radio La Ola",
+  "summary": "A classic Latin station in the released game, described by GameSpot as the golden-age counterpart to Cocoteo FM.",
+  "body": [
+   "Songs GameSpot reports hearing on it: Cachao - Descarga Cubana; El Gran Combo de Puerto Rico - No Hay Cama Pa' Tanta Gente; Celia Cruz ft. Johnny Pacheco - Besito de Coco; Gloria Estefan - Mi Tierra; Banda Blanca - Sopa de Caracol; Orquesta Harlow - La Cartera; Willy Chirino - Soy Guajiro; Charlie Palmieri - La Hija de Lola; Willie Colon & Ruben Blades - Ligia Elena; Roberto Torres - Caballo Viejo; Willie Colon & Ruben Blades - Pedro Navaja.",
+   "No host is named by GameSpot, CULTR or The Big Lead.",
+   "Dexerto's GTA 6 wiki describes the station as classic salsa and Latin standards and names its hosts as Emilio and Gloria, played by Emilio Estefan and Gloria Estefan.",
+   "Push Square's music guide lists the same people as the station's co-hosts."
+  ],
+  "tags": [
+   "classic",
+   "latin",
+   "radio",
+   "salsa",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Classic Latin"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-radio-la-ola",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "radio-on-u",
+  "name": "Radio On-U",
+  "summary": "A reggae and dub station in the released game, which GameSpot says is named after Adrian Sherwood's On-U Sound label.",
+  "body": [
+   "The outlets describe it differently: The Big Lead calls it reggae, CULTR reggae, dub and lovers rock, while GameSpot says it mostly plays fairly relaxed rock with some exceptions.",
+   "Songs GameSpot reports hearing on it: Adrian Sherwood - Dub Inspector; Louisa Mark - Caught You in a Lie; Horace Andy - Skylarking; Carroll Thompson - I'm So Sorry; Freddie McGregor - Big Ship; Ken Boothe - Everything I Own.",
+   "No host is named by any of the three outlets.",
+   "GTABase gives the station's short name as ON U and files its genre as reggae.",
+   "Dexerto's GTA 6 wiki says the reggae, dub and lovers rock on the station is selected by Adrian Sherwood, who appears as himself."
+  ],
+  "tags": [
+   "dub",
+   "radio",
+   "reggae",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Reggae, dub and lovers rock"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-on-u",
+   "r11g-dex-radio-on-u"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "v-rock",
+  "name": "V-Rock",
+  "summary": "The rock station from Grand Theft Auto: Vice City returns in the released game, now leaning to classic rock rather than heavy metal.",
+  "body": [
+   "GameSpot says it keeps its vulture logo. Metal has moved to The Chamber 106.6.",
+   "Songs GameSpot reports hearing on it: Bon Jovi - Runaway; The Rolling Stones - Emotional Rescue; Huey Lewis & The News - I Want A New Drug; Lindsey Buckingham - Go Insane; Van Halen - Panama; Poison - Nothin' But A Good Time; Eric Clapton - Cocaine; Harry Nilsson - Jump Into the Fire; The Who - Bargain; Eddie Money - Take Me Home Tonight; John Mellencamp - Jack and Diane; Motley Crue - Dr. Feelgood; Pete Townshend - Let My Love Open the Door; Loverboy - Lovin' Every Minute of It; KISS - Sure Know Something.",
+   "No host is named by GameSpot, CULTR or The Big Lead.",
+   "GTABase files V-Rock under hard rock and heavy metal, where the app (from GameSpot) has classic rock.",
+   "GTABase's tracklist has the app's songs plus Stevie Nicks - For What It's Worth.",
+   "GTABase notes the station previously appeared in GTA Vice City and Vice City Stories.",
+   "Dexerto's GTA 6 wiki (November 19, 2026) names V-Rock's hosts as The Buck, played by Lindsey Buckingham, and Skipper McD, played by Michael McDonald; Push Square's music guide lists the same two as co-hosts."
+  ],
+  "tags": [
+   "classic rock",
+   "radio",
+   "returning",
+   "rock",
+   "station",
+   "vice city"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Classic rock"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-vrock",
+   "gtabase-radio-hub",
+   "r11g-dex-v-rock",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "gloriana-blues-radio",
+  "name": "Gloriana Blues Radio",
+  "summary": "A blues station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Songs GameSpot reports hearing on it: Ella Fitzgerald - Trouble in Mind; Memphis Minnie - Me and My Chauffeur; Jimmy Rogers - That's All Right; John Lee Hooker - Boogie Chillen; Sister Rosetta Tharpe - Didn't It Rain; Koko Taylor - I Got What It Takes; Earl Hooker - Blue Guitar; Freddie King - Yonder Wall.",
+   "No host is named by any of the three outlets.",
+   "Dexerto's GTA 6 wiki says the station runs from gospel blues to Chicago electric blues and names its hosts as DJ Buddy (Buddy Guy) and DJ Keith (Keith Richards).",
+   "Push Square's music guide lists the same people as the station's co-hosts.",
+   "Consequence says Keith Richards (as DJ Keith) and Buddy Guy (as DJ Buddy) host the station, which plays B.B. King, Bo Diddley, Big Mama Thornton and Slim Harpo among others, plus Richards' own recording of Jimmy Reed's Bright Lights, Big City."
+  ],
+  "tags": [
+   "blues",
+   "gloriana",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Blues"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-gloriana-blues-radio",
+   "r11g-ps-radio",
+   "r13-cos-djs"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "leonida-jazz-radio",
+  "name": "Leonida Jazz Radio",
+  "summary": "A jazz fusion station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Songs GameSpot reports hearing on it: Return to Forever - Sorceress; Casiopea - Time Limit; Bob James - Night Crawlers; Stanley Clarke - School Days; Stanley Clarke, Yussef Dayes and Robert Glasper - Overtown Lights.",
+   "Overtown Lights is the closing track of Grand Theft Auto VI: The Album.",
+   "No host is named by any of the three outlets.",
+   "Dexerto's GTA 6 wiki describes the station as jazz and jazz fusion and names its hosts as DJ Randy (Randy Brecker) and DJ Stanley (Stanley Clarke).",
+   "Dexerto adds that Yussef Dayes hosts a segment called The Nook.",
+   "Push Square's music guide lists the same people as the station's co-hosts."
+  ],
+  "tags": [
+   "fusion",
+   "jazz",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Jazz fusion"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "apple-music-album",
+   "r11g-dex-leonida-jazz-radio",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "symphony-fm",
+  "name": "Symphony FM",
+  "summary": "The classical station in the released game, listed by GameSpot, CULTR and The Big Lead.",
+  "body": [
+   "Works GameSpot reports hearing on it: Handel - Messiah; Liszt - Les Préludes; Lutosławski - Concerto for Orchestra; Prokofiev - Piano Concerto No. 2; Sibelius - Symphony No. 5 (third movement); Mahler - Symphony No. 6 (Allegro energico); Debussy - Nocturnes (Fêtes).",
+   "No host is named by any of the three outlets.",
+   "Dexerto's GTA 6 wiki says the classical station is presented by Yuja, played by pianist Yuja Wang."
+  ],
+  "tags": [
+   "classical",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Classical"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-symphony-fm"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "worldwide-fm",
+  "name": "Worldwide FM",
+  "summary": "Worldwide FM returns from Grand Theft Auto V and GTA Online in the released game, according to GameSpot.",
+  "body": [
+   "GameSpot describes it as world music and jazz; CULTR and The Big Lead describe it as global club music.",
+   "Songs GameSpot reports hearing on it: Facta ft. Warrior Queen and Killa P - Slope VIP; Dongurizu - Yoppa Ratta; Fejão ft. Samtheman - Brasil de Capoeira; Cloud One - Atmosphere Strut; Jamiroquai - Smile; Garfield Fleming - Don't Send Me Away; Roberta Flack - The First Time Ever I Saw Your Face; Atmos Blaq - Skhaftin Saka Fonque; 4hero - Star Chasers.",
+   "No host is named by any of the three outlets.",
+   "GTABase's radio guide adds one song the app lacks: Moses Ideka & Phil - Do It for You.",
+   "GTABase gives the genre as house, jazz and worldbeat, and notes the station also appeared in GTA V and GTA Online.",
+   "Dexerto's GTA 6 wiki describes the station as jazz, soul, house and global club music selected by Gilles Peterson, who appears as himself.",
+   "Consequence says Worldwide FM plays an unreleased D'Angelo track; its headline spells the title Kamikazi and its text Kamakazi, so the exact spelling is unconfirmed.",
+   "Consequence notes D'Angelo earlier contributed Unshaken to Red Dead Redemption 2."
+  ],
+  "tags": [
+   "club",
+   "jazz",
+   "radio",
+   "returning",
+   "station",
+   "world"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "World music, jazz and global club"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-radio-hub",
+   "r11g-dex-worldwide-fm",
+   "r13-cos-djs"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "circoloco-records-radio",
+  "name": "CircoLoco Records Radio",
+  "summary": "A club music station in the released game, named after the label Rockstar co-founded with the Ibiza party CircoLoco in 2021.",
+  "body": [
+   "Songs GameSpot reports hearing on it: Skream - Floral; Michael Bibi - Rhythm of the Night; Mind Against - Let It Go.",
+   "GameSpot and CULTR list this station. The Big Lead's table does not include it.",
+   "No host is named.",
+   "GTABase says the station plays songs from CircoLoco Records, a label Rockstar Games founded with the Circoloco party brand, whose songs were earlier heard on GTA Online's Media Player.",
+   "Dexerto's GTA 6 wiki says the station plays house and techno from the CircoLoco label, with DJ Seth (Seth Troxler) and DJ Antonio (Antonio Carbonaro) as hosts.",
+   "Push Square's music guide lists the same people as the station's co-hosts."
+  ],
+  "tags": [
+   "circoloco",
+   "club",
+   "house",
+   "radio",
+   "station",
+   "techno"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "House and techno club music"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "gtabase-circoloco",
+   "r11g-dex-circoloco-records-radio",
+   "r11g-ps-radio"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "kaleidoscope-fm",
+  "name": "Kaleidoscope FM",
+  "summary": "A station of foreign-language covers and global pop oddities in the released game, hosted by the actor Jeremy Irons.",
+  "body": [
+   "Rockstar's vice president of music, Ivan Pavlovich, told GameSpot the idea came from studio co-founder Sam Houser's love of foreign-language covers of his favourite songs, and that tracing rights holders was hard in some countries.",
+   "Pavlovich said Jeremy Irons plays a well-travelled host who tells tall tales of his adventures, and recorded the part in one session.",
+   "Songs GameSpot reports hearing on it: Rolf Bergstrom - Rokkibaby; Trevor M. Simpson & Hi Lo Singers - Stupid Girl; Phuong Thanh - Chia Tay Trong Mua; Marianne Rosenberg - Herz Aus Glas; Ron - Hai Capito O No?; Alim Qasimov & Farghana Qasimova - Say It Right.",
+   "GameSpot's managing editor also mentions a South Asian cover of Careless Whisper, without naming the performer.",
+   "GTABase files Kaleidoscope FM under dance, which differs from the app's description of global pop and foreign-language covers.",
+   "Dexerto's GTA 6 wiki (November 19, 2026) describes the station as pop oddities from around the world, collected by DJ Dicky, voiced by Jeremy Irons."
+  ],
+  "tags": [
+   "covers",
+   "global pop",
+   "jeremy irons",
+   "radio",
+   "station"
+  ],
+  "facts": {
+   "type": "Radio station",
+   "genre": "Global pop and foreign-language covers",
+   "host": [
+    "Jeremy Irons"
+   ]
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "gamespot-kaleidoscope",
+   "cultr-radio",
+   "biglead-radio",
+   "gtabase-kaleidoscope",
+   "r11g-dex-kaleidoscope-fm"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "wktt",
+  "name": "WKTT",
+  "summary": "A conservative talk station, short for We Know The Truth, that returns from Grand Theft Auto IV in the released game.",
+  "body": [
+   "GameSpot says its logo has a bald eagle and a flag and that it carries the series' call-in satire.",
+   "GameSpot, CULTR and The Big Lead all list it as a talk station. None of them names a host or a show.",
+   "Dexerto's GTA 6 wiki says WKTT (We Know The Truth) returns from Liberty City as conservative talk radio for Leonida, with two shows: The Richard Bastion Show and Hit the Bricks.",
+   "According to Dexerto, Richard Bastion is voiced by Jason Sudeikis, and Hit the Bricks features Dominic 'The Brick' Brizzolato (Stavros Halkias), Marie (Sarah Sherman) and Caller 1 (Carl Tart)."
+  ],
+  "tags": [
+   "radio",
+   "returning",
+   "satire",
+   "station",
+   "talk"
+  ],
+  "facts": {
+   "type": "Talk station",
+   "genre": "Conservative talk"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "r11g-dex-wktt"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "the-wipe",
+  "name": "The Wipe",
+  "summary": "A talk station in the released game about the absurd side of life in Leonida.",
+  "body": [
+   "GameSpot says it offers trivia about Leonida, including odd goings-on a player may not have come across yet. CULTR calls it podcast-style talk.",
+   "GameSpot, CULTR and The Big Lead all list it. None of them names a host."
+  ],
+  "tags": [
+   "leonida",
+   "radio",
+   "station",
+   "talk"
+  ],
+  "facts": {
+   "type": "Talk station",
+   "genre": "Talk"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "the-album-track-list",
+  "name": "Grand Theft Auto VI: The Album track list",
+  "summary": "Apple Music's listing for the official soundtrack album names all 34 tracks, opening with Justice and Michael McDonald and closing with Stanley Clarke.",
+  "body": [
+   "The 34 tracks in order, as Apple Music lists them: 1. Justice - Starting From Zero (feat. Michael McDonald); 2. Yung Lean - That's It (feat. Future & Metro Boomin); 3. Playboi Carti - AHH YEA; 4. Travis Scott - RHYNO; 5. CA7RIEL & Paco Amoroso, PinkPantheress, Fred again.., Etienne de Crécy - Sexy Magic; 6. Justice, SZA, King Gizzard & The Lizard Wizard, Tame Impala - Flower In A Hurricane; 7. Dua Lipa - Go Easy; 8. Morgan Wallen - Last Thing You Need; 9. JHAYCO - X; 10. Fuerza Regida - Suzuki; 11. Rauw Alejandro - Macacoa 2000; 12. A Boogie wit da Hoodie - Dance With Me (feat. elkan); 13. Burna Boy - Bigger; 14. Gunna - COUNT UP; 15. Kodak Black, Don Toliver - Let's Rock; 16. Young Thug - WAKIN UP FLEX; 17. Tee Grizzley - IKYFL; 18. Don Toliver - TF?; 19. Cardi B - Don't Chart; 20. JT - GMA; 21. JENNIE - Power Trip; 22. Tove Lo - Blood In Your Eyes; 23. Zara Larsson - Fast Emotion; 24. Camila Cabello - Sweet Like Candy; 25. Fcukers - Only One; 26. Arca - Sandunguea; 27. Rina Sawayama - TRDWFE; 28. Rose Gray - All Again; 29. Lana Del Rey - Crazy For You; 30. Kali Uchis, Helado Negro - Largate; 31. Omar Apollo - NO ME BUSQUES; 32. Keith Richards - Bright Lights, Big City; 33. Jesse Johnson, DāM FunK - Stone Kold Krazy Luuv; 34. Stanley Clarke, Robert Glasper, Yussef Dayes - Overtown Lights.",
+   "Apple Music credits the recording to Atlantic Recording Corporation and Take-Two Interactive Software.",
+   "Apple Music's New Zealand store dates the album November 20, 2026 and still marked it as a pre-release when read. Rockstar's music page says it is coming November 19.",
+   "Rockstar itself has only named the ten singles on its music page; it has not published the full list on its own site."
+  ],
+  "tags": [
+   "album",
+   "atlantic records",
+   "soundtrack",
+   "track list",
+   "tracklist"
+  ],
+  "facts": {
+   "type": "Album",
+   "artists": [
+    "Justice",
+    "Yung Lean",
+    "Playboi Carti",
+    "Travis Scott",
+    "CA7RIEL & Paco Amoroso",
+    "PinkPantheress",
+    "Fred again..",
+    "Etienne de Crécy",
+    "Dua Lipa",
+    "Morgan Wallen",
+    "JHAYCO",
+    "Fuerza Regida",
+    "Rauw Alejandro",
+    "A Boogie wit da Hoodie",
+    "Burna Boy",
+    "Gunna",
+    "Kodak Black",
+    "Don Toliver",
+    "Young Thug",
+    "Tee Grizzley",
+    "Cardi B",
+    "JT",
+    "JENNIE",
+    "Tove Lo",
+    "Zara Larsson",
+    "Camila Cabello",
+    "Fcukers",
+    "Arca",
+    "Rina Sawayama",
+    "Rose Gray",
+    "Lana Del Rey",
+    "Kali Uchis",
+    "Helado Negro",
+    "Omar Apollo",
+    "Keith Richards",
+    "Jesse Johnson",
+    "DāM FunK",
+    "Stanley Clarke",
+    "Robert Glasper",
+    "Yussef Dayes"
+   ],
+   "tracks": 34,
+   "release_date": "2026-11-19 (Rockstar); 2026-11-20 (Apple Music New Zealand listing)"
+  },
+  "confidence": "official",
+  "sources": [
+   "apple-music-album",
+   "rockstar-music"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "the-vault-radio",
+  "name": "The Vault Radio",
+  "summary": "An unlockable station tied to The Vault nightclub in Vice City, added to the radio list by scanning a poster inside the club.",
+  "body": [
+   "PowerPyx says a single red poster just past the entrance of The Vault nightclub in Downtown Vice City unlocks it, after which it appears under Radio as The Vault.",
+   "The Big Lead describes it as a secret electronic and rave station that plays the music heard inside the club, unlocked by scanning a poster showing a pink gas mask with the phone.",
+   "PowerPyx counts it as one of two Unique Playlists required for full completion.",
+   "GameSpot confirms the unlock: scan the poster with a pink gas mask inside The Vault nightclub, near the middle of Vice City, and the station then plays the dance and electronic tracks heard in the club.",
+   "Consequence's list of hosts taken from the game's credits gives The Vault Radio's host as DJ Pretzel, appearing as himself."
+  ],
+  "tags": [
+   "electronic",
+   "nightclub",
+   "playlist",
+   "radio",
+   "rave",
+   "unlockable",
+   "vault"
+  ],
+  "facts": {
+   "type": "Radio station (unlockable)",
+   "genre": "Electronic, rave"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ppx-playlists",
+   "biglead-radio",
+   "ppx-100",
+   "gamespot-radio",
+   "r13-cos-djs"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "the-sniper-of-la-perle",
+  "name": "The Sniper of La Perle",
+  "summary": "An unlockable on-demand playlist earned by scanning four posters around La Perle and Crosstown in Vice City.",
+  "body": [
+   "PowerPyx places the four posters at Aunt Zola's Soul Food, TWA Ponya Tattoo and the Drip Drops clothing store in La Perle, and in a recording booth at the Jack of Hearts club in Crosstown.",
+   "PowerPyx says it is then played from a car radio or headphones under the On Demand menu, and that it is one of two Unique Playlists needed for full completion.",
+   "The guide does not say what the playlist contains."
+  ],
+  "tags": [
+   "crosstown",
+   "la perle",
+   "on demand",
+   "playlist",
+   "posters",
+   "unlockable"
+  ],
+  "facts": {
+   "type": "On-demand playlist (unlockable)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ppx-playlists",
+   "ppx-100"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "on-demand-audio",
+  "name": "On Demand audio and podcasts",
+  "summary": "Besides live radio, the game has an On Demand menu for podcasts and unlocked playlists, usable in vehicles and through headphones.",
+  "body": [
+   "Rockstar's music page says the game's audio runs from classic rock to talk radio and includes podcasts, but it names no podcast.",
+   "PowerPyx reports that both the Radio and On Demand menus can be used from a car radio or from headphones.",
+   "No source read for this research named an individual podcast or its host.",
+   "As of launch day, none of the radio guides read (GameSpot, CULTR, The Big Lead) names an individual podcast or its host, and Rockstar has not listed any."
+  ],
+  "tags": [
+   "headphones",
+   "on demand",
+   "podcasts",
+   "radio",
+   "talk"
+  ],
+  "facts": {
+   "type": "Feature"
+  },
+  "confidence": "official",
+  "sources": [
+   "rockstar-music",
+   "ppx-playlists",
+   "gamespot-radio",
+   "cultr-radio",
+   "biglead-radio",
+   "rockstar-nw-radio"
+  ],
+  "verified": "2026-11-18"
+ }
+]

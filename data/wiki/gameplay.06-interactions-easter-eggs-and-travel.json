@@ -1,0 +1,491 @@
+[
+ {
+  "slug": "petting-cats-and-dogs",
+  "name": "Petting cats and dogs",
+  "summary": "Friendly cats and dogs can be praised, petted and fed treats, which IGN says boosts Focus and the Criminal Profile.",
+  "body": [
+   "IGN says a friendly animal is first focused on with L2/LT and then praised; an animal that does not want to be petted will often come closer if the praise is repeated.",
+   "IGN says the character crouches once the animal sits, and the pet is then given with Triangle (X on Xbox).",
+   "According to IGN, up to two pet treats can be fed to an animal on top of petting, and treats are sold at the till of grocery and convenience stores.",
+   "IGN says petting and feeding cats and dogs gives a Focus boost, a small amount of progress toward the next Focus level and points toward a professional Criminal Profile.",
+   "GamesRadar+ says the same L2/LT focus on an unidentified animal also offers Study, which adds it to the animal collection, and Scold.",
+   "GamesRadar+ points to a cat that works in the Key Lento Mini Mart as one to meet early in Chapter 1, and says only domestic animals can be petted."
+  ],
+  "tags": [
+   "cats",
+   "criminal profile",
+   "dogs",
+   "focus",
+   "pets"
+  ],
+  "facts": {
+   "type": "Interaction",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-pet-animals",
+   "gr-pet-animals"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "relationship-levels",
+  "name": "Relationship levels",
+  "summary": "IGN names the four relationship levels, from Running On Empty to Hot Together, and the gameplay that raises or lowers them.",
+  "body": [
+   "IGN gives the four levels, lowest first, as Running On Empty (a broken purple heart), Not So Hot (a half-broken gradient heart), Crazy In Love (a pink heart) and Hot Together (a flaming heart).",
+   "IGN says the level shows at the bottom of the Jason & Lucia tab of the map screen and on the heart between the two portraits in the relationship quick-menu, opened by holding Right on the D-pad.",
+   "IGN says changes show as a purple broken heart with a minus, a pink heart with a plus, or a flaming heart for a big gain, mostly tied to story moments.",
+   "IGN lists invitations to hang out, hugs and kisses (L2/LT then Square/X on the heart prompt), talking while driving (hold Up), dancing together at clubs, holding hands (hold R2/RT), handing over food or drinks, exercising and committing crimes together as raising it.",
+   "IGN says ignoring calls, texts or greetings, long spells apart and driving off without the partner lower it, and that Hot Together needs both characters to contribute.",
+   "IGN says the two can be intimate at Crazy In Love or Hot Together, with a cooldown of at least a couple of real-world hours, and that no other character can be romanced and no sex workers can be solicited.",
+   "GameSpot (guide updated 12:40 p.m. PT, November 19) says a run of optional Chapter 1 jobs done as Jason before Lucia's release gives the couple a stronger start: fixing up Jason's house and his Ganado, a haircut, a necklace, flowers, groceries for the fridge and picking up Lucia's clothes from Andy.",
+   "GameSpot says these jobs vanish once Lucia is picked up, and that doing all of them should leave the pair at Crazy In Love when they are reunited; missing some only costs the early boost.",
+   "GameSpot gives prices of about $30 for a hair change, $475 for the gold necklace, and $5, $10 or $25 for a small bouquet, a large bouquet or roses.",
+   "GameSpot lists further automatic boosts during Coming Home: the hug outside the facility, Lucia's comment on the car, dancing at the bar, Jason seeing off a troublemaker and Lucia arriving at a fully repaired house.",
+   "GameSpot suggests waiting for the partner to go to bed rather than sleeping alone, and says intimate scenes are non-interactive and happen by chance (it recommends at least the third level); its writers saw no other romance option in the game."
+  ],
+  "tags": [
+   "jason",
+   "lucia",
+   "relationship",
+   "romance"
+  ],
+  "facts": {
+   "type": "System",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-sex-and-romance",
+   "r13-gs-romance",
+   "rs-gtaguide-relationships"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "wanted-star-colours",
+  "name": "Wanted star colours",
+  "summary": "IGN explains five looks for the wanted stars, from grey (reported, unseen) to red outlines (police on alert but no longer matching you).",
+  "body": [
+   "IGN says the wanted level follows what is reported, not what is done: a crime seen by police, a witness's call, a mistaken report, or a crime big enough for dispatch to respond at once, such as explosions, trespassing in high-security areas or stealing a plane.",
+   "IGN says grey stars mean a crime has been reported and police are coming with a description but have not seen the player; more grey stars need more reports, and stars also turn grey when police lose sight.",
+   "IGN says unfilled stars with a white outline mean an incident is known but not who did it, for example when heat icons were cleared before being seen or gunfire was heard but not seen.",
+   "IGN says solid white stars mean police have eyes on the player and are in full pursuit; they often use Tasers on an unarmed suspect, and shooting tyres or yellow non-lethal spots raises the level more slowly than shots to the body or head.",
+   "IGN says solid red stars mean police have lost the player but are hunting someone matching the heat icons shown, while red-outlined stars mean they know a crime happened in the area but the player no longer matches; the area is outlined and shaded red on the map.",
+   "IGN says a police scanner, unlocked in an early Chapter 1 story mission, relays what dispatch knows, including when a helicopter leaves to refuel."
+  ],
+  "tags": [
+   "heat",
+   "police",
+   "stars",
+   "wanted level"
+  ],
+  "facts": {
+   "type": "System",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-wanted"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "road-rules-tolls-and-signals",
+  "name": "Tolls, turn signals and the horn",
+  "summary": "IGN's beginner tips on driving: $5 tolls, turn signals on the D-pad, a horn that can move traffic, and a first-person phone view.",
+  "body": [
+   "IGN says passing through a toll costs 5 dollars, but nothing is charged in a stolen car or a friend's vehicle.",
+   "IGN says Left and Right on the D-pad work the turn signals while driving, switching off once the turn is done.",
+   "IGN says honking with a click of the left stick can make a stalled car ahead pull out into traffic, or anger its driver.",
+   "IGN says taking out the phone while driving switches to a first-person view with the road out of focus, though full control remains.",
+   "IGN says audible GPS directions are set under Settings, Audio, GPS Voice, and that buildings with explorable interiors are outlined on the minimap and map."
+  ],
+  "tags": [
+   "driving",
+   "tips",
+   "tolls"
+  ],
+  "facts": {
+   "type": "Driving",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-beginners-guide"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "flipping-a-vehicle",
+  "name": "Flipping an overturned vehicle",
+  "summary": "IGN says a car on its side or roof is righted by pushing it, with a charged shove for heavier ones; small boats can be pushed back too.",
+  "body": [
+   "IGN says a vehicle on its side or roof is righted on foot by walking into it to push, which can roll a light car over.",
+   "IGN says holding Square (X on Xbox) while pushing charges a hard shove that rights most cars; some need pushing from the other side or a bump from another vehicle.",
+   "IGN says the same pushing works on small boats stranded on land, nudging them back to the water."
+  ],
+  "tags": [
+   "driving",
+   "tips",
+   "vehicles"
+  ],
+  "facts": {
+   "type": "Driving",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-beginners-guide",
+   "rs-rockstarintel-hidden-controls"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "street-interactions",
+  "name": "Street interactions",
+  "summary": "IGN's beginner tips on dealing with people in the street: shoves and slaps, knocking away a phone, rude gestures and trespassing.",
+  "body": [
+   "IGN says Square (X on Xbox) out of combat gives a slap or shove that is aggressive but not lethal, turning into punches and kicks if repeated or if the other person escalates.",
+   "IGN says someone reaching for their phone to call the police can have it slapped out of their hand with Square/X, though many witnesses can still get the call through.",
+   "IGN says the interaction system (L2/LT) handles strangers who approach or odd events, and that holding R1/RB while focused on someone gives a rude gesture, with reactions varying by person.",
+   "IGN says people may shout, call the police or physically remove a character standing on their property.",
+   "IGN says lifeguard huts on Vice Beach can hold a volleyball that can be thrown at people, mostly to outrage, and that knocked-off hats and glasses that are not owned must be picked up or they are lost."
+  ],
+  "tags": [
+   "interaction",
+   "npcs",
+   "tips"
+  ],
+  "facts": {
+   "type": "Interaction",
+   "shown_in": "IGN guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-beginners-guide"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "arthur-morgan-cowboy-hat",
+  "name": "Arthur Morgan's cowboy hat",
+  "summary": "A yard sale in southern Port Gellhorn sells a $5 'Genuine Cowboy Hat' that matches Arthur Morgan's hat from Red Dead Redemption 2.",
+  "body": [
+   "PC Gamer reports finding a hat that matches Arthur Morgan's from Red Dead Redemption 2 for sale at a yard sale, listed in the game as a \"Genuine Cowboy Hat\" for $5.",
+   "PC Gamer says roadside \"Yard Sale\" signs with balloons lead to it in Port Gellhorn, Kelly County, on the west coast.",
+   "According to PC Gamer, the sale is in a small cluster of about five houses at the southern tip of Port Gellhorn, just north-west of the Dirt Merchants mod shop.",
+   "PC Gamer describes the driveway as full of furniture, electronics, balloons, a large American flag and a cowboy cut-out, with the hat on a guitar case on a couch towards the back.",
+   "PC Gamer adds that a shirt, a cap and shoes are also on sale there, and that it wore the hat as Jason."
+  ],
+  "tags": [
+   "clothing",
+   "easter egg",
+   "port gellhorn",
+   "red dead redemption 2"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "PC Gamer article, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r10-pcg-arthur-hat"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "belville-simulation-house",
+  "name": "The house from the 2021 San Andreas photo",
+  "summary": "A Belville house matching a mystery photo hidden in 2021's San Andreas remaster; its garage holds a conspiracy theorist's notes about living in a simulation.",
+  "body": [
+   "Dexerto reports that a picture of a suburban house with palm trees and a UFO overhead, spotted in 2021 on the wall of the Lil' Probe'Inn bar in GTA: The Trilogy - The Definitive Edition's San Andreas, matches a house in GTA 6.",
+   "Dexerto credits a player called Jared from a GTA 6 mapping community with finding it on launch day in Belville, Leonard County, and says the house, garage, palm trees and plants look almost the same as in the 2021 picture.",
+   "According to Dexerto, breaking into the garage reveals the hideout of a conspiracy theorist who believes he lives inside a video game.",
+   "Dexerto says his notes describe failing to buy a plane ticket to Los Santos or drive out of the state, thinking of leaving by boat, and noticing identical-looking people, neighbours who cannot get into their homes and locked buildings with nothing behind them.",
+   "Dexerto also mentions a chart of rising violent crime, many references to the number six, and notes naming two people, J and L, who seem exempt from the limits he describes."
+  ],
+  "tags": [
+   "belville",
+   "easter egg",
+   "leonard county",
+   "san andreas"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "Dexerto article, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r10-dex-sa-house",
+   "rs-gamesgg-belville-house"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "ufo-abduction-easter-egg",
+  "name": "UFO abduction",
+  "summary": "A rare night-time UFO encounter that ends in an abduction, then a longer questline ending at a hidden compound south of Hamlet.",
+  "body": [
+   "PowerPyx puts the UFO on the road north-west of the Starlet Motel in Kelly County after 2:00 AM, when the player is alone; VGC says the roadside encounter can happen at night in several places.",
+   "PowerPyx says the sign is a car with blinking lights at the roadside; if it is missing, drive away and come back.",
+   "According to PowerPyx, a path beside the car leads into the woods to a bright blue light in the sky, where the UFO drops a woman it had taken.",
+   "PowerPyx says agreeing to help her and walking back to her car brings the UFO back to take the player, who wakes three days later in the morning.",
+   "PowerPyx says the encounter unlocks The Truth Is Out There trophy or achievement.",
+   "VGC and GTA Vice Guides both show the abduction is only the start of a questline. Later, sleeping as the abducted lead brings a dream aboard the UFO with a keypad and a light puzzle. The real compound is in the swamp south of Hamlet, in Pelican Valley: get over the fence with a large vehicle, repeat the puzzles, and lead an alien to the surface.",
+   "The reward is a permanent boost to Health, Stamina and Focus. The keypad code differs between the two guides (2431 and 2314), so it may change from game to game."
+  ],
+  "tags": [
+   "aliens",
+   "easter egg",
+   "kelly county",
+   "trophy",
+   "ufo"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "PowerPyx guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r7-ppx-ufo",
+   "r17-vgc-ufo",
+   "r17-gvg-ufo"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "police-car-trunk-loot",
+  "name": "Looting police cars",
+  "summary": "Parked police cars can be opened with the Slim Jim and their trunks searched for guns, ammo, armor and cash.",
+  "body": [
+   "Sportskeeda says the Slim Jim, given in a Chapter 2 story mission, opens the driver's door of a parked police car.",
+   "Sportskeeda says sitting inside switches off the trunk alarm, so the trunk can then be opened without setting it off.",
+   "Sportskeeda reports finding assault rifles and once a shotgun, ammunition in a storage crate, a stun gun, and sometimes money and body armor.",
+   "PC Gamer says police pickups such as the Bravado Bison have a storage crate in the bed that can be opened without any alarm, and may hold weapons, ammo and stun guns.",
+   "PC Gamer says a cruiser's trunk is alarmed, but breaking into the car with the slim jim from the Chapter 2 mission Moses unlocks the trunk, which often holds an assault rifle, a shotgun or body armour; without the slim jim a screwdriver opens it and sets off the alarm."
+  ],
+  "tags": [
+   "loot",
+   "police",
+   "slim jim",
+   "trunk"
+  ],
+  "facts": {
+   "type": "Crime",
+   "shown_in": "Sportskeeda guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r7-sk-police-cars",
+   "r8-pcg-cop-trunks"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "dog-island-and-cool-dog",
+  "name": "Dog Island and Cool Dog",
+  "summary": "A jet-ski-riding lifeguard dog that rescues stranded swimmers and can carry you to a small island of dogs in southern Grassrivers.",
+  "body": [
+   "TheGamer says that after swimming away from a boat in open water for about 20 to 30 seconds you hear barking, and Focus Mode points to a dog in a life vest driving a jet ski, called Cool Dog.",
+   "According to TheGamer, Cool Dog serves as a way back to shore when you are stranded or your boat is destroyed; choosing Praise while focused on him lets you climb aboard.",
+   "TheGamer says staying aboard eventually brings you to Dog Island in the southern part of the Grassrivers region, where Cool Dog joins other dogs under an overturned boat.",
+   "TheGamer reports that Cool Dog digs up a wallet holding $1,200 there, and that the Sports Wrap Shade sunglasses lie in a small hole left of the boat and are added to Jason's wardrobe when picked up.",
+   "TheGamer says throwing the Frisbee or mini-football for the dogs adds a little Focus progress, that you can ride off on Cool Dog's jet ski, and that your own boat respawns at home for free.",
+   "TheGamer says it can be reached as soon as Jason's first day is done, suggesting a trip west from Key Lento into Leonida Bay, and that Lucia can do it later in the story.",
+   "GameSpot suggests the jet-skiing dog may be a nod to Loosy, a goggle-wearing golden retriever filmed riding jet skis in Fort Lauderdale, noting the in-game dog is a different breed but also wears goggles.",
+   "GameSpot points out that Loosy is not named in the credits and that the link is its own reading, after a fan account made the comparison; Rockstar has not commented."
+  ],
+  "tags": [
+   "cool dog",
+   "dog island",
+   "dogs",
+   "easter egg",
+   "grassrivers",
+   "jet ski",
+   "sunglasses"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "TheGamer guide, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-tg-dog-island",
+   "r14-gs-cool-dog",
+   "rs2-beebom-jet-ski-dog"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "giant-crab-research-site",
+  "name": "Giant crab at the abandoned research site",
+  "summary": "An abandoned research site north of Key Lento hides a crab the size of a loveseat, a nod to the 'giant enemy crab' E3 2006 meme.",
+  "body": [
+   "Polygon says an apparently abandoned research site lies north of the Key Lento starting area, with a broken fish tank, small dead crabs and industrial water tanks.",
+   "Polygon describes a computer there with a crab logo above its password field, holding field notes for an experiment.",
+   "According to Polygon, Jason hears scuttling and a crab the size of a loveseat drops from the rafters and pins him down.",
+   "Polygon calls it a random discovery rather than a full side quest, and ties it to the 'giant enemy crab' line from Sony's E3 2006 presentation of Genji 2."
+  ],
+  "tags": [
+   "crab",
+   "e3",
+   "easter egg",
+   "key lento",
+   "meme",
+   "research site"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "Polygon article, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-poly-giant-crab",
+   "rs2-gameshorizon-crab"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "sam-houser-cameo",
+  "name": "Sam Houser cameo",
+  "summary": "Rockstar president Sam Houser appears as a silent floor-sweeper at a club during a later mission with Boobie.",
+  "body": [
+   "GameSpot reports that in one of the later missions, when Boobie meets Big Mike at a new club, the worker sweeping the floor whom Boobie teases is Rockstar Games president Sam Houser.",
+   "GameSpot says the digital Houser does not say a word and wears a white T-shirt with the Rockstar Games logo.",
+   "GameSpot notes earlier Houser cameos: an Ammu-Nation clerk voice in GTA 3, a statue of that clerk in GTA: San Andreas, and minor background voice roles in San Andreas and GTA 4."
+  ],
+  "tags": [
+   "boobie",
+   "cameo",
+   "easter egg",
+   "rockstar",
+   "sam houser"
+  ],
+  "facts": {
+   "type": "Easter egg",
+   "shown_in": "GameSpot article, November 19, 2026"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-gs-houser-cameo",
+   "rs-gtaviinsider-houser-cameo",
+   "rs-beebom-cameos"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "leaving-the-map",
+  "name": "Trying to leave Leonida",
+  "summary": "Aircraft run dry and crash at the edge of the map, and jet skis run out of fuel and leave the rider stranded.",
+  "body": [
+   "GameSpot says an aircraft that reaches the invisible outer boundary of the map instantly runs out of fuel and crashes.",
+   "GameSpot says a jet ski heading out to sea also runs out of fuel, but leaves the rider stranded in open water rather than crashing.",
+   "GameSpot compares this with Grand Theft Auto V, where aircraft stalled, boats sank and swimmers drew sharks, and says the fuel system is what is new.",
+   "GameSpot mentions a streamer who met a dog on a wave runner far out at sea, but could not repeat it; see Lucky Dog."
+  ],
+  "tags": [
+   "aircraft",
+   "boundary",
+   "fuel",
+   "jet ski",
+   "map edge"
+  ],
+  "facts": {
+   "type": "System"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gs-leave-leonida"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "where-to-find-aircraft",
+  "name": "Where to find aircraft",
+  "summary": "Set places to take a small plane, an airliner, a jet or a helicopter, and the one plane the player can keep.",
+  "body": [
+   "GameSpot says small two-seat planes stand in the open at Wild Hog Point, west of Port Gellhorn in Kelly County between Borrachero Sound and Draper Bay, and that taking one did not bring the police; they cannot be owned, and they run out of fuel.",
+   "GameSpot says a plane that can be kept, Kyle's Mallard, waits at Kyle McKittrick's farm in East Kelly County at the end of his side questline, and stays marked on the map wherever it is left.",
+   "According to GameSpot, airliners are at Vice City International Airport in south-west Vice-Dale County; crossing the restricted gate brings a 3-star wanted level, some planes are locked, and they need a long runway.",
+   "GameSpot found jets only at Mile Zero Air Station in the far south-west, west of Key Lento, and suggests reaching it by boat on its west side; whether a jet is waiting is down to chance.",
+   "GameSpot says helicopters often sit on skyscraper helipads, naming Maven Residences south-west of Panos Plaza downtown and Crimson Palms in north Washington Beach, and that a large helicopter guarded by three men sits on a helipad in the gated Lake Tallaloko community north of Millport.",
+   "GameSpot warns that flying stolen aircraft through restricted airspace is an easy way to reach a 6-star wanted level, and says aircraft were scarce even across the main story.",
+   "PowerPyx warns that jets taken from Vice City International Airport carry trackers and bring fighter jets, and recommends unguarded airstrips instead.",
+   "PowerPyx lists planes at the Key Lento airstrip near Jason's house (good for revealing the map because its fuel lasts), west of the Mariana County swamps, south of Port Gellhorn, in central Kelly County and on an airstrip in north Kelly County, plus a plane on Flamingo Island.",
+   "PowerPyx lists helicopters on a helipad east of Hamlet, on the hospital roof (not always there; reached by ladder), on Vice City skyscraper roofs marked H on the map (via the lobby elevator), on a hotel roof at Ocean Beach, on Flamingo Island, at the airstrip south of Port Gellhorn, in north Ambrosia and in the far north of Lummox County; Sportskeeda lists the same helipads.",
+   "Game8 lists crop dusters at Pelican Valley, military aircraft at Mile Zero Air Station, airliners at VCIA, and small propeller planes at Wild Hog Point, North Kelly County and Grassrivers.",
+   "Game8 adds helipads on the Southwind coast, Washington Island, across from the Y Hotel Fitness Club, near the Ocean Beach bridge, on the Acai Dreams Rooftop Bar, Penmarch Isle, Downtown, VCIA, Peacock Bay and inside Leonida State Prison.",
+   "PC Gamer says the nearest aircraft to Jason's Key Lento house are about 2.5 miles south-west along the Sunbelt Highway (Route 1) in Southwind, at the lot signed for Sherwin Boatworks and Chicki's Tiki Bar.",
+   "PC Gamer says a small hangar to the south of that lot usually holds a few Mammoth Dodo seaplanes, with more moored off the dock, and that a Buckingham Maverick helicopter sits on the dock through an open gate to the east; nobody guards either.",
+   "TheGamer adds a small runway near Port Gellhorn, planes parked in the driveways of the wealthy housing area north of Belville (best tried at night), and a rooftop helipad at the Southside medical centre reached by stairs on the left of the building, whose helicopter is usually unlocked and untracked.",
+   "TheGamer says helicopters on Vice City's tallest towers tend to carry advanced trackers, and that taking a plane at Vice City International Airport no longer means an instant five stars."
+  ],
+  "tags": [
+   "aircraft",
+   "airport",
+   "helicopters",
+   "jets",
+   "planes"
+  ],
+  "facts": {
+   "type": "Guide"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gs-get-plane",
+   "r7-ppx-aircraft",
+   "r7-sk-aircraft",
+   "r7-g8-airports",
+   "r7-g8-helicopters",
+   "r8-pcg-first-plane",
+   "r8-tg-planes-helis"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "owning-a-boat",
+  "name": "Owning a boat",
+  "summary": "Boats cannot be registered as personal vehicles; the Key Lento boat, stolen boats and the Ultimate Edition Squalo are the options.",
+  "body": [
+   "GameSpot says boats can never be registered as Jason's or Lucia's personal vehicle, whatever the boat or however it was obtained.",
+   "GameSpot says a fishing boat waits at the dock behind Jason's house in Key Lento in every edition, but cannot be recovered once the story moves on from Key Lento.",
+   "According to GameSpot, a stolen boat can be left at a remembered dock, though story progress seems to clear unowned vehicles from where they were left.",
+   "GameSpot says yachts and luxury speedboats need the Key Cloner, which Randy gives in Chapter 4, while smaller and older boats can be hotwired; it points to unguarded yachts at the Leaf Links country club and the marinas of Ocean Beach and Washington Beach.",
+   "GameSpot says Ultimate Edition owners get a custom Shitzu Squalo from just after Chapter 4 begins, docked on Washington Island near the Y Hotel, where it stays for most of the story."
+  ],
+  "tags": [
+   "boats",
+   "key cloner",
+   "personal vehicles",
+   "ultimate edition"
+  ],
+  "facts": {
+   "type": "System"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gs-get-boat",
+   "rs-outputlag-boats"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ }
+]

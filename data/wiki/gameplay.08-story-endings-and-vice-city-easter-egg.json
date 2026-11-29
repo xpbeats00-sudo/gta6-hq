@@ -1,0 +1,90 @@
+[
+ {
+  "slug": "story-endings",
+  "name": "Story endings",
+  "summary": "The finale ends either at a tower or on a bridge. Guides disagree on how many endings there are; relationship, savings and Criminal Profile decide which plays.",
+  "body": [
+   "GAMES.GG says The End of the Road ends at a police roadblock on a bridge where the player picks Swim For It or No Surrender; No Surrender ends with both Jason and Lucia dead.",
+   "GAMES.GG lists two Swim For It outcomes: Lucia jumps and escapes while Jason is arrested and later shown in prison, or police open fire and both die. Its endings page says the Criminal Profile, relationship level and BuckMe savings decide which plays; its choices page instead ties it to whether Jason leaves the car armed, calling that trigger unconfirmed.",
+   "GAMES.GG says a death ending does not end the save: the game rewinds to just before the final mission, Jason and Lucia return to Vice City in free roam, and the finale marker stays on the map. It lists three known outcomes without calling that the full total.",
+   "GTABase and GTA Scoop both describe a second group of endings set at a tower, as well as the bridge ones. GTABase counts eight in all, four at each, decided by the relationship level, Family Savings (with $2,000,000 needed for the best ending, which it calls \"Two Years Later\") and the Criminal Profile.",
+   "GTA Scoop counts eleven full endings plus variations, and says the $2,000,000 adds a \"two years later\" scene to several endings rather than being an ending of its own. The guides also disagree on what sends the story to the tower: GTABase says a poor relationship, GTA Scoop says taking Méndez's deal. Output Lag calls all the triggers unconfirmed. Ending names are the guides' own, not titles shown in the game."
+  ],
+  "tags": [
+   "choices",
+   "ending",
+   "finale",
+   "jason",
+   "lucia",
+   "story"
+  ],
+  "facts": {
+   "type": "Story"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "cov-gamesgg-endings",
+   "cov-gamesgg-choices",
+   "r17-gtabase-endings",
+   "r17-scoop-endings"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "choices-and-consequences",
+  "name": "Choices and consequences",
+  "summary": "GAMES.GG counts 27 known choice points across the story and side missions, several with cash, vehicle or profile effects.",
+  "body": [
+   "GAMES.GG lists 27 choices; among those with lasting effects: sparing Arnold in Hey Arnold! gives Jason a Restrained profile and a later $10,000 thank-you from Brian, while killing him gives a Hardened profile; killing Felipe pays $20,000 into BuckMe, while sparing him leads to a text offering his Declasse Impaler at Lost Heaven Cemetery.",
+   "Also per GAMES.GG: shooting the Skunk Ape when it threatens Kirk pays $10,000; covering for Gene earns a Luxury Watch; stealing Peggy's scooter unlocks Shirley's Penumbra; trusting Benedict Halifax leads to selling the statue through Angela, loot from his storage unit and his Vapid 32 Hustler; accepting steroids in the Chapter 4 gym infiltration lets Lucia reach a 5/5 body rating.",
+   "GAMES.GG says many choices change nothing (the Buck Me answers, Lucia's dress in Day Release), that story missions cannot be replayed so each choice is effectively final, and that Shayna can die if Lucia does not step in when buyers threaten her."
+  ],
+  "tags": [
+   "choices",
+   "consequences",
+   "criminal profile",
+   "relationship",
+   "story"
+  ],
+  "facts": {
+   "type": "Story"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "cov-gamesgg-choices"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "vice-city-retro-easter-egg",
+  "name": "Vice City retro easter egg",
+  "summary": "A long puzzle built on GTA: Vice City's cheat codes that opens a portal to a PS2-era area.",
+  "body": [
+   "Start at the radio tower in Key Lento: a switch near the top, a lever on the power box, then the switchboard button. A neon Malibu sign shows it is running.",
+   "Visit 12 substations in order without fast travel, auto-drive, getting busted or dying: Downtown Vice City, Balsero, Key Lento, Penmarch Isle, Crosstown, Port Gellhorn, Hamlet, Gloriana Key, Hamlet, Gellhorn, Hamlet and North Mariana County. Their letters spell LIFE IS PASSING ME BY, a Vice City cheat.",
+   "A text from \"Unknown\" gives a reactor code. Between 7 PM and 6 AM, pull the lever at Reactor 2 of the T.H. Power Station east of Hamlet to open the portal.",
+   "Inside is Kent Paul. The rewards are Tommy Vercetti's Hawaiian shirt and the Malibu Zombie Bobber motorcycle."
+  ],
+  "related": [
+   "characters/kent-paul"
+  ],
+  "tags": [
+   "easter egg",
+   "vice city",
+   "kent paul",
+   "tommy vercetti",
+   "zombie bobber",
+   "substations",
+   "secret"
+  ],
+  "confidence": "corroborated",
+  "sources": [
+   "r16-vgc-egg-guide",
+   "r16-vgc-egg-solved"
+  ],
+  "verified": "2026-11-24",
+  "spoiler": true
+ }
+]

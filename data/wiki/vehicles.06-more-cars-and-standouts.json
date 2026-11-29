@@ -1,0 +1,901 @@
+[
+ {
+  "slug": "kentons-huntress",
+  "name": "Huntress",
+  "summary": "Kenton's boat, docked at Island Dreams, used to sail out to the shipwreck dive sites.",
+  "body": [
+   "Push Square says the player can sail to the Underwater Discoveries in Kenton's Huntress, docked at Island Dreams, or in the Rugger Fortune after the mission Maritime Disputes.",
+   "GTA BOOM says the boat from the Island Dreams mission is back at the dock afterwards with scuba tanks at the stern; it does not name the boat."
+  ],
+  "tags": [
+   "boat",
+   "diving",
+   "kenton"
+  ],
+  "facts": {
+   "model": "Huntress",
+   "class": "Boat",
+   "availability": "Docked at Island Dreams Boat Charters, Key Lento"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-underwater",
+   "boom-treasure"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "imponte-soaring-phoenix",
+  "name": "Imponte Soaring Phoenix",
+  "summary": "A Phoenix variant The Big Lead found parked in a Watson Bay garage.",
+  "body": [
+   "The Big Lead mentions an Imponte Soaring Phoenix parked in a garage just over the river south of a Los Santos Pounders card location in Watson Bay.",
+   "In-game stat bars (out of 10): Speed 5.8, Acceleration 6.3, Asphalt handling 3.4, Off-road handling 3.8, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "car",
+   "imponte"
+  ],
+  "facts": {
+   "manufacturer": "Imponte",
+   "model": "Soaring Phoenix",
+   "availability": "Garage in Watson Bay",
+   "speed": 5.8,
+   "acceleration": 6.3,
+   "asphalt_handling": 3.4,
+   "offroad_handling": 3.8,
+   "strength": 3.0,
+   "where": "GTABase: '77 Imponte Phoenix, modified with a large supercharger and a custom finish. Discovered in a Watson Bay garage.; Standout (GTABase map): Watson Bay -  #27 Imponte Soaring Phoenix Watson Bay Set: Ripped & Shredded. '77 Imponte Phoenix, modified with a large supercharger and a custom finish. Discovered in a Watson Bay garage.",
+   "menu_picture": "/images/vehicles/imponte-soaring-phoenix.jpg",
+   "standout_set": "Ripped & Shredded",
+   "class": "Muscle",
+   "based_on": "Chevy Camaro, Pontiac Firebird (2nd generation)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "tbl-collectibles",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/imponte-soaring-phoenix.jpg"
+ },
+ {
+  "slug": "invetero-spiderweb-coquette",
+  "name": "Invetero Spiderweb Coquette",
+  "summary": "A unique Coquette in a party house garage in south-east Key Lento, opened with keypad code 092319.",
+  "body": [
+   "The Big Lead says a unique Invetero Spiderweb Coquette sits in the garage of the party house in the south-east corner of Key Lento, and gives 092319 as the garage keypad code.",
+   "In-game stat bars (out of 10): Speed 6.8, Acceleration 6.6, Asphalt handling 3.3, Off-road handling 4.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "car",
+   "invetero",
+   "unique"
+  ],
+  "facts": {
+   "manufacturer": "Invetero",
+   "model": "Spiderweb Coquette",
+   "availability": "Party house garage, south-east Key Lento",
+   "speed": 6.8,
+   "acceleration": 6.6,
+   "asphalt_handling": 3.3,
+   "offroad_handling": 4.4,
+   "strength": 3.0,
+   "where": "GTABase: Invetero Coquette found in the aftermath of a Key Lento house party. Comes with a unique custom finish. In the garage downstairs. The code for the back door of the garage is on the photos upstairs.; Standout (GTABase map): Key Lento -  #11 Invetero Spiderweb Coquette Key Lento Set: Retro. Invetero Coquette found in the aftermath of a Key Lento house party. Comes with a unique custom finis",
+   "menu_picture": "/images/vehicles/invetero-spiderweb-coquette.jpg",
+   "standout_set": "Retro",
+   "class": "Muscle",
+   "based_on": "Chevrolet Corvette C2"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "tbl-collectibles",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/invetero-spiderweb-coquette.jpg"
+ },
+ {
+  "slug": "vapid-smuggler-caracara",
+  "name": "Vapid Smuggler Caracara",
+  "summary": "A Standout Smuggler Caracara that IGN lists as a Key Valuable at an Illegal Operation in Port Gellhorn.",
+  "body": [
+   "IGN calls the Vapid Smuggler Caracara a Standout vehicle and the third of four Key Valuables at the Brooks Boatworks Illegal Operation in Port Gellhorn.",
+   "IGN says the bright orange truck is parked in front of the green wooden building, is unlocked with no alarm, and only counts as found once the player gets in.",
+   "IGN says it costs 5,550 dollars to register and sells for 6,325 dollars.",
+   "In-game stat bars (out of 10): Speed 5.9, Acceleration 7.3, Asphalt handling 3.0, Off-road handling 7.6, Strength 4.2, as read by GTABase only so far."
+  ],
+  "tags": [
+   "illegal operation",
+   "key valuable",
+   "port gellhorn",
+   "standout vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Smuggler Caracara",
+   "class": "Standout (group not stated)",
+   "availability": "Key Valuable at Brooks Boatworks, Port Gellhorn",
+   "speed": 5.9,
+   "acceleration": 7.3,
+   "asphalt_handling": 3.0,
+   "offroad_handling": 7.6,
+   "strength": 4.2,
+   "price": "$5,550 (Story Mode price, which the guides read as the registration cost)",
+   "where": "GTABase: The Smuggler Caracara is found parked at the Brooks Boatworks docks in Port Gellhorn.; Standout (GTABase map): Port Gellhorn -  #215 Vapid Smuggler Caracara Port Gellhorn Set: All-Terrain. One-off Vapid Caracara 4x4, modded by the Kolts for off-roading. Discovered at some docks in Port Gellhorn.",
+   "menu_picture": "/images/vehicles/vapid-smuggler-caracara.jpg",
+   "standout_set": "All-Terrain",
+   "based_on": "2nd gen Ford F-150 Raptor (P552)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "ign-brooks-boatworks",
+   "ign-illegal-operations",
+   "rs-gta6map-standout-vehicles",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/vapid-smuggler-caracara.jpg"
+ },
+ {
+  "slug": "vapid-truth-and-justice-caracara",
+  "name": "Vapid Truth & Justice Caracara",
+  "summary": "A Standout Truth & Justice Caracara that IGN lists as a Key Valuable at an Illegal Operation in Port Gellhorn.",
+  "body": [
+   "IGN calls the Vapid Truth & Justice Caracara a Standout vehicle and the third Key Valuable at the June Warehouse Illegal Operation in Port Gellhorn.",
+   "IGN says it is parked just east of the main garage, unlocked and without an alarm.",
+   "IGN says it costs 5,550 dollars to register and sells for 6,445 dollars.",
+   "In-game stat bars (out of 10): Speed 5.0, Acceleration 6.1, Asphalt handling 2.9, Off-road handling 8.4, Strength 6.3, as read by GTABase only so far."
+  ],
+  "tags": [
+   "illegal operation",
+   "key valuable",
+   "port gellhorn",
+   "standout vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Truth & Justice Caracara",
+   "class": "Standout (group not stated)",
+   "availability": "Key Valuable at June Warehouse, Port Gellhorn",
+   "speed": 5.0,
+   "acceleration": 6.1,
+   "asphalt_handling": 2.9,
+   "offroad_handling": 8.4,
+   "strength": 6.3,
+   "price": "$5,550 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$5,900 when stolen",
+   "where": "GTABase: Rugged Vapid Caracara 4x4 with a star-spangled finish. Kept at a garage in Port Gellhorn by Kolt & Associates.; Standout (GTABase map): Port Gellhorn -  #222 Vapid Truth & Justice Caracara Port Gellhorn Set: Patriot. Rugged Vapid Caracara 4x4 with a star-spangled finish. Kept at a garage in Port Gellhorn by Kolt & Associates.",
+   "menu_picture": "/images/vehicles/menu/vapid-truth-and-justice-caracara.jpg",
+   "standout_set": "Patriot",
+   "based_on": "2nd gen Ford F-150 Raptor (P552)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "ign-illegal-operations",
+   "ign-june-warehouse",
+   "rs-gta6map-standout-vehicles",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/menu/vapid-truth-and-justice-caracara.jpg"
+ },
+ {
+  "slug": "vapid-firebug-dominator",
+  "name": "Vapid Firebug Dominator",
+  "summary": "A Standout Firebug Dominator that IGN lists as a Key Valuable at an Illegal Operation in Port Gellhorn.",
+  "body": [
+   "IGN calls the Vapid Firebug Dominator a Standout vehicle and the first of three Key Valuables at the La Cascara Motel Illegal Operation in Port Gellhorn.",
+   "IGN says the bright red car is parked on the east side in front of the motel, where hostile thugs gather.",
+   "IGN says, unlike the other standout vehicles on its operation pages, it is locked: a window has to be broken or a Slim Jim used before it can be hotwired. IGN gives no register or sale price.",
+   "In-game stat bars (out of 10): Speed 6.5, Acceleration 7.2, Asphalt handling 5.2, Off-road handling 4.1, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "illegal operation",
+   "key valuable",
+   "port gellhorn",
+   "standout vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Firebug Dominator",
+   "class": "Standout (group not stated)",
+   "availability": "Key Valuable at La Cascara Motel, Port Gellhorn",
+   "speed": 6.5,
+   "acceleration": 7.2,
+   "asphalt_handling": 5.2,
+   "offroad_handling": 4.1,
+   "strength": 3.0,
+   "where": "GTABase: Custom Vapid Dominator found at an abandoned hotel overrun by Kolt & Associates. Supercharged for added thrust.; Standout (GTABase map): Port Gellhorn -  #216 Vapid Firebug Dominator Port Gellhorn Set: Ripped & Shredded. Custom Vapid Dominator found at an abandoned hotel overrun by Kolt & Associates. Supercharged for added thrust.",
+   "menu_picture": "/images/vehicles/vapid-firebug-dominator.jpg",
+   "standout_set": "Ripped & Shredded",
+   "based_on": "Ford Mustang"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "ign-illegal-operations",
+   "ign-la-cascara-motel",
+   "rs-gta6map-standout-vehicles",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/vapid-firebug-dominator.jpg"
+ },
+ {
+  "slug": "bombora-s23-ccs",
+  "name": "Bombora S23 CCS",
+  "summary": "The boat IGN says Jason keeps moored off the small dock at his Key Lento safehouse.",
+  "body": [
+   "IGN names Jason's boat as the Bombora S23 CCS, moored off the small dock outside his Key Lento safehouse, one of the vehicles stored there along with his Ganado.",
+   "IGN's diving guide says the boat at Jason's safehouse always carries scuba gear, and its Fishing Shacks page lists a Bombora boat among the getaway boats at that operation's dock."
+  ],
+  "tags": [
+   "boat",
+   "jason",
+   "key lento",
+   "watercraft"
+  ],
+  "facts": {
+   "model": "Bombora S23 CCS",
+   "class": "Boat",
+   "availability": "Jason's Key Lento safehouse",
+   "where": "Spawn (GTABase map): Ambrosia -  #161 Bombora S23 CCS Ambrosia A Bombora S23 CCS boat.; Spawn (GTABase map): Port Gellhorn -  #162 Bombora S23 CCS Port Gellhorn A Bombora S23 CCS boat.",
+   "menu_picture": "/images/vehicles/menu/bombora-s23-ccs.jpg",
+   "menu_text": "Small, flat-bottomed passenger boat. Perfect for fishing in shallow waters.",
+   "style": "Riverboat",
+   "era": "2010s Current",
+   "based_on": "Contender 25 Bay",
+   "top_speed": "67.2 km/h (42 mph)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-spawn",
+   "gtabase-vehicle-pages",
+   "ign-beginners-guide",
+   "ign-diving-treasure",
+   "ign-fishing-shacks",
+   "ppx-menu-watercraft-boats",
+   "gtabase-vehicle-menu-art",
+   "metaforge-vehicles"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/menu/bombora-s23-ccs.jpg"
+ },
+ {
+  "slug": "karin-intruder",
+  "name": "Karin Intruder",
+  "summary": "A four-door Karin sedan returning from GTA IV and GTA V, seen in the first trailer.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists the Karin Intruder as a four-door sedan appearing in GTA IV, GTA V, GTA Online and GTA VI.",
+   "According to GTA Wiki, Intruders are visible in Leonida highway and Vice City traffic in the first trailer, and one is parked in front of Delights in an official Port Gellhorn screenshot.",
+   "GTA Wiki says the GTA VI model is based mainly on the facelifted 2005-2006 Infiniti Q45 and, unlike earlier versions, has reversing lights.",
+   "In-game stat bars (out of 10): Speed 5.5, Acceleration 5.8, Asphalt handling 3.8, Off-road handling 4.5, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "karin",
+   "sedan",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Karin",
+   "model": "Intruder",
+   "class": "Sedans",
+   "speed": 5.5,
+   "acceleration": 5.8,
+   "asphalt_handling": 3.8,
+   "offroad_handling": 4.5,
+   "strength": 3.0,
+   "customise": "Specialist tag \"Tuner\" (GTABase) matches the Tuner specialty shop: Vice Auto Customs",
+   "menu_picture": "/images/vehicles/menu/karin-intruder.jpg",
+   "menu_text": "Modern luxury sedan with a clean, rounded profile. Spacious, comfortable, and dependable.",
+   "based_on": "Infiniti Q45/I30"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-vehicle-pages",
+   "r11g-gw-intruder",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-sedans"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/menu/karin-intruder.jpg"
+ },
+ {
+  "slug": "vapid-dominator-asp",
+  "name": "Vapid Dominator ASP",
+  "summary": "A two-door Vapid muscle car from GTA Online, seen at a Crosstown street takeover in the first trailer.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists the Vapid Dominator ASP as a two-door muscle car appearing in GTA Online and GTA VI.",
+   "According to GTA Wiki, one is parked among tuned cars at a street takeover in Crosstown, Vice City, in the first trailer, another appears without a body kit in an official Port Gellhorn screenshot, and the rear of one is seen in the Vice Beach police chase in An Extended Look.",
+   "GTA Wiki says the GTA VI version is toned down from the GTA Online car, based on the 1999-2004 Mustang GT, with no stock spoiler and different standard rims.",
+   "In-game stat bars (out of 10): Speed 5.7, Acceleration 6.2, Asphalt handling 4.6, Off-road handling 4.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "dominator",
+   "muscle car",
+   "vapid",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Dominator ASP",
+   "class": "Muscle",
+   "speed": 5.7,
+   "acceleration": 6.2,
+   "asphalt_handling": 4.6,
+   "offroad_handling": 4.4,
+   "strength": 3.0,
+   "customise": "Specialist tag \"Muscle\" (GTABase) matches the Muscle specialty shop: Capri Classic",
+   "menu_text": "Sleek, streamlined take on the popular Dominator series. Likely to have modern security features.",
+   "style": "None",
+   "era": "2000s Modern",
+   "specialist": "Muscle",
+   "menu_picture": "/images/vehicles/menu/vapid-dominator-asp.jpg",
+   "based_on": "Ford Mustang SVT Cobra R (New Edge)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-vehicle-pages",
+   "r11g-gw-dominator-asp",
+   "msq-vehicles-muscle",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-muscle-cars"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/menu/vapid-dominator-asp.jpg"
+ },
+ {
+  "slug": "vapid-dominator-gtx",
+  "name": "Vapid Dominator GTX",
+  "summary": "A Vapid muscle car from GTA Online, seen in white on Shore Drive in the first trailer.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) says a white Vapid Dominator GTX can be seen driving along Shore Drive in Vice Beach in the first trailer (0:31).",
+   "GTA Wiki's page pictures only the GTA Online version, so no GTA VI picture is recorded."
+  ],
+  "tags": [
+   "dominator",
+   "muscle car",
+   "vapid",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Dominator GTX",
+   "class": "Muscle"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r11g-gw-dominator-gtx"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "hvy-th42-telehandler",
+  "name": "HVY TH42 Telehandler",
+  "summary": "A yellow HVY telehandler seen parked among shipping containers in the launch trailer.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists the HVY TH42 Telehandler as a telehandler appearing in GTA VI.",
+   "GTA Wiki says two yellow TH42 Telehandlers are parked near shipping containers in the launch trailer, with their support legs and boom retracted.",
+   "In-game stat bars (out of 10): Speed 0.9, Acceleration 0.2, Asphalt handling 1.1, Off-road handling 2.2, Strength 7.5, as read by GTABase only so far."
+  ],
+  "tags": [
+   "hvy",
+   "industrial",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "HVY",
+   "model": "TH42 Telehandler",
+   "class": "Industrial",
+   "speed": 0.9,
+   "acceleration": 0.2,
+   "asphalt_handling": 1.1,
+   "offroad_handling": 2.2,
+   "strength": 7.5,
+   "menu_picture": "/images/vehicles/hvy-th42-telehandler.jpg"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-vehicle-pages",
+   "r11g-gw-th42-telehandler",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/hvy-th42-telehandler.jpg"
+ },
+ {
+  "slug": "imponte-ruiner-82",
+  "name": "Imponte Ruiner '82",
+  "summary": "A 1980s Imponte muscle car modelled on the Pontiac Trans Am and Chevrolet Camaro.",
+  "body": [
+   "GTABase lists the Imponte Ruiner '82 as a muscle car based on the Pontiac Trans Am and Chevrolet Camaro, with Muscle as its specialist shop.",
+   "GTABase gives it two seats, rear-wheel drive and five gears, a registration cost of $6,400, no tracker and a stolen sell value of $1,925.",
+   "GTABase notes the Ruiner name has appeared in GTA V and GTA IV.",
+   "In-game stat bars (out of 10): Speed 4.5, Acceleration 4.6, Asphalt handling 3.7, Off-road handling 4.1, Strength 3.0, as read by GTABase only so far.",
+   "DayOne's list of the game's vehicles files it under Coupes and names Muscle as its mod shop specialist.",
+   "DayOne gives its stats as speed 4.5, acceleration 4.6, asphalt handling 3.7, off-road handling 4.1, strength 3.0."
+  ],
+  "tags": [
+   "1980s",
+   "coupe",
+   "imponte",
+   "muscle",
+   "muscle car",
+   "runner"
+  ],
+  "facts": {
+   "manufacturer": "Imponte",
+   "model": "Ruiner",
+   "year": "'82",
+   "class": "Muscle",
+   "seats": 2,
+   "drivetrain": "RWD",
+   "speed": 4.5,
+   "acceleration": 4.6,
+   "asphalt_handling": 3.7,
+   "offroad_handling": 4.1,
+   "strength": 3.0,
+   "price": "$6,400 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$1,925 when stolen",
+   "customise": "Specialist tag \"Muscle\" (GTABase) matches the Muscle specialty shop: Capri Classic",
+   "menu_picture": "/images/vehicles/menu/imponte-ruiner-82.jpg",
+   "menu_text": "Iconic coupe with unmistakable 1980s design and pop-up headlights.",
+   "style": "Muscle",
+   "era": "1980s Classic",
+   "based_on": "Pontiac Trans Am/Chevrolet Camaro"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-v-ruiner",
+   "gtabase-vehicle-pages",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-coupes",
+   "dayone-cars"
+  ],
+  "verified": "2026-11-26",
+  "aliases": [
+   "'82 Imponte Runner"
+  ],
+  "former_slugs": [
+   "imponte-runner-82"
+  ],
+  "image": "/images/vehicles/menu/imponte-ruiner-82.jpg"
+ },
+ {
+  "slug": "vapid-slamvan-56",
+  "name": "Vapid Slamvan '56",
+  "summary": "A rat-rodded 1950s Vapid pickup that GTABase files under muscle cars.",
+  "body": [
+   "GTABase lists the Vapid Slamvan '56 as a muscle car based on a rat-rodded 1953-1956 Ford F-Series pickup, with Hot Rods as its specialist shop.",
+   "GTABase gives it two seats, rear-wheel drive and four gears, a registration cost of $17,500, a standard tracker and a stolen sell value of $5,225.",
+   "In-game stat bars (out of 10): Speed 3.2, Acceleration 3.1, Asphalt handling 3.2, Off-road handling 3.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "1950s",
+   "hot rod",
+   "pickup",
+   "vapid"
+  ],
+  "facts": {
+   "manufacturer": "Vapid",
+   "model": "Slamvan",
+   "year": "'56",
+   "class": "Muscle",
+   "seats": 2,
+   "drivetrain": "RWD",
+   "speed": 3.2,
+   "acceleration": 3.1,
+   "asphalt_handling": 3.2,
+   "offroad_handling": 3.4,
+   "strength": 3.0,
+   "price": "$17,500 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$5,225 when stolen",
+   "where": "GTABase: In the last garage on the right: the car without a plate.; Spawn (GTABase map): Waning Sands -  #114 Vapid Slamvan '56 Waning Sands In the last garage on the right: the car without a plate.; Spawn (GTABase map): Emerald Springs -  #118 Vapid '56 Slamvan Emerald Springs Inside the open warehouse. Locked, alarmed, standard tracker.",
+   "customise": "Specialist tag \"Muscle\" (GTABase) matches the Muscle specialty shop: Capri Classic",
+   "menu_text": "Distinctive muscle pickup. Classic 1950s styling, sometimes protected by modern security.",
+   "style": "Pickup",
+   "era": "1950s Antique",
+   "specialist": "Muscle",
+   "menu_picture": "/images/vehicles/vapid-slamvan-56.jpg",
+   "based_on": "Rat Rodded 1953–1956 Ford F-Series (pickup form), 1950s Ford F-Series"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-spawn",
+   "gtabase-v-slamvan",
+   "gtabase-vehicle-pages",
+   "msq-vehicles-muscle",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-muscle-cars"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/vapid-slamvan-56.jpg"
+ },
+ {
+  "slug": "albany-devanity-59",
+  "name": "Albany DeVanity '59",
+  "summary": "A 1959 Albany coupe modelled on the Cadillac Eldorado, new to the series.",
+  "body": [
+   "GTABase lists the Albany DeVanity '59 as a coupe based on the 1959 Cadillac Eldorado and says it is new to the series in GTA VI.",
+   "GTABase names Lowriders as its specialist shop and gives it two seats, a registration cost of $21,750, a standard tracker and a stolen sell value of $6,490.",
+   "In-game stat bars (out of 10): Speed 4.4, Acceleration 4.5, Asphalt handling 3.2, Off-road handling 4.2, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "1950s",
+   "albany",
+   "coupe",
+   "lowrider"
+  ],
+  "facts": {
+   "manufacturer": "Albany",
+   "model": "DeVanity",
+   "year": "'59",
+   "class": "Coupes",
+   "seats": 2,
+   "speed": 4.4,
+   "acceleration": 4.5,
+   "asphalt_handling": 3.2,
+   "offroad_handling": 4.2,
+   "strength": 3.0,
+   "price": "$21,750 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$6,490 when stolen",
+   "customise": "Specialist tag \"Lowriders\" (GTABase) matches the Lowriders specialty shop: Lowballers Customs",
+   "menu_text": "An icon of 1950s Americana. Flamboyant and stylish. May have modern security features.",
+   "style": "None",
+   "era": "1950s Antique",
+   "specialist": "Lowrider",
+   "menu_picture": "/images/vehicles/albany-devanity-59.jpg",
+   "based_on": "Cadillac Eldorado (1959)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-v-devanity",
+   "gtabase-vehicle-pages",
+   "msq-vehicles-muscle",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-muscle-cars"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/albany-devanity-59.jpg"
+ },
+ {
+  "slug": "schyster-woodland-85",
+  "name": "Schyster Woodland '85",
+  "summary": "A wood-panelled 1980s Schyster wagon modelled on the Chrysler LeBaron Town & Country.",
+  "body": [
+   "GTABase lists the Schyster Woodland '85 under sedans, based on the 1986-1988 Chrysler LeBaron Town & Country station wagon, and says it is new to the series.",
+   "GTABase names Donks as its specialist shop and gives it four seats, a registration cost of $7,400, no tracker and a stolen sell value of $2,200.",
+   "In-game stat bars (out of 10): Speed 3.8, Acceleration 3.4, Asphalt handling 3.3, Off-road handling 3.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "1980s",
+   "schyster",
+   "station wagon"
+  ],
+  "facts": {
+   "manufacturer": "Schyster",
+   "model": "Woodland",
+   "year": "'85",
+   "class": "Sedans",
+   "seats": 4,
+   "speed": 3.8,
+   "acceleration": 3.4,
+   "asphalt_handling": 3.3,
+   "offroad_handling": 3.4,
+   "strength": 3.0,
+   "price": "$7,400 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$2,200 when stolen",
+   "where": "GTABase: In front of the sign.; Spawn (GTABase map): Emerald Springs -  #76 Schyster '85 Woodland Emerald Springs In front of the sign.",
+   "customise": "Specialist tag \"Donks\" (GTABase) matches the Donks specialty shop: Rideout Customs (Ultimate Edition)",
+   "menu_picture": "/images/vehicles/menu/schyster-woodland-85.jpg",
+   "menu_text": "Quintessential 1980s station wagon. Sturdy, angular, and very spacious.",
+   "style": "Station Wagon",
+   "era": "1980s Classic",
+   "specialist": "None",
+   "based_on": "Chrysler LeBaron Town & Country station wagon (1986-1988)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-spawn",
+   "gtabase-v-woodland",
+   "gtabase-vehicle-pages",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-sedans"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/menu/schyster-woodland-85.jpg"
+ },
+ {
+  "slug": "bravado-buffalo-19",
+  "name": "Bravado Buffalo '19",
+  "summary": "A modern Bravado muscle sedan modelled on the 2015 Dodge Charger.",
+  "body": [
+   "GTABase lists the Bravado Buffalo '19 as a muscle car based on the 2015 Dodge Charger, with Tuner as its specialist shop and liveries available.",
+   "GTABase gives it four seats, rear-wheel drive and eight gears, a registration cost of $11,250, a standard tracker and a stolen sell value of $3,555.",
+   "It is separate from the '07 Bravado Buffalo already in the app.",
+   "In-game stat bars (out of 10): Speed 5.5, Acceleration 6.4, Asphalt handling 4.7, Off-road handling 4.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "bravado",
+   "muscle car",
+   "sedan"
+  ],
+  "facts": {
+   "manufacturer": "Bravado",
+   "model": "Buffalo",
+   "year": "'19",
+   "class": "Muscle",
+   "seats": 4,
+   "drivetrain": "RWD",
+   "speed": 5.5,
+   "acceleration": 6.4,
+   "asphalt_handling": 4.7,
+   "offroad_handling": 4.4,
+   "strength": 3.0,
+   "price": "$11,250 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$3,355 when stolen",
+   "customise": "Specialist tag \"Tuner\" (GTABase) matches the Tuner specialty shop: Vice Auto Customs; GTABase marks it \"Has Liveries\" (livery names not listed)",
+   "menu_picture": "/images/vehicles/menu/bravado-buffalo-19.jpg",
+   "menu_text": "Sporty sedan with a muscular silhouette, often protected by modern security features.",
+   "style": "Sports",
+   "era": "2010s Current",
+   "based_on": "2015 Dodge Charger"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-v-buffalo19",
+   "gtabase-vehicle-pages",
+   "ppx-menu-sedans",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/menu/bravado-buffalo-19.jpg"
+ },
+ {
+  "slug": "annis-venturas-blvd-elegy-90",
+  "name": "Annis Venturas BLVD Elegy '90",
+  "summary": "A widebody tuned Elegy '90 given to GTA+ members from Chapter 3.",
+  "body": [
+   "GTABase describes the Venturas BLVD Elegy '90 as a GTA+ exclusive: a specially tuned Elegy '90 with a widebody design.",
+   "GTABase says the GTA+ menu offers it together with the GTA+ Crosstown Garage as the Venturas BLVD Elegy & Garage, and that both unlock on reaching Chapter 3 with an active membership.",
+   "GTABase gives it two seats, all-wheel drive and five gears, and names the Nissan Skyline GT-R as its real-world basis."
+  ],
+  "tags": [
+   "annis",
+   "elegy",
+   "gta+",
+   "widebody"
+  ],
+  "facts": {
+   "manufacturer": "Annis",
+   "model": "Venturas BLVD Elegy",
+   "year": "'90",
+   "class": "Sports",
+   "seats": 2,
+   "drivetrain": "AWD",
+   "availability": "GTA+ members, from Chapter 3",
+   "where": "GTABase: Special GTA+ reward.",
+   "standout_set": "Street Racer",
+   "based_on": "Nissan Skyline GT-R",
+   "menu_picture": "/images/vehicles/menu/annis-venturas-blvd-elegy-90.jpg"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-v-venturas",
+   "gtabase-vehicle-pages",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "image": "/images/vehicles/menu/annis-venturas-blvd-elegy-90.jpg"
+ },
+ {
+  "slug": "moses-sultan",
+  "name": "Moses' Sultan",
+  "summary": "A unique Street Racer version of the Sultan, given by Moses as the reward for Collect Moses' Gift.",
+  "body": [
+   "PowerPyx says Moses' Sultan is a unique Street Racer collected from the smaller garage beside Moses' shop in Port Gellhorn at the end of his questline.",
+   "PowerPyx says it can be sold or registered and kept.",
+   "In-game stat bars (out of 10): Speed 4.9, Acceleration 6.1, Asphalt handling 4.6, Off-road handling 4.5, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "moses",
+   "street racer",
+   "sultan",
+   "unique vehicle"
+  ],
+  "facts": {
+   "model": "Sultan (Moses' unique Street Racer)",
+   "class": "Street Racer",
+   "availability": "Reward for Collect Moses' Gift, Moses' shop, Port Gellhorn",
+   "speed": 4.9,
+   "acceleration": 6.1,
+   "asphalt_handling": 4.6,
+   "offroad_handling": 4.5,
+   "strength": 3.0,
+   "where": "GTABase: Custom Emperor Sultan. Gifted by Moses Watkins in return for helping out with his auto business.; Standout (GTABase map): Port Gellhorn -  #136 Emperor Moses' Sultan Port Gellhorn Set: Street Racer. Custom Emperor Sultan. Gifted by Moses Watkins in return for helping out with his auto business.",
+   "menu_picture": "/images/vehicles/moses-sultan.jpg",
+   "standout_set": "Street Racer",
+   "based_on": "Lexus IS, Mitsubishi Lancer Evo VI, Subaru Impreza"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-standout",
+   "gtabase-vehicle-pages",
+   "r7-ppx-collect-moses-gift",
+   "gtabase-vehicle-menu-art"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/moses-sultan.jpg"
+ },
+ {
+  "slug": "karin-rebel-84",
+  "name": "Karin Rebel '84",
+  "summary": "A two-seat Karin off-road pickup that GTABase lists at $6,750 to register.",
+  "body": [
+   "GTABase lists the Karin Rebel '84 as an Off-Road vehicle made by Karin, with 2 seats, AWD drive and 5 gears.",
+   "GTABase gives a registration cost of $6,750, a stolen sell value of $2,035, and no tracker.",
+   "GTABase lists its specialist type as Off-Road and its era as 1980s Restored.",
+   "In-game stat bars (out of 10): Speed 3.8, Acceleration 4.4, Asphalt handling 3.4, Off-road handling 6.5, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "karin",
+   "off-road",
+   "rebel",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Karin",
+   "model": "Rebel",
+   "year": "1984",
+   "class": "Off-Road",
+   "seats": 2,
+   "drivetrain": "AWD",
+   "speed": 3.8,
+   "acceleration": 4.4,
+   "asphalt_handling": 3.4,
+   "offroad_handling": 6.5,
+   "strength": 3.0,
+   "price": "$6,750 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$2,035 when stolen",
+   "customise": "Specialist tag \"Off-Road\" (GTABase) matches the Off-Road specialty shop: Wasteland Off-Road or One-Eyed Willie's Auto Shop (Ultimate Edition)",
+   "menu_text": "Compact, rugged truck with a lean, functional design. Simple, but gets the job done.",
+   "era": "1980s Classic",
+   "specialist": "Off-Road",
+   "menu_picture": "/images/vehicles/menu/karin-rebel-84.jpg",
+   "based_on": "Toyota Hilux"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-vehicle-pages",
+   "r8gb-vehicles-rebel",
+   "msq-vehicles-pickups",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-pickups-pickup-trucks"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/menu/karin-rebel-84.jpg"
+ },
+ {
+  "slug": "bravado-gauntlet-custom-69",
+  "name": "Bravado Gauntlet Custom '69",
+  "summary": "A two-seat Bravado muscle car that GTABase lists at $23,750 to register, with a Standard Tracker.",
+  "body": [
+   "GTABase lists the Bravado Gauntlet Custom '69 as a Muscle vehicle made by Bravado, with 2 seats, RWD drive and 5 gears.",
+   "GTABase gives a registration cost of $23,750, a stolen sell value of $7,095, and a Standard Tracker.",
+   "GTABase lists its specialist type as Muscle and its era as 1960s Restored.",
+   "In-game stat bars (out of 10): Speed 5.4, Acceleration 5.0, Asphalt handling 3.6, Off-road handling 3.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "bravado",
+   "gauntlet custom",
+   "muscle",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Bravado",
+   "model": "Gauntlet Custom",
+   "year": "1969",
+   "class": "Muscle",
+   "seats": 2,
+   "drivetrain": "RWD",
+   "speed": 5.4,
+   "acceleration": 5.0,
+   "asphalt_handling": 3.6,
+   "offroad_handling": 3.4,
+   "strength": 3.0,
+   "price": "$23,750 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$7,095 when stolen",
+   "where": "GTABase: '69 Bravado Gauntlet Custom kept in a barn in Ambrosia, partially restored with mods and a supercharger. Orange barn find Gauntlet.",
+   "customise": "Specialist tag \"Muscle\" (GTABase) matches the Muscle specialty shop: Capri Classic",
+   "menu_text": "Classic American muscle car with an unmistakable silhouette. Sometimes has modern security.",
+   "style": "None",
+   "era": "1960s Antique",
+   "specialist": "Muscle",
+   "menu_picture": "/images/vehicles/bravado-gauntlet-custom-69.jpg",
+   "based_on": "First generation Dodge Challenger"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-vehicle-pages",
+   "r8gb-vehicles-gauntlet-classic",
+   "msq-vehicles-muscle",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-muscle-cars"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/bravado-gauntlet-custom-69.jpg"
+ },
+ {
+  "slug": "sirius-sungrazer-61",
+  "name": "Sirius Sungrazer '61",
+  "summary": "A two-seat Sirius coupe that GTABase lists at $15,500 to register, new to the series.",
+  "body": [
+   "GTABase lists the Sirius Sungrazer '61 as a coupe made by Sirius, with two seats, and calls it a vehicle new to the series in GTA VI.",
+   "GTABase gives a registration cost of $15,500, a stolen sell value of $4,620, and a Standard Tracker.",
+   "GTABase lists its specialist type as Lowriders and its era as 1960s Restored.",
+   "GTA Wiki (edited November 19, 2026) describes the Sirius Sungrazer as a two-door sedan apparently based on the 1960-1961 Mercury Comet; GTABase files it as a coupe.",
+   "GTA Wiki's Sungrazer page gives no model year.",
+   "In-game stat bars (out of 10): Speed 3.6, Acceleration 3.6, Asphalt handling 3.3, Off-road handling 3.4, Strength 3.0, as read by GTABase only so far."
+  ],
+  "tags": [
+   "coupe",
+   "sirius",
+   "sungrazer",
+   "vehicle"
+  ],
+  "facts": {
+   "manufacturer": "Sirius",
+   "model": "Sungrazer",
+   "year": "1961",
+   "class": "Coupes",
+   "seats": 2,
+   "speed": 3.6,
+   "acceleration": 3.6,
+   "asphalt_handling": 3.3,
+   "offroad_handling": 3.4,
+   "strength": 3.0,
+   "price": "$15,500 (Story Mode price, which the guides read as the registration cost)",
+   "sell_value": "$4,620 when stolen",
+   "where": "Spawn (GTABase map): Watson Bay -  #36 Sirius '61 Sungrazer Watson Bay",
+   "customise": "Specialist tag \"Lowriders\" (GTABase) matches the Lowriders specialty shop: Lowballers Customs",
+   "menu_picture": "/images/vehicles/menu/sirius-sungrazer-61.jpg",
+   "menu_text": "Chic, compact sedan with an unmistakably 1960s silhouette. Sometimes has modern security features.",
+   "style": "None",
+   "era": "1960s Antique",
+   "specialist": "Lowrider",
+   "based_on": "1960-1961 Mercury Comet"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-map-spawn",
+   "gtabase-vehicle-pages",
+   "r11g-gw-sungrazer",
+   "r8gb-vehicles-mercury-comet-1st-gen",
+   "gtabase-vehicle-menu-art",
+   "ppx-menu-sedans"
+  ],
+  "verified": "2026-11-26",
+  "spoiler": true,
+  "image": "/images/vehicles/menu/sirius-sungrazer-61.jpg"
+ }
+]

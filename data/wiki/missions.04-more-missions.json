@@ -1,0 +1,463 @@
+[
+ {
+  "slug": "tyrone",
+  "name": "Tyrone",
+  "summary": "Chapter 3 mission played as Jason and given by Tyrone, listed by GTABase, PC Gamer and Dexerto just before Here, Kitty Kitty.",
+  "body": [
+   "GTABase's mission page classes it as a mandatory story mission, number 53 in its story order, in Chapter 3, with Jason as the playable lead and Tyrone as the mission giver, and marks it as required for 100% completion.",
+   "GTABase lists no trophy for it and had not published its walkthrough when checked.",
+   "PC Gamer's mission list has it seventh in Chapter 3, between South Leonida Real Estate and Here, Kitty Kitty; Dexerto's list puts it in the same place.",
+   "Disagreement: PowerPyx's hub has no separate mission called Tyrone; it lists Here, Kitty Kitty with the map label Speak with Tyrone, so the two names may refer to one stretch of play that other sites split in two."
+  ],
+  "tags": [
+   "chapter 3",
+   "jason",
+   "main story",
+   "missions",
+   "tyrone"
+  ],
+  "facts": {
+   "giver": "Tyrone",
+   "protagonist": "Jason",
+   "chapter": "Chapter 3",
+   "type": "Main mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-tyrone",
+   "gtabase-missions",
+   "pcgamer-mission-list",
+   "dexerto-mission-list",
+   "powerpyx-walkthrough"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/missions/tyrone.jpg"
+ },
+ {
+  "slug": "heavy-lifting",
+  "name": "Heavy Lifting",
+  "summary": "Chapter 4 mission played with both leads, listed by GTABase, PC Gamer and Dexerto between Party Hard and Photo/Shoot.",
+  "body": [
+   "GTABase's mission page classes it as a mandatory story mission, number 85 in its story order, in Chapter 4, with Lucia and Jason as the playable leads, and marks it as required for 100% completion.",
+   "GTABase lists no trophy for it and had not published its walkthrough when checked.",
+   "PC Gamer's mission list has it sixth in Chapter 4, after Party Hard and before Photo/Shoot; Dexerto's list puts it in the same place.",
+   "Disagreement: PowerPyx's hub does not list a mission called Heavy Lifting; in the same stretch it has It's A Date!, Party Hard, Pay Abe's Fee and Photo/Shoot.",
+   "KeenGamer's walkthrough lists it sixth in Chapter 4 as a delivery job involving Jason and Lucia, and Push Square's and games.gg's lists also include it.",
+   "TechWiser's 38-mission Chapter 4 list, like PowerPyx's, has no mission called Heavy Lifting.",
+   "PowerPyx's walkthrough (November 19, 2026) does list Heavy Lifting (Bring Raul the Hard Drive), as the 80th main mission, settling the app's note that PowerPyx's hub lacked it.",
+   "PowerPyx says Raul gives it shortly after Lawyer Up; it starts at a storage locker in Crosstown, Vice City, moves on to Raul's houseboat in Leonard County and Ajax Gym, and gives no reward.",
+   "Disagreement: PowerPyx puts Heavy Lifting (80th) before Party Hard (81st), whereas PC Gamer and Dexerto have it after Party Hard.",
+   "PowerPyx's full walkthrough, re-read on 22 November 2026, lists it in Chapter 4 between Lawyer Up and It's A Date!; the app follows that order."
+  ],
+  "tags": [
+   "chapter 4",
+   "jason",
+   "lucia",
+   "main story",
+   "missions"
+  ],
+  "facts": {
+   "protagonist": "Lucia and Jason",
+   "chapter": "Chapter 4",
+   "type": "Main mission",
+   "giver": "Raul",
+   "location": "Storage locker, Crosstown, Vice City",
+   "reward": "None",
+   "order": 6
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-heavy-lifting",
+   "gtabase-missions",
+   "pcgamer-mission-list",
+   "dexerto-mission-list",
+   "powerpyx-walkthrough",
+   "keengamer-walkthrough",
+   "pushsquare-chapters",
+   "gamesgg-missions",
+   "techwiser-missions",
+   "r7-ppx-heavy-lifting",
+   "r9-ppx-full-walkthrough"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true,
+  "image": "/images/missions/heavy-lifting.jpg"
+ },
+ {
+  "slug": "cal-ring-the-bell",
+  "name": "Ring the Bell!",
+  "summary": "A missable Chapter 1 optional encounter with Cal at The Rusty Anchor that unlocks a Rusty Anchor T-shirt and cap.",
+  "body": [
+   "IGN lists Ring the Bell! as a Chapter 1 optional mission, started by answering a text from Cal asking for drinks while Jason is on his way to meet Brian at the marina.",
+   "IGN says it is played at The Rusty Anchor in Key Lento and can only be done in Chapter 1; IGN's Chapter 1 missables page lists it as missable.",
+   "IGN says the mission offers shots that blur the screen and loosen the controls if all three are taken, and that the reward depends on agreeing to drive Cal home.",
+   "IGN says doing so lets the White Rusty Anchor T-Shirt and Rusty Anchor Cap be bought at The Rusty Anchor afterwards; they cannot be bought without it."
+  ],
+  "tags": [
+   "cal",
+   "missable",
+   "optional mission",
+   "rusty anchor"
+  ],
+  "facts": {
+   "giver": "Cal",
+   "location": "The Rusty Anchor, Key Lento, Mariana County",
+   "reward": "White Rusty Anchor T-Shirt and Rusty Anchor Cap become buyable",
+   "protagonist": "Jason",
+   "chapter": "Chapter 1",
+   "type": "Optional mission",
+   "missable": true
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-ring-the-bell",
+   "ign-optional-missions",
+   "ign-ch1-missables",
+   "rs-gtabase-ring-the-bell",
+   "gtabase-missions-list"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/missions/cal-ring-the-bell.jpg"
+ },
+ {
+  "slug": "got-pills",
+  "name": "Got Pills?",
+  "summary": "A short Chapter 2 main mission at the Starlet Motel, played as Lucia, that IGN lists with no reward.",
+  "body": [
+   "IGN lists Got Pills? as a short Chapter 2 main mission played as Lucia around the Starlet Motel, with the starting objective Find Painkillers and no reward.",
+   "IGN says it runs from room to room in the motel and ends at Vicki's door in Room 10, where knocking starts the next main mission, Girls' Trip.",
+   "IGN notes that stray cats at the Starlet Motel can be studied for the Animals collection and petted for a Focus buff."
+  ],
+  "tags": [
+   "chapter 2",
+   "lucia",
+   "main mission",
+   "starlet motel"
+  ],
+  "facts": {
+   "location": "Starlet Motel",
+   "reward": "None",
+   "protagonist": "Lucia",
+   "chapter": "Chapter 2",
+   "type": "Main mission",
+   "unlocks": [
+    "Girls' Trip"
+   ]
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-got-pills",
+   "rs-gtabase-got-pills",
+   "rs-gtaboom-got-pills"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "collect-moses-gift",
+  "name": "Collect Moses' Gift",
+  "summary": "Moses' last side job: after every requested car is delivered, a unique Sultan waits in the small garage beside his shop.",
+  "body": [
+   "PowerPyx lists Collect Moses' Gift as an optional side mission given by Moses, starting at his shop in Port Gellhorn, Kelly County, and playable as Lucia or Jason.",
+   "PowerPyx says it opens once every vehicle in Steal Vehicles for Moses has been delivered, when Moses texts that a gift is waiting at his shop.",
+   "PowerPyx gives the questline order as Moses, Daily Driver, Steal Vehicles for Moses, then Collect Moses' Gift.",
+   "PowerPyx says the reward, Moses' Sultan, is a unique Street Racer kept behind the door of the smaller garage next to the main one, and that it can be sold or registered and kept."
+  ],
+  "tags": [
+   "moses",
+   "port gellhorn",
+   "side mission",
+   "sultan"
+  ],
+  "facts": {
+   "giver": "Moses",
+   "location": "Moses' shop, Port Gellhorn, Kelly County",
+   "reward": "Moses' Sultan (unique Street Racer)",
+   "protagonist": "Lucia or Jason",
+   "type": "Optional mission",
+   "unlocks": [
+    "Moses' Sultan"
+   ]
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r7-ppx-collect-moses-gift"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/missions/collect-moses-gift.jpg"
+ },
+ {
+  "slug": "cal-catch-a-bigger-fish",
+  "name": "Catch A Bigger Fish",
+  "summary": "Cal's Chapter 1 fishing challenge for Jason: land a Stoplight Parrotfish heavier than 2 lb at a marked spot in Gambit Bay.",
+  "body": [
+   "PowerPyx lists Catch A Bigger Fish as a side quest from Cal, starting in Gambit Bay, Mariana County, and playable only as Jason.",
+   "PowerPyx says Cal texts the challenge after the Chapter 1 main mission Feng Shui, asking for a Stoplight Parrotfish over 2 lb.",
+   "PowerPyx says that after Chapter 1 the boat at Jason's house is gone, so a boat has to be taken elsewhere; it suggests the docks near The Rusty Anchor, where fishing boats usually sit.",
+   "PowerPyx says the anchor is dropped from the vehicle menu (hold Left on the D-pad, then the right stick up).",
+   "PowerPyx gives the reward as a Focus increase and the Baited My Tackle trophy or achievement."
+  ],
+  "tags": [
+   "cal",
+   "fishing",
+   "gambit bay",
+   "side mission",
+   "trophy"
+  ],
+  "facts": {
+   "giver": "Cal",
+   "location": "Gambit Bay, Mariana County",
+   "reward": "Focus increase; Baited My Tackle trophy",
+   "protagonist": "Jason",
+   "chapter": "Chapter 1",
+   "type": "Optional mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r7-ppx-bigger-fish"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/missions/cal-catch-a-bigger-fish.jpg"
+ },
+ {
+  "slug": "meditate-with-lucia",
+  "name": "Meditate with Lucia",
+  "summary": "A missable Chapter 1 optional mission in which Lucia shows Jason how to meditate at his house.",
+  "body": [
+   "GTABase's story list has it as an optional, missable mission in Chapter 1, placed after Down to Earth.",
+   "PowerPyx's meditation guide says Lucia announces she is going to meditate after Jason talks to her in the kitchen in the morning (the author saw it the morning after Down to Earth), then goes to the balcony with the training equipment; following her brings up an optional quest, and choosing Accept has her teach meditation.",
+   "PowerPyx says it counts as meditation spot 1 of 18 (Jason's House), becomes unavailable after Chapter 1, and does not matter for the 100% checklist, which needs only 15 of 18; whether the Positive Mental Attitude trophy needs it was unconfirmed."
+  ],
+  "tags": [
+   "chapter 1",
+   "jason",
+   "lucia",
+   "meditation",
+   "missable",
+   "missions",
+   "optional"
+  ],
+  "facts": {
+   "giver": "Lucia",
+   "location": "Jason's house, Key Lento, Mariana County",
+   "protagonist": "Jason",
+   "chapter": "Chapter 1",
+   "type": "Optional mission",
+   "missable": true
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-missions",
+   "ppx-meditation",
+   "gtabase-missions-list"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true,
+  "image": "/images/missions/meditate-with-lucia.jpg"
+ },
+ {
+  "slug": "kenton-maritime-disputes",
+  "name": "Maritime Disputes",
+  "summary": "A side mission for Kenton Rees tied to the This Was No Boat Accident trophy, after which the Rugger Fortune can be used for diving.",
+  "body": [
+   "Push Square's chapters and story missions list gives Maritime Disputes as the only side mission under Kenton (the page spells it \"Martime Disputes\").",
+   "Push Square's underwater discoveries guide says that after Maritime Disputes and the This Was No Boat Accident trophy, the Rugger Fortune can be used instead of Kenton's Huntress to sail out to the dive sites.",
+   "PowerPyx's trophy guide gives This Was No Boat Accident as \"Complete the final mission for Kenton\"; its Strangers & Freaks page lists Kenton's Chapter 1 strand as Search the Dive Sites (Kenton Sets / Shipwrecks). Neither site says whether these are the same mission."
+  ],
+  "tags": [
+   "chapter 1",
+   "diving",
+   "kenton",
+   "missions",
+   "side mission",
+   "strangers and freaks"
+  ],
+  "facts": {
+   "giver": "Kenton Rees",
+   "type": "Stranger mission",
+   "reward": "This Was No Boat Accident trophy; Rugger Fortune boat for diving (Push Square)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "pushsquare-chapters",
+   "ps-underwater",
+   "powerpyx-strangers-freaks",
+   "powerpyx-trophy-guide"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-the-unknown-stuntman",
+  "name": "The Unknown Stuntman",
+  "summary": "Mission 1 of 4 that Push Square lists for the side character Papa Audacity.",
+  "body": [
+   "Push Square's chapters and story missions guide lists \"The Unknown Stuntman\" as mission 1 of 4 under Papa Audacity: The Unknown Stuntman, Trial by Tire, Quit Your Job, Sell Your House and Stunt Audacity.",
+   "Push Square's page is marked as a work in progress and gives no chapter, protagonist, unlock or reward for these missions; PowerPyx's and GTABase's lists checked on November 22, 2026 do not include Papa Audacity."
+  ],
+  "tags": [
+   "missions",
+   "papa audacity",
+   "side mission"
+  ],
+  "facts": {
+   "giver": "Papa Audacity",
+   "order": 1,
+   "type": "Side mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "pushsquare-chapters"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-trial-by-tire",
+  "name": "Trial by Tire",
+  "summary": "Mission 2 of 4 that Push Square lists for the side character Papa Audacity.",
+  "body": [
+   "Push Square's chapters and story missions guide lists \"Trial by Tire\" as mission 2 of 4 under Papa Audacity: The Unknown Stuntman, Trial by Tire, Quit Your Job, Sell Your House and Stunt Audacity.",
+   "Push Square's page is marked as a work in progress and gives no chapter, protagonist, unlock or reward for these missions; PowerPyx's and GTABase's lists checked on November 22, 2026 do not include Papa Audacity."
+  ],
+  "tags": [
+   "missions",
+   "papa audacity",
+   "side mission"
+  ],
+  "facts": {
+   "giver": "Papa Audacity",
+   "order": 2,
+   "type": "Side mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "pushsquare-chapters"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-quit-your-job-sell-your-house",
+  "name": "Quit Your Job, Sell Your House",
+  "summary": "Mission 3 of 4 that Push Square lists for the side character Papa Audacity.",
+  "body": [
+   "Push Square's chapters and story missions guide lists \"Quit Your Job, Sell Your House\" as mission 3 of 4 under Papa Audacity: The Unknown Stuntman, Trial by Tire, Quit Your Job, Sell Your House and Stunt Audacity.",
+   "Push Square's page is marked as a work in progress and gives no chapter, protagonist, unlock or reward for these missions; PowerPyx's and GTABase's lists checked on November 22, 2026 do not include Papa Audacity."
+  ],
+  "tags": [
+   "missions",
+   "papa audacity",
+   "side mission"
+  ],
+  "facts": {
+   "giver": "Papa Audacity",
+   "order": 3,
+   "type": "Side mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "pushsquare-chapters"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "papa-audacity-stunt-audacity",
+  "name": "Stunt Audacity",
+  "summary": "Mission 4 of 4 that Push Square lists for the side character Papa Audacity.",
+  "body": [
+   "Push Square's chapters and story missions guide lists \"Stunt Audacity\" as mission 4 of 4 under Papa Audacity: The Unknown Stuntman, Trial by Tire, Quit Your Job, Sell Your House and Stunt Audacity.",
+   "Push Square's page is marked as a work in progress and gives no chapter, protagonist, unlock or reward for these missions; PowerPyx's and GTABase's lists checked on November 22, 2026 do not include Papa Audacity."
+  ],
+  "tags": [
+   "missions",
+   "papa audacity",
+   "side mission"
+  ],
+  "facts": {
+   "giver": "Papa Audacity",
+   "order": 4,
+   "type": "Side mission"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "pushsquare-chapters"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "missing-persons",
+  "name": "Missing Persons",
+  "summary": "A Chapter 2 investigation into three missing tourists around Port Gellhorn that ends face to face with a killer.",
+  "body": [
+   "Look into the Missing Persons poster, then search the abandoned warehouse near Moses's garage for the photos.",
+   "The three bodies: in a junkyard car with the plate PRTYGRL; under a trailer floor below the water tower in northern Port Gellhorn; and in a half-sunk car in the swamp near Wild Hog Point.",
+   "Report each to the Kelly County Tip Line. The man running it is the killer. Going to meet him alone ends with you taken to an abandoned mine and rescued by the other lead.",
+   "Output Lag notes the tip line's call back after the third body can take hours, and only comes once both leads are playable."
+  ],
+  "related": [
+   "characters/alvan-west"
+  ],
+  "tags": [
+   "missing persons",
+   "serial killer",
+   "tip line",
+   "port gellhorn",
+   "side quest"
+  ],
+  "facts": {
+   "type": "Side mission",
+   "chapter": "Chapter 2",
+   "location": "Port Gellhorn, Kelly County",
+   "giver": "Kelly County Tip Line"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r16-vgc-missing",
+   "r16-ol-missing"
+  ],
+  "verified": "2026-11-24",
+  "spoiler": true
+ },
+ {
+  "slug": "the-final-flush",
+  "name": "The Final Flush",
+  "summary": "A side mission started from a \"Stop! Don't Flush\" poster that ends with a permanent boost to stamina.",
+  "body": [
+   "Scan a \"Stop! Don't Flush\" poster with the WAiNK scanner (the normal camera does not work) and answer TRUTH to the text that follows.",
+   "Meet Dr. Merle at Frank's Waffles in Tequesta and give him the code 00-00-02, then follow him to the sewage plant in Hamlet and through a hidden room.",
+   "The reward is a permanent increase to maximum stamina.",
+   "The guides disagree on when it opens (Output Lag says Chapter 3, TechWiser from Chapter 1) and on where the posters are: Output Lag names a toilet stall in the Nine1Nine club and a gym toilet, TechWiser the public beach restroom on Corsair Key."
+  ],
+  "related": [
+   "characters/dr-merle"
+  ],
+  "tags": [
+   "final flush",
+   "dr merle",
+   "no flushers",
+   "qr code",
+   "waink",
+   "stamina",
+   "side mission"
+  ],
+  "facts": {
+   "type": "Side mission",
+   "giver": "Dr. Merle",
+   "location": "Frank's Waffles, Tequesta; sewage plant, Hamlet",
+   "reward": "Permanent maximum stamina increase"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r17-ol-final-flush",
+   "r17-techwiser-stamina"
+  ],
+  "verified": "2026-11-25"
+ }
+]

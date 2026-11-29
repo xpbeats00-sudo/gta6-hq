@@ -1,0 +1,596 @@
+[
+ {
+  "slug": "island-dreams-boat-charters",
+  "name": "Island Dreams Boat Charters",
+  "summary": "Kenton's yellow boat charter shop in Key Lento, where treasure is sold.",
+  "body": [
+   "GTA BOOM describes Island Dreams Boat Charters as a yellow shop in Key Lento where Kenton buys treasure at the counter.",
+   "Push Square says Kenton's boat, the Huntress, is docked at Island Dreams."
+  ],
+  "tags": [
+   "boat",
+   "kenton",
+   "key lento"
+  ],
+  "facts": {
+   "type": "Boat charter shop",
+   "location": "Key Lento, Mariana County",
+   "owner": "Kenton"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "boom-treasure",
+   "ps-underwater"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "leonida-auto-world",
+  "name": "Leonida Auto World",
+  "summary": "The place where Randy can be talked to for hints on his wish-list cars.",
+  "body": [
+   "Push Square says talking to Randy at Leonida Auto World sometimes gives hints about where to find each wish-list car."
+  ],
+  "tags": [
+   "cars",
+   "randy"
+  ],
+  "facts": {
+   "type": "Car dealership",
+   "availability": "Randy's Wish List"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-randy"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "sweetbay-inn",
+  "name": "Sweetbay Inn",
+  "summary": "An inn on East Buckley Dr in Capri where Push Square found the Bravado Banshee late at night.",
+  "body": [
+   "Push Square found Randy's Bravado Banshee parked outside the Sweetbay Inn on East Buckley Dr in Capri at around 3am."
+  ],
+  "tags": [
+   "capri",
+   "hotel"
+  ],
+  "facts": {
+   "type": "Inn",
+   "location": "East Buckley Dr, Capri"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-randy"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "traders-union",
+  "name": "Trader's Union",
+  "summary": "A gated yard on Gellhorn Ave, Port Gellhorn, where the '82 Canis Crawler is stolen for Moses.",
+  "body": [
+   "Push Square places the white '82 Canis Crawler at Trader's Union, Gellhorn Ave, Port Gellhorn, behind a locked gate, with a man repairing the car."
+  ],
+  "tags": [
+   "moses",
+   "port gellhorn"
+  ],
+  "facts": {
+   "type": "Building (Trader's Union)",
+   "location": "Gellhorn Ave, Port Gellhorn, Kelly County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-moses"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "starlet-motel",
+  "name": "Starlet Motel",
+  "summary": "A motel on US-183 in Port Gellhorn whose reception and kitchen hold two Chapter 2 books.",
+  "body": [
+   "Push Square places the Starlet Motel on US-183, Port Gellhorn, Kelly County, with Help Me, Help You, Help Me in reception and Children of Wizard Wang in the kitchen, both to be read before the end of Chapter 2."
+  ],
+  "tags": [
+   "motel",
+   "port gellhorn"
+  ],
+  "facts": {
+   "type": "Motel",
+   "location": "US-183, Port Gellhorn, Kelly County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-magazines"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "grayson-motel",
+  "name": "Grayson Motel",
+  "summary": "A motel on Rockledge Rd north of Taco Bomb West Kalaga, with a book in reception.",
+  "body": [
+   "Push Square places the Grayson Motel on Rockledge Rd, north of the Taco Bomb West Kalaga in Moreau, Lummox County, with The Cowboy's Prayer Is to Die Young on a table in reception."
+  ],
+  "tags": [
+   "lummox",
+   "motel"
+  ],
+  "facts": {
+   "type": "Motel",
+   "location": "Rockledge Rd, Lummox County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-magazines"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "sands-of-time",
+  "name": "Sands of Time",
+  "summary": "An old people's home on the Vinewood Beach strip in Waning Sands.",
+  "body": [
+   "The Big Lead describes Sands of Time as the old people's home near Vinewood Beach in Waning Sands, the large enterable building in the middle of the beach strip, with a meteorite chunk on a downstairs office desk."
+  ],
+  "tags": [
+   "waning sands"
+  ],
+  "facts": {
+   "type": "Retirement home",
+   "location": "Vinewood Beach, Waning Sands"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "tbl-collectibles"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "the-buckingham",
+  "name": "The Buckingham",
+  "summary": "A building on Shore Dr, Ocean Beach, across from a No Flusher marking.",
+  "body": [
+   "Push Square places a No Flusher utility marking on the ground on Shore Dr, Ocean Beach, across from The Buckingham."
+  ],
+  "tags": [
+   "ocean beach"
+  ],
+  "facts": {
+   "location": "Shore Dr, Ocean Beach, Vice Beach"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ps-noflusher"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "merlins-palace-casino",
+  "name": "Merlin's Palace Casino",
+  "summary": "A casino building in Balsero whose interior cannot be entered; Game8 says there are no casino games in the game.",
+  "body": [
+   "Game8 places Merlin's Palace Casino in Balsero and says its interior is closed to players.",
+   "Game8 says casino games cannot be played at launch and that the casinos are only scenery in the open world."
+  ],
+  "tags": [
+   "balsero",
+   "casino",
+   "gambling"
+  ],
+  "facts": {
+   "type": "Casino",
+   "location": "Balsero",
+   "purchasable": false
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r7-g8-casino",
+   "rs-gamesgg-casino"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/businesses/merlins-palace-casino.jpg"
+ },
+ {
+  "slug": "kitty-litter-lab-balsero",
+  "name": "Balsero Kitty Litter Lab",
+  "summary": "One of the Kitty Litter drug labs Tyrone asks you to destroy, in Balsero, Vice City; its garage keypad takes 1999.",
+  "x": 0.60747,
+  "y": 0.49864,
+  "body": [
+   "PowerPyx and GTABase put one of Balsero's three labs in a garage in the building in the middle of the search area, where the objective marker is. Its wall keypad takes the code 1999, shown on a nearby billboard, and the lab pays $2,500. PowerPyx adds a receipt on the counter in the back left corner.",
+   "Push Square places it between NW 16th St and NW 17th St in Balsero, in a small garage unit at the north-west corner of NW 12th Ave with purple chemicals outside and a chimney on the roof.",
+   "Push Square says a few criminals loiter nearby and that shooting the propane tank inside destroys the lab.",
+   "PowerPyx, in the app, counts three labs in Balsero; this is the one on Push Square's list.",
+   "Push Square lists it among the labs for Tyrone's Take Out Kitty Litter job, tracked under Robberies in the pause menu.",
+   "The other two Balsero labs, per PowerPyx and GTABase: a garage on the north edge of the area with about three armed guards ($2,000), and the second trailer from the south, with a guard and a Spin On This van outside ($2,500). Neither needs a code."
+  ],
+  "tags": [
+   "balsero",
+   "drug lab",
+   "kitty litter",
+   "tyrone",
+   "vice city"
+  ],
+  "facts": {
+   "type": "drug lab",
+   "location": "Balsero, Vice City, Vice-Dale County",
+   "safe_code": "1999 (garage keypad; the code is on a nearby billboard)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-ps-kitty-labs",
+   "safe-ppx-kitty",
+   "safe-gb-kitty"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "kitty-litter-lab-salton",
+  "name": "Salton Kitty Litter Lab",
+  "summary": "One of the Kitty Litter drug labs Tyrone asks you to destroy, in Salton, Vice City.",
+  "body": [
+   "Push Square places it at the map marker on SW 7th Ave in Salton, in an area with few buildings.",
+   "Push Square says to climb a dumpster at the back and go in through an open window, deal with two criminals, then carry the propane tank from the kitchen to the equipment and shoot it.",
+   "Push Square lists it among the labs for Tyrone's Take Out Kitty Litter job, tracked under Robberies in the pause menu.",
+   "PC Gamer and GTABase say the Salton labs have no safe or keypad: you get in through a window or over a fence."
+  ],
+  "tags": [
+   "drug lab",
+   "kitty litter",
+   "salton",
+   "tyrone",
+   "vice city"
+  ],
+  "facts": {
+   "type": "drug lab",
+   "location": "Salton, Vice City, Vice-Dale County",
+   "safe_code": "No safe or keypad"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-ps-kitty-labs",
+   "safe18-pcg-kitty",
+   "safe18-gtab-kitty"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "kitty-litter-lab-crosstown",
+  "name": "Crosstown Kitty Litter Lab",
+  "summary": "One of the Kitty Litter drug labs Tyrone asks you to destroy, in Crosstown, Vice City.",
+  "body": [
+   "Push Square places it in a block of flats on NE 10th St in Crosstown, with piping and smoke on the left side of the building.",
+   "Push Square says the lab is up the stairs on the second floor behind the door with chemicals outside, that a note sits on the kitchen counter, and that the kitchen propane tank or explosives destroy it.",
+   "PowerPyx, in the app, counts three labs in Crosstown; this is the one on Push Square's list.",
+   "Push Square lists it among the labs for Tyrone's Take Out Kitty Litter job, tracked under Robberies in the pause menu.",
+   "PC Gamer and GTABase say the Crosstown labs have no safe or keypad: you break in. Only the Balsero lab has a coded door (1999)."
+  ],
+  "tags": [
+   "crosstown",
+   "drug lab",
+   "kitty litter",
+   "tyrone",
+   "vice city"
+  ],
+  "facts": {
+   "type": "drug lab",
+   "location": "Crosstown, Vice City, Vice-Dale County",
+   "safe_code": "No safe or keypad"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-ps-kitty-labs",
+   "safe18-pcg-kitty",
+   "safe18-gtab-kitty"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "kitty-litter-lab-rockridge",
+  "name": "Rockridge Kitty Litter Lab",
+  "summary": "One of the Kitty Litter drug labs Tyrone asks you to destroy, in Rockridge, Vice City.",
+  "body": [
+   "Push Square places it in a small set of apartments on Santiago Ave in Rockridge, just west of Bump & Grind Coffee; Apartment 5, on the left, has piping and lab equipment outside.",
+   "Push Square says to break in, deal with the person inside and destroy the equipment with gas or explosives before getting away.",
+   "Push Square lists it among the labs for Tyrone's Take Out Kitty Litter job, tracked under Robberies in the pause menu.",
+   "PC Gamer and GTABase say the Rockridge labs have no safe or keypad: you break in."
+  ],
+  "tags": [
+   "drug lab",
+   "kitty litter",
+   "rockridge",
+   "tyrone",
+   "vice city"
+  ],
+  "facts": {
+   "type": "drug lab",
+   "location": "Rockridge, Vice City, Vice-Dale County",
+   "safe_code": "No safe or keypad"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-ps-kitty-labs",
+   "safe18-pcg-kitty",
+   "safe18-gtab-kitty"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "kitty-litter-lab-little-cuba",
+  "name": "Little Cuba Kitty Litter Lab",
+  "summary": "One of the Kitty Litter drug labs Tyrone asks you to destroy, in Little Cuba, Vice City.",
+  "body": [
+   "Push Square places it between NW 3rd Ave and I-97 in Little Cuba, with discarded Kitty Litter materials near the parking spaces.",
+   "Push Square says the door to use has a pipe coming out of the window, and that the kitchen propane tank or explosives destroy the lab once the person inside is dealt with.",
+   "Push Square lists it among the labs for Tyrone's Take Out Kitty Litter job, tracked under Robberies in the pause menu.",
+   "PC Gamer and GTABase say the Little Cuba lab has no safe or keypad: force the door or use the Snap Gun."
+  ],
+  "tags": [
+   "drug lab",
+   "kitty litter",
+   "little cuba",
+   "tyrone",
+   "vice city"
+  ],
+  "facts": {
+   "type": "drug lab",
+   "location": "Little Cuba, Vice City, Vice-Dale County",
+   "safe_code": "No safe or keypad"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8-ps-kitty-labs",
+   "safe18-pcg-kitty",
+   "safe18-gtab-kitty"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "baller-dealership",
+  "name": "Baller Dealership",
+  "summary": "A Baller car dealership on El Joven Boulevard in Southside, Vice City, per GTABase's map.",
+  "body": [
+   "GTABase's map lists a Baller car dealership on El Joven Boulevard in Southside, Vice City."
+  ],
+  "tags": [
+   "dealership",
+   "southside",
+   "vehicles"
+  ],
+  "facts": {
+   "type": "Car dealership",
+   "location": "El Joven Boulevard, Southside, Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8gb-map-vehicle-dealer"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "vapid-dealership",
+  "name": "Vapid Dealership",
+  "summary": "A Vapid car dealership in Southside, Vice City, per GTABase's map.",
+  "body": [
+   "GTABase's map lists a Vapid car dealership in Southside, Vice City."
+  ],
+  "tags": [
+   "dealership",
+   "southside",
+   "vehicles"
+  ],
+  "facts": {
+   "type": "Car dealership",
+   "location": "Southside, Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r8gb-map-vehicle-dealer"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "jack-of-hearts-strip-club",
+  "name": "Jack of Hearts",
+  "summary": "A strip club in the east of Vice City where Game8 says private dances cost $300 and tips are $50.",
+  "body": [
+   "Game8 lists Jack of Hearts as one of three strip clubs in GTA 6 and puts it in the eastern part of the Vice City map.",
+   "Game8 says a dancer can be greeted and paid $300 for a private dance, and that repeated $50 tips during the dance unlock more explicit moments.",
+   "Game8 says nothing beyond the private dance can be bought, and that the clubs have a bar where drinks can be ordered and the bartender tipped.",
+   "Polygon describes Jack of Hearts as a hip-hop-themed club on Mirimar Dr in Vice City, in a small shopping area north-west of three very tall skyscrapers near the bridge, and says it opens at the start of Chapter 3.",
+   "Disagreement: Polygon says a private dance here costs $1,000, the most expensive of the clubs, while Game8 in the app gives $300.",
+   "GamesRadar+ places Jack of Hearts at the north end of Crosstown and PC Gamer directly north of NINE1NINE; both say it stays locked until a Chapter 3 story mission, and PC Gamer was refused entry before then.",
+   "GameSpot says Jack of Hearts is just up the road from NINE1NINE, has several floors, must be reached through story progress, and sells private dances only at certain times."
+  ],
+  "tags": [
+   "nightlife",
+   "strip club",
+   "vice city"
+  ],
+  "facts": {
+   "type": "strip club",
+   "location": "North Crosstown, Vice City",
+   "purchasable": false,
+   "availability": "Private dance $300, tip $50, bar drinks"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "game8-strip-clubs",
+   "r8-poly-strip-clubs",
+   "r10-gr-strip-clubs",
+   "r10-pcg-strip-clubs",
+   "r14-gs-strip-clubs"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "nine1nine-strip-club",
+  "name": "Nine1Nine",
+  "summary": "One of three strip clubs Game8 lists in GTA 6, found in the east of Vice City.",
+  "body": [
+   "Game8 lists Nine1Nine as one of three strip clubs in GTA 6, along with Delights Cabaret and Jack of Hearts, and puts it in the eastern part of the Vice City map.",
+   "Game8 says the strip clubs share the same services: a $300 private dance, $50 tips that extend it, and a bar for drinks.",
+   "Polygon describes NINE1NINE Bar as a high-end strip club in the heart of Vice City, next to The Vault on NE 7th Street, open from Chapter 1, with private dances at $300.",
+   "Polygon says private dances are paid in cash only, plus tips during the dance, that Lucia can buy them too, and that the clubs' ATMs, bar drinks with temporary stat boosts and dancing are also available; dancing together can improve Jason and Lucia's relationship.",
+   "PC Gamer and GamesRadar+ both place NINE1NINE in Downtown Vice City; PC Gamer puts it next door to The Vault club and GamesRadar+ just south of the overpass, about five miles from Jason's Key Lento home.",
+   "PC Gamer confirms a $300 private dance and $50 tip, and says a private dance can also be bought from the person at the entrance to the private rooms; it found no stage dancing here, unlike at Delights.",
+   "Disagreement: Game8, cited earlier in this entry, puts it in the eastern part of the Vice City map; PC Gamer and GamesRadar+ call the area Downtown, GamesRadar+ saying the north of Downtown.",
+   "GameSpot calls NINE1NINE the most luxurious strip club in the game, in the heart of downtown Vice City, says it mirrors the real Miami club E11EVEN, and that its bar prices are outrageous."
+  ],
+  "tags": [
+   "nightlife",
+   "strip club",
+   "vice city"
+  ],
+  "facts": {
+   "type": "strip club",
+   "location": "Downtown Vice City, next to The Vault",
+   "purchasable": false,
+   "availability": "Private dance $300, tip $50, bar drinks"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "game8-strip-clubs",
+   "r8-poly-strip-clubs",
+   "r10-gr-strip-clubs",
+   "r10-pcg-strip-clubs",
+   "r14-gs-strip-clubs"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true,
+  "image": "/images/businesses/nine1nine-strip-club.jpg"
+ },
+ {
+  "slug": "nova-auto-junkyard",
+  "name": "Nova Auto Junkyard",
+  "summary": "An M7-held junkyard in Hamlet that is raided as an Illegal Operation for a rifle, a safe and the Teniente Manana.",
+  "body": [
+   "IGN says the M7 gang has taken over the Nova Auto Junkyard in the northeast of Hamlet, Mariana County, just east of the Layin' Ink tattoo shop, and runs it as a high-security Illegal Operation that first shows as a Robbery Opportunity.",
+   "IGN lists three Key Valuables: the Marabunta Grande KZ-59 assault rifle variant under a metal awning, a safe in the office with the white shutter, and the Albany Teniente Manana in the garage next door.",
+   "IGN says the yard is small and heavily guarded, and suggests a shotgun for the close fighting.",
+   "Game8 also places the Teniente Manana in a warehouse at the M7 Nova Auto Junkyard in Hamlet.",
+   "The app already has an M7 Compound entry from PowerPyx's operation list; no page read says whether the two are the same place.",
+   "Output Lag and Cultured Vultures give the safe code as 7777, written on the wall facing the safe."
+  ],
+  "tags": [
+   "hamlet",
+   "illegal operation",
+   "m7",
+   "robbery",
+   "standout vehicle",
+   "safe code"
+  ],
+  "facts": {
+   "type": "illegal gang operation",
+   "location": "Northeast Hamlet, Mariana County",
+   "owner": "M7",
+   "purchasable": false,
+   "availability": "Robbery Opportunity, high security, three Key Valuables",
+   "safe_code": "7777"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-nova-auto-junkyard",
+   "game8-teniente-manana",
+   "rs-nexzy-nova-auto-junkyard",
+   "rs-gta6map-standout-vehicles",
+   "safe-outputlag",
+   "safe-cv"
+  ],
+  "verified": "2026-11-22",
+  "spoiler": true
+ },
+ {
+  "slug": "industrial-weed-grow",
+  "name": "Industrial Weed Grow",
+  "summary": "A remote, heavily guarded weed factory in North Mariana County that IGN says can be raided at any point in the game.",
+  "body": [
+   "IGN says the Industrial Weed Grow is an Illegal Operation northwest of Grassrivers in Mariana County, northeast of Tola Bay, and is not tied to any chapter.",
+   "IGN says it stays off the map until the area is entered and first appears as a Robbery Opportunity, so it is easy to miss.",
+   "IGN lists three Key Valuables: the Vapid Cultivator Sandking Standout vehicle in the main warehouse, a safe in the west-side office holding $984, and the Chronic Vatra SMG weapon variant in a caged armory on the east side.",
+   "IGN rates its security as high.",
+   "GTA 6 Heists says the upstairs office safe needs no code."
+  ],
+  "tags": [
+   "grassrivers",
+   "illegal operation",
+   "mariana county",
+   "standout vehicle",
+   "weed"
+  ],
+  "facts": {
+   "type": "illegal gang operation",
+   "location": "North Mariana County, northwest of Grassrivers",
+   "purchasable": false,
+   "availability": "Any time; hidden until the area is entered",
+   "safe_code": "No code (one source)"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-industrial-weed-grow",
+   "rs2-gc-gang-ops",
+   "rs2-powerpyx-gang-ops",
+   "safe18-heists"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ },
+ {
+  "slug": "kolt-associates-stash-house",
+  "name": "Kolt & Associates Stash House",
+  "summary": "A small Kolt & Associates drug house in Port Gellhorn that IGN says opens as an Illegal Operation in Chapter 2.",
+  "body": [
+   "IGN says the Stash House is a medium-security Illegal Operation run by Kolt & Associates, just northwest of the Wasteland Off-Road mod shop in Port Gellhorn, Kelly County.",
+   "IGN says it is marked on the map in Chapter 2, once Vicki mentions that the gang runs the local drug trade.",
+   "IGN lists two Key Valuables: the Kolt & Associates 556 assault rifle variant on the kitchen counter and a safe in the next room that opens without a code and holds $1,489.",
+   "IGN warns that gang members outside turn hostile on approach and that more arrive once the rifle is taken.",
+   "GTA 6 Heists, the GTA 6 Community Wiki and Leonipedia say the safe has no code and is broken open; the 6823 in the notebook inside is the Brooks Boatworks code."
+  ],
+  "tags": [
+   "illegal operation",
+   "kelly county",
+   "kolt and associates",
+   "port gellhorn"
+  ],
+  "facts": {
+   "type": "illegal gang operation",
+   "location": "Port Gellhorn, Kelly County",
+   "owner": "Kolt & Associates",
+   "purchasable": false,
+   "availability": "Chapter 2",
+   "safe_code": "No code: break it open"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ign-stash-house",
+   "rs2-gc-gang-ops",
+   "rs2-powerpyx-gang-ops",
+   "safe18-heists",
+   "safe18-cwiki",
+   "safe18-leoni"
+  ],
+  "verified": "2026-11-25",
+  "spoiler": true
+ }
+]

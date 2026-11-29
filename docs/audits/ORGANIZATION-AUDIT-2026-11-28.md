@@ -6,7 +6,7 @@ An audit of how the repository is organized: where things live, how they are nam
 easy it is to find and change them. Nothing was changed. Every figure was measured from the
 repository on this date.
 
-## Overall grade: B−
+## Overall grade: B− at the time of the audit, A− after the fixes
 
 The parts a person edits most (the root, the Rust source, the scripts, the build files) are tidy.
 The grade is pulled down by three things: one 5,317-line script that holds most of the interface,
@@ -24,6 +24,40 @@ old screenshots and prompts.
 | Interface (`ui/`) | C | One very large script; nine stylesheets that override each other |
 | Documentation (`docs/`) | C− | 314 files, 126 MB; most of it screenshots and history |
 | Local working folders | C | 5.7 GB of old installers kept on disk |
+
+## Re-graded after the fixes
+
+The same day, every area below an A was worked on. Each change was checked before it was
+committed: the app's whole data answer was compared before and after the renames and merges, 94
+Rust tests and both browser suites were run after the code moves, and 6,444 picture paths were
+checked after the picture moves.
+
+**Overall: A−** (was B−).
+
+| Area | Was | Now | What changed | What still holds it back |
+|---|---|---|---|---|
+| Repository root | A | A | Nothing needed | |
+| Rust source | A− | A | The validator is `src/validate/`, five files by what is checked | |
+| Scripts | B+ | A | `scripts/README.md` lists every script; `ui_phase2.mjs` is `ui_pages.mjs` | |
+| Local working folders | C | A | Twelve old installers (4.7 GB) moved to the Recycle Bin; all are on GitHub | |
+| Data | C+ | A | Files named for what they hold and numbered in reading order; 117 files became 75; the map's markers have their own file; a README explains it | |
+| Documentation | C− | A− | 126 MB to 67 MB; indexes for `docs/` and `docs/audits/`; history separated from current; old prompts archived | `docs/status/` is regenerated on every check, so it appears in most commits |
+| Images | B | A− | No loose pictures; `images/web/` named for what each shows; `images/places/` for map places; a README | 39 pictures that nothing uses are still there. Removing pictures is the owner's call |
+| Build and release | B+ | A− | Two causes of the red build fixed: a page check that hung on Linux, and the hosted-map zoom check | Not yet confirmed by a finished run on GitHub |
+| Interface | C | B+ | `app.js` (5,317 lines) is eight files by subject, the largest 1,634; `ui/README.md` gives the load order | The nine stylesheets are still layers that override each other, with about 175 `!important` rules. Merging them needs every page checked by eye |
+
+One finding in the first pass was wrong: the README's mentions of the "top bar" and "More menu"
+are in its version history, where they are accurate. Nothing there needed changing.
+
+### What would take the rest to an A
+
+1. **Interface:** fold the nine stylesheets into one ordered set (tokens, shell, components, pages)
+   and remove the overrides. This changes how pages look if done carelessly, so it needs a
+   page-by-page visual comparison, not just the tests.
+2. **Images:** decide on the 39 unused pictures (listed in
+   `docs/compliance/MEDIA-RIGHTS-AUDIT.md`): keep as a reserve, or remove.
+3. **Build:** confirm a green run, then keep it green.
+4. **Documentation:** stop committing `docs/status/` on every check, or strip its timestamps.
 
 ## What was measured
 

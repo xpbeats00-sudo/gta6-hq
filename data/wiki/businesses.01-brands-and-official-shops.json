@@ -1,0 +1,182 @@
+[
+ {
+  "slug": "fan-identified-brands",
+  "name": "Brands and companies fans have spotted",
+  "summary": "More than 150 brands, shops and vehicle makers that fans have read off signs, products and vehicles in the trailers and screenshots.",
+  "body": [
+   "Vehicle makers: Albany, Annis, Benefactor, Bravado, Brute, Buckingham, Canis, Dinka, Dundreary, Emperor, Enus, Gallivanter, Grotti, HVY, Imponte, Invetero, Jobuilt, Karin, Lampadati, Maibatsu, Mammoth, MTL, Nagasaki, Obey, Ocelot, Pegassi, Pfister, Principe, Schyster, Shitzu, Speedophile, Vapid, Vulcar, Western Motorcycle Company, Zirconium, Übermacht.",
+   "Shops, products and other companies: 24/7, 420 Rolling Papers, After Shaft, Airaide, Airgator Airboats, Alpha, Ammu-Nation, Arrow Gasoline, Artek, Atomic, Backside Skateboards, Ballfin, Beast, Benedict Light Beer, Bilgeco, Bite!, Blarneys Stout, Blick, Bobby Hurricane's, Bocadillos, Boxtrax, Callus, Capo, Cerveza Barracho, Cherenkov Vodka, Crest Kayaks, Crowex, Daewang, Demonoil, Dignity, Dreich, Dreyfuss Productions, Duke Arms Company, ECola, Eris, Facade, Farshtunken International, Ferruccio Tucci, Fixup, FizzAzz, Flaming-Os, Flow Water, Frills & Fancy, Fruit, Gainz, Globe Oil, GoPostal, Gorge, Grease Nation, Güffy, Hawx, Hinterland, Impure, Jacked, Jester's, Jetsam, John Samuels, Kowalski, Lando-Corp, Lavazas, Leonida Lottery, Liberty City Cycles, Limit, Lobon Sportswear, Logger Beer, LU-83, Lucky Plucker, Lure & Reel, Lure Predator, Manman, Marbles, Mega Noticias, Megamundo, MeTV, MID, Misfire Games, Navitrak, Nitrous Enhanced Drive Systems, Old Gen, ONO, Paradise Garage, Patriot Beer, Perseus, Phat Chips, Phix, Pindayho Cerveza, Pißwasser, Pussycat, Pîlok, Ragga Rum, Rearwall, Redwood Cigarettes, Resaca Extra, Richards Majestic Productions, Rimm Paint, Rollocks Outboards, Sahara, Sauerbrey's, Sessanta Nove, Shark, Shrewsbury, Sinfrontera National Bank, Skala, Sol Sisters, Sound4Sound, Stronghold Ammunition, Stronzo, Sumo, T-East, Thaw, The Vault Nightclub, Third Eye, This/That, Tiny Frank, Uncle Jack's Liquor, Val-de-Grâce, Vapeamin, Video Forever, Visit Leonida, Vulcar Marine, Want, Waste Transfer Services, We Have Shoes, Western Company, Whirlwind Insurance, Whitewolf, Whiz, Yukon, Zesta.",
+   "This is a fan-compiled list from the GTA Wiki, read from trailers and screenshots. Rockstar has not published it, names carried over from earlier games may change, and anything the wiki marks as coming from the 2022 leak is left out."
+  ],
+  "art": "city",
+  "tags": [
+   "fan list",
+   "community",
+   "brands",
+   "companies",
+   "shops",
+   "manufacturers"
+  ],
+  "confidence": "community",
+  "sources": [
+   "gtafandom-cat-businesses"
+  ],
+  "verified": "2026-11-13",
+  "image": "/images/artwork/ricardo-gas-station.webp"
+ },
+ {
+  "slug": "electric-fang-tattoo-parlor",
+  "name": "Electric Fang Tattoo Parlor",
+  "aliases": [
+   "Electric Fang Tattoo",
+   "Electric Fang"
+  ],
+  "art": "city",
+  "summary": "A tattoo parlor in Stockyard with more than 50 signature tattoos for Jason and Lucia. It opens only with the Ultimate Edition.",
+  "body": [
+   "Rockstar credits the tattoo designs to the artist collective FAILE."
+  ],
+  "facts": {
+   "type": "Tattoo parlor",
+   "location": "Stockyard",
+   "availability": "Ultimate Edition only"
+  },
+  "related": [
+   "editions/ultimate-edition",
+   "locations/vice-city"
+  ],
+  "tags": [
+   "tattoo",
+   "stockyard",
+   "faile",
+   "ultimate edition",
+   "shop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-media",
+   "g6w-editions"
+  ],
+  "verified": "2026-11-12"
+ },
+ {
+  "slug": "one-eyed-willies-mod-shop",
+  "name": "One-Eyed Willie's Mod Shop",
+  "aliases": [
+   "One-Eyed Willie's"
+  ],
+  "art": "mountain",
+  "summary": "A vehicle mod shop in Lake Leonida for off-road modifications and hand-painted artwork. It opens only with the Ultimate Edition.",
+  "facts": {
+   "type": "Vehicle mod shop",
+   "location": "Lake Leonida",
+   "availability": "Ultimate Edition only"
+  },
+  "related": [
+   "editions/ultimate-edition"
+  ],
+  "tags": [
+   "mod shop",
+   "off-road",
+   "lake leonida",
+   "ultimate edition",
+   "shop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-media",
+   "g6w-editions"
+  ],
+  "verified": "2026-11-12"
+ },
+ {
+  "slug": "saras-unisex-salon",
+  "name": "Sara's Unisex Salon",
+  "art": "city",
+  "summary": "A salon with signature styles for both leads, including facial hair for Jason and makeup and nails for Lucia. It opens only with the Ultimate Edition.",
+  "facts": {
+   "type": "Salon",
+   "availability": "Ultimate Edition only"
+  },
+  "related": [
+   "editions/ultimate-edition"
+  ],
+  "tags": [
+   "salon",
+   "hair",
+   "makeup",
+   "ultimate edition",
+   "shop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-media",
+   "g6w-editions"
+  ],
+  "verified": "2026-11-12"
+ },
+ {
+  "slug": "stock-305-clothing-store",
+  "name": "Stock 305 Clothing Store",
+  "aliases": [
+   "Stock 305"
+  ],
+  "art": "city",
+  "summary": "A streetwear store in Stockyard with exclusive looks for Jason and Lucia. It opens only with the Ultimate Edition.",
+  "facts": {
+   "type": "Clothing store",
+   "location": "Stockyard",
+   "availability": "Ultimate Edition only"
+  },
+  "related": [
+   "editions/ultimate-edition",
+   "locations/vice-city"
+  ],
+  "tags": [
+   "clothing",
+   "streetwear",
+   "stockyard",
+   "ultimate edition",
+   "shop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-media",
+   "g6w-editions"
+  ],
+  "verified": "2026-11-12"
+ },
+ {
+  "slug": "rideout-customs-mod-shop",
+  "name": "Rideout Customs Mod Shop",
+  "aliases": [
+   "Rideout Customs"
+  ],
+  "art": "port",
+  "summary": "A custom shop listed among the Ultimate Edition benefits, for detailed interiors, rims and donk styling.",
+  "body": [
+   "Unlike the other four Ultimate Edition shops, Rockstar's description does not say it is open only with that edition."
+  ],
+  "facts": {
+   "type": "Vehicle mod shop",
+   "availability": "Ultimate Edition benefit"
+  },
+  "related": [
+   "editions/ultimate-edition"
+  ],
+  "tags": [
+   "mod shop",
+   "customs",
+   "donk",
+   "rims",
+   "ultimate edition",
+   "shop"
+  ],
+  "confidence": "official",
+  "sources": [
+   "rockstar-media",
+   "g6w-editions"
+  ],
+  "verified": "2026-11-12"
+ }
+]

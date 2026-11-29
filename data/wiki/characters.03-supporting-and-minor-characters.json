@@ -1,0 +1,548 @@
+[
+ {
+  "slug": "raina",
+  "name": "Raina",
+  "summary": "A person named in a Chapter 4 objective of the airport job strand in PowerPyx's mission list.",
+  "body": [
+   "PowerPyx's full walkthrough lists a Chapter 4 objective that names Raina. The page read gives no description of who she is."
+  ],
+  "role": "Chapter 4 contact",
+  "group": "supporting",
+  "tags": [
+   "chapter-4"
+  ],
+  "facts": {
+   "voice_actor": "Oksana Grishina"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ppx-walkthrough",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "shayna",
+  "name": "Shayna",
+  "summary": "A person Lucia can pick up in an optional, time-limited Chapter 4 objective listed by PowerPyx.",
+  "body": [
+   "PowerPyx's full walkthrough lists an optional Lucia-only objective to pick up Shayna, marked time-sensitive and missable. The page read gives no description of who she is."
+  ],
+  "role": "Chapter 4 optional contact",
+  "group": "supporting",
+  "tags": [
+   "chapter-4",
+   "missable",
+   "optional"
+  ],
+  "facts": {
+   "voice_actor": "Lindsey Akers",
+   "affiliation": "Lucia Caminos"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ppx-walkthrough",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "vinny",
+  "name": "Vinny",
+  "summary": "A person the player meets in a Chapter 5 objective listed in PowerPyx's walkthrough.",
+  "body": [
+   "PowerPyx's full walkthrough lists a Chapter 5 objective to meet Vinny. The page read gives no description of who he is."
+  ],
+  "role": "Chapter 5 contact",
+  "group": "supporting",
+  "tags": [
+   "chapter-5"
+  ],
+  "facts": {
+   "voice_actor": "Roger Wayne"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ppx-walkthrough",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "ms-sharleen",
+  "name": "Ms. Sharleen",
+  "summary": "A Key Lento resident on Calypso Avenue who holds a yard sale where Jason can buy clothes.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists Ms. Sharleen as a minor character who lives on Calypso Avenue in Key Lento and is hosting a yard sale.",
+   "According to GTA Wiki, Jason can buy a T-shirt, shoes and sunglasses at her yard sale.",
+   "GTA Wiki says she keeps a pet alligator called Gary, who wears a cowboy hat."
+  ],
+  "role": "Minor character",
+  "group": "supporting",
+  "tags": [
+   "key lento",
+   "minor character",
+   "yard sale"
+  ],
+  "facts": {
+   "home": "Calypso Avenue, Key Lento"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r11g-gw-ms-sharleen"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "peggy",
+  "name": "Peggy",
+  "summary": "One of Jason's neighbours on Peach Palm Drive in Key Lento, and the owner of the scooter in Shirley's errand.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists Peggy as a minor character: one of Jason Duval's neighbours on Peach Palm Drive in Key Lento and a friend of Shirley Baker.",
+   "GTA Wiki ties her to Shirley's errand in which Jason takes Peggy's Boomazoom mobility scooter; the app's Shirley: Steal the Scooter entry covers that errand."
+  ],
+  "role": "Minor character",
+  "group": "supporting",
+  "tags": [
+   "key lento",
+   "minor character",
+   "neighbour"
+  ],
+  "facts": {
+   "voice_actor": "Cheryl Stern",
+   "home": "Peach Palm Drive, Key Lento"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r11g-gw-peggy",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "joe-probation-officer",
+  "name": "Joe",
+  "summary": "Lucia's probation officer, with the Key Lento Police Department.",
+  "body": [
+   "GTA Wiki (edited November 19, 2026) lists Joe as a minor character: a probation officer with the Key Lento Police Department assigned to Lucia Caminos.",
+   "GTA Wiki names the Chapter 1 mission Down to Earth as his main appearance."
+  ],
+  "role": "Minor character",
+  "group": "supporting",
+  "tags": [
+   "key lento",
+   "minor character",
+   "police"
+  ],
+  "facts": {
+   "affiliation": "Key Lento Police Department",
+   "occupation": "Probation officer",
+   "home": "Key Lento"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r11g-gw-joe-gta-vi"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "petra-navarro",
+  "name": "Petra Navarro",
+  "summary": "Megamundo's chief operating officer, whom Jason and Lucia meet through Valentina.",
+  "body": [
+   "GTABase's character guide lists Petra Navarro as a supporting character and calls her the Chief Operating Officer at Megamundo.",
+   "GTABase says she meets Jason and Lucia through Valentina at the opening of the Megamundo Building."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "megamundo",
+   "supporting",
+   "vice city"
+  ],
+  "facts": {
+   "voice_actor": "Elaine Del Valle",
+   "affiliation": "Megamundo; Valentina; Andrés de León",
+   "occupation": "Chief Operating Officer, Megamundo",
+   "home": "Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "raymond",
+  "name": "Raymond",
+  "summary": "A San4San-affiliated man who, GTABase says, appears to run a drug house in Vice City.",
+  "body": [
+   "GTABase's character guide says Raymond appears to operate a drug house and is affiliated with the San4San gang.",
+   "GTABase's guide pictures him with a frame from Rockstar's Extended Look video."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "san4san",
+   "supporting",
+   "vice city"
+  ],
+  "facts": {
+   "voice_actor": "Jaime Lincoln Smith",
+   "affiliation": "San4San",
+   "home": "Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "ernesto",
+  "name": "Ernesto",
+  "summary": "A San4San associate who, GTABase says, runs a drug manufacturing operation with Raymond.",
+  "body": [
+   "GTABase lists Ernesto as a supporting character affiliated with the San4San gang.",
+   "GTABase says he and Raymond run a drug manufacturing operation, and also links him to Boobie Ike."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "san4san",
+   "supporting"
+  ],
+  "facts": {
+   "voice_actor": "Ed Trucco",
+   "affiliation": "San4San; Raymond; Boobie Ike",
+   "home": "Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-ernesto",
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "joey",
+  "name": "Joey",
+  "summary": "The mechanic at Coastal Auto Care who repairs Jason's '70 Ganado early in the game.",
+  "body": [
+   "GTABase's page for Joey, added on November 18, says he works at Coastal Auto Care, the garage where Jason takes his '70 Ganado for repairs in Just a Scratch.",
+   "The app already mentions Joey inside other entries (his free repair in Chapter 1) but has no character entry for him."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "coastal auto care",
+   "garage",
+   "mechanic"
+  ],
+  "facts": {
+   "voice_actor": "Michael S. King",
+   "occupation": "Garage worker, Coastal Auto Care"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-joey",
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "stefanie-gates",
+  "name": "Stefanie Gates",
+  "summary": "The prison social worker heard talking to Lucia at the start of the first trailer.",
+  "body": [
+   "GTABase says Stefanie Gates appears to work as a social worker at the Leonida Department of Corrections state prison.",
+   "GTABase notes hers is the first voice heard in GTA VI, at the start of Trailer 1, talking to Lucia in her office while Lucia is held at the prison."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "lucia",
+   "prison",
+   "trailer 1"
+  ],
+  "facts": {
+   "voice_actor": "Kimberly S. Fairbanks",
+   "affiliation": "Leonida Department of Corrections",
+   "occupation": "Correctional social worker"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "phil",
+  "name": "Phil",
+  "summary": "The owner of Phil's Ammu-Nation, seen in the Ammu-Nation advert in Trailer 2.",
+  "body": [
+   "GTABase says Phil appears in an Ammu-Nation commercial in Trailer 2 and lists him as the owner of Phil's Ammu-Nation.",
+   "GTABase says he seems to be a reimagined Phil Cassidy from the 3D-era games, but notes he is younger and has both arms, unlike the original."
+  ],
+  "role": "Supporting character",
+  "group": "supporting",
+  "tags": [
+   "ammu-nation",
+   "phil cassidy",
+   "trailer 2"
+  ],
+  "facts": {
+   "occupation": "Owner of Phil's Ammu-Nation"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "camillo",
+  "name": "Camillo",
+  "summary": "A Vice City livestreamer and content creator who turns his run-in with Lucia into content.",
+  "body": [
+   "GTABase lists Camillo (also spelled Camilo on the same page) as a livestreamer and content creator based in Vice City.",
+   "GTABase says his hairstyle, glasses and manner appear to parody the streamer N3on."
+  ],
+  "role": "Minor character",
+  "group": "supporting",
+  "tags": [
+   "content creator",
+   "streamer",
+   "vice city"
+  ],
+  "facts": {
+   "occupation": "Livestreamer and content creator",
+   "home": "Vice City"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true
+ },
+ {
+  "slug": "macca-the-gator",
+  "name": "Macca the Gator",
+  "summary": "A pink cartoon alligator from Leonida's hit adult animated show, Macca & Friends.",
+  "body": [
+   "GTABase describes Macca the Gator as a character from Leonida's most popular adult animated TV show, Macca & Friends, and says he is a pink alligator.",
+   "GTABase notes he featured heavily in the game's promotional material, including a small statue."
+  ],
+  "role": "Minor character",
+  "group": "supporting",
+  "tags": [
+   "cartoon",
+   "macca & friends",
+   "mascot"
+  ],
+  "facts": {
+   "occupation": "Fictional TV cartoon character"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "bae-luxe",
+  "name": "Bae-Luxe",
+  "summary": "One half of the rap duo Real Dimez, alongside Roxy.",
+  "body": [
+   "GTABase's character guide names Bae-Luxe and Roxy as the two members of Real Dimez, friends since high school.",
+   "GTABase repeats Rockstar's description that an early hit with the local rapper DWNPLY lifted the duo, and that they are now signed to Only Raw Records."
+  ],
+  "role": "Major character",
+  "group": "supporting",
+  "tags": [
+   "only raw",
+   "rapper",
+   "real dimez"
+  ],
+  "facts": {
+   "voice_actor": "Hood Brat",
+   "affiliation": "Real Dimez; Roxy; Dre'Quan Priest (Only Raw Records)",
+   "occupation": "Rapper"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "roxy",
+  "name": "Roxy",
+  "summary": "One half of the rap duo Real Dimez, alongside Bae-Luxe.",
+  "body": [
+   "GTABase's character guide names Roxy and Bae-Luxe as the two members of Real Dimez, friends since high school.",
+   "GTABase says the duo are signed to Dre'Quan Priest's Only Raw Records."
+  ],
+  "role": "Major character",
+  "group": "supporting",
+  "tags": [
+   "only raw",
+   "rapper",
+   "real dimez"
+  ],
+  "facts": {
+   "voice_actor": "Krissy Celess",
+   "affiliation": "Real Dimez; Bae-Luxe; Dre'Quan Priest (Only Raw Records)",
+   "occupation": "Rapper"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtabase-chars-hub",
+   "vgc-cast"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "freddie",
+  "name": "Freddie",
+  "summary": "A doomsday prepper with a fenced compound on Lake Leonida, played by the rapper Freddie Gibbs.",
+  "body": [
+   "The official credits list \"Freddie\" as played by Freddie Gibbs.",
+   "His compound is on the north shore of Lake Leonida, in North Leonard County; VGC's guide covers breaking in.",
+   "GTA Scoop says you break in once, then a few in-game days later Freddie texts a rematch, Retest Freddie's Defenses, which brings a hurricane and unlocks hurricane weather. Either lead can do it in any chapter, and it counts toward the Strangers & Freaks trophy.",
+   "GTABase lists Freddie's Dubsta, a Benefactor kept in his bunker, which can be taken and registered."
+  ],
+  "role": "Doomsday prepper, Lake Leonida",
+  "group": "supporting",
+  "tags": [
+   "freddie",
+   "freddie gibbs",
+   "prepper",
+   "lake leonida",
+   "compound"
+  ],
+  "facts": {
+   "voice_actor": "Freddie Gibbs",
+   "occupation": "Doomsday prepper",
+   "home": "Lake Leonida, North Leonard County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "vgc-cast",
+   "r16-vgc-freddie",
+   "r17-scoop-strangers",
+   "r17-gtabase-freddies-dubsta"
+  ],
+  "verified": "2026-11-25"
+ },
+ {
+  "slug": "alvan-west",
+  "name": "Alvan West",
+  "summary": "The man behind the Kelly County Tip Line, who turns out to be the killer in the Missing Persons side quest.",
+  "body": [
+   "Played by David Beach, per the official credits.",
+   "Output Lag spells his name \"Alvin Weston\"; this page uses the credits' spelling."
+  ],
+  "role": "Missing Persons side quest",
+  "group": "supporting",
+  "tags": [
+   "alvan west",
+   "tip line",
+   "serial killer",
+   "missing persons",
+   "kelly county"
+  ],
+  "related": [
+   "missions/missing-persons"
+  ],
+  "facts": {
+   "voice_actor": "David Beach",
+   "home": "Kelly County"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "vgc-cast",
+   "r16-vgc-missing",
+   "r16-ol-missing"
+  ],
+  "verified": "2026-11-24",
+  "spoiler": true
+ },
+ {
+  "slug": "kent-paul",
+  "name": "Kent Paul",
+  "summary": "The fast-talking Londoner from Vice City and San Andreas, back for a cameo inside the Vice City easter egg.",
+  "body": [
+   "Danny Dyer plays him again, as in the earlier games.",
+   "He waits in the easter egg's PS2-style area and phones the player after they leave."
+  ],
+  "role": "Easter egg cameo",
+  "group": "supporting",
+  "tags": [
+   "kent paul",
+   "danny dyer",
+   "vice city",
+   "cameo",
+   "easter egg"
+  ],
+  "related": [
+   "gameplay/vice-city-retro-easter-egg"
+  ],
+  "facts": {
+   "voice_actor": "Danny Dyer"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r16-vgc-egg-solved",
+   "r16-vgc-egg-guide"
+  ],
+  "verified": "2026-11-24",
+  "spoiler": true
+ },
+ {
+  "slug": "dr-merle",
+  "name": "Dr. Merle",
+  "summary": "A conspiracy theorist of the No Flushers movement who sends the player into the sewers in The Final Flush.",
+  "body": [
+   "Played by Pat Dwyer, per the official credits.",
+   "He waits at Frank's Waffles in Tequesta for whoever answers his posters."
+  ],
+  "role": "The Final Flush",
+  "group": "supporting",
+  "tags": [
+   "dr merle",
+   "no flushers",
+   "conspiracy",
+   "final flush"
+  ],
+  "related": [
+   "missions/the-final-flush"
+  ],
+  "facts": {
+   "voice_actor": "Pat Dwyer",
+   "occupation": "Conspiracy theorist"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "vgc-cast",
+   "r17-ol-final-flush",
+   "r17-techwiser-stamina"
+  ],
+  "verified": "2026-11-25"
+ }
+]

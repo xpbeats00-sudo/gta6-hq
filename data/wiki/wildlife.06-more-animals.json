@@ -1,0 +1,353 @@
+[
+ {
+  "slug": "northern-gannet",
+  "name": "Northern gannet",
+  "summary": "A seabird the Tampa Bay Times' environment reporters say they identified in Leonida while birding in the game on launch day.",
+  "body": [
+   "Two Tampa Bay Times environment reporters spent two hours of launch day birdwatching in the game with Florida field guides and list the northern gannet among the dozen species they tallied.",
+   "The identification is the reporters' own; the game's in-game name for the bird was not given."
+  ],
+  "tags": [
+   "bird",
+   "gannet",
+   "seabird",
+   "wildlife"
+  ],
+  "facts": {
+   "species": "Northern gannet (reporters' identification)",
+   "menu_text": "A long-necked seabird with white plumage and black wing tips, the northern gannet can be spotted hunting for fish in bodies of water around Leonida."
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r13-tbt-birding",
+   "ppx-menu-birds"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/wildlife/northern-gannet.jpg"
+ },
+ {
+  "slug": "great-egret",
+  "name": "Great egret",
+  "summary": "A wading bird the Tampa Bay Times' reporters identified in the game, seen sifting the shallows for food.",
+  "body": [
+   "The Tampa Bay Times lists great egrets among the twelve bird species its two reporters found in two hours of play, and describes egrets sifting the shallows for food.",
+   "The identification is the reporters' own, made with Florida field guides."
+  ],
+  "tags": [
+   "bird",
+   "egret",
+   "wading bird",
+   "wildlife"
+  ],
+  "facts": {
+   "species": "Great egret (reporters' identification)",
+   "habitat": "Shallow water",
+   "menu_text": "Found in wetlands and occasionally in coastal regions, the great egret is a large wading bird with white plumage and a long, pointed beak. It is highly territorial."
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r13-tbt-birding",
+   "ppx-menu-birds"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/wildlife/great-egret.jpg"
+ },
+ {
+  "slug": "caspian-tern",
+  "name": "Caspian tern",
+  "summary": "A tern the Tampa Bay Times' reporters say they spotted while birding in the game on launch day.",
+  "body": [
+   "The Tampa Bay Times names Caspian terns among the twelve bird species its reporters tallied between Lummox County's woods and the Grassrivers wetlands.",
+   "The identification is the reporters' own, made with Florida field guides."
+  ],
+  "tags": [
+   "bird",
+   "seabird",
+   "tern",
+   "wildlife"
+  ],
+  "facts": {
+   "species": "Caspian tern (reporters' identification)",
+   "menu_text": "The largest bird in the tern family, the Caspian tern is found all around the Leonida coast. Recognizable by its black cap and bright orange beak."
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "r13-tbt-birding",
+   "ppx-menu-birds"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/wildlife/caspian-tern.jpg"
+ },
+ {
+  "slug": "lionfish",
+  "name": "Lionfish",
+  "summary": "A red lionfish is seen on a Leonida Keys reef in Rockstar's launch screenshot gallery.",
+  "body": [
+   "GTA Wiki lists lionfish among the game's aquatic animals, from a red lionfish swimming in the Leonida Keys in an official launch-gallery screenshot.",
+   "GTA Wiki places them in the Gulf of Leonida.",
+   "IGN's GTA 6 fishing guide (updated November 19, 2026) lists the Red Lionfish among the 35 catchable fish, caught with the Medium Saltwater Lure, and recommends the Gulf of Leonida just west of Bobcat Bight, Bobcat Key and Tola Bay."
+  ],
+  "tags": [
+   "aquatic",
+   "fish",
+   "leonida keys",
+   "reef"
+  ],
+  "facts": {
+   "species": "Red lionfish",
+   "habitat": "Leonida Keys reefs, Gulf of Leonida"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtawiki-lionfish",
+   "gtawiki-animals-table",
+   "r11g-ign-fishing"
+  ],
+  "verified": "2026-11-19"
+ },
+ {
+  "slug": "stingray",
+  "name": "Stingray",
+  "summary": "Stingrays are seen swimming in a group in Rockstar's Extended Look video.",
+  "body": [
+   "GTA Wiki lists stingrays among the game's aquatic animals and shows a group of them in a scene from Rockstar's Extended Look video.",
+   "GTA Wiki also points to a photo of a woman posing behind a dead stingray on the wall of The Rusty Anchor, in the background of an official Cal Hampton screenshot.",
+   "The app already has a Manta Ray entry; GTA Wiki treats stingrays as a separate animal."
+  ],
+  "tags": [
+   "aquatic",
+   "ray",
+   "sea"
+  ],
+  "facts": {
+   "species": "Stingray",
+   "habitat": "Sea"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtawiki-stingrays",
+   "gtawiki-animals-table"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "carolina-dog",
+  "name": "Carolina Dog",
+  "summary": "A Carolina dog is seen sleeping beside Marabunta Grande members in an official screenshot.",
+  "body": [
+   "GTA Wiki's dog list includes a Carolina dog, from an official screenshot published by Edge magazine showing one asleep beside members of the Marabunta Grande.",
+   "GTA Wiki's animal table also lists Carolina dogs among the game's land animals."
+  ],
+  "tags": [
+   "breed",
+   "dog",
+   "marabunta grande"
+  ],
+  "facts": {
+   "species": "Carolina Dog",
+   "habitat": "Land"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtawiki-dogs",
+   "gtawiki-animals-table"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "white-river-otter",
+  "name": "White River Otter",
+  "summary": "An uncommon white-furred river otter that DayOne lists among the animals you can hunt in the wetlands.",
+  "body": [
+   "DayOne's hunting guide (November 18, 2026) lists the White River Otter among the game's huntable animals, gives its habitat as wetland and recommends the Wortham W-22 for it.",
+   "DayOne describes it as an uncommon white-furred form of the North American river otter, found along Leonida's waterways and wetlands, and counts it among the rare and uncommon animals its writers had found so far.",
+   "Only DayOne names this white form; the app's Otter entry covers otters in general."
+  ],
+  "tags": [
+   "hunting",
+   "otter",
+   "rare variant",
+   "wetland"
+  ],
+  "facts": {
+   "species": "White River Otter",
+   "habitat": "Wetland",
+   "huntable": true,
+   "menu_text": "An uncommon, white-furred variant of the North American river otter found in Leonida's wetlands and near its rivers. A gentle kill will preserve the quality of the carcass.",
+   "animal_class": "Mammal",
+   "key_habitats": "Wetland"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "dayone-hunting-animals",
+   "ppx-menu-hunting-animals"
+  ],
+  "verified": "2026-11-18",
+  "spoiler": true,
+  "image": "/images/wildlife/white-river-otter.jpg"
+ },
+ {
+  "slug": "mottled-duck",
+  "name": "Mottled Duck",
+  "summary": "A wetland duck that DayOne lists as huntable; the rarer Mosaic Mottled Duck is a colour form of it.",
+  "body": [
+   "DayOne's hunting guide (November 18, 2026) lists the Mottled Duck as a huntable wetland animal and recommends the Wortham W-22 for it.",
+   "DayOne describes the Mosaic Mottled Duck, which the app already has, as a rare colour form of the mottled duck found around fresh water in the wetlands.",
+   "GTA Tracker's wildlife database (updated November 18, 2026) also lists the Mottled Duck as a wetland dabbling duck, marked as seen in the game.",
+   "The Tampa Bay Times' reporters also found mottled ducks in the Grassrivers swamps while birding in the game on launch day."
+  ],
+  "tags": [
+   "bird",
+   "duck",
+   "hunting",
+   "wetland"
+  ],
+  "facts": {
+   "species": "Mottled Duck",
+   "habitat": "Wetland",
+   "huntable": true,
+   "menu_text": "Commonly seen on bodies of fresh water around Leonida, the mottled duck can be identified by the shiny blue patch on each of its wings, and is easily taken down by a low-power rifle.",
+   "animal_class": "Bird",
+   "recommended_weapon": "Wortham W-22",
+   "key_habitats": "Wetland"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "dayone-hunting-animals",
+   "gtatracker-mottled-duck",
+   "r13-tbt-birding",
+   "ppx-menu-hunting-animals"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true,
+  "image": "/images/wildlife/duck.jpg"
+ },
+ {
+  "slug": "pit-bull",
+  "name": "Pit Bull",
+  "summary": "A pit bull in a spiked gold collar appears beside a San4San member in one of Rockstar's official launch screenshots.",
+  "body": [
+   "GTA Tracker's wildlife database lists the pit bull as an urban dog and says it appears with a San4San member, wearing a spiked gold collar, in one of Rockstar's official launch screenshots of Vice City.",
+   "TechWiser's animal list (November 19, 2026) also includes the Pit Bull among the game's land animals.",
+   "Neither page says what players can do with pit bulls in the game."
+  ],
+  "tags": [
+   "breed",
+   "dog",
+   "san4san",
+   "vice city"
+  ],
+  "facts": {
+   "species": "Pit Bull",
+   "habitat": "Urban"
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "gtatracker-pit-bull",
+   "techwiser-animals"
+  ],
+  "verified": "2026-11-18"
+ },
+ {
+  "slug": "bigfoot",
+  "name": "Bigfoot",
+  "summary": "A Bigfoot that players met in the swamps on launch day, ending in a sleep cutscene beside a tree effigy.",
+  "body": [
+   "Insider Gaming says Bigfoot can be found by driving to Cottonmouth Lake, just south of Hamlet, and that no great story progress is needed, only the freedom to drive around.",
+   "Insider Gaming says a deep growl signals the right area, that Bigfoot is first seen on the road standing over an animal carcass, and that it runs off into the marsh and vanishes.",
+   "According to Insider Gaming, an effigy is left tied to a tree where it disappeared, flowers nearby put the player to sleep, and a cutscene shows Bigfoot's large hairy feet approaching.",
+   "GameSpot's Easter egg list gives the location as Gullet Marsh and says the encounter is hard to miss because a particular mission leads to it.",
+   "GamesRadar+ reported on November 18, 2026 that several players had already found Bigfoot and described it as tied to a single location.",
+   "Disagreement: Insider Gaming places it at Cottonmouth Lake below Hamlet, while GameSpot names Gullet Marsh; neither page says whether the two are the same area.",
+   "No page read says whether this Bigfoot is the creature Kirk calls the Skunk Ape or Mr. Mangrove.",
+   "PowerPyx says Bigfoot can be met on the road south of Hamlet feeding on a dead deer; following it through the swamp leads to an effigy in green mist, and breathing the mist knocks the player out while Bigfoot comes to look.",
+   "PowerPyx says this is the creature Kirk calls the Skunk Ape and Mr. Mangrove, hunted in his Strangers and Freaks chain (Search for the Skunk Ape, Search for Tree Effigies, Help Kirk Find Mr. Mangrove), which answers the app's open question.",
+   "PowerPyx says the final choice is whether to shoot it, and that neither outcome has a lasting effect."
+  ],
+  "tags": [
+   "bigfoot",
+   "cryptid",
+   "easter egg",
+   "sasquatch",
+   "swamp"
+  ],
+  "facts": {
+   "species": "Bigfoot (Sasquatch)",
+   "habitat": "Swamp south of Hamlet: Cottonmouth Lake (Insider Gaming) or Gullet Marsh (GameSpot)",
+   "huntable": true
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ig-bigfoot",
+   "gs-easter-eggs",
+   "gr-bigfoot-news",
+   "r7-ppx-bigfoot"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "lucky-dog",
+  "name": "Lucky Dog",
+  "summary": "A dog on a jet ski that rescues a player stranded at sea and leads them to a buried $1,200 stash.",
+  "body": [
+   "Insider Gaming calls Lucky Dog a secret event: after about five minutes alone in the open water, a dog riding a jet ski comes to the rescue, and its barking may be heard first.",
+   "Insider Gaming suggests taking the boat from the dock at Jason's house into Gambit Bay, jumping off and swimming away from it, clear of other boats and islands.",
+   "Insider Gaming says the player can climb onto the jet ski and be carried to the dog's small sanctuary, and that story progress does not affect when it can happen.",
+   "According to Insider Gaming, throwing the dog a ball and interacting with it makes it show the player around the island, and it eventually digs up a hidden stash worth $1,200.",
+   "Insider Gaming says no achievement seems to be linked to it.",
+   "GameSpot reports that the streamer ChizPlays met a dog on a wave runner after heading far out to sea, but that GameSpot could not make it happen in its own test and thinks it may be a random event.",
+   "Game8 calls it the Jetski Dog and places its encounter in Gambit Bay, west of Key Lento: jump off a boat and wait, then choose Question and Praise when the dog pulls up, and Ride to board.",
+   "Game8 says a corpse straight ahead from the beach where the dog lands has a wallet with $1,218, and that the island can be reached directly to skip the dog.",
+   "Game8 says that if the dog does not come, riding and jumping off different boats resets the stranded condition.",
+   "Disagreement: Insider Gaming says the dog digs up a $1,200 stash; Game8 describes a $1,218 wallet on a body."
+  ],
+  "tags": [
+   "dog",
+   "jet ski",
+   "money",
+   "sea",
+   "secret event"
+  ],
+  "facts": {
+   "species": "Dog",
+   "habitat": "Open sea, for example Gambit Bay",
+   "hostile": false
+  },
+  "confidence": "corroborated",
+  "sources": [
+   "ig-lucky-dog",
+   "gs-leave-leonida",
+   "r7-g8-jetski-dog"
+  ],
+  "verified": "2026-11-19",
+  "spoiler": true
+ },
+ {
+  "slug": "species-count",
+  "name": "How many animals",
+  "art": "swamp",
+  "summary": "TGG relays Game Informer's preview that the game has more than 170 animal species, native and invasive.",
+  "body": [
+   "He relays The Guardian's preview that 62 of them are birds. Manatees, iguanas and macaque monkeys are named alongside alligators and flamingos, with rare and legendary animals to find.",
+   "These counts come from press previews as he reports them, not from Rockstar's own pages.",
+   "The Tampa Bay Times repeats the figure of 62 bird species and says its reporters found a dozen of them in two hours: whooping crane, wood stork, northern gannet, great egret, roseate spoonbill, herring and laughing gulls, Caspian tern, mottled duck, brown and American white pelicans and great blue heron.",
+   "Audubon Florida's executive director Julie Wraithmell told the paper the spoonbills and white pelicans were locally appropriate for Florida."
+  ],
+  "tags": [
+   "species",
+   "birds",
+   "animals",
+   "count"
+  ],
+  "confidence": "corroborated",
+  "sources": [
+   "tgg-pre-launch-guide",
+   "r13-tbt-birding"
+  ],
+  "verified": "2026-11-19"
+ }
+]

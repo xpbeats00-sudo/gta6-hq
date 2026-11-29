@@ -1,6 +1,6 @@
 # The encyclopedia's files
 
-The app reads every `.json` file in this folder, in name order, and adds each one to the section
+The app reads every `.json` file in this folder (75 of them), in name order, and adds each one to the section
 named by the first word of its file name. The order of the files is the order of the entries (the
 "Featured" order in the app), so the names carry a number.
 
