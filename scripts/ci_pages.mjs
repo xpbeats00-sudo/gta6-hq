@@ -72,7 +72,9 @@ if (await ask.count()) {
 // person would (it covers the page until then) and check that it is not shown again.
 const collab = page.locator('dialog.collab-note');
 if (await collab.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
-  await collab.screenshot({ path: `${out}/collaborator-note.png` });
+  // The whole page, not the note alone: photographing one element waits for it to hold still, and on
+  // Linux WebKit the note never reports that it has (the build stopped here).
+  await page.screenshot({ path: `${out}/collaborator-note.png` });
   if (!(await collab.locator('a[href^="https://thegtawiki.com"]').count())) problems.push('the collaborator note has no link to the collaborator');
   await collab.locator('button').click();
   await page.waitForTimeout(600);
