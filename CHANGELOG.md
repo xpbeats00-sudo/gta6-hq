@@ -2,6 +2,16 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.2 (28 November 2026)
+
+More pictures where there were none, and a tidier project underneath.
+
+- **Every map card has a picture at the top.** Eleven gang operations have their own in-game picture. A card with none of its own shows the nearest in-game picture on the map and says that is what it is.
+- **Character pictures:** new pictures for Pilot Pete, Kyle, Valentina and Rafa, and first pictures for Alvan West, Dr. Merle and Freddie.
+- **Sharper cards:** the Andre Stevenson and Bryson Powers cards were crops of a small menu tile and are now full fronts.
+- **Under the hood:** the encyclopedia's files are named for what they hold (117 files became 75), the interface's main script and the validator are each split by subject, and the docs, scripts and pictures folders each have an index. Nothing in the app reads differently for it: the data it serves is the same, in the same order.
+- **Portable copies:** unzip this version into a new folder, not over an old one. Files were renamed, and an old folder would keep the old ones beside the new.
+
 ## 0.3.1 (28 November 2026)
 
 A new collaborator, far more to find on the map, and a 100% Checklist that shows how far along you are.

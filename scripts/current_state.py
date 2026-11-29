@@ -24,8 +24,7 @@ def save(name, lines):
     except OSError:
         old = None
     # The commit it was run at changes with every commit, too.
-    commit = re.compile('[|] Version control [|][^
-]*')
+    commit = re.compile(r'[|] Version control [|].*')
     same = lambda a: commit.sub('', stamp.sub('', a))
     if old is not None and same(old) == same(text):
         return
