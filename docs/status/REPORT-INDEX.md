@@ -16,9 +16,10 @@ Start with `CURRENT-STATE.md`. It is generated from the live data and is the onl
 | `compliance/media-hashes.csv` | SHA-256, source and decision for each file | Same command |
 | `architecture/NETWORK-AND-PRIVACY.md` | What leaves the machine and how to turn it off | By hand |
 | `manual/ASSET-AND-RIGHTS-REGISTER.md` | Running log of pictures added, by date | By hand, appended |
-| `ui-redesign/DESIGN-SYSTEM.md` | Colour, type and spacing rules for the app (the manual's own palette is in `ui/manual.css`) | By hand |
-| `Raw/EDITORIAL_POLICY.md`, `Raw/LAUNCH-READINESS.md` | Standing rules | By hand |
-| `audits/GTA-6-HQ-DOCUMENTATION-AUDIT.md`, `Raw/GTA-6-HQ-MASTER-IMPROVEMENT-ROADMAP.md` | The audit and roadmap this work follows | Owner |
+| `design/PRODUCT.md` | Who the app is for and why its screens are arranged as they are (the colours and sizes themselves are in `ui/shell.css`) | By hand |
+| `audits/README.md` | Which audit reports are current and which are history | By hand |
+| `policy/EDITORIAL-POLICY.md`, `policy/LAUNCH-READINESS.md` | Standing rules | By hand |
+| `audits/history/GTA-6-HQ-DOCUMENTATION-AUDIT.md`, `archive/prompts/GTA-6-HQ-MASTER-IMPROVEMENT-ROADMAP.md` | The audit and roadmap this work follows | Owner |
 
 ## Historical
 
@@ -27,8 +28,8 @@ Kept as a record of what was done and found at the time. Their counts are out of
 | Report | Dated | What it recorded |
 |---|---|---|
 | `status/AUDIT-2026-11-27.md` | 2026-11-27 | The overnight audit after 0.2.48: every page opened, map and data checks, fixes and open questions |
-| `audits/BASELINE.md`, `FINDINGS.md`, `TEST_MATRIX.md`, `PERFORMANCE.md`, `CONTENT_INTEGRITY.md`, `FINAL_REPORT.md` | 2026-11-11 | The first eight-hour audit |
-| `ui-redesign/BASELINE-AUDIT.md`, `ASSET-INVENTORY.md`, `IMPLEMENTATION-LOG.md`, `FINAL-QA-REPORT.md` | 2026-11-11 | The interface redesign |
+| `audits/history/BASELINE.md`, `FINDINGS.md`, `TEST_MATRIX.md`, `PERFORMANCE.md`, `CONTENT_INTEGRITY.md`, `FINAL_REPORT.md` | 2026-11-11 | The first eight-hour audit |
+| `archive/ui-redesign-2026-11/BASELINE-AUDIT.md`, `DESIGN-SYSTEM.md`, `ASSET-INVENTORY.md`, `IMPLEMENTATION-LOG.md`, `FINAL-QA-REPORT.md` | 2026-11-11 | The interface redesign |
 | `manual/IMPLEMENTATION-PLAN.md`, `IMPLEMENTATION-AUDIT.md`, `FILE-OWNERSHIP.md`, `QA-REPORT.md` | 2026-11-11 | Building the Field Manual |
 | `manual/FINAL-6-HOUR-REPORT.md`, `CONTENT-STATUS.md`, `QA-TEST-RESULTS.md`, `REGRESSION-REPORT.md` | 2026-11-11/12 | The six-hour research run |
 | `manual/RERUN-REPORT.md` | 2026-11-12 | The wanted-star rerun from official footage |

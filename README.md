@@ -304,8 +304,8 @@ works as it is.
 
 ### Adding content
 
-Read `docs/Raw/EDITORIAL_POLICY.md` first: nothing goes in without a source.
-For adding a lot at once, read `docs/Raw/LAUNCH-READINESS.md`.
+Read `docs/policy/EDITORIAL-POLICY.md` first: nothing goes in without a source.
+For adding a lot at once, read `docs/policy/LAUNCH-READINESS.md`.
 
 - **Text**: edit `data/wiki.json`, or a section file in `data/wiki/` (see
   below), and refresh. No rebuild needed. If a file has a mistake in it, the

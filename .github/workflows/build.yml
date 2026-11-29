@@ -98,7 +98,7 @@ jobs:
           Wait-Answer http://127.0.0.1:9341/json/version $browser 'Edge'
           node scripts/ui_features.mjs 9341 4656 shots-windows
           $features = $LASTEXITCODE
-          node scripts/ui_phase2.mjs 9341 4656 shots-windows
+          node scripts/ui_pages.mjs 9341 4656 shots-windows
           $phase2 = $LASTEXITCODE
           Stop-Process -InputObject $app, $browser -ErrorAction SilentlyContinue
           if ($features -ne 0 -or $phase2 -ne 0) { exit 1 }

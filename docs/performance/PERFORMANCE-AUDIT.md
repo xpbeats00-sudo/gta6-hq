@@ -2,7 +2,7 @@
 
 **Date:** 14 November 2026
 **Build audited:** release build of the working tree on top of commit `aa2fc3e` (0.2.20), which became 0.2.21
-**Plan followed:** [docs/audits/GTA-6-HQ-Performance-Audit-and-Benchmark-Plan.md](../audits/GTA-6-HQ-Performance-Audit-and-Benchmark-Plan.md)
+**Plan followed:** [docs/audits/GTA-6-HQ-Performance-Audit-and-Benchmark-Plan.md](../audits/history/GTA-6-HQ-Performance-Audit-and-Benchmark-Plan.md)
 **Machine and method:** [BENCHMARK-BASELINE.md](BENCHMARK-BASELINE.md)
 
 This is the source-level and runtime audit the plan asked for. Every number here was measured on

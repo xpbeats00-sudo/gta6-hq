@@ -1,4 +1,4 @@
-// Shared by the Edge suites (ui_features.mjs, ui_phase2.mjs): put the app's saved data and settings
+// Shared by the Edge suites (ui_features.mjs, ui_pages.mjs): put the app's saved data and settings
 // back to a known start through the app's own API, so a suite can be run again and again without
 // deleting files by hand.
 //
