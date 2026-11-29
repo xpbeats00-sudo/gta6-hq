@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 20:02 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -11,9 +11,9 @@ Generated 2026-11-28 20:02 by `scripts/current_state.py`. Do not edit by hand.
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 207 | 66.2 MB |
 | `scripts/` | 44 | 0.6 MB |
-| `cache/` | 924 | 162.2 MB |
+| `cache/` | 1141 | 285.1 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3160 | 1137.6 MB |
+| `target/release/` | 3184 | 1152.4 MB |
 
 ## Source files
 
@@ -52,7 +52,7 @@ Generated 2026-11-28 20:02 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 126 |
-| `ui/splash.js` | 182 |
+| `ui/splash.js` | 184 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/manual.css` | 539 |
@@ -180,9 +180,9 @@ Generated 2026-11-28 20:02 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/start_stream.cmd` | 15 |
 | `scripts/suite_data.mjs` | 59 |
 | `scripts/test_assistant.py` | 291 |
-| `scripts/ui_features.mjs` | 526 |
-| `scripts/ui_pages.mjs` | 768 |
-| `scripts/web_map_check.mjs` | 182 |
+| `scripts/ui_features.mjs` | 529 |
+| `scripts/ui_pages.mjs` | 770 |
+| `scripts/web_map_check.mjs` | 188 |
 
 ## Top level
 

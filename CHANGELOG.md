@@ -2,6 +2,13 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.5 (28 November 2026)
+
+A small fix, and a build that passes on Windows, macOS and Linux.
+
+- **The start-up screen no longer throws an error** when it has already been taken away before it starts. Nothing you would have seen in normal use; it showed up in the automated checks.
+- **The automated checks on GitHub pass on all three systems again.** Four of them failed on slow machines because they read the page too early; each now waits for what it checks.
+
 ## 0.3.4 (28 November 2026)
 
 Easter eggs about the old Vice City games, and about aliens.
