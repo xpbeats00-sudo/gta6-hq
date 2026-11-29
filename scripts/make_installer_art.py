@@ -19,9 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'installer')
 INK, DEEP = (21, 10, 46), (11, 10, 22)
 SUNSET = [(255, 196, 107), (238, 63, 124), (139, 63, 217)]
-BAND_CARDS = ['images/vice-city-sunset.jpg', 'images/muscle-car-pastel-palms.jpg', 'images/pier-showdown.jpg',
-              'images/dawn-of-the-heist.jpg', 'images/locations/vice-city.jpg', 'images/locations/leonida-keys.jpg']
-SIDE_CARDS = ['images/vice-city-sunset.jpg', 'images/pier-showdown.jpg', 'images/muscle-car-pastel-palms.jpg']
+BAND_CARDS = ['images/artwork/vice-city-sunset.jpg', 'images/artwork/muscle-car-pastel-palms.jpg', 'images/artwork/pier-showdown.jpg',
+              'images/artwork/dawn-of-the-heist.jpg', 'images/locations/vice-city.jpg', 'images/locations/leonida-keys.jpg']
+SIDE_CARDS = ['images/artwork/vice-city-sunset.jpg', 'images/artwork/pier-showdown.jpg', 'images/artwork/muscle-car-pastel-palms.jpg']
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--width', type=int, default=646)

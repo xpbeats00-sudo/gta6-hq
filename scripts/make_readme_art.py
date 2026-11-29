@@ -26,8 +26,8 @@ HEADINGS = {
 }
 # (picture, x and y in the picture of the point to keep in the middle of the card)
 CARDS = [
-    ('images/vice-city-sunset.jpg', 770, 330), ('images/muscle-car-pastel-palms.jpg', 985, 520),
-    ('images/dawn-of-the-heist.jpg', 765, 300), ('images/locations/vice-city.jpg', 960, 540),
+    ('images/artwork/vice-city-sunset.jpg', 770, 330), ('images/artwork/muscle-car-pastel-palms.jpg', 985, 520),
+    ('images/artwork/dawn-of-the-heist.jpg', 765, 300), ('images/locations/vice-city.jpg', 960, 540),
     ('images/locations/leonida-keys.jpg', 960, 540),
 ]
 

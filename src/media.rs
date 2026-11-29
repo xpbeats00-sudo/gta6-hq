@@ -36,7 +36,7 @@ const HIDDEN: [&str; 6] = [
 #[derive(Deserialize, Debug, Clone, Default)]
 #[serde(default)]
 pub struct Asset {
-    /// Path relative to the app folder, e.g. `images/pier-showdown.jpg`.
+    /// Path relative to the app folder, e.g. `images/artwork/pier-showdown.jpg`.
     pub file: String,
     pub title: String,
     pub alt: String,

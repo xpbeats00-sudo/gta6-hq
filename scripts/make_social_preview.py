@@ -19,9 +19,9 @@ PAPER, MUTED, GOLD, PINK = (246, 240, 250), (176, 168, 196), (255, 196, 107), (2
 
 # (picture, x and y in the picture of the point to keep in the middle of the card, zoom)
 CARDS = [
-    ('images/vice-city-sunset.jpg', 770, 330, 1.0),
-    ('images/muscle-car-pastel-palms.jpg', 985, 520, 1.0),
-    ('images/dawn-of-the-heist.jpg', 765, 300, 1.0),
+    ('images/artwork/vice-city-sunset.jpg', 770, 330, 1.0),
+    ('images/artwork/muscle-car-pastel-palms.jpg', 985, 520, 1.0),
+    ('images/artwork/dawn-of-the-heist.jpg', 765, 300, 1.0),
     ('images/locations/leonida-keys.jpg', 960, 540, 1.0),
 ]
 ROW_LEFT, ROW_RIGHT, ROW_TOP, ROW_BOTTOM, LEAN, GAP = 632, 1236, 64, 576, 76, 14

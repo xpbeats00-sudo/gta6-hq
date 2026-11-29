@@ -1,16 +1,16 @@
 # Repository inventory
 
-Generated 2026-11-28 18:48 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 18:52 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 14 | 0.3 MB |
 | `ui/` | 33 | 2.8 MB |
 | `data/` | 119 | 10.4 MB |
-| `images/` | 3058 | 343.6 MB |
+| `images/` | 3059 | 343.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 316 | 120.4 MB |
-| `scripts/` | 43 | 0.6 MB |
+| `docs/` | 207 | 66.2 MB |
+| `scripts/` | 44 | 0.6 MB |
 | `cache/` | 924 | 162.2 MB |
 | `backups/` | 1 | 0.0 MB |
 | `target/release/` | 2057 | 925.0 MB |
@@ -176,6 +176,7 @@ Generated 2026-11-28 18:48 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/wildlife.08-otter-duck-pit-bull.json` | 96 |
 | `data/wiki/wildlife.09-bigfoot-and-lucky-dog.json` | 77 |
 | `data/wiki/wildlife.10-how-many-animals.json` | 26 |
+| `scripts/README.md` | 70 |
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
@@ -211,7 +212,7 @@ Generated 2026-11-28 18:48 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/suite_data.mjs` | 59 |
 | `scripts/test_assistant.py` | 291 |
 | `scripts/ui_features.mjs` | 526 |
-| `scripts/ui_phase2.mjs` | 768 |
+| `scripts/ui_pages.mjs` | 768 |
 | `scripts/web_map_check.mjs` | 181 |
 
 ## Top level

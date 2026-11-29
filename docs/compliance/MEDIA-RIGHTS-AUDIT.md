@@ -1,6 +1,6 @@
 # Media rights audit
 
-Generated 2026-11-28 16:26 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-11-28 18:52 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
@@ -58,6 +58,8 @@ On disk and recorded, but no entry, manual page or interface file points at them
 
 - `images/artwork/hotel-promenade-man.webp`
 - `images/artwork/seaplane-dock-man.webp`
+- `images/artwork/vi-logo-reveal-discord-1024.png`
+- `images/artwork/vi-logo-reveal.jpg`
 - `images/editions/classic-car-collection-05.jpg`
 - `images/editions/goodtime-gear-01.jpg`
 - `images/editions/grotti-cheetah-95-interior.jpg`
@@ -86,27 +88,25 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/vehicles/benefactor-shafter-v12.jpg`
 - `images/vehicles/declasse-walton-l35.jpg`
 - `images/vehicles/western-zombie-chopper.jpg`
-- `images/vi-logo-reveal-discord-1024.png`
-- `images/vi-logo-reveal.jpg`
-- `images/web/gamespot-b18e27b34182.jpg`
-- `images/web/gamesradar-94c55f64825f.jpg`
-- `images/web/gtabase-ebe6601473b3.jpg`
-- `images/web/ign-2bde806570a0.jpg`
-- `images/web/playday-0a37c7f1372f.jpg`
-- `images/web/playday-9476143ebf71.jpg`
-- `images/web/powerpyx-t-31baefe0cb36.jpg`
+- `images/web/gamespot-all-gta-6-cheats-and-how-to-unlock-them-gamespot.jpg`
+- `images/web/gamesradar-all-gta-6-cheats-and-how-to-unlock-them-for-ps5-and-xbox-gam.jpg`
+- `images/web/gtabase-gta-6-cars-vehicles-database-full-list-stats.jpg`
+- `images/web/ign-weapons-list-gta-6-guide-ign.jpg`
+- `images/web/playday-every-aircraft-in-gta-6-dayone.jpg`
+- `images/web/playday-every-watercraft-in-gta-6-dayone.jpg`
+- `images/web/powerpyx-pilot-pete.jpg`
 
 ## Records with no retrieval date
 
+- `images/artwork/dawn-of-the-heist.jpg`
+- `images/artwork/muscle-car-pastel-palms.jpg`
+- `images/artwork/pier-showdown.jpg`
+- `images/artwork/pink-neon-logo.jpg`
+- `images/artwork/vi-logo-reveal-discord-1024.png`
+- `images/artwork/vi-logo-reveal.jpg`
+- `images/artwork/vice-city-sunset.jpg`
 - `images/community/server-icon.png`
-- `images/dawn-of-the-heist.jpg`
 - `images/gta6.png`
-- `images/muscle-car-pastel-palms.jpg`
-- `images/pier-showdown.jpg`
-- `images/pink-neon-logo.jpg`
-- `images/vi-logo-reveal-discord-1024.png`
-- `images/vi-logo-reveal.jpg`
-- `images/vice-city-sunset.jpg`
 - `wallpapers/gta-6-dawn-of-the-heist.mp4`
 - `wallpapers/gta-vi-couple-on-muscle-car-pastel-palms.mp4`
 - `wallpapers/gta-vi-pier-showdown-jason-lucia.mp4`
