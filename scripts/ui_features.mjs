@@ -77,6 +77,9 @@ const waitFor = async (expression, timeout = 10000) => {
 // flown there and that place's card is open. The card it replaces fades out for a moment after the new
 // one opens, so this also waits until only one card is left. A missing button throws, as the plain click did.
 const openPin = async (selector, popup = '.leaflet-popup') => {
+  // The button is waited for: the list of results is drawn a moment after the filter is typed, and on
+  // GitHub's Windows machine that moment was once longer than the pause the check allowed.
+  await waitFor(`!!document.querySelector(${JSON.stringify(selector)})`, 15000);
   const i = await run(`const b = document.querySelector(${JSON.stringify(selector)}); b.click(); b.dataset.marker ?? b.dataset.to`);
   return waitFor(`!!document.querySelector('${popup} .map-card[data-pin="${i}"]') && document.querySelectorAll('${popup}').length === 1`);
 };
