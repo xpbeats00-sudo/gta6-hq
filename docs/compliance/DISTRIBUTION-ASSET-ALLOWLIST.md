@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-11-28 14:20 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-11-28 16:13 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -253,6 +253,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/businesses/xero-car-wash.jpg`
 - `images/businesses/xero-food-mart.jpg`
 - `images/characters/abe-gonzalez.jpg`
+- `images/characters/alvan-west.jpg`
 - `images/characters/andrea.jpg`
 - `images/characters/andres-de-leon.jpg`
 - `images/characters/andy.jpg`
@@ -268,11 +269,13 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/camillo.jpg`
 - `images/characters/doctor-bill.jpg`
 - `images/characters/donnie.jpg`
+- `images/characters/dr-merle.jpg`
 - `images/characters/drequan-priest.jpg`
 - `images/characters/dunk.jpg`
 - `images/characters/dwnply.jpg`
 - `images/characters/eddie-acosta.jpg`
 - `images/characters/felipe.jpg`
+- `images/characters/freddie.jpg`
 - `images/characters/jason-duval.jpg`
 - `images/characters/joe-probation-officer.jpg`
 - `images/characters/joey.jpg`
@@ -281,7 +284,6 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/kenton-rees.jpg`
 - `images/characters/kirk.jpg`
 - `images/characters/kordell.jpg`
-- `images/characters/kyle.jpg`
 - `images/characters/linda.jpg`
 - `images/characters/lori-heder.jpg`
 - `images/characters/lucia-caminos.jpg`
@@ -296,7 +298,6 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/peggy.jpg`
 - `images/characters/petra-navarro.jpg`
 - `images/characters/phil.jpg`
-- `images/characters/rafa.jpg`
 - `images/characters/raul-bautista.jpg`
 - `images/characters/raymond.jpg`
 - `images/characters/real-dimez.jpg`
@@ -306,7 +307,6 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/shirley.jpg`
 - `images/characters/stefanie-gates.jpg`
 - `images/characters/tyrone.jpg`
-- `images/characters/valentina.jpg`
 - `images/characters/vicki.jpg`
 - `images/characters/vinny.jpg`
 - `images/characters/wyman.jpg`
@@ -3099,11 +3099,15 @@ Only files listed under "Approved" may go into a public release package.
 - `wallpapers/posters/gta-vi-vice-city-skyline-night.jpg`
 - `wallpapers/posters/gta6-intro-montage.jpg`
 
-## Unknown (26)
+## Unknown (30)
 
 - `images/artwork/couple-on-muscle-car.webp`
 - `images/artwork/hotel-promenade-man.webp`
 - `images/artwork/seaplane-dock-man.webp`
+- `images/characters/kyle.jpg`
+- `images/characters/pilot-pete.jpg`
+- `images/characters/rafa.jpg`
+- `images/characters/valentina.jpg`
 - `images/community/server-icon.png`
 - `images/dawn-of-the-heist.jpg`
 - `images/gta6.png`
