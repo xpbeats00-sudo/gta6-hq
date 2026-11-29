@@ -13276,7 +13276,8 @@
   "y": 0.73589,
   "via": "gtabase",
   "summary": "Enter the abandoned building: a door has a code, a variation of 1234 (1243 for one member, 4312 for another). Make all the lights go blue. Members report a boost to all three stats; best after being abducted and finishing the dream sequence.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/alien-building-light-puzzle"
  },
  {
   "name": "Gary's Not the Only One",
@@ -13376,7 +13377,8 @@
   "y": 0.34451,
   "via": "gtabase",
   "summary": "Go to the roof of the Spaceship House at night and sit on the chair: after a few seconds you see the spaceship.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/spaceship-house-sighting"
  },
  {
   "name": "Painted Cat",
@@ -13516,7 +13518,8 @@
   "y": 0.51941,
   "via": "gtabase",
   "summary": "The Scarface movie scene starts here: three men run off with the car; a chair in the hotel room.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/scarface-scene"
  },
  {
   "name": "Dante's Basement (glitch)",
@@ -13625,7 +13628,8 @@
   "y": 0.28398,
   "via": "gtabase",
   "summary": "An old man drinking red wine with a woman, talking in an Italian accent about his past gangster life and that he is 75 years old.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/old-man-at-the-vineyard"
  },
  {
   "name": "Grove Street (San Andreas reference)",
@@ -13705,7 +13709,8 @@
   "y": 0.47172,
   "via": "gtabase",
   "summary": "Break open the door to this houses garage and in it you’ll find a piano. Play the piano and it should play the themes for Vice City (2002), followed by GTA IV (2008) then it repeats.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/old-gta-themes-on-a-piano"
  },
  {
   "name": "Burning House",
@@ -13874,7 +13879,8 @@
   "y": 0.82484,
   "via": "gtabase",
   "summary": "This starts the secret mission to open a portal. Pull the power switch behind the door, then press the button next to where the card was found.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/vice-city-retro-easter-egg"
  },
  {
   "name": "Vice City Portal: Step 2",
@@ -13884,7 +13890,8 @@
   "y": 0.56999,
   "via": "gtabase",
   "summary": "Hit the purple button inside the downtown Vice City power station.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/vice-city-retro-easter-egg"
  },
  {
   "name": "Vice City Portal: Step 3",
@@ -13894,7 +13901,8 @@
   "y": 0.80319,
   "via": "gtabase",
   "summary": "Push the button labelled in purple.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/vice-city-retro-easter-egg"
  },
  {
   "name": "Keyboard Demo",
@@ -13904,7 +13912,8 @@
   "y": 0.50413,
   "via": "gtabase",
   "summary": "Cycle through different Demo's on the Keyboard to hear the intro Soundtrack of GTA Vice City and GTA IV.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/old-gta-themes-on-a-keyboard"
  },
  {
   "name": "Vice City Portal: Final Step",
@@ -13914,7 +13923,8 @@
   "y": 0.71115,
   "via": "gtabase",
   "summary": "After finishing all the steps, come here between 7 pm and 6 am: you are taken to the old Vice City and unlock Tommy Vercetti's shirt and motorcycle.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/vice-city-retro-easter-egg"
  },
  {
   "name": "#SendBeer Sign",
@@ -13974,7 +13984,8 @@
   "y": 0.37107,
   "via": "gtabase",
   "summary": "A funny garden gnome wearing underwear patterned like Tommy Vercetti's iconic Hawaiian shirt, mooning three rubber ducks on a rooftop AC unit.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/tommy-vercetti-garden-gnome"
  },
  {
   "name": "Hidden Party Cave",
@@ -18292,7 +18303,8 @@
   "x": 0.86397,
   "y": 0.50794,
   "via": "gtabase",
-  "summary": "The iconic hotel from GTA Vice City returns, on Shore Drive, Ocean Beach."
+  "summary": "The iconic hotel from GTA Vice City returns, on Shore Drive, Ocean Beach.",
+  "entry": "locations/ocean-view-hotel"
  },
  {
   "name": "Mount Kalaga National Park",
@@ -22547,7 +22559,8 @@
   "y": 0.34451,
   "via": "gtabase",
   "summary": "He says that he saw an alien in this location",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-believers-on-the-roadside"
  },
  {
   "name": "Hollow Earther's Camp",
@@ -22835,7 +22848,8 @@
   "y": 0.36707,
   "via": "gtabase",
   "summary": "A car sits on the road with all doors open, headlights flashing and a glitching radio. Further along, a bright light in a field: a naked middle-aged woman being beamed up by a tractor beam.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-abduction-easter-egg"
  },
  {
   "name": "Mudslider Mechanic",
@@ -22865,7 +22879,8 @@
   "y": 0.36607,
   "via": "gtabase",
   "summary": "A man standing on the hood of his pickup talks to you about UFOs. May only appear after the nearby UFO encounter.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-believers-on-the-roadside"
  },
  {
   "name": "Influencer Livestreaming on Bridge",
@@ -23637,7 +23652,8 @@
   "y": 0.29349,
   "via": "gtabase",
   "summary": "A man waiting to see something: keep the conversation going.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-believers-on-the-roadside"
  },
  {
   "name": "Lady with a Broken Car",
@@ -23937,7 +23953,8 @@
   "y": 0.28493,
   "via": "gtabase",
   "summary": "Around 19:00 you hear \"woo woo\" shouts: Bud stands on top of his car, hoping to draw aliens and take a picture of them.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Tigers in the Garages",
@@ -24406,7 +24423,8 @@
   "y": 0.25628,
   "via": "gtabase",
   "summary": "A van hangs in mid-air under a UFO, then drops back to the ground after a burst of light.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-van-abduction"
  },
  {
   "name": "Helping Hunters",
@@ -24566,7 +24584,8 @@
   "y": 0.17951,
   "via": "gtabase",
   "summary": "A man on a truck shouts about aliens and Area 69.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/alien-conspiracy-ranter"
  },
  {
   "name": "Caden O (Influencer on the Bridge)",
@@ -25016,7 +25035,8 @@
   "y": 0.41437,
   "via": "gtabase",
   "summary": "A car with its hazard lights on faces the forest: walk where the headlights point.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-abduction-easter-egg"
  },
  {
   "name": "Tractor Request",
@@ -25446,7 +25466,8 @@
   "y": 0.17566,
   "via": "gtabase",
   "summary": "Bud rants on top of his truck on the train tracks. Something comes crashing down: jump in the truck with him.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Weapon Demo",
@@ -25925,7 +25946,8 @@
   "y": 0.30753,
   "via": "gtabase",
   "summary": "A car stopped with its doors and trunk open: follow the trail to a naked woman floating.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-abduction-easter-egg"
  },
  {
   "name": "Dumpster Lawyer",
@@ -26274,7 +26296,8 @@
   "y": 0.1848,
   "via": "gtabase",
   "summary": "second encounter with the alien conspiracist, invite you to have a beer then watch a satellite crashed in the nearby hill to the north",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/alien-conspiracy-ranter"
  },
  {
   "name": "Pest Shooting Contest",
@@ -26433,7 +26456,8 @@
   "y": 0.33599,
   "via": "gtabase",
   "summary": "You've met Bud before: something falls from the sky. Follow Bud to find out what.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Van Robbery",
@@ -26493,7 +26517,8 @@
   "y": 0.13792,
   "via": "gtabase",
   "summary": "Bud sits in his truck looking at the landscape and talks about aliens and Area 51 (possibly only at night).",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Shooting Contest (ecologists)",
@@ -26561,7 +26586,8 @@
   "y": 0.38648,
   "via": "gtabase",
   "summary": "A stranger(Bud) can be seen and heard at night drinking on the hood of his car. He tells a story about his abduction and gives the player a clue to sleep, that advances the UFO encounter optional mission.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Road Rage (angry biker)",
@@ -26841,7 +26867,8 @@
   "y": 0.21516,
   "via": "gtabase",
   "summary": "A man standing on the hood of his pickup talks to you about UFOs. May only appear after the nearby UFO encounter.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-believers-on-the-roadside"
  },
  {
   "name": "Cops Searching a Woman",
@@ -27008,7 +27035,8 @@
   "y": 0.29397,
   "via": "gtabase",
   "summary": "A guy on the side of the road with a camera headlamp some beers and a bong",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/ufo-believers-on-the-roadside"
  },
  {
   "name": "Bud (second meeting)",
@@ -27018,7 +27046,8 @@
   "y": 0.15729,
   "via": "gtabase",
   "summary": "After meeting Bud, you can find him again here.",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "UFO Believer (satellite crash)",
@@ -27028,7 +27057,8 @@
   "y": 0.32895,
   "via": "gtabase",
   "summary": "Standing on top of his car, mentioning how you have seen each other before, triggering a satelite falling from the sky",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Satellite Crash Site",
@@ -27038,7 +27068,8 @@
   "y": 0.32,
   "via": "gtabase",
   "summary": "Where the satelite hits during the nearby random encounter with Bud, the UFO believer",
-  "spoiler": true
+  "spoiler": true,
+  "entry": "gameplay/bud-the-alien-hunter"
  },
  {
   "name": "Bridge Jumping",
