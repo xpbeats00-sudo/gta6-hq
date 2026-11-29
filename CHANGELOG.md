@@ -2,6 +2,14 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.3 (28 November 2026)
+
+**Update now** works again.
+
+- **Updating from inside the app was broken, and is fixed.** The app would not download a setup program larger than 400 MiB, a limit set when the setup was 56 MB. The setup passed it at version 0.2.50, and from then on **Update now** stopped at 400 MiB and said "The download was interrupted". The limit is now 2 GiB.
+- **Getting this version:** a copy from 0.2.50 to 0.3.2 still has the old limit and cannot fetch this update by itself. Download `GTA6HQ-0.3.3-Setup.exe` from the release page and run it once; your progress and settings are kept. From 0.3.3 on, **Update now** does the rest.
+- If a setup is ever too large again, the app says so at once and points to the release page, and the packaging script refuses to build a setup that comes near the limit.
+
 ## 0.3.2 (28 November 2026)
 
 More pictures where there were none, and a tidier project underneath.

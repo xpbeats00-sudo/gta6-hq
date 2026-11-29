@@ -122,6 +122,7 @@ When a new version is out, the app says so. In an installed copy, **Update now**
 <a id="whats-new"></a>
 <p align="center"><img src="docs/media/readme/h-new.svg" alt="What's new" width="860"></p>
 
+- **0.3.3**: **Update now** works again. Copies from 0.2.50 to 0.3.2 could not download an update and need this setup from the release page once.
 - **0.3.2**: a picture at the top of every map card, new and first pictures for seven characters, two sharper cards, and a reorganized project underneath.
 - **0.3.1**: a new collaborator (The GTA Wiki), 113 Cocaine Flamingo spots and 383 stunts on the map, in-game pictures for 393 stunts, 22 more Strangers and Freaks missions, and 100% Checklist bars that count up in colour.
 - **0.3.0**: a redesigned app with a sidebar and a new look for every page, a new entry screen, step-by-step mission guides, one browsing screen per kind of thing, and long pages that load in parts.
