@@ -1,20 +1,20 @@
 # GTA 6 HQ: current state
 
-Generated 2026-11-28 15:40 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-11-28 18:48 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
 | App version | 0.3.1 (`Cargo.toml`) |
-| Version control | Commit 25ae9dd on release/0.3.1, 7 uncommitted paths. |
+| Version control | Commit a97d353 on main, 115 uncommitted paths. |
 | Encyclopedia | 3530 entries in 13 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
-| Media records | 3080: 35 approved, 3025 permission_required, 20 unknown |
-| Map | 6629 markers; tile cache 834 files, 135.3 MB; never pruned, limited to 1,365 tiles by the zoom limit |
-| Formatting | FAIL |
+| Media records | 3094: 35 approved, 3035 permission_required, 24 unknown |
+| Map | 6629 markers; tile cache 924 files, 162.2 MB; never pruned, limited to 1,365 tiles by the zoom limit |
+| Formatting | Pass |
 | Clippy, warnings as errors | Pass |
 | Tests | Pass. 94 passed, 0 failed |
 | Release build | Pass |
-| Data validator | Pass. 0 errors, 3082 warnings; by check: duplicate-media 1, no-sources 1, rights-unconfirmed 3045, unlisted-media 35 |
+| Data validator | Pass. 0 errors, 3096 warnings; by check: duplicate-media 1, no-sources 1, rights-unconfirmed 3059, unlisted-media 35 |
 | JavaScript syntax | 15 of 15 files pass `node --check` |
 
 Detail: `DATA-AND-MANUAL-COUNTS.md`, `REPOSITORY-INVENTORY.md`, `BASELINE-TEST-RESULTS.md`, `../compliance/MEDIA-RIGHTS-AUDIT.md`.

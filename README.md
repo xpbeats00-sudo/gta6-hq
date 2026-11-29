@@ -314,7 +314,8 @@ For adding a lot at once, read `docs/Raw/LAUNCH-READINESS.md`.
 - **Section files**: `data/wiki/<category>.json` holds a list of entries that
   is added to that category, so a big category does not have to live in one
   huge file (`vehicles.boats.json` also counts as `vehicles`).
-  `data/wiki/sources.json` adds sources. `--import` writes these files for you.
+  `data/wiki/sources.json` adds sources. `--import` writes these files for you. How the files are named
+  and ordered is in [`data/wiki/README.md`](data/wiki/README.md).
 - **Many entries at once**: `gta6-hq --template vehicles` prints an entry to
   fill in; `gta6-hq --import batch.json --dry-run` checks a batch;
   without `--dry-run` it is added, after a backup in `backups/`.

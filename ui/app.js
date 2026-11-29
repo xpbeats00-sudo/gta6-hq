@@ -3243,7 +3243,7 @@ const KIND_ICON = {
   "Sculptures": 'waink-sculpture',
   "Special Vehicles": 'standout-vehicle',
   "Hunting Supply Shops": 'hunting',
-  // Kinds added from GTABase's map (data/wiki/map.gtabase.json)
+  // Kinds added from GTABase's map (data/wiki/map.02-gtabase.json)
   "Knife Flights": 'knife-flight', "Book Swaps": 'book-swap', "1010 Murals": 'mural', "Under the Bridge": 'under-the-bridge',
   "Unique Playlists": 'playlist', "WAiNK Curiosities": 'waink-curiosity', "WAiNK Landmarks": 'waink-landmark', "Arcade Machines": 'arcade',
   "Mini Golf": 'golf', "Pool Tables": 'pool', "Vehicle Spawns": 'vehicle-spawn', "Weapon Pickups": 'weapon-spawn', "Cash Machines": 'atm',
