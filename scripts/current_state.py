@@ -23,7 +23,11 @@ def save(name, lines):
         old = open(path, encoding='utf-8').read().replace('\r\n', '\n')
     except OSError:
         old = None
-    if old is not None and stamp.sub('', old) == stamp.sub('', text):
+    # The commit it was run at changes with every commit, too.
+    commit = re.compile('[|] Version control [|][^
+]*')
+    same = lambda a: commit.sub('', stamp.sub('', a))
+    if old is not None and same(old) == same(text):
         return
     open(path, 'w', encoding='utf-8', newline='\n').write(text)
 
