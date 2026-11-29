@@ -143,7 +143,8 @@ await check('The + and − buttons zoom, and Reset shows the whole map', async (
   const z2 = (await view()).z;
   await run(`document.querySelector('.map-tool[data-reset]').click(); true`);
   const whole = await waitFor(`(() => { const b = state.map.getBounds(); const c = state.map.getCenter(); return !state.map._animatingZoom && state.map.getZoom() <= ${z0} + 0.01 && b.contains(c); })()`, 5000);
-  if (!(z1 > z0 && z2 < z1 && whole)) throw new Error(JSON.stringify({ z0, z1, z2, whole }));
+  const dbg = await run(`JSON.stringify({ min: state.map.getMinZoom(), max: state.map.getMaxZoom(), z: state.map.getZoom(), anim: !!state.map._animatingZoom, out: document.querySelector('#leonida-map .leaflet-control-zoom-out').className, outs: document.querySelectorAll('.leaflet-control-zoom-out').length, hash: location.hash, drag: !!state.map.dragging?._draggable?._moving })`);
+  if (!(z1 > z0 && z2 < z1 && whole)) throw new Error(JSON.stringify({ z0, z1, z2, whole, dbg }));
   return 'zoomed in, out and reset';
 });
 await check('The full screen button asks for full screen', async () => {
