@@ -120,12 +120,18 @@ await check('Dragging moves the map', async () => {
   return Math.hypot(after.c.lat - before.c.lat, after.c.lng - before.c.lng) > 20 ? 'moved' : false;
 });
 await check('The scroll wheel zooms in and out', async () => {
+  // The zoom is made instant for this check and the next. They are about the wheel and the buttons,
+  // and on GitHub's Linux machine, which draws without a graphics card, the animated zoom sometimes
+  // took longer than any fixed wait. Each step waits for the zoom to change, not for a set time.
+  await run(`state.map._zoomAnimated = false; true`);
   const z0 = (await view()).z;
   await call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 800, y: 450, deltaX: 0, deltaY: -400 });
-  await sleep(900);
+  await waitFor(`state.map.getZoom() > ${z0}`, 8000);
+  await sleep(300);
   const z1 = (await view()).z;
   await call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 800, y: 450, deltaX: 0, deltaY: 400 });
-  await sleep(900);
+  await waitFor(`state.map.getZoom() < ${z1}`, 8000);
+  await sleep(300);
   const z2 = (await view()).z;
   return z1 > z0 && z2 < z1 ? `${z0.toFixed(2)} → ${z1.toFixed(2)} → ${z2.toFixed(2)}` : false;
 });
@@ -134,9 +140,6 @@ await check('The + and − buttons zoom, and Reset shows the whole map', async (
   // waited for until the zoom has settled, since a press made while the map is still zooming is ignored.
   const settled = () => waitFor(`!state.map._animatingZoom`, 4000);
   await settled();
-  // The zoom is made instant for this check. It is about the buttons, and on GitHub's Linux machine,
-  // which draws without a graphics card, the animated zoom took longer than any wait given here.
-  await run(`state.map._zoomAnimated = false; true`);
   const z0 = (await view()).z;
   await run(`document.querySelector('#leonida-map .leaflet-control-zoom-in').click(); true`);
   await waitFor(`state.map.getZoom() > ${z0}`, 4000); await settled();
