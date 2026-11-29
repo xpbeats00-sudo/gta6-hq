@@ -3002,7 +3002,8 @@ function mapPins() {
       name: hidden ? 'Spoiler' : m.name, keyName: m.name, spoilerMarker: m.spoiler === true, category: m.category || 'landmarks', x: m.x, y: m.y, target, kind: m.kind || '', via: m.via || '', guide: m.guide || null,
       summary: hidden ? '' : m.summary || (open ? target.entry.summary : ''),
       ref: target ? `${target.section}/${target.entry.slug}` : null,
-      image: open && !hidden ? target.entry.image : null,
+      // The entry's picture, or one given to the marker itself (a place with no entry of its own).
+      image: hidden ? null : (open && target.entry.image) || m.image || null,
       hidden,
     };
   });
@@ -3102,7 +3103,7 @@ function pinCard(pin, categoryLabel, extra = {}) {
   const bannerLink = banner?.ref && resolve(banner.ref) ? entryLink(resolve(banner.ref).section, resolve(banner.ref).entry.slug) : link;
   return `<div class="map-card${pin.image || banner ? ' has-image' : ''}" data-pin="${i}">
     ${pin.image ? `<a class="map-card-pic"${link ? ` href="${link}"` : ''}><img src="${esc(pin.image)}" alt="" loading="lazy"></a>`
-    : banner ? `<a class="map-card-pic map-card-banner"${bannerLink ? ` href="${bannerLink}"` : ''} title="${esc(banner.credit || '')}"><img src="${esc(banner.src)}" alt="" loading="lazy"><span>${banner.ref && banner.ref === pin.ref ? esc(banner.title) : `Near here: ${esc(banner.title)}`}</span></a>` : ''}
+    : banner ? `<a class="map-card-pic map-card-banner"${bannerLink ? ` href="${bannerLink}"` : ''} title="${esc(banner.credit || '')}"><img src="${esc(banner.src)}" alt="" loading="lazy"><span>${banner.ref && banner.ref === pin.ref ? esc(banner.title) : banner.loose ? `No picture of this place yet. Nearest: ${esc(banner.at || banner.title)}` : `Near here: ${esc(banner.title)}`}</span></a>` : ''}
     <div class="map-card-body">
       <h3>${link ? `<a href="${link}">${esc(pin.name)}</a>` : esc(pin.name)}</h3>
       <p class="map-card-kind">${extra.kindIcon || ''}<span>${esc(kind)}</span></p>
@@ -3688,7 +3689,16 @@ function renderMap(params) {
       const d = Math.hypot(p.x - pin.x, (p.y - pin.y) * (height / width));
       if (d <= reach && d < bestD) { best = p; bestD = d; }
     }
-    return best;
+    if (best) return best;
+    // Nothing was taken close enough to stand for the place itself. So that no card is left without a
+    // picture, it shows the nearest picture of that part of the map, and says that is what it is.
+    let area = null;
+    let areaD = Infinity;
+    for (const p of photos) {
+      const d = Math.hypot(p.x - pin.x, (p.y - pin.y) * (height / width));
+      if (d < areaD) { area = p; areaD = d; }
+    }
+    return area ? { ...area, loose: true } : null;
   }
 
   const pinColors = pins.map((pin) => ({ ...pin, color: categoryOf.get(pin.category).color }));

@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-11-28 16:13 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-11-28 16:26 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -42,7 +42,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3054)
+## Local personal use only (3064)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -1277,6 +1277,16 @@ Only files listed under "Approved" may go into a public release package.
 - `images/gameplay/fighting-and-movement.jpg`
 - `images/gameplay/fuel-and-transport.jpg`
 - `images/gameplay/fuel-gauge-and-gas-stations.jpg`
+- `images/gameplay/gang-op-backroom-weed-front.jpg`
+- `images/gameplay/gang-op-brooks-boatworks.jpg`
+- `images/gameplay/gang-op-industrial-weed-grow.jpg`
+- `images/gameplay/gang-op-june-warehouse.jpg`
+- `images/gameplay/gang-op-kingpin-bowling.jpg`
+- `images/gameplay/gang-op-la-cascara-motel.jpg`
+- `images/gameplay/gang-op-manatee-motel.jpg`
+- `images/gameplay/gang-op-nova-auto-junkyard.jpg`
+- `images/gameplay/gang-op-stash-house.jpg`
+- `images/gameplay/gang-op-watson-bay-safehouse.jpg`
 - `images/gameplay/garages-and-personal-vehicles.jpg`
 - `images/gameplay/hair-salons-and-tattoo-studios.jpg`
 - `images/gameplay/heat-indicators-and-disguises.jpg`
