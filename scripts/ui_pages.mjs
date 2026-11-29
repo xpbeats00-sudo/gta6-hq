@@ -151,7 +151,9 @@ await check(`Every primary page shows its own heading and content (${Object.keys
   const wrong = [];
   for (const [page, [heading, selector]] of Object.entries(PAGES)) {
     await go(page, 0);
-    const ok = await waitFor(`document.querySelector('#view h1')?.textContent.replace(/\\s+/g, ' ').trim() === ${JSON.stringify(heading)} && !!document.querySelector(${JSON.stringify(selector)})`, 10000);
+    // Half a minute: the Media page reads every picture on its first opening, which took just over
+    // ten seconds on GitHub's Windows machine.
+    const ok = await waitFor(`document.querySelector('#view h1')?.textContent.replace(/\\s+/g, ' ').trim() === ${JSON.stringify(heading)} && !!document.querySelector(${JSON.stringify(selector)})`, 30000);
     if (!ok) wrong.push(`${page} (heading "${await run(`document.querySelector('#view h1')?.textContent.trim() || ''`)}", ${selector} ${await run(`!!document.querySelector(${JSON.stringify(selector)})`) ? 'found' : 'missing'})`);
   }
   if (wrong.length) throw new Error(`wrong or empty: ${wrong.join(', ')}`);
