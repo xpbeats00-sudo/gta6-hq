@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-11-28 19:20 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 19:34 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -29,7 +29,7 @@ Generated 2026-11-28 19:20 by `scripts/current_state.py`. Do not edit by hand.
 | `src/server.rs` | 925 |
 | `src/settings.rs` | 170 |
 | `src/tiles.rs` | 154 |
-| `src/update.rs` | 530 |
+| `src/update.rs` | 540 |
 | `src/userdata.rs` | 236 |
 | `src/window.rs` | 320 |
 | `ui/app.js` | 571 |
@@ -169,7 +169,7 @@ Generated 2026-11-28 19:20 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_readme_svg.py` | 182 |
 | `scripts/make_social_preview.py` | 111 |
 | `scripts/make_store_art.py` | 167 |
-| `scripts/package_release.py` | 194 |
+| `scripts/package_release.py` | 212 |
 | `scripts/package_store.py` | 313 |
 | `scripts/package_unix.py` | 158 |
 | `scripts/readme_clips.mjs` | 97 |

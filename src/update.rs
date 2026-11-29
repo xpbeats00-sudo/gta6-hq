@@ -29,8 +29,11 @@ const RECHECK: Duration = Duration::from_secs(30 * 60);
 const RETRY_FAILED: Duration = Duration::from_secs(5 * 60);
 const MAX_BYTES: u64 = 1024 * 1024;
 const MAX_NOTES: usize = 600;
-/// The setup program is about 56 MB; anything far larger is not ours.
-const MAX_SETUP_BYTES: u64 = 400 * 1024 * 1024;
+/// The most the app will download as its own setup program. The setup carries every picture and
+/// wallpaper, and passed the old 400 MiB limit at version 0.2.50: from then on "Update now" stopped
+/// at 400 MiB and said the download was interrupted. scripts/package_release.py refuses to package a
+/// setup anywhere near this, so the limit cannot be outgrown unnoticed again.
+const MAX_SETUP_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const MAX_SUMS_BYTES: u64 = 64 * 1024;
 
 #[derive(Deserialize, Debug, Clone, Default)]
@@ -318,6 +321,13 @@ fn download(setup_url: &str, sums_url: &str) -> Result<PathBuf, String> {
         .and_then(|v| v.parse::<u64>().ok())
         .unwrap_or(0);
     set(|job| job.total = total);
+    // Said plainly and at once, not as a download that stops part of the way through.
+    if total > MAX_SETUP_BYTES {
+        return Err(
+            "This update is larger than this version can download by itself. Open the release page and run the setup from there."
+                .into(),
+        );
+    }
     let mut reader = response.body_mut().with_config().limit(MAX_SETUP_BYTES).reader();
     let mut out = std::fs::File::create(&file).map_err(|e| format!("Could not save the download: {e}"))?;
     let mut hasher = Sha256::new();

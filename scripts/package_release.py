@@ -29,6 +29,24 @@ candidates = [os.path.join(os.environ.get(var, ''), sub, 'Inno Setup 6', 'ISCC.e
 ISCC = next((p for p in candidates if os.path.exists(p)), None)
 
 
+def check_setup_size(path):
+    """The app downloads its own setup when it updates, up to MAX_SETUP_BYTES in src/update.rs. A setup
+    larger than that cannot be installed by "Update now" (which is how 0.2.50 to 0.3.2 broke it), so
+    packaging stops well short of the limit."""
+    source = open(os.path.join('src', 'update.rs'), encoding='utf-8').read()
+    found = re.search(r'const MAX_SETUP_BYTES: u64 = ([0-9 *]+);', source)
+    if not found:
+        sys.exit('src/update.rs no longer states MAX_SETUP_BYTES: the setup size cannot be checked.')
+    limit = 1
+    for part in found.group(1).split('*'):
+        limit *= int(part)
+    size = os.path.getsize(path)
+    print(f'Setup size: {size / 2**20:.0f} MiB of the {limit / 2**20:.0f} MiB the app will download.')
+    if size > limit * 0.75:
+        sys.exit(f'{path} is {size / 2**20:.0f} MiB, more than three quarters of the limit in src/update.rs. '
+                 'Raise MAX_SETUP_BYTES in a release BEFORE the one that needs it, or make the setup smaller.')
+
+
 def approved_media():
     """Files listed under "Approved for distribution" in the allow-list the media audit writes."""
     text = open(os.path.join('docs', 'compliance', 'DISTRIBUTION-ASSET-ALLOWLIST.md'), encoding='utf-8').read()
