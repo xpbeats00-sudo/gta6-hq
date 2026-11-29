@@ -1,19 +1,19 @@
 # Repository inventory
 
-Generated 2026-11-28 19:40 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-28 20:02 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
 | `ui/` | 41 | 2.8 MB |
-| `data/` | 81 | 10.3 MB |
-| `images/` | 3059 | 343.6 MB |
+| `data/` | 82 | 10.3 MB |
+| `images/` | 3064 | 344.1 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 207 | 66.2 MB |
 | `scripts/` | 44 | 0.6 MB |
 | `cache/` | 924 | 162.2 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3136 | 1122.8 MB |
+| `target/release/` | 3160 | 1137.6 MB |
 
 ## Source files
 
@@ -66,7 +66,7 @@ Generated 2026-11-28 19:40 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 191 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3099 |
+| `data/media.json` | 3104 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1193 |
 | `data/wiki/achievements.json` | 2918 |
@@ -103,12 +103,13 @@ Generated 2026-11-28 19:40 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/gameplay.07-systems-from-previews.json` | 662 |
 | `data/wiki/gameplay.08-story-endings-and-vice-city-easter-egg.json` | 90 |
 | `data/wiki/gameplay.09-systems-from-reviews.json` | 311 |
+| `data/wiki/gameplay.10-old-vice-city-and-alien-easter-eggs.json` | 283 |
 | `data/wiki/locations.01-regions-districts-and-landmarks.json` | 3472 |
 | `data/wiki/locations.02-islands-and-sites.json` | 175 |
 | `data/wiki/locations.03-marinas-stations-and-towers.json` | 621 |
 | `data/wiki/locations.04-apartment-and-safehouse.json` | 80 |
 | `data/wiki/map.01-hand-placed.json` | 1083 |
-| `data/wiki/map.02-gtabase.json` | 48904 |
+| `data/wiki/map.02-gtabase.json` | 48935 |
 | `data/wiki/missions.01-more-strangers-and-freaks.json` | 698 |
 | `data/wiki/missions.02-chapter-lists.json` | 245 |
 | `data/wiki/missions.03-every-mission.json` | 6459 |

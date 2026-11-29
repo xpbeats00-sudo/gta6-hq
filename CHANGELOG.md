@@ -2,6 +2,15 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.4 (28 November 2026)
+
+Easter eggs about the old Vice City games, and about aliens.
+
+- **Eleven new easter-egg entries** in the Encyclopedia under Gameplay, each linked to its pins on the map. Old Vice City: the old man at the vineyard (a possible Tommy Vercetti), the Tommy Vercetti garden gnome, the Scarface scene in Ocean Beach, and a piano and a keyboard that play the themes of Vice City and GTA IV. Aliens: the alien building and its light puzzle, the spaceship over the Spaceship House, a van lifted by a UFO, Bud the alien hunter, the alien conspiracy ranter, and the UFO believers on the roadside.
+- These come from the notes members wrote on GTABase's map, and each entry says so: no guide has confirmed them yet.
+- **Pictures for five of them**: the alien building, the Spaceship House, the piano room, the Scarface street and Bud. The other six have no picture yet.
+- The pins of the Vice City portal, the UFO abduction and the Ocean View Hotel now open their entries.
+
 ## 0.3.3 (28 November 2026)
 
 **Update now** works again.
