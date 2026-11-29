@@ -14,11 +14,11 @@
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20server-ee3f7c?style=flat-square&labelColor=160a2e&logo=discord&logoColor=white)](https://discord.gg/YhMHr8N4an)
 ![Built with Rust](https://img.shields.io/badge/built%20with-Rust-f58a2e?style=flat-square&labelColor=160a2e)
 
-<img src="docs/media/readme/ticker.svg" alt="Map of Leonida, 3,200+ sourced entries, 229-page Field Manual, 480 collectible cards, 594 vehicles with stat bars, 100% checklist, robbery planner, cheats, trophy guides, live wallpapers, Discord assistant" width="100%">
+<img src="docs/media/readme/ticker.svg" alt="Map of Leonida, 3,600+ sourced entries, 229-page Field Manual, 480 collectible cards, 632 vehicles, 100% checklist, robbery planner, cheats, trophy guides, live wallpapers, Discord assistant" width="100%">
 
-<img src="docs/media/readme/stats.svg" alt="3,200+ encyclopedia entries, 13 sections, 1,000+ sourced pictures, 229 Field Manual pages" width="860">
+<img src="docs/media/readme/stats.svg" alt="3,600+ encyclopedia entries, 13 sections, 1,800+ sourced pictures, 229 Field Manual pages" width="860">
 
-<img src="docs/media/splash.webp" alt="The Classic intro: scenes from the trailers dissolve into the VI logo, nine panels of the cover art glide in around it, and Home appears" width="860">
+<img src="docs/media/splash.webp" alt="Opening the app: the entry screen shows three pictures of the cast cut into slanted panels, then gives way to Home with its sidebar" width="860">
 
 [What's inside](#whats-inside) · [Start-up](#pick-your-start-up) · [Field Manual](#the-field-manual) · [Install](#install) · [What's new](#whats-new) · [Questions](#questions) · [Developers](#for-developers)
 
@@ -31,16 +31,16 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/home.jpg" alt="Home: a live wallpaper behind the title, with buttons for the map, the encyclopedia and the Discord server"><br><b>Home</b><br>Live wallpapers, the latest news, and a Track and plan row for playing along.</td>
-<td width="50%" valign="top"><img src="docs/media/encyclopedia.jpg" alt="Encyclopedia: a picture card for each section"><br><b>Encyclopedia</b><br>Characters, missions, places, businesses, vehicles, weapons, wildlife, music and more, each entry with its sources.</td>
+<td width="50%" valign="top"><img src="docs/media/home.jpg" alt="Home: the sidebar on the left, and a live wallpaper behind the title with buttons for the map, the encyclopedia and the Discord server"><br><b>Home</b><br>Live wallpapers, the latest news, and a Track and plan row for playing along.</td>
+<td width="50%" valign="top"><img src="docs/media/encyclopedia.jpg" alt="Encyclopedia: the list of sections on the left and the chosen section with its pictures on the right, in the game's menu style"><br><b>Encyclopedia</b><br>Characters, missions, places, businesses, vehicles, weapons, wildlife, music and more, each entry with its sources.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/media/entry.jpg" alt="An entry page: Taco Bomb with its picture, facts, More of this type and sources"><br><b>Entry pages</b><br>Facts, links to the people and places named, more of the same type, and where each fact comes from.</td>
-<td valign="top"><img src="docs/media/map.jpg" alt="The map of Leonida with numbered clusters of pins"><br><b>Map of Leonida</b><br>Every place pinned and grouped with found counts, a 100% objectives filter, robbery runs that follow the roads, and a 3D view.</td>
+<td valign="top"><img src="docs/media/entry.jpg" alt="An entry page: the Vapid Ganado with its picture, summary and what the sources say"><br><b>Entry pages</b><br>Facts, links to the people and places named, more of the same type, and where each fact comes from.</td>
+<td valign="top"><img src="docs/media/map.jpg" alt="The map of Leonida with a gang operation's card open and the list of pin groups beside it"><br><b>Map of Leonida</b><br>Every place pinned and grouped with found counts, a 100% objectives filter, robbery runs that follow the roads, and a 3D view.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/media/tracker.jpg" alt="Collectible Tracker: collectibles in families, with filters"><br><b>Collectible Tracker</b><br>Tick off every collectible, family by family and county by county.</td>
-<td valign="top"><img src="docs/media/hundred.jpg" alt="100% Checklist: each line with a counter and what it is worth"><br><b>100% Checklist</b><br>Every line the game counts toward 100%, with your counts and what to do next.</td>
+<td valign="top"><img src="docs/media/tracker.jpg" alt="Collectible Tracker: 1,322 collectibles in families, with filters"><br><b>Collectible Tracker</b><br>Tick off every collectible, family by family and county by county.</td>
+<td valign="top"><img src="docs/media/hundred.jpg" alt="100% Checklist: each line with a counter and a bar that is red, yellow then green as it fills"><br><b>100% Checklist</b><br>Every line the game counts toward 100%, with your counts and what to do next.</td>
 </tr>
 <tr>
 <td valign="top"><img src="docs/media/tools-garage.jpg" alt="Garage: the Vapid Ganado with its in-game stat bars and price"><br><b>Garage and Weapon Locker</b><br>The game's own stat bars for vehicles and weapons, side-by-side compare and full prices.</td>
@@ -79,7 +79,7 @@ The app opens on its own **Entry** screen: artwork of the cast cut into panels, 
 <p align="center"><img src="docs/media/readme/h-manual.svg" alt="The Field Manual" width="860"></p>
 
 <div align="center">
-<img src="docs/media/manual.webp" alt="Opening the Field Manual, turning to its chapters, opening a picture full screen, and switching to night reading" width="860">
+<img src="docs/media/manual.webp" alt="The Field Manual: its opening pages, two page turns, then switching between night and day reading" width="860">
 </div>
 
 A 229-page manual in 23 chapters, written like the one that used to come in the box: getting started, story and missions, Leonida, robberies and stealing, the police, money and businesses, and a 100% Guide with safe codes and walkthroughs. Two-page spreads, search, night reading, and every picture opens full screen.
@@ -115,8 +115,8 @@ When a new version is out, the app says so. In an installed copy, **Update now**
 <summary><b>See it on Windows, macOS and Linux</b></summary>
 
 <img src="docs/media/os/windows.jpg" alt="GTA 6 HQ on Windows" width="860">
-<img src="docs/media/os/macos.jpg" alt="GTA 6 HQ on macOS, under the Mac menu bar" width="860">
-<img src="docs/media/os/linux.jpg" alt="GTA 6 HQ on Linux" width="860">
+<img src="docs/media/os/macos.jpg" alt="GTA 6 HQ on macOS, under the Mac menu bar, showing the entry screen" width="860">
+<img src="docs/media/os/linux.jpg" alt="GTA 6 HQ's map drawn by WebKit on Linux (a page capture, not the window)" width="860">
 </details>
 
 <a id="whats-new"></a>

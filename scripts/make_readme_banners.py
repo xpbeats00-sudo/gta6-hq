@@ -458,7 +458,7 @@ if __name__ == '__main__':
     for i, (name, title, video, focus) in enumerate(HEADINGS, 1):
         heading(name, title, i, video, focus)
     hero()
-    ticker(['Map of Leonida', '3,200+ sourced entries', '229-page Field Manual', '480 collectible cards', '594 vehicles with stat bars',
+    ticker(['Map of Leonida', '3,600+ sourced entries', '229-page Field Manual', '480 collectible cards', '632 vehicles',
             '100% checklist', 'Robbery planner', 'Cheats for PS5 and Xbox', 'Trophy guides', 'Live wallpapers', 'Discord assistant'])
     button('windows', 'DOWNLOAD', 'FOR WINDOWS 10 & 11', 'windows', '#ffc46b', '#ee3f7c', True)
     button('web', 'OPEN IN BROWSER', 'WEB MAP & WIKI', 'globe', '#5ef2ff', '#8b3fd9', False)

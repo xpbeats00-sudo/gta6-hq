@@ -162,6 +162,8 @@ jobs:
           node scripts/web_map_check.mjs 9341 http://127.0.0.1:4680
           kill %1 %2 %3
       - name: Open the real window and photograph it
+        # Taken even when a check above failed, so the README's Linux picture can always be refreshed.
+        if: ${{ !cancelled() }}
         # Runs the app on a virtual screen inside a desktop session bus, as a Linux desktop provides
         # (without one the window never appears). The window is looked for once a second, for at
         # most 60 seconds. Once it is there, the intro runs for its fixed length (about 12 seconds,
