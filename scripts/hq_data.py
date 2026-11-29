@@ -156,7 +156,7 @@ class HQData:
         return None
 
     def pins(self):
-        """Every pin on the map, built the way the app's map builds them (mapPins in ui/app.js):
+        """Every pin on the map, built the way the app's map builds them (mapPins in ui/map.js):
         the hand-placed markers, plus each entry with its own x/y that no marker already points at.
         Spoiler status is kept on each pin for the caller to veil; nothing is dropped."""
         wiki = self.wiki()

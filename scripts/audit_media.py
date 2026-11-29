@@ -127,9 +127,9 @@ def main():
     haystack = ''.join(text(p) for p in ['data/wiki.json', 'data/manual.json'] + ui_files
                        + [os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'data', 'wiki', '*.json'))]
                        + [os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'src', '*.rs'))])
-    # Map blips are named in app.js's KIND_ICON and GROUP_BLIP tables (as <name> for .webp, or <name>.svg) and
+    # Map blips are named in map.js's KIND_ICON and GROUP_BLIP tables (as <name> for .webp, or <name>.svg) and
     # in more.js's Icons Explained (M('<file>')); its HUD icons are named H('<name>') for images/ui/hud/<name>.png.
-    app_js = text('ui/app.js')
+    app_js = text('ui/map.js')
     more_js = text('ui/more.js') if os.path.exists(os.path.join(ROOT, 'ui', 'more.js')) else ''
     tables = app_js[app_js.find('const KIND_ICON'):app_js.find('const blipFile')]
     icon_names = set(re.findall(r"'([a-z0-9-]+)(?:\.svg|\.webp)?'", tables)) | set(re.findall(r"M\('([a-z0-9-]+)\.(?:webp|svg)'\)", more_js))

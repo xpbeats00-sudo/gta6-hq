@@ -379,13 +379,15 @@ How it works, its settings and its tests: [`docs/architecture/DISCORD-ASSISTANT.
 | `src/search.rs` | Word index built once per load; ranking, filters, paging |
 | `src/import.rs` | `--template` and `--import`: batch checks, backups, atomic writes |
 | `src/media.rs` | Scans `images/` and `wallpapers/`, joins the rights manifest |
-| `src/validate.rs` | Data and media integrity report (also used by `--import`) |
+| `src/validate/` | Data and media integrity report (also used by `--import`), one file per thing checked |
 | `src/tiles.rs` | Fetches map tiles once and caches them in `cache/tiles/` |
 | `src/discord.rs` | Discord Rich Presence over Discord's local connection |
-| `ui/` | The interface (HTML, CSS, JavaScript, Leaflet) |
+| `ui/` | The interface (HTML, CSS, JavaScript, Leaflet). [`ui/README.md`](ui/README.md) lists every script and stylesheet in load order |
+| `scripts/` | Checks, packaging, the Discord bot and the README's pictures. [`scripts/README.md`](scripts/README.md) lists them |
+| `docs/` | [`docs/README.md`](docs/README.md) says what each folder holds |
 
 Checks: `cargo test`, `cargo clippy --all-targets --all-features -- -D warnings`,
-`cargo fmt --all -- --check`, `node --check ui/app.js`.
+`cargo fmt --all -- --check`, `node --check` on each file in `ui/`. `python scripts/current_state.py --run-checks` runs them all.
 
 `/api/search` answers `{ total, offset, limit, hits }` and takes `q`, `section`,
 `limit` (default 50, at most 200), `offset`, `sort=name`, `rumors=true` and

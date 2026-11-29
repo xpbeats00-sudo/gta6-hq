@@ -216,7 +216,7 @@ def ui():
     swap('on the GTA 6 HQ Discord server', 'on the community Discord server')
     swap('GTA 6 HQ', NAME, 0)
     open(page_path, 'w', encoding='utf-8', newline='\n').write(page)
-    for name in ('app.js', 'manual.js'):
+    for name in ('core.js', 'splash.js', 'home.js', 'encyclopedia.js', 'media.js', 'map.js', 'search.js', 'app.js', 'manual.js'):
         path = os.path.join(APP, 'ui', name)
         text = open(path, encoding='utf-8').read().replace('GTA 6 HQ', NAME)
         open(path, 'w', encoding='utf-8', newline='\n').write(text)

@@ -167,7 +167,7 @@ jobs:
         # Runs the app on a virtual screen inside a desktop session bus, as a Linux desktop provides
         # (without one the window never appears). The window is looked for once a second, for at
         # most 60 seconds. Once it is there, the intro runs for its fixed length (about 12 seconds,
-        # SPLASH_MS in ui/app.js plus the fade) before Home shows. Then the screen is photographed
+        # SPLASH_MS in ui/splash.js plus the fade) before Home shows. Then the screen is photographed
         # until the picture is not blank, for at most 30 seconds, and the app must still be running.
         run: |
           mkdir -p shots
