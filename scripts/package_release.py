@@ -202,6 +202,7 @@ def full():
         setup = f'GTA6HQ-{version}-Setup.exe'
         shutil.copyfile(os.path.join('target', 'setup', 'release', 'gta6-hq-setup.exe'), os.path.join(out_dir, setup))
         print(f'{os.path.join(out_dir, setup)}: {os.path.getsize(os.path.join(out_dir, setup)) / 1048576:.1f} MB')
+        check_setup_size(os.path.join(out_dir, setup))
         built.insert(0, setup)
     else:
         print('Inno Setup 6 not found: only the portable zip was built.')
