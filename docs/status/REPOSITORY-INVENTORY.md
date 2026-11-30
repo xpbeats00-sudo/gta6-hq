@@ -1,19 +1,19 @@
 # Repository inventory
 
-Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 41 | 2.8 MB |
-| `data/` | 82 | 10.3 MB |
-| `images/` | 3064 | 344.1 MB |
+| `ui/` | 53 | 3.9 MB |
+| `data/` | 82 | 10.4 MB |
+| `images/` | 3144 | 344.3 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 207 | 66.2 MB |
-| `scripts/` | 44 | 0.6 MB |
+| `docs/` | 213 | 66.3 MB |
+| `scripts/` | 45 | 0.6 MB |
 | `cache/` | 1141 | 285.1 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3184 | 1152.4 MB |
+| `target/release/` | 3208 | 1167.3 MB |
 
 ## Source files
 
@@ -32,14 +32,15 @@ Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 | `src/update.rs` | 540 |
 | `src/userdata.rs` | 236 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 571 |
+| `ui/app.js` | 574 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
-| `ui/core.js` | 1610 |
+| `ui/core.js` | 1631 |
 | `ui/encyclopedia.js` | 731 |
-| `ui/explore.js` | 800 |
+| `ui/explore.js` | 809 |
 | `ui/home.js` | 300 |
 | `ui/hundred.js` | 228 |
+| `ui/i18n.js` | 234 |
 | `ui/icons.js` | 55 |
 | `ui/journal.js` | 275 |
 | `ui/manual.js` | 681 |
@@ -48,25 +49,26 @@ Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 421 |
 | `ui/more.js` | 285 |
-| `ui/research.js` | 633 |
+| `ui/research.js` | 711 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 126 |
 | `ui/splash.js` | 184 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
+| `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 523 |
+| `ui/research.css` | 555 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 451 |
 | `ui/stream.css` | 70 |
-| `ui/styles.css` | 1435 |
+| `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
-| `ui/index.html` | 191 |
+| `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3104 |
+| `data/media.json` | 3184 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1193 |
 | `data/wiki/achievements.json` | 2918 |
@@ -150,7 +152,7 @@ Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
 | `scripts/ci_pages.mjs` | 181 |
-| `scripts/current_state.py` | 233 |
+| `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
 | `scripts/discord_cards.py` | 100 |
@@ -160,6 +162,7 @@ Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/discord_setup.py` | 263 |
 | `scripts/hq_assistant.py` | 920 |
 | `scripts/hq_data.py` | 207 |
+| `scripts/i18n_check.py` | 60 |
 | `scripts/live_wallpaper_scenes.py` | 246 |
 | `scripts/make_animation.py` | 29 |
 | `scripts/make_installer_art.py` | 147 |
@@ -178,10 +181,10 @@ Generated 2026-11-28 22:07 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/readme_shots.mjs` | 71 |
 | `scripts/rights_report.py` | 315 |
 | `scripts/start_stream.cmd` | 15 |
-| `scripts/suite_data.mjs` | 59 |
+| `scripts/suite_data.mjs` | 61 |
 | `scripts/test_assistant.py` | 291 |
-| `scripts/ui_features.mjs` | 529 |
-| `scripts/ui_pages.mjs` | 770 |
+| `scripts/ui_features.mjs` | 530 |
+| `scripts/ui_pages.mjs` | 803 |
 | `scripts/web_map_check.mjs` | 188 |
 
 ## Top level

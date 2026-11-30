@@ -2,6 +2,16 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.6 (30 November 2026)
+
+The app in eleven languages, and the game's Challenges screen.
+
+- **Eleven languages.** Menus, buttons and messages now come in Chinese (Simplified), Hindi, Spanish, Arabic, French, Bengali, Portuguese (Brazil), Indonesian, Urdu and Russian as well as English. The app follows your computer's language; **Settings → Language** picks another. Arabic and Urdu read right to left. Encyclopedia entries, guides and the Field Manual stay in English. The translations are machine-assisted: corrections from speakers are welcome.
+- **Language and start-up on first opening.** The first box now asks for your language (it changes as soon as you pick one) and which intro plays at start-up, with the spoiler question. If you have used the app before, you see it once.
+- **Challenges.** A new Progress / Challenges screen laid out like the game's: eight tabs of ten challenges, each with the game's own icon and what it asks for, and a Completed tick that is saved for you. The Progress page counts them too (50 earn One Last Thing, 70 count for 100%).
+- **Character pictures** in the Encyclopedia's preview now show whole faces.
+- **The Garage** has the Crosstown Garage artwork behind it.
+
 ## 0.3.5 (28 November 2026)
 
 A small fix, and a build that passes on Windows, macOS and Linux.
