@@ -233,9 +233,9 @@ const KIND_ICON = {
   "ATMs": 'towable-atm',
   "Payday Loan Stores": 'payday-loan',
   "Smash and Grabs": 'smash-n-grab',
-  "Pawn Shops": 'smash-n-grab',
+  "Pawn Shops": 'pawn-shop',
   "Gang Operations": 'gang-operation',
-  "Kitty Litter Lab Raids": 'gang-operation',
+  "Kitty Litter Lab Raids": 'kitty-litter-lab',
   "Dunn's Robbery Tips": 'safe',
   "Garages": 'garage',
   "Safehouses": 'safehouse',
@@ -269,7 +269,7 @@ const KIND_ICON = {
   "Fishing Spots": 'fishing',
   "Randy's Wish List": 'vehicle-request',
   "Vehicle Thefts for Moses": 'vehicle-request',
-  "919": 'nightclub',
+  "919": 'nine1nine',
   "Car Washes": 'car-wash',
   "Drones": 'drone-race',
   "Golf": 'golf',
@@ -283,10 +283,11 @@ const KIND_ICON = {
   // Kinds added from GTABase's map (data/wiki/map.02-gtabase.json)
   "Knife Flights": 'knife-flight', "Book Swaps": 'book-swap', "1010 Murals": 'mural', "Under the Bridge": 'under-the-bridge',
   "Unique Playlists": 'playlist', "WAiNK Curiosities": 'waink-curiosity', "WAiNK Landmarks": 'waink-landmark', "Arcade Machines": 'arcade',
-  "Mini Golf": 'golf', "Pool Tables": 'pool', "Vehicle Spawns": 'vehicle-spawn', "Weapon Pickups": 'weapon-spawn', "Cash Machines": 'atm',
+  "Mini Golf": 'mini-golf', "Pool Tables": 'pool', "Vehicle Spawns": 'vehicle-spawn', "Weapon Pickups": 'weapon-spawn', "Cash Machines": 'atm',
   "Standout Vehicles": 'standout-vehicle', "Treasures": 'treasure', "Magazines and Books": 'magazine', "Style Magazines": 'magazine',
   "Vehicle Requests": 'vehicle-request', "Nightclubs": 'nightclub', "Race Challenges": 'race',
-  // More of the game's blips (GTABase's cut-outs), and the clothing shops' own variants.
+  // More of the game's blips (GTABase's cut-outs), and the clothing shops' own variants. Meditation spots,
+  // Kitty Litter Labs, pawn shops, mini golf and 919 use the game's icons as GTA Bites cut them out.
   "Cocaine Flamingos": 'cocaine-flamingo', "Hidden Packages": 'hidden-package', "Shipwrecks": 'shipwreck', "Underwater Discoveries": 'underwater',
   "Safes": 'safe', "Side Missions": 'strangers', "Airports and Airfields": 'hangar', "Helipads": 'helipad', "Marinas": 'marina', "Ferry Docks": 'marina',
   "Outfit Pickups": 'clothing-pickups', "Sportswear": 'clothing-sports', "Formalwear": 'clothing-formal', "Souvenirs and Swimwear": 'clothing-souvenir',
@@ -294,13 +295,13 @@ const KIND_ICON = {
   "Jewelry Stores": 'jewelry-store', "Vehicle Dealers": 'vehicle-dealer',
   // Kinds the game marks with a symbol rather than a blip of its own: the same pin shape, drawn from
   // the symbols GTABase uses (Material Symbols, Apache 2.0; game-icons.net, CC BY 3.0).
-  "Car Meets": 'car-meet.svg', "Gang Compounds": 'gang-compound.svg', "Kill Intel Supply Drops": 'kill-intel.svg', "Meditation Spots": 'meditation.svg',
+  "Car Meets": 'car-meet.svg', "Gang Compounds": 'gang-compound.svg', "Kill Intel Supply Drops": 'kill-intel.svg', "Meditation Spots": 'meditation-spot',
   "AHOL Street Art": 'ahol-street-art.svg', "Euphoria": 'euphoria.svg', "Luxury Watches": 'luxury-watch.svg', "Messages in a Bottle": 'message-bottle.svg',
   "Meteorites": 'meteorite.svg', "SCOOP Containers": 'scoop-container.svg', "Yellow Loot Boxes": 'yellow-loot-box.svg', "Parachute Pickups": 'parachute.svg',
   "Cities and Towns": 'city-town.svg', "Easter Eggs": 'easter-egg.svg', "Fire Stations": 'fire-station.svg', "Hospitals": 'hospital.svg',
   "Police Stations": 'police-station.svg', "Main Missions": 'main-mission.svg', "Optional Tasks": 'optional-task.svg', "Random Events": 'random-event.svg',
   "Wyman's Classic Cars": 'wyman-car.svg', "Phone Stores": 'phone-store.svg', "Armor Pickups": 'armor.svg', "Unique Weapons": 'unique-weapon.svg',
-  "Darts": 'darts.svg', "Kitty Litter Labs": 'kitty-litter-lab.svg',
+  "Darts": 'darts.svg', "Kitty Litter Labs": 'kitty-litter-lab',
 };
 // The landmarks group's own unnamed places use the camera symbol.
 const GROUP_BLIP = { landmarks: 'landmark.svg' };

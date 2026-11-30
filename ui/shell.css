@@ -140,7 +140,16 @@ h3 { letter-spacing: 0.01em; }
   .side-more-up { top: 0; align-items: flex-start; padding-top: 4px; background: linear-gradient(var(--bg-deep) 35%, transparent); }
   .side-more-down { bottom: 0; align-items: flex-end; padding-bottom: 4px; background: linear-gradient(transparent, var(--bg-deep) 65%); }
   .side-group + .side-group { margin-top: 14px; }
-  .side-title { margin: 0 0 4px; padding: 0 12px; color: var(--text-muted); font: 700 0.6875rem/1.8 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .side-title { margin: 0 0 4px; padding: 0; color: var(--text-muted); font: 700 0.6875rem/1.8 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  /* A group's title folds the group up and opens it again. */
+  .side-fold { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+  .side-fold:hover { color: var(--text-primary); }
+  .side-fold:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .side-fold-ico { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ease); }
+  .side-group.is-folded .side-fold-ico { transform: rotate(-90deg); }
+  .side-group.is-folded .side-links { display: none; }
+  /* With icons only there are no titles to press, so every link shows. */
+  body.side-collapsed .side-group.is-folded .side-links { display: block; }
   .sidebar a, .side-collapse { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: none;
     color: var(--text-secondary); font: 600 0.875rem var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background var(--ease), color var(--ease); }
   .sidebar a > span, .side-collapse > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -166,6 +175,7 @@ h3 { letter-spacing: 0.01em; }
   .sidebar a > span, .side-collapse, .side-title { display: none; }
   .sidebar a { justify-content: center; padding: 0; }
   .side-group + .side-group { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+  .side-group.is-folded .side-links { display: block; }
 }
 /* The intro covers the whole window; nothing of the shell shows through while it plays. */
 body.is-loading .sidebar { visibility: hidden; }

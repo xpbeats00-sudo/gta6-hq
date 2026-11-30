@@ -53,8 +53,10 @@
   side.id = 'sidebar';
   side.className = 'sidebar';
   side.setAttribute('aria-label', 'Sections');
-  side.innerHTML = `<nav class="side-scroll">${groups.filter(([, html]) => html).map(([title, html]) =>
-    `<div class="side-group">${title ? `<h2 class="side-title">${title}</h2>` : ''}${html}</div>`).join('')}</nav>
+  // A titled group folds up when its title is clicked; which ones are folded is kept with the settings.
+  const CHEVRON = '<svg class="i side-fold-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  side.innerHTML = `<nav class="side-scroll">${groups.filter(([, html]) => html).map(([title, html], i) =>
+    `<div class="side-group" data-group="${title}">${title ? `<h2 class="side-title"><button type="button" class="side-fold" aria-expanded="true" aria-controls="side-links-${i}"><span>${title}</span>${CHEVRON}</button></h2>` : ''}<div class="side-links" id="side-links-${i}">${html}</div></div>`).join('')}</nav>
     <div class="side-foot">${foot}
       <button type="button" class="side-collapse" aria-label="Collapse the sidebar" title="Collapse the sidebar" aria-pressed="false">
         <svg class="i side-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg><span>Collapse</span></button>
@@ -97,6 +99,27 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (typeof prefsReady === 'undefined') return;
     prefsReady.then(() => setCollapsed(prefs.get('sidebar') === 'collapsed')).catch(() => {});
+  });
+  const setFolded = (group, folded) => {
+    group.classList.toggle('is-folded', folded);
+    group.querySelector('.side-fold')?.setAttribute('aria-expanded', String(!folded));
+  };
+  const foldedNow = () => [...side.querySelectorAll('.side-group.is-folded')].map((g) => g.dataset.group);
+  side.addEventListener('click', (e) => {
+    const fold = e.target.closest('.side-fold');
+    if (!fold) return;
+    const group = fold.closest('.side-group');
+    setFolded(group, !group.classList.contains('is-folded'));
+    if (typeof prefs !== 'undefined') prefs.set('side-folded', foldedNow().join('|'));
+    markScroll();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof prefsReady === 'undefined') return;
+    prefsReady.then(() => {
+      const saved = new Set(String(prefs.get('side-folded') || '').split('|').filter(Boolean));
+      side.querySelectorAll('.side-group[data-group]').forEach((g) => { if (g.dataset.group && saved.has(g.dataset.group)) setFolded(g, true); });
+      markScroll();
+    }).catch(() => {});
   });
   button.addEventListener('click', () => {
     const on = !document.body.classList.contains('side-collapsed');

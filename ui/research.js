@@ -604,7 +604,7 @@
         <p class="gm-tags">${e.facts?.grade ? `<span>${esc(e.facts.grade)}</span>` : ''}${e.facts?.gamerscore !== undefined ? `<span>${esc(e.facts.gamerscore)}G</span>` : ''}${e.facts?.secret === 'Yes' ? '<span>Secret</span>' : ''}</p>
         ${(e.body || []).map((b) => `<p>${esc(plain(b))}</p>`).join('')}
         ${steps.length ? `<h3 class="gm-sub">Step by step</h3><ol class="gm-steps">${steps.map((st, n) => {
-          const body = `<div class="gm-step-pic">${st.picture ? `<img src="${esc(st.picture)}" alt="" loading="lazy">` : `<span>${icon('trophy')}</span>`}</div><div><span class="gm-step-n">Step ${n + 1}</span><p>${esc(plain(st.text))}</p></div>`;
+          const body = `<div class="gm-step-pic">${st.picture ? `<button type="button" class="gm-pic" data-gm-pic="${esc(st.picture)}" data-step-n="${n + 1}" aria-label="Show the step ${n + 1} picture full screen"><img src="${esc(st.picture)}" alt="" loading="lazy"></button>` : `<span>${icon('trophy')}</span>`}</div><div><span class="gm-step-n">Step ${n + 1}</span><p>${esc(plain(st.text))}</p></div>`;
           return `<li class="gm-step">${st.spoiler && !showSpoilers ? veil('achievements', e, body) : body}</li>`;
         }).join('')}</ol>` : '<p class="gm-locked">No step-by-step guide yet: the sources we use do not describe one.</p>'}
         <p class="gm-note">Written in our own words from the sources on the <a href="${entryLink('achievements', e.slug)}">entry</a>.</p>
