@@ -453,6 +453,7 @@ await check('Entry text links the people, places, businesses and gangs it names,
   // The page and many of the places it names are post-launch spoilers: show them for this check.
   await run(`setSpoilers(true); true`);
   await go('#/wiki/gameplay/gang-operations', 1200);
+  await waitFor(`document.querySelectorAll('#view article p a[href^="#/locations/"]').length > 0`, 15000);
   const links = await run(`[...document.querySelectorAll('#view article p a')].map((a) => a.getAttribute('href'))`);
   await run(`setSpoilers(false); true`);
   const kinds = ['#/wiki/factions/', '#/wiki/businesses/', '#/locations/'].filter((k) => links.some((h) => h.startsWith(k)));
@@ -758,6 +759,38 @@ await check('Entry pages: a verification panel with status, confidence, sources,
   await run(`setSpoilers(false); true`);
   const want = ['Status', 'Confidence', 'Source', 'Last checked', 'Evidence', 'Game version'];
   return want.every((w) => rows.includes(w)) && /Confirmed|Partially|Unverified/.test(status) && /Picture:/.test(evidence) ? `${status}; ${evidence.slice(0, 40)}` : false;
+});
+
+await check('Challenges: eight tabs of ten picture tiles; choosing one shows its requirement; Completed is saved', async () => {
+  await go('#/challenges/criminal', 1500);
+  await waitFor(`document.querySelectorAll('.ch-tile').length === 10`, 10000);
+  const tabs = await run(`document.querySelectorAll('.gm-challenges [role="tab"]').length`);
+  const pics = (await waitFor(`[...document.querySelectorAll('.ch-tile img')].filter((i) => i.complete && i.naturalWidth > 0).length === 10`, 10000)) ? 10 : 0;
+  await run(`document.querySelectorAll('.ch-tile')[3].click(); true`);
+  const title = await run(`document.querySelector('.ch-title')?.textContent`);
+  const count = await run(`document.querySelector('.ch-count')?.textContent`);
+  await run(`document.querySelector('.ch-done input').click(); true`);
+  const saved = await waitFor(`fetch('/api/userdata').then((r) => r.json()).then((d) => JSON.stringify(d).includes('criminal-4'))`, 5000);
+  const ticked = await run(`document.querySelectorAll('.ch-tile')[3].classList.contains('is-done')`);
+  await run(`document.querySelector('.ch-done input').click(); true`);
+  return tabs === 8 && pics === 10 && title === 'Mugging Spree' && count === '4 / 10' && saved && ticked ? `${tabs} tabs, ${pics} pictures, ${title}` : false;
+});
+
+await check('Settings: Language switches the interface to French and Arabic (right to left), and back to English', async () => {
+  const pick = async (code) => {
+    await go('#/settings', 1200);
+    await run(`const s = document.querySelector('select[name=language]'); s.value = ${JSON.stringify(code)}; s.dispatchEvent(new Event('change', { bubbles: true })); true`);
+    return waitFor(`I18n.current() === ${JSON.stringify(code || 'en')} && document.querySelector('.settings-page legend')?.textContent !== ''`, 8000);
+  };
+  await pick('fr');
+  const fr = await run(`[document.documentElement.lang, document.querySelector('.settings-page fieldset.language legend')?.textContent, document.querySelector('.nav-search input')?.placeholder]`);
+  await pick('ar');
+  const ar = await run(`[document.documentElement.dir, document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1]`);
+  await pick('en');
+  const en = await run(`[document.documentElement.lang, document.documentElement.dir, document.querySelector('.settings-page fieldset.language legend')?.textContent]`);
+  await run(`prefs.save({ language: '' }); true`);
+  const ok = fr[0] === 'fr' && fr[1] === 'Langue' && /Rechercher/.test(fr[2] || '') && ar[0] === 'rtl' && ar[1] && en[0] === 'en' && en[1] === 'ltr' && en[2] === 'Language';
+  return ok ? `${fr[1]} / ${fr[2]}; Arabic right to left, no sideways scroll; English again` : false;
 });
 
 await check('No script errors, console errors or failed requests', async () => {

@@ -524,7 +524,9 @@ window.addEventListener('keydown', (e) => {
 // ---------- boot ----------
 
 const prefsReady = prefs.load();
-const ready = Promise.all([getJson('/api/wiki'), prefsReady, UserStore.load()])
+// The interface language is set before the first page is drawn, so it never shows in English first.
+const languageReady = prefsReady.then(() => window.I18n?.use(prefs.get('language'))).catch(() => {});
+const ready = Promise.all([getJson('/api/wiki'), prefsReady, UserStore.load(), languageReady])
   .then(([wiki]) => {
     showSpoilers = prefs.get('show-spoilers') === '1';
     window.Appearance?.apply();
@@ -548,7 +550,8 @@ const ready = Promise.all([getJson('/api/wiki'), prefsReady, UserStore.load()])
     route();
     enterView();
     // First opening: say that there are spoilers and ask. It waits for the intro to finish.
-    if (prefs.get('spoiler-notice') !== '1') {
+    // Readers from before the language choice see it once too (`setup-seen`).
+    if (prefs.get('spoiler-notice') !== '1' || prefs.get('setup-seen') !== '1') {
       if (document.getElementById('splash')) document.addEventListener('app-arrived', askAboutSpoilers, { once: true });
       else askAboutSpoilers();
     } else if (document.getElementById('splash')) {

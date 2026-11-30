@@ -334,6 +334,22 @@ For adding a lot at once, read `docs/policy/LAUNCH-READINESS.md`.
   `images/` or `wallpapers/` and add a record to `data/media.json`.
 - Run `cargo run -- --validate` afterwards.
 
+### Interface languages
+
+The menus, buttons and messages come in English, Chinese (Simplified), Hindi, Spanish, Arabic,
+French, Bengali, Portuguese (Brazil), Indonesian, Urdu and Russian. The app follows the system's
+language when it is one of these; **Settings → Language** picks another. Arabic and Urdu are laid
+out right to left. Encyclopedia entries, guides and the Field Manual stay in English.
+
+- The pages are written in English. `ui/i18n.js` swaps each piece of interface text for its
+  translation in `ui/lang/<code>.js`, including text the pages draw later. Text with no entry
+  stays in English, so a new string never breaks a page; it just waits for its translation.
+- `{0}`, `{1}` in an entry stand for numbers or names filled in by the page.
+- The translations are machine-assisted. Corrections from speakers are welcome: change the
+  right-hand side of the entry in `ui/lang/<code>.js`.
+- `python scripts/i18n_check.py` checks the tables (blanks kept, nothing empty, every language
+  has the same entries). The build runs it too.
+
 ### Discord Rich Presence
 
 While the app window is open, your Discord status shows GTA 6 HQ, the page

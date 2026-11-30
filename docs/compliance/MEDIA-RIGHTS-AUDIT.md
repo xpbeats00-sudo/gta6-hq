@@ -1,17 +1,17 @@
 # Media rights audit
 
-Generated 2026-11-28 20:00 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-11-30 01:08 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3134 |
+| Media files on disk (`images/`, `wallpapers/`) | 3204 |
 | Records in `data/media.json` | 3134 |
-| Files with no record | 0 |
+| Files with no record | 70 |
 | Records with no file | 0 |
 | Groups of identical files | 1 |
-| Files not used anywhere | 39 |
+| Files not used anywhere | 109 |
 | Records missing source, licence, creator or description | 0 |
 | Records with no retrieval date | 21 |
 
@@ -23,7 +23,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 |---|---|---|
 | approved_for_distribution | 35 | Cleared to ship in a public package |
 | local_personal_use_only | 3069 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
-| unknown | 30 | Origin or rights not established |
+| unknown | 100 | Origin or rights not established |
 | rejected | 0 | Must not be used |
 
 **No file is cleared for public distribution.** A public installer built today would have to leave out every picture and video.
@@ -42,7 +42,76 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 
 ## Files with no record
 
-None.
+- `images/ui/challenges/combat-1.webp`
+- `images/ui/challenges/combat-10.webp`
+- `images/ui/challenges/combat-2.webp`
+- `images/ui/challenges/combat-3.webp`
+- `images/ui/challenges/combat-4.webp`
+- `images/ui/challenges/combat-5.webp`
+- `images/ui/challenges/combat-6.webp`
+- `images/ui/challenges/combat-7.webp`
+- `images/ui/challenges/combat-8.webp`
+- `images/ui/challenges/combat-9.webp`
+- `images/ui/challenges/criminal-1.webp`
+- `images/ui/challenges/criminal-10.webp`
+- `images/ui/challenges/criminal-2.webp`
+- `images/ui/challenges/criminal-3.webp`
+- `images/ui/challenges/criminal-4.webp`
+- `images/ui/challenges/criminal-5.webp`
+- `images/ui/challenges/criminal-6.webp`
+- `images/ui/challenges/criminal-7.webp`
+- `images/ui/challenges/criminal-8.webp`
+- `images/ui/challenges/criminal-9.webp`
+- `images/ui/challenges/exploration-1.webp`
+- `images/ui/challenges/exploration-10.webp`
+- `images/ui/challenges/exploration-2.webp`
+- `images/ui/challenges/exploration-3.webp`
+- `images/ui/challenges/exploration-4.webp`
+- `images/ui/challenges/exploration-5.webp`
+- `images/ui/challenges/exploration-6.webp`
+- `images/ui/challenges/exploration-7.webp`
+- `images/ui/challenges/exploration-8.webp`
+- `images/ui/challenges/exploration-9.webp`
+- `images/ui/challenges/fitness-1.webp`
+- `images/ui/challenges/fitness-10.webp`
+- `images/ui/challenges/fitness-2.webp`
+- `images/ui/challenges/fitness-3.webp`
+- `images/ui/challenges/fitness-4.webp`
+- `images/ui/challenges/fitness-5.webp`
+- `images/ui/challenges/fitness-6.webp`
+- `images/ui/challenges/fitness-7.webp`
+- `images/ui/challenges/fitness-8.webp`
+- `images/ui/challenges/fitness-9.webp`
+- `images/ui/challenges/sports-1.webp`
+- `images/ui/challenges/sports-10.webp`
+- `images/ui/challenges/sports-2.webp`
+- `images/ui/challenges/sports-3.webp`
+- `images/ui/challenges/sports-4.webp`
+- `images/ui/challenges/sports-5.webp`
+- `images/ui/challenges/sports-6.webp`
+- `images/ui/challenges/sports-7.webp`
+- `images/ui/challenges/sports-8.webp`
+- `images/ui/challenges/sports-9.webp`
+- `images/ui/challenges/survival-1.webp`
+- `images/ui/challenges/survival-10.webp`
+- `images/ui/challenges/survival-2.webp`
+- `images/ui/challenges/survival-3.webp`
+- `images/ui/challenges/survival-4.webp`
+- `images/ui/challenges/survival-5.webp`
+- `images/ui/challenges/survival-6.webp`
+- `images/ui/challenges/survival-7.webp`
+- `images/ui/challenges/survival-8.webp`
+- `images/ui/challenges/survival-9.webp`
+- `images/ui/challenges/vehicle-1.webp`
+- `images/ui/challenges/vehicle-10.webp`
+- `images/ui/challenges/vehicle-2.webp`
+- `images/ui/challenges/vehicle-3.webp`
+- `images/ui/challenges/vehicle-4.webp`
+- `images/ui/challenges/vehicle-5.webp`
+- `images/ui/challenges/vehicle-6.webp`
+- `images/ui/challenges/vehicle-7.webp`
+- `images/ui/challenges/vehicle-8.webp`
+- `images/ui/challenges/vehicle-9.webp`
 
 ## Records with no file
 
@@ -83,6 +152,76 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/editions/vintage-vice-city-pack-01.jpg`
 - `images/manual/footage/circuit-race-1742.jpg`
 - `images/map/walker-lucia.png`
+- `images/ui/challenges/combat-1.webp`
+- `images/ui/challenges/combat-10.webp`
+- `images/ui/challenges/combat-2.webp`
+- `images/ui/challenges/combat-3.webp`
+- `images/ui/challenges/combat-4.webp`
+- `images/ui/challenges/combat-5.webp`
+- `images/ui/challenges/combat-6.webp`
+- `images/ui/challenges/combat-7.webp`
+- `images/ui/challenges/combat-8.webp`
+- `images/ui/challenges/combat-9.webp`
+- `images/ui/challenges/criminal-1.webp`
+- `images/ui/challenges/criminal-10.webp`
+- `images/ui/challenges/criminal-2.webp`
+- `images/ui/challenges/criminal-3.webp`
+- `images/ui/challenges/criminal-4.webp`
+- `images/ui/challenges/criminal-5.webp`
+- `images/ui/challenges/criminal-6.webp`
+- `images/ui/challenges/criminal-7.webp`
+- `images/ui/challenges/criminal-8.webp`
+- `images/ui/challenges/criminal-9.webp`
+- `images/ui/challenges/exploration-1.webp`
+- `images/ui/challenges/exploration-10.webp`
+- `images/ui/challenges/exploration-2.webp`
+- `images/ui/challenges/exploration-3.webp`
+- `images/ui/challenges/exploration-4.webp`
+- `images/ui/challenges/exploration-5.webp`
+- `images/ui/challenges/exploration-6.webp`
+- `images/ui/challenges/exploration-7.webp`
+- `images/ui/challenges/exploration-8.webp`
+- `images/ui/challenges/exploration-9.webp`
+- `images/ui/challenges/fitness-1.webp`
+- `images/ui/challenges/fitness-10.webp`
+- `images/ui/challenges/fitness-2.webp`
+- `images/ui/challenges/fitness-3.webp`
+- `images/ui/challenges/fitness-4.webp`
+- `images/ui/challenges/fitness-5.webp`
+- `images/ui/challenges/fitness-6.webp`
+- `images/ui/challenges/fitness-7.webp`
+- `images/ui/challenges/fitness-8.webp`
+- `images/ui/challenges/fitness-9.webp`
+- `images/ui/challenges/sports-1.webp`
+- `images/ui/challenges/sports-10.webp`
+- `images/ui/challenges/sports-2.webp`
+- `images/ui/challenges/sports-3.webp`
+- `images/ui/challenges/sports-4.webp`
+- `images/ui/challenges/sports-5.webp`
+- `images/ui/challenges/sports-6.webp`
+- `images/ui/challenges/sports-7.webp`
+- `images/ui/challenges/sports-8.webp`
+- `images/ui/challenges/sports-9.webp`
+- `images/ui/challenges/survival-1.webp`
+- `images/ui/challenges/survival-10.webp`
+- `images/ui/challenges/survival-2.webp`
+- `images/ui/challenges/survival-3.webp`
+- `images/ui/challenges/survival-4.webp`
+- `images/ui/challenges/survival-5.webp`
+- `images/ui/challenges/survival-6.webp`
+- `images/ui/challenges/survival-7.webp`
+- `images/ui/challenges/survival-8.webp`
+- `images/ui/challenges/survival-9.webp`
+- `images/ui/challenges/vehicle-1.webp`
+- `images/ui/challenges/vehicle-10.webp`
+- `images/ui/challenges/vehicle-2.webp`
+- `images/ui/challenges/vehicle-3.webp`
+- `images/ui/challenges/vehicle-4.webp`
+- `images/ui/challenges/vehicle-5.webp`
+- `images/ui/challenges/vehicle-6.webp`
+- `images/ui/challenges/vehicle-7.webp`
+- `images/ui/challenges/vehicle-8.webp`
+- `images/ui/challenges/vehicle-9.webp`
 - `images/vehicles/67-transgressor.jpg`
 - `images/vehicles/benefactor-shafter-s.jpg`
 - `images/vehicles/benefactor-shafter-v12.jpg`

@@ -141,7 +141,8 @@ await check('First launch: after the intro the spoiler notice asks once, and the
   if (!(await skipIntro())) throw new Error('the intro never gave way to the app');
   const asked = await waitFor(`!!document.querySelector('dialog.spoiler-ask[open]')`, 5000);
   if (!asked) throw new Error('no spoiler notice on a first opening');
-  const title = await run(`document.querySelector('dialog.spoiler-ask h2')?.textContent || ''`);
+  const title = await run(`document.querySelector('dialog.spoiler-ask #spoiler-ask-title')?.textContent || ''`);
+  const choices = await run(`!!document.querySelector('dialog.spoiler-ask select[name="language"]') && document.querySelectorAll('dialog.spoiler-ask input[name="intro"]').length === 3`);
   const unticked = await run(`!document.querySelector('dialog.spoiler-ask input[type="checkbox"]').checked`);
   await shot('first-launch-spoiler-notice');
   await run(`document.querySelector('dialog.spoiler-ask form button').click(); true`);
@@ -155,7 +156,7 @@ await check('First launch: after the intro the spoiler notice asks once, and the
   const again = await run(`!!document.querySelector('dialog.spoiler-ask')`);
   // The collaborator note was closed by the reload, not by the reader, so it is still owed: it is checked next.
   if (!/spoiler/i.test(title)) throw new Error(`unexpected notice title "${title}"`);
-  return unticked && closed && saved && blurred && !again ? 'asked once; spoilers hidden; not asked again' : false;
+  return choices && unticked && closed && saved && blurred && !again ? 'asked once, with language and start-up; spoilers hidden; not asked again' : false;
 });
 await check('First launch: the collaborator note shows once, links to the collaborator, and closing it is saved', async () => {
   const shown = await waitFor(`!!document.querySelector('dialog.collab-note[open]')`, 8000);

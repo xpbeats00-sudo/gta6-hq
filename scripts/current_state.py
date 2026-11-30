@@ -116,14 +116,15 @@ def git_state():
 
 def checks():
     exe = os.path.join(ROOT, 'target', 'release', 'gta6-hq.exe')
-    js = sorted(p for p in glob.glob(os.path.join(ROOT, 'ui', '*.js')))
+    js = sorted(p for p in glob.glob(os.path.join(ROOT, 'ui', '*.js'))) + sorted(glob.glob(os.path.join(ROOT, 'ui', 'lang', '*.js')))
     plan = [
         ('Formatting', ['cargo', 'fmt', '--all', '--', '--check']),
         ('Clippy, warnings as errors', ['cargo', 'clippy', '--all-targets', '--all-features', '--', '-D', 'warnings']),
         ('Tests', ['cargo', 'test']),
         ('Release build', ['cargo', 'build', '--release']),
         ('Data validator', [exe, '--validate']),
-    ] + [(f'node --check ui/{os.path.basename(p)}', ['node', '--check', p]) for p in js]
+        ('Interface languages', ['python', os.path.join('scripts', 'i18n_check.py')]),
+    ] + [(f'node --check {os.path.relpath(p, ROOT)}', ['node', '--check', p]) for p in js]
     results = []
     for name, cmd in plan:
         code, out = run(cmd)

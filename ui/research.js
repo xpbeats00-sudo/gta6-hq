@@ -629,5 +629,83 @@
     });
   };
 
+  /**
+   * Challenges, laid out like the game's own Progress / Challenges screen: a tab per group, ten picture
+   * tiles in a grid, the chosen challenge's requirement beside them and a Completed tick (saved per
+   * profile). The challenges are read from the eight "… challenges" entries (the requirement lines,
+   * "Name: requirement."), in the game's order. The tile pictures are cut from the owner's screenshots of
+   * the game, one per position (images/ui/challenges/<group>-<n>.webp).
+   */
+  const CHALLENGE_GROUPS = ['combat', 'criminal', 'exploration', 'fitness', 'shopping', 'sports', 'survival', 'vehicle'];
+  function challengeGroup(group) {
+    const entry = (state.wiki.gameplay || []).find((e) => e.slug === `challenges-${group}`);
+    if (!entry) return null;
+    const items = [];
+    for (const line of entry.body || []) {
+      const m = /^([A-Z0-9'][^:]{1,40}): (.+)$/.exec(String(line));
+      if (m && items.length < 10) items.push({ name: m[1], how: m[2][0].toUpperCase() + m[2].slice(1) });
+    }
+    return items.length ? { group, entry, items } : null;
+  }
+  const capital = (s) => s[0].toUpperCase() + s.slice(1);
+
+  EXTRA_PAGES.challenges = function renderChallenges(wanted) {
+    const groups = CHALLENGE_GROUPS.map(challengeGroup).filter(Boolean);
+    if (!groups.length) { view.innerHTML = shell({ crumbs: ['Progress', 'Challenges'], body: '<p class="gm-note">No challenges in the data.</p>' }); return; }
+    let t = Math.max(0, groups.findIndex((g) => g.group === wanted));
+    let sel = 0;
+    const done = () => UserStore.get('challenges-done', {});
+    const key = (g, i) => `${g.group}-${i + 1}`;
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    view.innerHTML = shell({ crumbs: ['Progress', 'Challenges'], tabs: groups.map((g) => capital(g.group)), active: t, body: '<div class="ch-pane"></div>' });
+    const root = view.querySelector('.gm');
+    root.classList.add('gm-challenges');
+    const pane = root.querySelector('.ch-pane');
+    const tile = (g, c, i) => {
+      const pic = `<img src="/images/ui/challenges/${g.group}-${i + 1}.webp" alt="" loading="lazy">`;
+      return `<button type="button" class="ch-tile${i === sel ? ' is-on' : ''}${done()[key(g, i)] ? ' is-done' : ''}" role="option" aria-selected="${i === sel}" tabindex="${i === sel ? 0 : -1}" data-i="${i}" aria-label="${esc(c.name)}">${pic}</button>`;
+    };
+    const draw = (focus = false) => {
+      const g = groups[t];
+      const c = g.items[sel];
+      const count = Object.keys(done()).length;
+      const how = `<p class="ch-how">${esc(c.how)}</p>`;
+      pane.innerHTML = `<div class="ch-left">
+          <div class="ch-grid" role="listbox" aria-label="${esc(capital(g.group))}">${g.items.map((it, i) => tile(g, it, i)).join('')}</div>
+          <p class="ch-count">${sel + 1} / ${g.items.length}</p>
+        </div>
+        <section class="ch-detail" aria-live="polite">
+          <h2 class="ch-title">${esc(c.name)}</h2>
+          ${isHidden('gameplay', g.entry) ? veil('gameplay', g.entry, how) : how}
+          <p class="ch-total">${count} / ${total} completed · <a href="${entryLink('gameplay', g.entry.slug)}">Sources and rewards</a></p>
+          <label class="gm-foot gm-check ch-done"><span>Completed</span><input type="checkbox" data-done="${esc(key(g, sel))}" ${done()[key(g, sel)] ? 'checked' : ''}><i>${TICK}</i></label>
+        </section>`;
+      if (focus) pane.querySelector('.ch-tile.is-on')?.focus();
+    };
+    wireTabs(root, groups.length, (i) => {
+      t = i; sel = 0; draw();
+      history.replaceState(null, '', `#/challenges/${groups[t].group}`);
+    });
+    draw();
+    pane.addEventListener('click', (e) => {
+      const b = e.target.closest('.ch-tile');
+      if (b) { sel = Number(b.dataset.i); draw(true); }
+    });
+    pane.addEventListener('keydown', (e) => {
+      if (!e.target.closest('.ch-tile')) return;
+      const n = groups[t].items.length;
+      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      const next = sel + (root.closest('[dir="rtl"]') && Math.abs(step) === 1 ? -step : step);
+      if (next >= 0 && next < n) { sel = next; draw(true); }
+    });
+    pane.addEventListener('change', (e) => {
+      if (!e.target.dataset.done) return;
+      UserStore.tick('challenges-done', e.target.dataset.done, e.target.checked);
+      draw();
+    });
+  };
+
   window.ResearchTools = { cardSets, cardParts, plain, slugify, open, parseCheats, dpad, priceHtml, shell, wireTabs, listDetail, TICK };
 })();

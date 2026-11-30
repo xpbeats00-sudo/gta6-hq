@@ -44,6 +44,8 @@ export async function resetSaved(base, { firstLaunch = false } = {}) {
   Object.assign(wanted, { 'spoiler-notice': firstLaunch ? '0' : '1', 'show-spoilers': '0' });
   // The collaborator note shows once per collaborator; a suite that is not about a first opening has seen it.
   if (!firstLaunch) wanted['collab-seen'] = 'the-gta-wiki';
+  // The first-run box (language, start-up, spoilers) shows until `setup-seen` is '1'.
+  wanted['setup-seen'] = firstLaunch ? '' : '1';
   // The start-up chooser shows until `intro` is set; only a first launch sees it.
   wanted.intro = firstLaunch ? '' : 'classic';
   const answer = await post(`${base}/api/settings`, wanted);

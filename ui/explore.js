@@ -442,6 +442,7 @@
         <h2 class="hub-title">Trophies, collections and tools</h2>
         <div class="stat-grid">
           ${trophies.length ? `<div class="stat-card"><b>${earned} / ${trophies.length}</b><span>Trophies earned · ${trophies.length - earned} left</span>${bar(earned, trophies.length)}<a href="#/trophies">Trophy Guides</a></div>` : ''}
+          <div class="stat-card"><b>${Object.keys(UserStore.get('challenges-done', {})).length} / 80</b><span>Challenges completed (50 earn One Last Thing, 70 count for 100%)</span>${bar(Object.keys(UserStore.get('challenges-done', {})).length, 80)}<a href="#/challenges">Challenges</a></div>
           ${sets.length ? `<div class="stat-card"><b>${setsDone} / ${sets.length}</b><span>Card sets complete (15 count for 100%, 3 earn a trophy)</span>${bar(setsDone, sets.length)}<a href="#/cards">Card Collections</a></div>` : ''}
           <div class="stat-card"><b>${garageN} / ${vehicles.length}</b><span>Vehicles in your garage</span>${bar(garageN, vehicles.length)}<a href="#/garage">Garage</a></div>
           <div class="stat-card"><b>${lockerN} / ${weapons.length}</b><span>Weapons in your locker</span>${bar(lockerN, weapons.length)}<a href="#/arsenal">Weapon Locker</a></div>
@@ -523,6 +524,13 @@
     const radio = (name, options, value) => options.map(([val, label]) => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${value === val ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('');
     view.innerHTML = `${pageHead('Settings', 'How the app behaves for you. Saved on this computer and kept after updates.')}
       <form class="block settings-page" novalidate>
+        ${window.I18n ? `<fieldset class="language"><legend>Language</legend>
+          <p class="muted">The language of menus, buttons and messages. Encyclopedia entries, guides and the Field Manual stay in English.</p>
+          <label class="language-pick"><span class="sr-only">Language</span><select name="language" translate="no">
+            <option value="" ${v('language', '') === '' ? 'selected' : ''}>${esc(window.I18n.t('Same as the system'))}</option>
+            ${window.I18n.LANGS.map(([c, own, english]) => `<option value="${c}" lang="${c}" ${v('language', '') === c ? 'selected' : ''}>${esc(own === english ? own : `${own} (${english})`)}</option>`).join('')}
+          </select></label>
+        </fieldset>` : ''}
         <fieldset><legend>Profile</legend>
           <p class="muted">Keep separate favourites, collections, routes, saved views, progress and journal for each character. "Shared" is the one you have used so far.</p>
           ${radio('profile', [['', 'Shared'], ['jason', 'Jason'], ['lucia', 'Lucia']], v('profile', ''))}
@@ -588,6 +596,7 @@
       if (!name) return;
       if (name === 'accent-own') { prefs.set('accent', value); form.querySelectorAll('[name="accent"]').forEach((r) => { r.checked = false; }); window.Appearance.apply(); status('Saved.'); return; }
       prefs.set(name, type === 'checkbox' ? (checked ? '1' : '0') : value);
+      if (name === 'language') { window.I18n?.use(value).then(() => { if (location.hash.startsWith('#/settings')) route(); }); return; }
       if (['reduced-motion', 'theme-app', 'accent', 'density', 'motion-level', 'panel-see'].includes(name)) window.Appearance.apply();
       if (name === 'profile') UserStore.switched();
       status(name === 'profile' ? `Now using the ${value ? value[0].toUpperCase() + value.slice(1) : 'Shared'} profile.` : 'Saved.');
