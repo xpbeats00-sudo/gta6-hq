@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-11-28 20:00 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-11-30 01:08 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -3114,7 +3114,7 @@ Only files listed under "Approved" may go into a public release package.
 - `wallpapers/posters/gta-vi-vice-city-skyline-night.jpg`
 - `wallpapers/posters/gta6-intro-montage.jpg`
 
-## Unknown (30)
+## Unknown (100)
 
 - `images/artwork/couple-on-muscle-car.webp`
 - `images/artwork/dawn-of-the-heist.jpg`
@@ -3133,6 +3133,76 @@ Only files listed under "Approved" may go into a public release package.
 - `images/community/server-icon.png`
 - `images/gta6.png`
 - `images/social-preview.png`
+- `images/ui/challenges/combat-1.webp`
+- `images/ui/challenges/combat-10.webp`
+- `images/ui/challenges/combat-2.webp`
+- `images/ui/challenges/combat-3.webp`
+- `images/ui/challenges/combat-4.webp`
+- `images/ui/challenges/combat-5.webp`
+- `images/ui/challenges/combat-6.webp`
+- `images/ui/challenges/combat-7.webp`
+- `images/ui/challenges/combat-8.webp`
+- `images/ui/challenges/combat-9.webp`
+- `images/ui/challenges/criminal-1.webp`
+- `images/ui/challenges/criminal-10.webp`
+- `images/ui/challenges/criminal-2.webp`
+- `images/ui/challenges/criminal-3.webp`
+- `images/ui/challenges/criminal-4.webp`
+- `images/ui/challenges/criminal-5.webp`
+- `images/ui/challenges/criminal-6.webp`
+- `images/ui/challenges/criminal-7.webp`
+- `images/ui/challenges/criminal-8.webp`
+- `images/ui/challenges/criminal-9.webp`
+- `images/ui/challenges/exploration-1.webp`
+- `images/ui/challenges/exploration-10.webp`
+- `images/ui/challenges/exploration-2.webp`
+- `images/ui/challenges/exploration-3.webp`
+- `images/ui/challenges/exploration-4.webp`
+- `images/ui/challenges/exploration-5.webp`
+- `images/ui/challenges/exploration-6.webp`
+- `images/ui/challenges/exploration-7.webp`
+- `images/ui/challenges/exploration-8.webp`
+- `images/ui/challenges/exploration-9.webp`
+- `images/ui/challenges/fitness-1.webp`
+- `images/ui/challenges/fitness-10.webp`
+- `images/ui/challenges/fitness-2.webp`
+- `images/ui/challenges/fitness-3.webp`
+- `images/ui/challenges/fitness-4.webp`
+- `images/ui/challenges/fitness-5.webp`
+- `images/ui/challenges/fitness-6.webp`
+- `images/ui/challenges/fitness-7.webp`
+- `images/ui/challenges/fitness-8.webp`
+- `images/ui/challenges/fitness-9.webp`
+- `images/ui/challenges/sports-1.webp`
+- `images/ui/challenges/sports-10.webp`
+- `images/ui/challenges/sports-2.webp`
+- `images/ui/challenges/sports-3.webp`
+- `images/ui/challenges/sports-4.webp`
+- `images/ui/challenges/sports-5.webp`
+- `images/ui/challenges/sports-6.webp`
+- `images/ui/challenges/sports-7.webp`
+- `images/ui/challenges/sports-8.webp`
+- `images/ui/challenges/sports-9.webp`
+- `images/ui/challenges/survival-1.webp`
+- `images/ui/challenges/survival-10.webp`
+- `images/ui/challenges/survival-2.webp`
+- `images/ui/challenges/survival-3.webp`
+- `images/ui/challenges/survival-4.webp`
+- `images/ui/challenges/survival-5.webp`
+- `images/ui/challenges/survival-6.webp`
+- `images/ui/challenges/survival-7.webp`
+- `images/ui/challenges/survival-8.webp`
+- `images/ui/challenges/survival-9.webp`
+- `images/ui/challenges/vehicle-1.webp`
+- `images/ui/challenges/vehicle-10.webp`
+- `images/ui/challenges/vehicle-2.webp`
+- `images/ui/challenges/vehicle-3.webp`
+- `images/ui/challenges/vehicle-4.webp`
+- `images/ui/challenges/vehicle-5.webp`
+- `images/ui/challenges/vehicle-6.webp`
+- `images/ui/challenges/vehicle-7.webp`
+- `images/ui/challenges/vehicle-8.webp`
+- `images/ui/challenges/vehicle-9.webp`
 - `images/ui/menu-palms.webp`
 - `wallpapers/gta-6-dawn-of-the-heist.mp4`
 - `wallpapers/gta-vi-couple-on-muscle-car-pastel-palms.mp4`

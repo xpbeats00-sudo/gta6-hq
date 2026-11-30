@@ -370,6 +370,21 @@ body.is-wanted .rail-right { animation: cop-rail-right 0.7s ease-in-out infinite
 .spoiler-ask-check:hover, .spoiler-ask-check:has(input:checked) { border-color: var(--accent-pink-strong); }
 .spoiler-ask-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent-pink-strong); cursor: pointer; }
 .spoiler-ask .btn { justify-self: start; }
+/* The choices at the top of the first-run box: language and start-up intro. */
+.setup-ask { display: grid; gap: var(--s3); padding-bottom: var(--s4); border-bottom: 1px solid var(--border-subtle); }
+.setup-ask-label { display: block; margin: 0 0 6px; padding: 0; font: 700 0.75rem var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.setup-ask-lang select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-panel); color: var(--text-primary); font: inherit; }
+.setup-ask-intro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; border: 0; }
+.setup-ask-intro legend { grid-column: 1 / -1; }
+.setup-ask-intro label { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius); cursor: pointer; transition: border-color var(--ease); }
+.setup-ask-intro label:hover, .setup-ask-intro label:has(input:checked) { border-color: var(--accent-pink-strong); }
+.setup-ask-intro input { position: absolute; opacity: 0; pointer-events: none; }
+.setup-ask-intro label:has(input:focus-visible) { outline: 2px solid var(--accent-pink-strong); outline-offset: 2px; }
+.setup-ask-intro b { font-size: 0.875rem; }
+.setup-ask-intro small { color: var(--text-muted); font-size: 0.75rem; line-height: 1.3; }
+@media (max-width: 520px) { .setup-ask-intro { grid-template-columns: 1fr; } }
+/* A box with more in it scrolls inside the window rather than past it. */
+.spoiler-ask { max-height: calc(100vh - 2 * var(--s4)); overflow: hidden auto; }
 
 /* Invitations to the Discord server: a cut-corner card on Home, and a band above the footer */
 .promo { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: var(--s5); width: min(var(--content), 100% - 2 * var(--gutter)); min-height: 210px; margin: var(--s7) auto 0; padding: var(--s6) var(--s7); background: var(--bg-panel); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); }

@@ -16,7 +16,7 @@
   const GROUPS = [
     ['', ['home', 'map', 'wiki', 'manual', 'saved']],
     ['Browse', ['characters', 'locations', 'vehicles', 'wiki/businesses', 'wiki/activities', 'intel', 'media']],
-    ['Track', ['tracker', 'hundred', 'trophies', 'cards', 'progress', 'journal']],
+    ['Track', ['tracker', 'hundred', 'trophies', 'challenges', 'cards', 'progress', 'journal']],
     ['Guides and gear', ['garage', 'arsenal', 'strangers', 'properties', 'cheats', 'controls', 'icons']],
   ];
   // Pages the top bar's menu never listed (only the More page did): they get a row here too.

@@ -66,11 +66,14 @@ jobs:
         shell: pwsh
         run: |
           $bad = 0
-          foreach ($file in Get-ChildItem ui\*.js, scripts\*.mjs) {
+          foreach ($file in Get-ChildItem ui\*.js, ui\lang\*.js, scripts\*.mjs) {
             node --check $file.FullName
             if ($LASTEXITCODE -ne 0) { Write-Host "does not parse: $($file.Name)"; $bad++ }
           }
           if ($bad) { exit 1 }
+      - name: Check the interface languages
+        # Every translation keeps its English blanks, and no language is missing text the others have.
+        run: python scripts/i18n_check.py
       - name: Run the map and feature suites in headless Edge
         # Edge is the engine behind the Windows window. Throwaway settings and saved data; each suite
         # resets them itself through the app's own API when it starts. Software WebGL so the 3D map

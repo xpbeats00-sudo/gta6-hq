@@ -155,7 +155,7 @@ window.hqPrefs = prefs; // the Field Manual keeps its theme and last page here t
 /** Parts kept separately for Jason and for Lucia when the reader picks a character profile
     (Settings). The "Shared" profile keeps the plain names, so nothing saved earlier moves. */
 const PROFILE_PARTS = new Set(['favourites', 'favourite-pins', 'collections', 'discovered', 'collectible-ticks',
-  'guide-checks', 'routes', 'map-views', 'street-starts', 'journal', 'weapon-locker', 'garage', 'trophies-earned', 'cheats-done', 'map-markers']);
+  'guide-checks', 'routes', 'map-views', 'street-starts', 'journal', 'weapon-locker', 'garage', 'trophies-earned', 'cheats-done', 'challenges-done', 'map-markers']);
 const UserStore = {
   data: {},
   listeners: new Set(),
@@ -315,16 +315,37 @@ function askAboutSpoilers() {
   box.className = 'spoiler-ask';
   box.setAttribute('aria-labelledby', 'spoiler-ask-title');
   // The Store edition carries none of the game's pictures, so there the box is text only.
+  // It also asks for the two choices a reader makes once: the language (the box changes as soon as one
+  // is picked) and which intro plays at start-up (not in the Store edition, which has one).
+  const lang = prefs.get('language') || '';
+  const intro = prefs.get('intro') || 'entry';
+  const INTROS = [['entry', 'Entry screen', 'The artwork loop'], ['classic', 'Classic', 'Character clips and the VI logo'], ['official', 'Official', 'The game’s own start-up, with music']];
   box.innerHTML = `${STORE ? '' : '<img class="spoiler-ask-art" src="/images/artwork/vice-city-sunset.jpg" alt="">'}<form method="dialog">
+    <div class="setup-ask">
+      ${window.I18n ? `<label class="setup-ask-lang"><span class="setup-ask-label">Language</span>
+        <select name="language" translate="no">
+          <option value="" ${lang === '' ? 'selected' : ''}>${esc(window.I18n.t('Same as the system'))}</option>
+          ${window.I18n.LANGS.map(([c, own, english]) => `<option value="${c}" lang="${c}" ${lang === c ? 'selected' : ''}>${esc(own === english ? own : `${own} (${english})`)}</option>`).join('')}
+        </select></label>` : ''}
+      ${STORE ? '' : `<fieldset class="setup-ask-intro"><legend class="setup-ask-label">Start-up</legend>
+        ${INTROS.map(([v, name, note]) => `<label><input type="radio" name="intro" value="${v}" ${intro === v ? 'checked' : ''}><b>${name}</b><small>${note}</small></label>`).join('')}
+      </fieldset>`}
+    </div>
     <h2 id="spoiler-ask-title">This app can contain spoilers</h2>
     <p>It covers the story, people and places of Grand Theft Auto VI. Anything marked as a spoiler is blurred, with an eye on it. Press the eye to show it.</p>
-    <label class="spoiler-ask-check"><input type="checkbox"><span>I don't mind spoilers. Show everything.</span></label>
-    <p class="muted">You can change this at any time with the eye in the top bar.</p>
+    <label class="spoiler-ask-check"><input type="checkbox" name="spoilers" ${prefs.get('spoiler-notice') === '1' && showSpoilers ? 'checked' : ''}><span>I don't mind spoilers. Show everything.</span></label>
+    <p class="muted">You can change all of this at any time in Settings, and spoilers with the eye in the top bar.</p>
     <button class="btn btn-primary">Continue</button>
   </form>`;
+  box.querySelector('select[name="language"]')?.addEventListener('change', (e) => {
+    prefs.set('language', e.target.value);
+    window.I18n.use(e.target.value);
+  });
   // Closing it any way (the button, Enter, Escape) is an answer: spoilers stay blurred unless the box is ticked.
   box.addEventListener('close', () => {
-    setSpoilers(box.querySelector('input').checked, { 'spoiler-notice': '1' });
+    const picked = box.querySelector('input[name="intro"]:checked');
+    if (picked) prefs.set('intro', picked.value);
+    setSpoilers(box.querySelector('input[name="spoilers"]').checked, { 'spoiler-notice': '1', 'setup-seen': '1' });
     box.remove();
     const top = window.scrollY;
     route();

@@ -11,8 +11,12 @@
 .gm-progress, .gm-settings, .gm-help { background: #6b3a78 url('/images/ui/menu-palms.webp') center bottom / cover no-repeat; }
 .gm-progress::before, .gm-settings::before, .gm-help::before { inset: 0; background: linear-gradient(180deg, rgba(92, 46, 104, 0.9) 0%, rgba(122, 58, 132, 0.8) 45%, rgba(160, 80, 160, 0.62) 100%), linear-gradient(90deg, rgba(60, 26, 72, 0.55), transparent 70%); }
 .gm-locker { background: radial-gradient(90% 70% at 45% 40%, #3a3a3e 0%, #232326 55%, #161618 100%); }
-.gm-garage { background: linear-gradient(180deg, #23303a 0%, #1a2129 60%, #12171c 100%); }
-.gm-garage::before { inset: auto 0 0 0; height: 40%; background: linear-gradient(0deg, rgba(0, 0, 0, 0.35), transparent); }
+/* The Garage: the Crosstown Garage artwork (images/businesses/gta-crosstown-garage.jpg) across the top
+   of the screen at its own shape, fading into the dark further down, under a wash that keeps the text readable. */
+.gm-garage { background: #12171c; }
+.gm-garage::after { inset: 0 0 auto 0; z-index: -2; aspect-ratio: 16 / 9; background: url('/images/businesses/gta-crosstown-garage.jpg') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.gm-garage::before { inset: 0; background: linear-gradient(180deg, rgba(12, 16, 22, 0.78) 0%, rgba(12, 16, 22, 0.6) 30%, rgba(12, 16, 22, 0.72) 60%), linear-gradient(90deg, rgba(12, 16, 22, 0.45), transparent 60%); }
 
 /* Title line and tabs */
 .gm-crumbs { margin: 0; font: 800 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--font-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.02em; color: var(--gm-hi); }
@@ -394,6 +398,9 @@ body.is-paused { overflow: hidden; }
 .gm-detail .gm-wiki-some a { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; text-decoration: none; }
 .gm-wiki-some img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
 .gm-wiki-some a:hover img { transform: scale(1.06); }
+/* Character pictures are portraits: taller tiles, framed on the face rather than the middle of the body. */
+.gm-detail .gm-wiki-some.is-portraits a { aspect-ratio: 3 / 4; }
+.gm-wiki-some.is-portraits img { object-position: 50% 18%; }
 .gm-wiki-some span { position: absolute; inset: auto 0 0; padding: 14px 6px 4px; background: linear-gradient(transparent, rgba(20, 8, 28, 0.85)); font: 700 0.6875rem var(--font-display); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* The A–Z and data health under the home menu, on the purple. */
 .gm-wiki .block { margin-top: 30px; padding: 0; max-width: none; }
@@ -521,3 +528,28 @@ body:has(.update-stage) .brand-coin, body.is-paused .brand-coin { animation: spl
 .gm-row-giver { flex: none; min-width: 92px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; font: 700 0.6875rem var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
 .gm-entry .mission-steps { margin: 18px 0 22px; }
 .gm-entry .mission-steps .gm-step p { max-width: 70ch; }
+
+/* ---------- Challenges (Progress / Challenges), drawn after the game's own screen ---------- */
+.gm-challenges .ch-pane { display: grid; grid-template-columns: auto minmax(220px, 300px); justify-content: space-between; gap: 32px; min-height: calc(100vh - var(--bar, 64px) - 190px); margin-top: 22px; }
+.ch-grid { display: grid; grid-template-columns: repeat(4, 88px); gap: 5px; }
+.ch-tile { position: relative; display: grid; place-items: center; width: 88px; height: 88px; margin: 0; padding: 0; border: 0; border-radius: 0; background: #3f284a; cursor: pointer; overflow: hidden; }
+.ch-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ch-tile::after { content: ''; position: absolute; inset: 0; border: 2px solid transparent; pointer-events: none; transition: border-color 0.12s; }
+.ch-tile:hover::after { border-color: rgba(255, 255, 255, 0.45); }
+.ch-tile.is-on::after { border-color: #fff; }
+.ch-tile:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* A finished challenge gets the game's small tick in its corner. */
+.ch-tile.is-done::before { content: ''; position: absolute; z-index: 1; right: 4px; bottom: 4px; width: 16px; height: 16px; border-radius: 3px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f284a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.ch-count { margin: 12px 0 0; color: rgba(246, 232, 246, 0.72); font: 600 0.8125rem var(--font-display); letter-spacing: 0.04em; }
+.ch-detail { display: flex; flex-direction: column; min-width: 0; }
+.ch-title { margin: 0; padding: 0 0 8px; border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, #f07ab8, rgba(240, 122, 184, 0.15)) 1;
+  color: #fff; font: 800 1.0625rem var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.ch-how { margin: 12px 0 0; color: #fff; font-size: 0.875rem; line-height: 1.5; }
+.ch-total { margin: 14px 0 0; color: rgba(246, 232, 246, 0.66); font-size: 0.75rem; }
+.ch-done { margin-top: auto; }
+@media (max-width: 760px) {
+  .gm-challenges .ch-pane { grid-template-columns: 1fr; min-height: 0; }
+  .ch-grid { grid-template-columns: repeat(4, minmax(0, 88px)); }
+  .ch-tile { width: auto; height: auto; aspect-ratio: 1; }
+}

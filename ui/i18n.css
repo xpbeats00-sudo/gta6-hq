@@ -1,0 +1,29 @@
+/* GTA 6 HQ: adjustments for the interface languages (ui/i18n.js sets lang and dir on <html>). */
+
+/* Letters that join (Arabic, Urdu) or stack (Hindi, Bengali) come apart with letter spacing,
+   and Chinese does not use it, so the spaced-out labels are set normally in those languages. */
+html:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh)) body * { letter-spacing: normal !important; }
+
+/* Arabic and Urdu read right to left. The map and its pins keep their own left-to-right layout. */
+[dir="rtl"] .leaflet-container,
+[dir="rtl"] #leonida-map { direction: ltr; }
+[dir="rtl"] .leaflet-popup-content,
+[dir="rtl"] .leaflet-tooltip { direction: rtl; text-align: right; }
+
+/* The language list in Settings. */
+.settings-page .language-pick select {
+  font: inherit;
+  min-width: 16rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.18));
+  background: var(--surface-1, #1d1a2b);
+  color: inherit;
+}
+
+/* The window frame (the top bar over the side menu) keeps its left-to-right shape; the text in it
+   still reads right to left. The pages themselves are laid out right to left. */
+[dir="rtl"] .topbar,
+[dir="rtl"] .announce { direction: ltr; }
+[dir="rtl"] .topbar input,
+[dir="rtl"] .topbar .suggest { direction: rtl; }

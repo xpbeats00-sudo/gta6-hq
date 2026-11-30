@@ -227,7 +227,7 @@ function wikiCategoryMenu(root) {
       <h2 class="gm-title">${esc(c.label)}</h2>
       <p class="gm-tags"><span>${esc(c.group)}</span><span>${count ? `${count} ${count === 1 ? 'entry' : 'entries'}` : 'Not yet documented'}</span></p>
       <p>${esc(c.blurb)}</p>
-      ${some.length ? `<div class="gm-wiki-some">${some.map((e) => `<a href="${entryLink(c.key, e.slug)}" title="${esc(e.name)}"><img src="${esc(e.image)}" alt="" loading="lazy"><span>${esc(e.name)}</span></a>`).join('')}</div>` : ''}
+      ${some.length ? `<div class="gm-wiki-some${c.key === 'characters' ? ' is-portraits' : ''}">${some.map((e) => `<a href="${entryLink(c.key, e.slug)}" title="${esc(e.name)}"><img src="${esc(e.image)}" alt="" loading="lazy"><span>${esc(e.name)}</span></a>`).join('')}</div>` : ''}
       <p class="gm-wiki-actions"><a class="gm-open" href="${categoryHref(c.key)}">Open ${esc(c.label)} <kbd class="gm-key">Enter</kbd></a></p>`;
   }, start, (i) => { const k = cats[i]?.key; if (k) history.replaceState(null, '', `#/wiki?e=${k}`); });
   wireOpen(pane, (i) => categoryHref(cats[i].key));
