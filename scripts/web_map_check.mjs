@@ -81,7 +81,7 @@ const named = markers.find((p) => !p.spoiler && p.name && markers.filter((q) => 
 
 // The first visit's spoiler question is answered once, as a reader would.
 await open('/', '!!state.wiki');
-await run(`localStorage.setItem('gta6hq-settings', JSON.stringify({ 'spoiler-notice': '1', 'collab-seen': 'the-gta-wiki' })); true`);
+await run(`localStorage.setItem('gta6hq-settings', JSON.stringify({ 'spoiler-notice': '1', 'setup-seen': '1', 'collab-seen': 'the-gta-wiki' })); true`);
 
 await check('An old /map/ link opens the app\'s own map straight away, at that kind', async () => {
   if (!await open('/map/?kind=Gang+Operations')) return false;
