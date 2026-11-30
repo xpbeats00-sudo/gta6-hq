@@ -356,19 +356,20 @@ def border_glow(w, h, rx, uid='bg', speed=7):
 
 # ---------------------------------------------------------------- section headings
 
-# One wallpaper scene per heading: (file name, title, wallpaper video, how far down to centre the strip)
+# One wallpaper scene per heading: (file name, title, wallpaper video, how far down to centre the strip).
+# The strip is only about a fifth of the frame's height, so each focus puts it across a row of faces.
 HEADINGS = [
-    ('inside', "What's inside", 'gta-vi-jason-lucia-convertible-night', .3),
+    ('inside', "What's inside", 'gta-vi-club-vip', .17),
     ('intro', 'Pick your start-up', 'gta-vi-jason-lucia-nightclub', .22),
     ('manual', 'The Field Manual', 'gta-vi-hilltop-sunset', .55),
     ('install', 'Install', 'gta-vi-vice-city-skyline-night', .4),
     ('new', "What's new", 'gta-vi-car-meet-selfie', .3),
-    ('creators', 'Creators welcome', 'gta-vi-real-dimez-ocean-view', .12),
+    ('creators', 'Creators welcome', 'gta-vi-real-dimez-ocean-view', .02),
     ('questions', 'Questions', 'gta-vi-rusty-anchor-bar', .28),
     ('trust', 'How far to trust it', 'gta-vi-jason-lucia-bank-robbery', .22),
-    ('privacy', 'Privacy', 'gta-vi-canal-police-raid', .5),
-    ('credits', 'Credits and rights', 'gta-vi-delights-cabaret', .4),
-    ('developers', 'For developers', 'gta-vi-cal-hampton-boat', .25),
+    ('privacy', 'Privacy', 'gta-vi-ricardo-gas-station', .45),
+    ('credits', 'Credits and rights', 'gta-vi-dressing-room', .25),
+    ('developers', 'For developers', 'gta-vi-cal-hampton-boat', 0),
 ]
 
 
