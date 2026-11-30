@@ -1024,7 +1024,7 @@ function missionSteps(entry, index) {
 function missionStepsHtml(entry, guide) {
   if (!guide) return '<p class="gm-locked">No step-by-step guide yet: the Field Manual has no walkthrough of this one.</p>';
   return `<h3 class="gm-sub">Step by step</h3><ol class="gm-steps">${guide.steps.map((st, n) => {
-    const body = `<div class="gm-step-pic">${st.picture ? `<img src="${esc(st.picture)}" alt="" loading="lazy">` : `<span>${icon('route')}</span>`}</div><div><span class="gm-step-n">Step ${n + 1}</span><p>${esc(st.text)}</p></div>`;
+    const body = `<div class="gm-step-pic">${st.picture ? `<button type="button" class="gm-pic" data-gm-pic="${esc(st.picture)}" data-step-n="${n + 1}" aria-label="Show the step ${n + 1} picture full screen"><img src="${esc(st.picture)}" alt="" loading="lazy"></button>` : `<span>${icon('route')}</span>`}</div><div><span class="gm-step-n">Step ${n + 1}</span><p>${esc(st.text)}</p></div>`;
     return `<li class="gm-step">${st.spoiler && !showSpoilers ? veil('missions', entry, body) : body}</li>`;
   }).join('')}</ol>
   <p class="gm-note">The Field Manual's walkthrough (${esc(guide.page)}), step by step.</p>`;
@@ -1054,6 +1054,18 @@ function wireStepPictures(entry) {
     openLightbox({ ...(rec || { rights: 'unknown', credit: '' }), type: 'image', src, alt: rec?.alt || '', title: `${entry.name}: step ${btn.dataset.stepN}`, related: [] }, btn);
   }));
 }
+
+/** Step pictures in the game-style guides (Trophy Guides, mission steps) open full screen when clicked,
+    with their media record (credit, rights) when they have one. */
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button.gm-pic[data-gm-pic]');
+  if (!btn || typeof openLightbox !== 'function') return;
+  const src = btn.dataset.gmPic;
+  const media = await (mediaRecords ||= getJson('/api/media').catch(() => null));
+  const rec = (media?.images || []).find((m) => String(m.src || '').replace(/^\//, '') === src.replace(/^\//, ''));
+  const name = btn.closest('.gm-detail, .mission-steps, article')?.querySelector('.gm-title, h1, h2')?.textContent.trim() || 'Step';
+  openLightbox({ ...(rec || { rights: 'unknown', credit: '' }), type: 'image', src, alt: rec?.alt || '', title: `${name}: step ${btn.dataset.stepN}`, related: [] }, btn);
+});
 
 function related(entry) {
   // Spoiler entries the reader hasn't opened are left out; with none left there is no section at all.

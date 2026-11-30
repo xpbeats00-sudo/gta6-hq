@@ -1,17 +1,17 @@
 # Media rights audit
 
-Generated 2026-11-30 01:08 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-11-30 03:13 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3204 |
-| Records in `data/media.json` | 3134 |
-| Files with no record | 70 |
+| Media files on disk (`images/`, `wallpapers/`) | 3330 |
+| Records in `data/media.json` | 3330 |
+| Files with no record | 0 |
 | Records with no file | 0 |
-| Groups of identical files | 1 |
-| Files not used anywhere | 109 |
+| Groups of identical files | 5 |
+| Files not used anywhere | 121 |
 | Records missing source, licence, creator or description | 0 |
 | Records with no retrieval date | 21 |
 
@@ -22,8 +22,8 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | Decision | Files | Meaning |
 |---|---|---|
 | approved_for_distribution | 35 | Cleared to ship in a public package |
-| local_personal_use_only | 3069 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
-| unknown | 100 | Origin or rights not established |
+| local_personal_use_only | 3263 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
+| unknown | 32 | Origin or rights not established |
 | rejected | 0 | Must not be used |
 
 **No file is cleared for public distribution.** A public installer built today would have to leave out every picture and video.
@@ -34,84 +34,15 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 |---|---|
 | evidence_frame | 23 |
 | official_illustration | 142 |
-| owner_supplied_unverified | 138 |
-| third_party_screenshot | 2823 |
+| owner_supplied_unverified | 220 |
+| third_party_screenshot | 2937 |
 | unrecorded_source | 8 |
 
 `evidence_frame`: a frame of Rockstar's official video, used as evidence in the manual or as an entry picture. `official_illustration`: a Rockstar screenshot or artwork taken from one of Rockstar's own sites or accounts. `third_party_screenshot`: game imagery taken from another site (a wiki, a database or a news site), even when that site credits Rockstar; it is not counted as official. `owner_supplied_unverified`: supplied by the app owner, or cut from such a file; where it first came from is not recorded. `unrecorded_source`: no web address in the recorded source.
 
 ## Files with no record
 
-- `images/ui/challenges/combat-1.webp`
-- `images/ui/challenges/combat-10.webp`
-- `images/ui/challenges/combat-2.webp`
-- `images/ui/challenges/combat-3.webp`
-- `images/ui/challenges/combat-4.webp`
-- `images/ui/challenges/combat-5.webp`
-- `images/ui/challenges/combat-6.webp`
-- `images/ui/challenges/combat-7.webp`
-- `images/ui/challenges/combat-8.webp`
-- `images/ui/challenges/combat-9.webp`
-- `images/ui/challenges/criminal-1.webp`
-- `images/ui/challenges/criminal-10.webp`
-- `images/ui/challenges/criminal-2.webp`
-- `images/ui/challenges/criminal-3.webp`
-- `images/ui/challenges/criminal-4.webp`
-- `images/ui/challenges/criminal-5.webp`
-- `images/ui/challenges/criminal-6.webp`
-- `images/ui/challenges/criminal-7.webp`
-- `images/ui/challenges/criminal-8.webp`
-- `images/ui/challenges/criminal-9.webp`
-- `images/ui/challenges/exploration-1.webp`
-- `images/ui/challenges/exploration-10.webp`
-- `images/ui/challenges/exploration-2.webp`
-- `images/ui/challenges/exploration-3.webp`
-- `images/ui/challenges/exploration-4.webp`
-- `images/ui/challenges/exploration-5.webp`
-- `images/ui/challenges/exploration-6.webp`
-- `images/ui/challenges/exploration-7.webp`
-- `images/ui/challenges/exploration-8.webp`
-- `images/ui/challenges/exploration-9.webp`
-- `images/ui/challenges/fitness-1.webp`
-- `images/ui/challenges/fitness-10.webp`
-- `images/ui/challenges/fitness-2.webp`
-- `images/ui/challenges/fitness-3.webp`
-- `images/ui/challenges/fitness-4.webp`
-- `images/ui/challenges/fitness-5.webp`
-- `images/ui/challenges/fitness-6.webp`
-- `images/ui/challenges/fitness-7.webp`
-- `images/ui/challenges/fitness-8.webp`
-- `images/ui/challenges/fitness-9.webp`
-- `images/ui/challenges/sports-1.webp`
-- `images/ui/challenges/sports-10.webp`
-- `images/ui/challenges/sports-2.webp`
-- `images/ui/challenges/sports-3.webp`
-- `images/ui/challenges/sports-4.webp`
-- `images/ui/challenges/sports-5.webp`
-- `images/ui/challenges/sports-6.webp`
-- `images/ui/challenges/sports-7.webp`
-- `images/ui/challenges/sports-8.webp`
-- `images/ui/challenges/sports-9.webp`
-- `images/ui/challenges/survival-1.webp`
-- `images/ui/challenges/survival-10.webp`
-- `images/ui/challenges/survival-2.webp`
-- `images/ui/challenges/survival-3.webp`
-- `images/ui/challenges/survival-4.webp`
-- `images/ui/challenges/survival-5.webp`
-- `images/ui/challenges/survival-6.webp`
-- `images/ui/challenges/survival-7.webp`
-- `images/ui/challenges/survival-8.webp`
-- `images/ui/challenges/survival-9.webp`
-- `images/ui/challenges/vehicle-1.webp`
-- `images/ui/challenges/vehicle-10.webp`
-- `images/ui/challenges/vehicle-2.webp`
-- `images/ui/challenges/vehicle-3.webp`
-- `images/ui/challenges/vehicle-4.webp`
-- `images/ui/challenges/vehicle-5.webp`
-- `images/ui/challenges/vehicle-6.webp`
-- `images/ui/challenges/vehicle-7.webp`
-- `images/ui/challenges/vehicle-8.webp`
-- `images/ui/challenges/vehicle-9.webp`
+None.
 
 ## Records with no file
 
@@ -120,6 +51,10 @@ None.
 ## Identical files
 
 - `images/collectibles/stunt-jump-ocean-beach-mvp-park-north.jpg` = `images/collectibles/stunt-jump-ocean-beach-mvp-park-south.jpg`
+- `images/ui/hud/map-ambrosia-raceway.png` = `images/ui/hud/map-gellhorn-raceway.png` = `images/ui/hud/map-hamlet-boone-speedway.png` = `images/ui/hud/map-racing-introduction.png`
+- `images/ui/hud/map-book-swap.png` = `images/ui/hud/map-magazine.png`
+- `images/ui/hud/map-curiosity.png` = `images/ui/hud/map-landmark.png` = `images/ui/hud/map-sculpture.png`
+- `images/ui/hud/map-golf-course.png` = `images/ui/hud/map-mini-golf-course.png`
 
 ## Files not used anywhere
 
@@ -151,6 +86,7 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/editions/vintage-looks-05.jpg`
 - `images/editions/vintage-vice-city-pack-01.jpg`
 - `images/manual/footage/circuit-race-1742.jpg`
+- `images/map-icons/meditation.svg`
 - `images/map/walker-lucia.png`
 - `images/ui/challenges/combat-1.webp`
 - `images/ui/challenges/combat-10.webp`
@@ -192,6 +128,16 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/ui/challenges/fitness-7.webp`
 - `images/ui/challenges/fitness-8.webp`
 - `images/ui/challenges/fitness-9.webp`
+- `images/ui/challenges/shopping-1.webp`
+- `images/ui/challenges/shopping-10.webp`
+- `images/ui/challenges/shopping-2.webp`
+- `images/ui/challenges/shopping-3.webp`
+- `images/ui/challenges/shopping-4.webp`
+- `images/ui/challenges/shopping-5.webp`
+- `images/ui/challenges/shopping-6.webp`
+- `images/ui/challenges/shopping-7.webp`
+- `images/ui/challenges/shopping-8.webp`
+- `images/ui/challenges/shopping-9.webp`
 - `images/ui/challenges/sports-1.webp`
 - `images/ui/challenges/sports-10.webp`
 - `images/ui/challenges/sports-2.webp`
@@ -222,6 +168,7 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/ui/challenges/vehicle-7.webp`
 - `images/ui/challenges/vehicle-8.webp`
 - `images/ui/challenges/vehicle-9.webp`
+- `images/ui/controller-xbox.webp`
 - `images/vehicles/67-transgressor.jpg`
 - `images/vehicles/benefactor-shafter-s.jpg`
 - `images/vehicles/benefactor-shafter-v12.jpg`

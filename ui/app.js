@@ -188,9 +188,50 @@ const HERO_WALLPAPERS = [
   '/wallpapers/gta-vi-dressing-room.mp4',
   '/wallpapers/gta-vi-car-meet-selfie.mp4',
   '/wallpapers/gta-vi-club-vip.mp4',
+  '/wallpapers/gta-vi-delights-cabaret.mp4',
+  '/wallpapers/gta-vi-vice-city-skyline-night.mp4',
   '/wallpapers/gta-vi-vice-city-skyline-night.mp4',
   '/wallpapers/gta-vi-delights-cabaret.mp4',
 ];
+/** Where each wallpaper's subject sits, from the top (0%) to the bottom (100%). The banner is much wider
+    than the videos, so only part of each frame's height shows; this keeps faces in it, and the pier
+    showdown's logo out from behind the title. Anything not listed is centred. */
+const HERO_FOCUS = {
+  'couple-on-muscle-car-pastel-palms': 50,
+  'jason-and-lucia-vice-city-sunset-gta-vi': 0,
+  'pier-showdown-jason-lucia': 100,
+  'dawn-of-the-heist': 0,
+  'pink-neon-logo-reflection': 50,
+  'jason-lucia-gas-station': 25,
+  'cal-hampton-boat': 0,
+  'boobie-ike-club': 0,
+  'drequan-priest-jack-of-hearts': 10,
+  'real-dimez-ocean-view': 0,
+  'raul-bautista-duffel': 0,
+  'brian-heder-boat-yard': 0,
+  'jason-lucia-nightclub': 30,
+  'jason-lucia-bank-robbery': 10,
+  'hilltop-sunset': 50,
+  'jason-lucia-car-window': 20,
+  'rusty-anchor-bar': 20,
+  'lucia-shootout-convertible': 40,
+  'jason-lucia-convertible-night': 10,
+  'jason-motorbike-police': 10,
+  'jason-biker-standoff': 25,
+  'dirt-bikes-hallway': 10,
+  'canal-police-raid': 50,
+  'dancer-money': 50,
+  'dog-and-owner': 30,
+  'trap-house-crew': 10,
+  'tattooed-crew': 10,
+  'ricardo-gas-station': 50,
+  'dressing-room': 30,
+  'car-meet-selfie': 30,
+  'club-vip': 30,
+  'delights-cabaret': 30,
+  'vice-city-skyline-night': 60,
+};
+const heroFocus = (src) => `50% ${HERO_FOCUS[String(src).replace(/^.*\/(gta-6-|gta-vi-)?|\.mp4$/g, '')] ?? 50}%`;
 const HERO_FADE_MS = 1400;
 // ---------- inline spoilers ----------
 // Whole entries marked `spoiler` are handled at the top of this file. This covers single

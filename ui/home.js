@@ -66,7 +66,7 @@ function renderHome() {
 
   view.innerHTML = `
     <section class="hero" aria-label="${esc(game.title)}">
-      ${STORE ? heroScene() : `<video class="hero-video is-on" src="${HERO_WALLPAPERS[0]}"
+      ${STORE ? heroScene() : `<video class="hero-video is-on" src="${HERO_WALLPAPERS[0]}" style="object-position: ${heroFocus(HERO_WALLPAPERS[0])}"
         poster="/images/artwork/muscle-car-pastel-palms.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
       <video class="hero-video" muted playsinline preload="none" aria-hidden="true"></video>`}
       <div class="hero-shade"></div>
@@ -196,6 +196,7 @@ function renderHome() {
     // Loaded and ready, but not playing until its turn.
     next.autoplay = false;
     next.src = HERO_WALLPAPERS[(playing + 1) % HERO_WALLPAPERS.length];
+    next.style.objectPosition = heroFocus(next.src);
     next.load();
   };
   const crossFade = () => {

@@ -761,6 +761,20 @@ await check('Entry pages: a verification panel with status, confidence, sources,
   return want.every((w) => rows.includes(w)) && /Confirmed|Partially|Unverified/.test(status) && /Picture:/.test(evidence) ? `${status}; ${evidence.slice(0, 40)}` : false;
 });
 
+await check('Trophy Guides: a step picture opens full screen when clicked, and Escape closes it', async () => {
+  await run(`setSpoilers(true); true`);
+  await go('#/trophies', 1500);
+  const found = await waitFor(`(() => { for (const li of document.querySelectorAll('.gm-list li')) { li.click(); if (document.querySelector('button.gm-pic')) return true; } return false; })()`, 10000);
+  if (!found) { await run(`setSpoilers(false); true`); throw new Error('no trophy with a step picture'); }
+  await run(`document.querySelector('button.gm-pic').click(); true`);
+  const open = await waitFor(`!document.getElementById('lightbox').hidden && !!document.querySelector('#lightbox .lightbox-stage img')`, 5000);
+  const title = await run(`document.querySelector('#lightbox .lightbox-caption b')?.textContent || ''`);
+  await key('Escape');
+  const closed = await waitFor(`document.getElementById('lightbox').hidden`, 3000);
+  await run(`setSpoilers(false); true`);
+  return open && closed && /: step \d+$/.test(title) ? title : false;
+});
+
 await check('Challenges: eight tabs of ten picture tiles; choosing one shows its requirement; Completed is saved', async () => {
   await go('#/challenges/criminal', 1500);
   await waitFor(`document.querySelectorAll('.ch-tile').length === 10`, 10000);
