@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-11-30 01:22 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-11-30 20:48 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
@@ -21,7 +21,7 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py` from the live data file
 | Achievements | 55 | 0 | 55 | 0 |
 | **Total** | **3541** | 0 | 3271 | 1 |
 
-Sources in the registry: 1931. Map markers: 6629 in 12 categories.
+Sources in the registry: 1932. Map markers: 6629 in 12 categories.
 
 ## Field Manual
 
@@ -82,12 +82,12 @@ Manual sources: 868 checked, 1 listed but not checked.
 
 ## Media
 
-Records in `data/media.json`: 3179.
+Records in `data/media.json`: 3295.
 
 | Rights status | Records |
 |---|---|
 | approved | 35 |
-| permission_required | 3120 |
-| unknown | 24 |
+| permission_required | 3234 |
+| unknown | 26 |
 
-Files on disk: `images/` 3144 (344.3 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1141 files (285.1 MB).
+Files on disk: `images/` 3260 (346.1 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1141 files (285.1 MB).
