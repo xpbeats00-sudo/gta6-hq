@@ -1,19 +1,19 @@
 # Repository inventory
 
-Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 53 | 3.9 MB |
-| `data/` | 82 | 10.4 MB |
-| `images/` | 3144 | 344.3 MB |
+| `ui/` | 53 | 4.0 MB |
+| `data/` | 82 | 10.5 MB |
+| `images/` | 3260 | 346.1 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
 | `scripts/` | 45 | 0.6 MB |
 | `cache/` | 1141 | 285.1 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3208 | 1167.3 MB |
+| `target/release/` | 3232 | 1182.1 MB |
 
 ## Source files
 
@@ -32,49 +32,49 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `src/update.rs` | 540 |
 | `src/userdata.rs` | 236 |
 | `src/window.rs` | 320 |
-| `ui/app.js` | 574 |
+| `ui/app.js` | 615 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
-| `ui/core.js` | 1631 |
+| `ui/core.js` | 1643 |
 | `ui/encyclopedia.js` | 731 |
 | `ui/explore.js` | 809 |
-| `ui/home.js` | 300 |
+| `ui/home.js` | 301 |
 | `ui/hundred.js` | 228 |
 | `ui/i18n.js` | 234 |
 | `ui/icons.js` | 55 |
 | `ui/journal.js` | 275 |
 | `ui/manual.js` | 681 |
-| `ui/map.js` | 1638 |
+| `ui/map.js` | 1639 |
 | `ui/map3d.js` | 296 |
 | `ui/media.js` | 157 |
-| `ui/menus.js` | 421 |
-| `ui/more.js` | 285 |
+| `ui/menus.js` | 380 |
+| `ui/more.js` | 366 |
 | `ui/research.js` | 711 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
-| `ui/shell.js` | 126 |
+| `ui/shell.js` | 149 |
 | `ui/splash.js` | 184 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 555 |
+| `ui/research.css` | 541 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 451 |
+| `ui/shell.css` | 461 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
 | `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3184 |
+| `data/media.json` | 3300 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1193 |
 | `data/wiki/achievements.json` | 2918 |
 | `data/wiki/activities.01-official-previews.json` | 60 |
 | `data/wiki/activities.02-drones-ranges-and-arcade.json` | 1027 |
-| `data/wiki/activities.03-races-and-pastimes.json` | 657 |
+| `data/wiki/activities.03-races-and-pastimes.json` | 659 |
 | `data/wiki/activities.04-hoops-races-and-challenges.json` | 4496 |
 | `data/wiki/activities.05-other-activities.json` | 100 |
 | `data/wiki/businesses.01-brands-and-official-shops.json` | 182 |
@@ -86,7 +86,7 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/characters.02-cast.json` | 1473 |
 | `data/wiki/characters.03-supporting-and-minor-characters.json` | 548 |
 | `data/wiki/collectibles.01-cocaine-flamingos.json` | 3247 |
-| `data/wiki/collectibles.02-overviews.json` | 213 |
+| `data/wiki/collectibles.02-overviews.json` | 217 |
 | `data/wiki/collectibles.03-sets-reading-and-meditation.json` | 2603 |
 | `data/wiki/collectibles.04-wrecks-and-waink.json` | 1244 |
 | `data/wiki/collectibles.05-cards-and-street-art.json` | 17701 |
@@ -98,7 +98,7 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/factions.json` | 381 |
 | `data/wiki/gameplay.01-glitches.json` | 68 |
 | `data/wiki/gameplay.02-cheats-challenges-and-jobs.json` | 742 |
-| `data/wiki/gameplay.03-systems.json` | 1436 |
+| `data/wiki/gameplay.03-systems.json` | 1440 |
 | `data/wiki/gameplay.04-robbery-jobs.json` | 337 |
 | `data/wiki/gameplay.05-menus-and-options.json` | 339 |
 | `data/wiki/gameplay.06-interactions-easter-eggs-and-travel.json` | 491 |
@@ -114,16 +114,16 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/map.02-gtabase.json` | 48935 |
 | `data/wiki/missions.01-more-strangers-and-freaks.json` | 698 |
 | `data/wiki/missions.02-chapter-lists.json` | 245 |
-| `data/wiki/missions.03-every-mission.json` | 6459 |
+| `data/wiki/missions.03-every-mission.json` | 6463 |
 | `data/wiki/missions.04-more-missions.json` | 463 |
 | `data/wiki/music.json` | 938 |
-| `data/wiki/news.json` | 184 |
+| `data/wiki/news.json` | 216 |
 | `data/wiki/sources.gtabase-leonida-and-gta-scoop.json` | 2550 |
 | `data/wiki/sources.gtabase-strangers.json` | 163 |
 | `data/wiki/sources.launch-week.json` | 9961 |
 | `data/wiki/sources.menu-captures.json` | 212 |
 | `data/wiki/sources.metaforge-cards.json` | 30 |
-| `data/wiki/sources.patch-news-and-cast.json` | 142 |
+| `data/wiki/sources.patch-news-and-cast.json` | 149 |
 | `data/wiki/sources.previews.json` | 9 |
 | `data/wiki/sources.radio-cast-and-missions.json` | 198 |
 | `data/wiki/sources.safe-codes.json` | 114 |
@@ -169,7 +169,7 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_live_wallpapers.py` | 282 |
 | `scripts/make_posters.py` | 23 |
 | `scripts/make_readme_art.py` | 166 |
-| `scripts/make_readme_banners.py` | 467 |
+| `scripts/make_readme_banners.py` | 468 |
 | `scripts/make_readme_svg.py` | 182 |
 | `scripts/make_social_preview.py` | 111 |
 | `scripts/make_store_art.py` | 167 |
@@ -184,7 +184,7 @@ Generated 2026-11-30 01:22 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/suite_data.mjs` | 61 |
 | `scripts/test_assistant.py` | 291 |
 | `scripts/ui_features.mjs` | 530 |
-| `scripts/ui_pages.mjs` | 803 |
+| `scripts/ui_pages.mjs` | 817 |
 | `scripts/web_map_check.mjs` | 188 |
 
 ## Top level

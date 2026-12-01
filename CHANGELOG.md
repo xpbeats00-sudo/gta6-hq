@@ -2,6 +2,20 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.7 (30 November 2026)
+
+Real controller pictures, nearly a hundred more of the game's icons, and Rockstar's second patch.
+
+- **Controls** show pictures of a real Xbox Series controller and a DualSense instead of our drawings, with every label pointing at its button. A wider label column keeps most actions on one line.
+- **Icons Explained** grows from 81 to 179 of the game's icons: oxygen, the wanted "recognized" icons, electric charge, nine phone apps, the map index and a full map legend.
+- **Map pins:** Meditation Spots and Kitty Litter Labs use the game's own icons, and pawn shops, mini golf and 919 get pins of their own.
+- **Pictures open full screen** when you click a step picture in Trophy Guides and missions.
+- **The sidebar folds:** click Browse, Track or Guides to fold that group away. The app remembers it.
+- **Home banners** keep faces in frame on wide windows, and two new videos join the rotation: the Delights cabaret and the Vice City skyline at night.
+- **More pictures:** Kelly County, Lummox County and Lake Leonida (Rockstar's own screenshots), and the emblems of eight factions that had no artwork.
+- **Title Update 930.087.001:** a news entry on Rockstar's November 30 patch, and notes on the stunts, autosave, BuckMe, Fully Catered, It's A Date! and Xbox frame-rate entries it fixes.
+- The new labels are translated into all ten languages.
+
 ## 0.3.6 (30 November 2026)
 
 The app in eleven languages, and the game's Challenges screen.

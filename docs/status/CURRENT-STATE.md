@@ -1,20 +1,20 @@
 # GTA 6 HQ: current state
 
-Generated 2026-11-30 01:22 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-11-30 20:48 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
-| App version | 0.3.6 (`Cargo.toml`) |
-| Version control | Commit 9cddb5e on release/0.3.6, 7 uncommitted paths. |
+| App version | 0.3.7 (`Cargo.toml`) |
+| Version control | Commit 7a038b2 on release/0.3.7, 7 uncommitted paths. |
 | Encyclopedia | 3541 entries in 13 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
-| Media records | 3179: 35 approved, 3120 permission_required, 24 unknown |
+| Media records | 3295: 35 approved, 3234 permission_required, 26 unknown |
 | Map | 6629 markers; tile cache 1141 files, 285.1 MB; never pruned, limited to 1,365 tiles by the zoom limit |
 | Formatting | Pass |
 | Clippy, warnings as errors | Pass |
 | Tests | Pass. 94 passed, 0 failed |
 | Release build | Pass |
-| Data validator | Pass. 0 errors, 3181 warnings; by check: duplicate-media 1, no-sources 1, rights-unconfirmed 3144, unlisted-media 35 |
+| Data validator | Pass. 0 errors, 3301 warnings; by check: duplicate-media 5, no-sources 1, rights-unconfirmed 3260, unlisted-media 35 |
 | Interface languages | Pass |
 | JavaScript syntax | 33 of 33 files pass `node --check` |
 
