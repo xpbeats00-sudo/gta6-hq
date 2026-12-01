@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-11-30 03:13 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-01 13:35 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -42,7 +42,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3263)
+## Local personal use only (3268)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -275,20 +275,24 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/dwnply.jpg`
 - `images/characters/eddie-acosta.jpg`
 - `images/characters/felipe.jpg`
+- `images/characters/frankie-delight.jpg`
 - `images/characters/freddie.jpg`
 - `images/characters/jason-duval.jpg`
 - `images/characters/joe-probation-officer.jpg`
 - `images/characters/joey.jpg`
 - `images/characters/karim.jpg`
 - `images/characters/kat.jpg`
+- `images/characters/kent-paul.jpg`
 - `images/characters/kenton-rees.jpg`
 - `images/characters/kirk.jpg`
 - `images/characters/kordell.jpg`
 - `images/characters/linda.jpg`
+- `images/characters/lorena.jpg`
 - `images/characters/lori-heder.jpg`
 - `images/characters/lucia-caminos.jpg`
 - `images/characters/macca-the-gator.jpg`
 - `images/characters/mandy.jpg`
+- `images/characters/manuel.jpg`
 - `images/characters/mattia.jpg`
 - `images/characters/mendez.jpg`
 - `images/characters/mia-caminos.jpg`
@@ -298,6 +302,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/peggy.jpg`
 - `images/characters/petra-navarro.jpg`
 - `images/characters/phil.jpg`
+- `images/characters/raina.jpg`
 - `images/characters/raul-bautista.jpg`
 - `images/characters/raymond.jpg`
 - `images/characters/real-dimez.jpg`
