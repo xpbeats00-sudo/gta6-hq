@@ -3484,7 +3484,8 @@
       "GTABase's page names no playable lead for it.",
       "GTABase lists no trophy or achievement for it.",
       "GTABase had not published its step-by-step walkthrough for this mission when checked, so it gives no start point, reward or unlocks.",
-      "PowerPyx's walkthrough hub lists it sixth in Chapter 4 but still had no page for it when re-checked."
+      "PowerPyx's walkthrough hub lists it sixth in Chapter 4 but still had no page for it when re-checked.",
+      "Rockstar's Title Update 930.087.001 (November 30) fixes this mission's marker disappearing from the map."
     ],
     "tags": [
       "chapter 4",
@@ -3500,7 +3501,8 @@
     "sources": [
       "powerpyx-walkthrough",
       "gtabase-missions",
-      "gtabase-its-a-date"
+      "gtabase-its-a-date",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-18",
     "spoiler": true
@@ -4345,7 +4347,8 @@
       "GTABase lists no trophy or achievement for it.",
       "GTABase had not published its step-by-step walkthrough for this mission when checked, so it gives no start point, reward or unlocks.",
       "PowerPyx's walkthrough hub lists it in Chapter 4 under its VCIA Takedown tag but still had no page for it when re-checked.",
-      "KeenGamer's walkthrough says the job is stealing the catering vehicle needed for the airport operation; TechWiser's map label is Steal a Catering Truck."
+      "KeenGamer's walkthrough says the job is stealing the catering vehicle needed for the airport operation; TechWiser's map label is Steal a Catering Truck.",
+      "Rockstar's Title Update 930.087.001 (November 30) addresses the mission appearing twice and becoming impossible to finish: after the update, restarting the game clears it."
     ],
     "tags": [
       "chapter 4",
@@ -4365,7 +4368,8 @@
       "gtabase-missions",
       "gtabase-fully-catered",
       "keengamer-walkthrough",
-      "techwiser-missions"
+      "techwiser-missions",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-19",
     "spoiler": true,

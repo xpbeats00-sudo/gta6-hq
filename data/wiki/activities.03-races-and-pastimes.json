@@ -579,7 +579,8 @@
     "name": "Stunts",
     "summary": "The game tracks 397 stunts: stunt jumps, flights under bridges, knife flights and base jumps.",
     "body": [
-      "PowerPyx gives 130 stunt jumps, 202 under-the-bridge flights, 40 knife flights and 25 base jumps, with any 300 counting for the completion checklist."
+      "PowerPyx gives 130 stunt jumps, 202 under-the-bridge flights, 40 knife flights and 25 base jumps, with any 300 counting for the completion checklist.",
+      "Rockstar's Title Update 930.087.001 (November 30) fixes stunt jumps that did not register, which could stop the reward for finishing them all from unlocking."
     ],
     "tags": [
       "base jump",
@@ -595,7 +596,8 @@
     "confidence": "corroborated",
     "sources": [
       "ppx-100",
-      "ppx-database"
+      "ppx-database",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-18",
     "spoiler": true
