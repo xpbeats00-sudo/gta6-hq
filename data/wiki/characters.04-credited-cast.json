@@ -1,0 +1,359 @@
+[
+  {
+    "slug": "papa-audacity",
+    "name": "Papa Audacity",
+    "summary": "A loud daredevil stuntman who sells his own brand, AudaCity, complete with its own cryptocurrency.",
+    "body": [
+      "GTABase says Jason and Lucia meet him in Chapter 3 at a stunt show in an Ocean Beach park, advertised on a poster in the Bayside Apartment lobby.",
+      "His Strangers and Freaks strand has six missions, starting with The Unknown Stuntman and ending at the AudaCity launch party, and finishing them counts toward the Strangers and Freaks trophy.",
+      "Rockstar's credits list Brian Furey as Papa Audacity."
+    ],
+    "role": "Daredevil stuntman",
+    "group": "supporting",
+    "tags": [
+      "strangers and freaks",
+      "stunts",
+      "audacity",
+      "crypto",
+      "ocean beach"
+    ],
+    "facts": {
+      "voice_actor": "Brian Furey",
+      "occupation": "Stuntman and entrepreneur (AudaCity)",
+      "home": "Ocean Beach, Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-papa-audacity",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "cisco-delgado",
+    "name": "Francisco \"Cisco\" Delgado",
+    "summary": "A bodybuilder in Kordell Grant's crew at the Ajax Gym in Vice City.",
+    "body": [
+      "GTABase says Lucia gets to know him while training at the gym in Amateur Hour, and that he is part of the crew through the run-up to VCIA Takedown, alongside Nate.",
+      "Rockstar's credits list Mario D'Leon as Francisco \"Cisco\" Delgado."
+    ],
+    "role": "Bodybuilder in Kordell's crew",
+    "group": "supporting",
+    "tags": [
+      "cisco",
+      "kordell",
+      "ajax gym",
+      "bodybuilder",
+      "chapter 4"
+    ],
+    "facts": {
+      "voice_actor": "Mario D'Leon",
+      "affiliation": "Kordell Grant's crew",
+      "occupation": "Bodybuilder",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-francisco-delgado",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "cesar-navarro",
+    "name": "César Navarro",
+    "summary": "Megamundo's director of the board, the most senior person in the company.",
+    "body": [
+      "GTABase describes him as an elderly, white-haired man in a black suit, who opens the speeches at the Megamundo headquarters conference in Party Hard.",
+      "He is Petra Navarro's father, Andrés de León's father-in-law and Rafa's grandfather.",
+      "Rockstar's credits list Anthony Ruiz as César Navarro."
+    ],
+    "role": "Head of the Megamundo board",
+    "group": "supporting",
+    "tags": [
+      "megamundo",
+      "navarro",
+      "party hard",
+      "chapter 4"
+    ],
+    "facts": {
+      "voice_actor": "Anthony Ruiz",
+      "affiliation": "Megamundo; Petra Navarro (daughter)",
+      "occupation": "Director of the board, Megamundo",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-cesar-navarro",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "gustavo-herrera",
+    "name": "Gustavo Herrera",
+    "summary": "One of César Navarro's security team.",
+    "body": [
+      "GTABase says he is seen in the lobby in Party Hard, where César tells him off at the end for leaving the protecting to Jason and Lucia. He turns up again in Child's Play.",
+      "Rockstar's credits list Josue Gutierrez as Gustavo Herrera."
+    ],
+    "role": "César Navarro's bodyguard",
+    "group": "supporting",
+    "tags": [
+      "bodyguard",
+      "megamundo",
+      "navarro",
+      "chapter 4"
+    ],
+    "facts": {
+      "voice_actor": "Josue Gutierrez",
+      "affiliation": "César Navarro",
+      "occupation": "Bodyguard"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-gustavo-herrera",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "kd",
+    "name": "KD",
+    "summary": "A character named in the main cast of Rockstar's credits.",
+    "body": [
+      "Rockstar's credits list Jordan J. Adams as KD, among the Chapter 4 characters (between Gustavo Herrera and Rafa de León Navarro).",
+      "No guide read for this app says yet who KD is or where KD appears, and there is no picture."
+    ],
+    "role": "Credited character",
+    "group": "supporting",
+    "tags": [
+      "kd",
+      "cast"
+    ],
+    "facts": {
+      "voice_actor": "Jordan J. Adams"
+    },
+    "confidence": "official",
+    "sources": [
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "omar-dawoud",
+    "name": "Omar Dawoud",
+    "summary": "The man who hires baggage handlers at Vice City International Airport.",
+    "body": [
+      "GTABase says Andrea introduces Jason to him in Too Much Baggage, posing as a staffing agency, and he shows Jason round on his first day.",
+      "In Close Surveillance Kordell's crew pays him a visit and Jason and Lucia bug his apartment; he is involved again in VCIA Takedown.",
+      "Rockstar's credits list Barzin Akhavan as Omar Dawoud."
+    ],
+    "role": "Airport hiring officer",
+    "group": "supporting",
+    "tags": [
+      "airport",
+      "vcia",
+      "baggage",
+      "chapter 4"
+    ],
+    "facts": {
+      "voice_actor": "Barzin Akhavan",
+      "occupation": "Hiring officer, Vice City International Airport",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-omar-dawoud",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "dardan",
+    "name": "Dardan",
+    "summary": "An Albanian Mafia man who keeps watch over Giorgio Gallo in his Vice City penthouse.",
+    "body": [
+      "GTABase says the Albanians Giorgio owes a lot of money to put him there. Jason and Lucia meet him in Starting From Zero, when he shows them to their room, and he is around for the rest of their stay, in missions such as VC Baby and Protective Custody.",
+      "Rockstar's credits list Jake Ventimiglia as Dardan."
+    ],
+    "role": "Albanian Mafia enforcer",
+    "group": "supporting",
+    "tags": [
+      "albanian",
+      "mafia",
+      "giorgio",
+      "penthouse",
+      "chapter 5"
+    ],
+    "facts": {
+      "voice_actor": "Jake Ventimiglia",
+      "affiliation": "Albanian Mafia",
+      "occupation": "Enforcer",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-dardan",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "giorgio-gallo",
+    "name": "Giorgio Gallo",
+    "summary": "A wealthy Vice City shipping magnate and Mattia's boss.",
+    "body": [
+      "GTABase says his name first comes up as a possible buyer when Raul's crew wants to sell a valuable hard drive. Jason and Lucia meet him at the end of Chapter 4 in Starting From Zero, and he sets up Chapter 5's first job, Bird in the Hand.",
+      "He also appears in Taking Liberties, VC Baby, Unfinished Business and Protective Custody.",
+      "Rockstar's credits list Sergio Castellitto as Giorgio Gallo."
+    ],
+    "role": "Shipping magnate",
+    "group": "supporting",
+    "tags": [
+      "shipping",
+      "mattia",
+      "chapter 5",
+      "penthouse"
+    ],
+    "facts": {
+      "voice_actor": "Sergio Castellitto",
+      "affiliation": "Mattia Tauro (works for him)",
+      "occupation": "Shipping magnate",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-giorgio-gallo",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "liz-jackson",
+    "name": "Liz Jackson",
+    "summary": "Giorgio Gallo's MMA trainer, one of the three specialists who work with him in Chapter 5.",
+    "body": [
+      "GTABase says Jason and Lucia first meet her in Bird in the Hand, and that she helps the crew in Operation Savage Glory. The other two specialists are Vinny Capsik and Kevin Kueh.",
+      "Rockstar's credits list Tifané Williams as Liz Jackson."
+    ],
+    "role": "Giorgio Gallo's MMA trainer",
+    "group": "supporting",
+    "tags": [
+      "liz",
+      "mma",
+      "giorgio",
+      "specialist",
+      "chapter 5"
+    ],
+    "facts": {
+      "voice_actor": "Tifané Williams",
+      "affiliation": "Giorgio Gallo",
+      "occupation": "MMA trainer",
+      "home": "Vice City"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtabase-liz",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "kevin-kueh",
+    "name": "Kevin Kueh",
+    "summary": "One of the three specialists who work for Giorgio Gallo, with Liz Jackson and Vinny Capsik.",
+    "body": [
+      "GTA Wiki lists him as working for Giorgio Gallo alongside Liz Jackson and Vinny Capsik. There is no picture of him yet.",
+      "Rockstar's credits list Abraham Lim as Kevin Kueh."
+    ],
+    "role": "Specialist working for Giorgio Gallo",
+    "group": "supporting",
+    "tags": [
+      "kevin",
+      "giorgio",
+      "specialist",
+      "chapter 5"
+    ],
+    "facts": {
+      "voice_actor": "Abraham Lim",
+      "affiliation": "Giorgio Gallo",
+      "home": "Leonida"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtawiki-kevin-kueh",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "the-hitman",
+    "name": "The Hitman",
+    "summary": "A hitman who comes to Leonida over a shipment Giorgio Gallo lost.",
+    "body": [
+      "Rockstar's credits list him only as The Hitman, played by Michael Hollick, the actor who played Niko Bellic in Grand Theft Auto IV.",
+      "GTA Wiki identifies him as Niko Bellic, now working as a hitman. It says he confronts Giorgio in Taking Liberties over the lost shipment, gives him one last chance, and later meets Jason and Lucia after they recover it, before heading home."
+    ],
+    "role": "Hitman from out of town",
+    "group": "supporting",
+    "tags": [
+      "hitman",
+      "niko bellic",
+      "gta iv",
+      "liberty city",
+      "giorgio",
+      "chapter 5"
+    ],
+    "facts": {
+      "voice_actor": "Michael Hollick",
+      "occupation": "Hitman"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtawiki-niko-bellic",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  },
+  {
+    "slug": "sarah-fitzroy",
+    "name": "Deputy Sarah Fitzroy",
+    "summary": "A police deputy at the station where Jason is held in Chapter 5.",
+    "body": [
+      "GTA Wiki says she is introduced in Protective Custody (Meet with Abe) and lists her with the Hamlet Police Department.",
+      "Rockstar's credits list Kelly Grago as Deputy Sarah Fitzroy."
+    ],
+    "role": "Police deputy",
+    "group": "supporting",
+    "tags": [
+      "police",
+      "deputy",
+      "fitzroy",
+      "chapter 5"
+    ],
+    "facts": {
+      "voice_actor": "Kelly Grago",
+      "affiliation": "Hamlet Police Department",
+      "occupation": "Police deputy"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtawiki-sarah-fitzroy",
+      "rockstar-vi-credits"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": true
+  }
+]
