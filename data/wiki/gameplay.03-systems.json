@@ -126,7 +126,8 @@
       "GamesRadar+ says the proceeds of a vehicle sold at a Pay 'n' Spray go straight into BuckMe unless the balance limit has been reached, and that RydeMe fares are drawn from BuckMe while Paradise Taxi takes pocket cash.",
       "PowerPyx lists a Shopping challenge, Nest Egg, for banking 1,500,000 dollars in the BuckMe checking account.",
       "IGN says the first BuckMe savings milestone is 5,000 dollars and that savings milestones pay interest bonuses.",
-      "IGN says cash carried when the player dies is lost, which is why it advises banking cash at an ATM as soon as BuckMe is set up in the Chapter 1 mission Buck Me, along with any cash stashed in the safehouse bedroom."
+      "IGN says cash carried when the player dies is lost, which is why it advises banking cash at an ATM as soon as BuckMe is set up in the Chapter 1 mission Buck Me, along with any cash stashed in the safehouse bedroom.",
+      "Rockstar's Title Update 930.087.001 (November 30) fixes interest payments on BuckMe balances not being paid."
     ],
     "tags": [
       "bank",
@@ -149,7 +150,8 @@
       "gr-fast-travel",
       "gr-sell-cars",
       "ppx-challenge-list",
-      "ign-money-early"
+      "ign-money-early",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-19",
     "spoiler": true
@@ -1092,7 +1094,8 @@
       "GamesRadar+ says the autosave triggers after missions, when Wasted or Busted, and after major open-world encounters; PowerPyx says loading an older manual save overwrites the autosave too.",
       "PowerPyx and GamesRadar+ say activating any cheat disables saving, and GamesRadar+ says the game must then be quit and a save reloaded.",
       "All three guides advise keeping a save at the start and end of each of the five chapters because missions cannot be replayed; GameSpot adds that earlier homes can only be revisited this way.",
-      "DayOne's review reports that resuming through the console's Quick Resume caused visual glitches which saving and reloading fixed."
+      "DayOne's review reports that resuming through the console's Quick Resume caused visual glitches which saving and reloading fixed.",
+      "Rockstar's Title Update 930.087.001 (November 30) fixes the 'unable to autosave' warning appearing when it should not."
     ],
     "tags": [
       "autosave",
@@ -1112,7 +1115,8 @@
       "gs-save",
       "gs-tips",
       "dayone-review",
-      "ppx-trophy-guide"
+      "ppx-trophy-guide",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-18",
     "spoiler": true,

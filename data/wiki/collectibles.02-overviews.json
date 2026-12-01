@@ -80,7 +80,8 @@
     "name": "Stunts",
     "summary": "PowerPyx counts 397 stunts: 130 stunt jumps, 202 flights under bridges, 40 knife flights and 25 base jumps. The 100% checklist asks for 300.",
     "body": [
-      "The Cunning Stunts trophy is earned at 250."
+      "The Cunning Stunts trophy is earned at 250.",
+      "Rockstar's Title Update 930.087.001 (November 30) fixes stunt jumps that did not register, which could stop the reward for finishing them all from unlocking."
     ],
     "related": [
       "achievements/cunning-stunts"
@@ -97,7 +98,8 @@
     },
     "confidence": "corroborated",
     "sources": [
-      "powerpyx-100"
+      "powerpyx-100",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-18",
     "spoiler": true
@@ -156,7 +158,9 @@
     "verified": "2026-11-19",
     "spoiler": true,
     "body": [
-      "IGN agrees there are 125 Cocaine Flamingos and says the ones holding cocaine are lawn flamingos with a white beak, broken open like pinatas; each one broken fills in the collection page, and the cocaine can be sold.", "The app lists the 113 spots GTABase's map marks (at least 115 flamingos, since some spots hold two or three), each one to tick in the Collectible Tracker and shown on the map. That is more than the 100 the checklist asks for; the other 10 or so of the 125 are not on that map."]
+      "IGN agrees there are 125 Cocaine Flamingos and says the ones holding cocaine are lawn flamingos with a white beak, broken open like pinatas; each one broken fills in the collection page, and the cocaine can be sold.",
+      "The app lists the 113 spots GTABase's map marks (at least 115 flamingos, since some spots hold two or three), each one to tick in the Collectible Tracker and shown on the map. That is more than the 100 the checklist asks for; the other 10 or so of the 125 are not on that map."
+    ]
   },
   {
     "slug": "meditation-spots",

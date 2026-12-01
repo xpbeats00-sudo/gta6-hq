@@ -1,5 +1,35 @@
 [
   {
+    "slug": "title-update-930-087-001",
+    "name": "Title Update 930.087.001",
+    "date": "2026-11-30",
+    "summary": "Rockstar's second patch is a long list of fixes: progress blockers in every chapter, crashes, black screens, stuck weather and a wide sweep of player, partner, police and graphics bugs.",
+    "body": [
+      "Rockstar published the notes for Title Update 930.087.001 on PS5 and Xbox Series X|S on November 30. It adds nothing new; everything in it is a fix.",
+      "Story and progress: many progress blockers across all chapters, optional missions that could get stuck, story missions that did not become available, Fully Catered appearing twice (restarting the game now clears it), being unable to switch characters after Missing Tourists in Chapter 3, and the It's a Date marker disappearing from the map.",
+      "Stability and systems: crashes, black screens, missing or out-of-sync audio, weather that stopped changing or changed far too fast, time of day not moving in Chapter 2, the 'unable to autosave' warning appearing wrongly, the wrong frame rate on Xbox after resuming the game, GPS directions, missing Ultimate Edition items in stores, and BuckMe interest payments that were not being paid.",
+      "Playing: players warping across the map, getting stuck in buildings or permanently sweaty, long-range shots doing no damage, custom weapons that could not be taken into missions, throwing knives, phone and camera problems, and running out of air while wearing scuba gear.",
+      "Partner, people and police: weapon hand-overs and character swaps, partners getting stuck or not fighting, people who stood still or did not react to robberies, wanted levels rising or falling wrongly or with no witnesses, and alarms and CCTV that did not work as they should.",
+      "Activities and progress: stunt jumps that failed to register, which kept the reward for finishing them all from unlocking; Progress menu entries that were wrong or did not update; shooting range targets reappearing; aiming in pool and mini golf; falling off the boat while fishing; and JoySystem console games.",
+      "Graphics and vehicles: textures, shadows, reflections, anti-aliasing, pop-in and ghosting; vehicles appearing suddenly, falling through the ground or weighing the wrong amount; traffic speeds; and plane behaviour after a crash."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "title update",
+      "bug fixes",
+      "crashes",
+      "progress blockers",
+      "weather",
+      "stunt jumps"
+    ],
+    "confidence": "official",
+    "sources": [
+      "rockstar-tu-930-087-001"
+    ],
+    "verified": "2026-11-30"
+  },
+  {
     "slug": "first-patch-01-002-002",
     "name": "First post-launch patch",
     "date": "2026-11-23",
@@ -142,7 +172,8 @@
     "summary": "Players found a way past the 30 fps cap on Xbox Series X, but it averages only about 36 fps and can speed up animations.",
     "body": [
       "Switching the console's output between 60 Hz and 120 Hz and going back to the game through Quick Resume lifts the cap.",
-      "Digital Foundry measured about 36 to 37 fps on average. Some animations run too fast, as the game's speed seems tied to its frame rate."
+      "Digital Foundry measured about 36 to 37 fps on average. Some animations run too fast, as the game's speed seems tied to its frame rate.",
+      "Title Update 930.087.001 (November 30) fixes an incorrect frame rate on Xbox Series X|S after resuming the game, so the Quick Resume trick may no longer lift the cap."
     ],
     "tags": [
       "xbox",
@@ -154,7 +185,8 @@
     "confidence": "corroborated",
     "sources": [
       "r16-gr-60fps",
-      "r16-gr-60fps-df"
+      "r16-gr-60fps-df",
+      "rockstar-tu-930-087-001"
     ],
     "verified": "2026-11-24"
   },
