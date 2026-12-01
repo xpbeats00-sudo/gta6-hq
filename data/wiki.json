@@ -214,12 +214,14 @@
         "She wants the good life her mother has dreamed about since their days in Liberty City, and she is done leaving it to chance. A life with Jason could be her way out.",
         "||GTA BOOM's story guide says the game opens with a prologue played as Lucia, then switches to Jason in the Leonida Keys.||",
         "||PowerPyx's walkthrough lists a Chapter 1 mission called \"Coming Home\" (Lucia's release). Before it come optional errands such as buying Lucia flowers, a necklace and clothes.||",
-        "||GTABase lists her safehouses as the Leonida Keys Safehouse, the Bayside Safehouse and the Starlet Motel Safehouse, and names her mother as Mia Caminos.||"
+        "||GTABase lists her safehouses as the Leonida Keys Safehouse, the Bayside Safehouse and the Starlet Motel Safehouse, and names her mother as Mia Caminos.||",
+        "Rockstar's credits list Manni L. Perez as Lucia Caminos."
       ],
       "ties": ["Partner of Jason Duval"],
       "related": ["characters/jason-duval", "locations/vice-city"],
       "tags": ["protagonist", "playable", "leonida penitentiary", "liberty city"],
-      "confidence": "official", "sources": ["g6w-lucia", "rockstar-vi", "rockstar-leonida", "pl-gtaboom-story", "ppx-walkthrough", "pl-gtabase-lucia"], "verified": "2026-11-22"
+      "facts": {"voice_actor": "Manni L. Perez"},
+      "confidence": "official", "sources": ["g6w-lucia", "rockstar-vi", "rockstar-leonida", "pl-gtaboom-story", "ppx-walkthrough", "pl-gtabase-lucia", "rockstar-vi-credits"], "verified": "2026-11-22"
     },
     {
       "slug": "jason-duval", "name": "Jason Duval", "role": "Protagonist", "group": "main",
@@ -229,12 +231,14 @@
         "He wants an easy life, but things keep getting harder. Meeting Lucia might be the best thing that ever happened to him, or the worst.",
         "||VGC's review says the story follows Jason trying to build a semi-straight life with Lucia, and that the missions begin in the Leonida Keys.||",
         "||VGC's guide to Jason's house says Jason can fix four projects at his home after the first mission, Gone Fishing. Skipping them lowers Lucia's starting relationship meter when she returns.||",
-        "||GTABase lists his vehicles as a turquoise Ganado '70 and a Tulip '72.||"
+        "||GTABase lists his vehicles as a turquoise Ganado '70 and a Tulip '72.||",
+        "Rockstar's credits list Dylan Rourke as Jason Duval."
       ],
       "ties": ["Partner of Lucia Caminos", "Friend of Cal Hampton", "Lives rent-free on Brian Heder's property"],
       "related": ["characters/lucia-caminos", "characters/cal-hampton", "characters/brian-heder", "locations/leonida-keys"],
       "tags": ["protagonist", "playable", "army", "leonida keys", "smuggling"],
-      "confidence": "official", "sources": ["g6w-jason", "rockstar-vi", "rockstar-leonida", "pl-vgc-review", "pl-vgc-jasons-house", "pl-gtabase-jason"], "verified": "2026-11-22"
+      "facts": {"voice_actor": "Dylan Rourke"},
+      "confidence": "official", "sources": ["g6w-jason", "rockstar-vi", "rockstar-leonida", "pl-vgc-review", "pl-vgc-jasons-house", "pl-gtabase-jason", "rockstar-vi-credits"], "verified": "2026-11-22"
     },
     {
       "slug": "cal-hampton", "name": "Cal Hampton", "role": "Friend of Jason", "group": "supporting",
@@ -244,12 +248,14 @@
         "Jason has bigger plans. Cal would rather stay exactly where he is.",
         "||Kotaku's review describes an early mission in which Jason and Cal clean a living room, move a TV and play video games together.||",
         "||GTA BOOM's story guide says Cal is with Jason in the first mission, Gone Fishing. He is also the contact for Unwanted Attention and sends the message that starts Feng Shui.||",
-        "||PowerPyx lists a Cal side mission called Catch a Bigger Fish, and GTABase lists his occupation as conspiracy theorist and boatyard worker.||"
+        "||PowerPyx lists a Cal side mission called Catch a Bigger Fish, and GTABase lists his occupation as conspiracy theorist and boatyard worker.||",
+        "Rockstar's credits list Bobby Moynihan as Cal."
       ],
       "ties": ["Friend of Jason Duval", "Associate of Brian Heder"],
       "related": ["characters/jason-duval", "characters/brian-heder"],
       "tags": ["coast guard", "conspiracy", "paranoia"],
-      "confidence": "official", "sources": ["g6w-cal", "rockstar-leonida", "pl-kotaku-review", "pl-gtaboom-story", "ppx-walkthrough", "pl-gtabase-cal"], "verified": "2026-11-22"
+      "facts": {"voice_actor": "Bobby Moynihan"},
+      "confidence": "official", "sources": ["g6w-cal", "rockstar-leonida", "pl-kotaku-review", "pl-gtaboom-story", "ppx-walkthrough", "pl-gtabase-cal", "rockstar-vi-credits"], "verified": "2026-11-22"
     },
     {
       "slug": "boobie-ike", "name": "Boobie Ike", "role": "Vice City mogul", "group": "supporting",
@@ -303,12 +309,14 @@
         "Raul has the confidence, charm and cunning of someone who has been robbing banks for a long time, and he is always recruiting.",
         "His recklessness raises the stakes with every score. Sooner or later his crew will have to double down or walk away.",
         "||PowerPyx's walkthrough introduces Raul in Chapter 3 through missions including Car Service, First Impressions, Crosstown Traffic and Credit Check (Meet Raul's Crew).||",
-        "||PowerPyx lists a Chapter 3 heist arc that starts with scoping out the Sinfrontera National Bank and ends in The Cartel Heist.||"
+        "||PowerPyx lists a Chapter 3 heist arc that starts with scoping out the Sinfrontera National Bank and ends in The Cartel Heist.||",
+        "Rockstar's credits list Manny Perez as Raul Bautista."
       ],
       "ties": ["Leads an unnamed robbery crew"],
       "related": ["factions/raul-bautistas-crew"],
       "tags": ["heist", "bank robbery", "crew"],
-      "confidence": "official", "sources": ["g6w-raul", "rockstar-leonida", "ppx-walkthrough"], "verified": "2026-11-22"
+      "facts": {"voice_actor": "Manny Perez"},
+      "confidence": "official", "sources": ["g6w-raul", "rockstar-leonida", "ppx-walkthrough", "rockstar-vi-credits"], "verified": "2026-11-22"
     },
     {
       "slug": "brian-heder", "name": "Brian Heder", "role": "Keys smuggler", "group": "supporting",
@@ -318,12 +326,14 @@
         "He lets Jason stay rent-free at one of his properties, on the understanding that Jason helps out with local shakedowns.",
         "||GTABase says Brian runs Brian's Boat Works & Marina and is Jason's landlord at the Leonida Keys Safehouse.||",
         "||PowerPyx's walkthrough ties him to Chapter 1 missions including Lab Fees (Collect Brian's Rent), Hey Arnold!, Down to Earth and Swamped. It also lists Meet the Heders, with Lori, in Chapter 3.||",
-        "||GTA BOOM's Swamped walkthrough says that mission starts at Brian's marina.||"
+        "||GTA BOOM's Swamped walkthrough says that mission starts at Brian's marina.||",
+        "Rockstar's credits list Stephen Root as Brian Heder."
       ],
       "ties": ["Landlord and employer of Jason Duval", "Works with Cal Hampton"],
       "related": ["characters/jason-duval", "characters/cal-hampton", "locations/leonida-keys", "businesses/brians-boat-yard"],
       "tags": ["leonida keys", "smuggling", "boat yard", "lori"],
-      "confidence": "official", "sources": ["g6w-brian", "rockstar-leonida", "pl-gtabase-brian", "ppx-walkthrough", "pl-gtaboom-swamped"], "verified": "2026-11-22"
+      "facts": {"voice_actor": "Stephen Root"},
+      "confidence": "official", "sources": ["g6w-brian", "rockstar-leonida", "pl-gtabase-brian", "ppx-walkthrough", "pl-gtaboom-swamped", "rockstar-vi-credits"], "verified": "2026-11-22"
     }
   ],
 

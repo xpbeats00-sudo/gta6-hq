@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-01 13:35 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-01 13:56 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -42,7 +42,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3268)
+## Local personal use only (3278)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -267,6 +267,9 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/brittney.jpg`
 - `images/characters/cal-hampton.jpg`
 - `images/characters/camillo.jpg`
+- `images/characters/cesar-navarro.jpg`
+- `images/characters/cisco-delgado.jpg`
+- `images/characters/dardan.jpg`
 - `images/characters/doctor-bill.jpg`
 - `images/characters/donnie.jpg`
 - `images/characters/dr-merle.jpg`
@@ -277,6 +280,8 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/felipe.jpg`
 - `images/characters/frankie-delight.jpg`
 - `images/characters/freddie.jpg`
+- `images/characters/giorgio-gallo.jpg`
+- `images/characters/gustavo-herrera.jpg`
 - `images/characters/jason-duval.jpg`
 - `images/characters/joe-probation-officer.jpg`
 - `images/characters/joey.jpg`
@@ -287,6 +292,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/kirk.jpg`
 - `images/characters/kordell.jpg`
 - `images/characters/linda.jpg`
+- `images/characters/liz-jackson.jpg`
 - `images/characters/lorena.jpg`
 - `images/characters/lori-heder.jpg`
 - `images/characters/lucia-caminos.jpg`
@@ -299,6 +305,8 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/ms-sharleen.jpg`
 - `images/characters/nate.jpg`
 - `images/characters/nicole-park.jpg`
+- `images/characters/omar-dawoud.jpg`
+- `images/characters/papa-audacity.jpg`
 - `images/characters/peggy.jpg`
 - `images/characters/petra-navarro.jpg`
 - `images/characters/phil.jpg`
@@ -308,9 +316,11 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/real-dimez.jpg`
 - `images/characters/ricky.jpg`
 - `images/characters/roxy.jpg`
+- `images/characters/sarah-fitzroy.jpg`
 - `images/characters/shayna.jpg`
 - `images/characters/shirley.jpg`
 - `images/characters/stefanie-gates.jpg`
+- `images/characters/the-hitman.jpg`
 - `images/characters/tyrone.jpg`
 - `images/characters/vicki.jpg`
 - `images/characters/vinny.jpg`

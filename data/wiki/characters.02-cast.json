@@ -236,7 +236,8 @@
     "summary": "A friend of Jason and Lucia who appears alongside Mattia.",
     "body": [
       "PowerPyx names Kat with Mattia in the Chapter 1 mission Day Release.",
-      "GTA Wiki lists her as a supporting character and friend of both leads, first shown in the second trailer; it gives no occupation or voice actor."
+      "GTA Wiki lists her as a supporting character and friend of both leads, first shown in the second trailer; it gives no occupation or voice actor.",
+      "Rockstar's credits list Edwina Rai as Katerina Rosselli."
     ],
     "role": "Friend of Jason and Lucia",
     "group": "supporting",
@@ -246,12 +247,14 @@
       "mattia"
     ],
     "facts": {
-      "affiliation": "Mattia; Jason Duval and Lucia Caminos (friends)"
+      "affiliation": "Mattia; Jason Duval and Lucia Caminos (friends)",
+      "voice_actor": "Edwina Rai"
     },
     "confidence": "corroborated",
     "sources": [
       "ppx-dayrelease",
-      "gtawiki-kat"
+      "gtawiki-kat",
+      "rockstar-vi-credits"
     ],
     "verified": "2026-11-18"
   },
@@ -1039,7 +1042,9 @@
       "lorena",
       "money"
     ],
-    "facts": {"voice_actor": "Yadira Correa"},
+    "facts": {
+      "voice_actor": "Yadira Correa"
+    },
     "confidence": "corroborated",
     "sources": [
       "ppx-walkthrough",
@@ -1206,7 +1211,8 @@
     "name": "Abe Gonzalez",
     "summary": "A man the player meets in the Chapter 4 mission Lawyer Up and then pays fees to.",
     "body": [
-      "PowerPyx's walkthrough introduces him in a mission titled Lawyer Up (Meet Abe Gonzalez) and lists Pay Abe's Fee objectives in Chapters 4 and 5; it gives no other detail."
+      "PowerPyx's walkthrough introduces him in a mission titled Lawyer Up (Meet Abe Gonzalez) and lists Pay Abe's Fee objectives in Chapters 4 and 5; it gives no other detail.",
+      "Rockstar's credits list Nick Pupo as Abraham Gonzalez."
     ],
     "role": "Chapter 4 contact",
     "group": "supporting",
@@ -1218,10 +1224,14 @@
     ],
     "confidence": "corroborated",
     "sources": [
-      "ppx-walkthrough"
+      "ppx-walkthrough",
+      "rockstar-vi-credits"
     ],
     "verified": "2026-11-18",
-    "spoiler": true
+    "spoiler": true,
+    "facts": {
+      "voice_actor": "Nick Pupo"
+    }
   },
   {
     "slug": "nate",
@@ -1238,7 +1248,9 @@
       "lucia",
       "nate"
     ],
-    "facts": {"voice_actor": "Brendan Sagalow"},
+    "facts": {
+      "voice_actor": "Brendan Sagalow"
+    },
     "confidence": "corroborated",
     "sources": [
       "ppx-walkthrough",
@@ -1345,7 +1357,9 @@
       "chapter 4",
       "rafa"
     ],
-    "facts": {"voice_actor": "Sebastian Montanez"},
+    "facts": {
+      "voice_actor": "Sebastian Montanez"
+    },
     "confidence": "corroborated",
     "sources": [
       "ppx-walkthrough",
@@ -1360,7 +1374,8 @@
     "summary": "A Vice City Police Department officer.",
     "body": [
       "GTA Wiki identifies him as a VCPD officer by his badge and cites the second trailer, the Extended Look video and the launch trailer; it gives no rank or voice actor.",
-      "PowerPyx's walkthrough refers to him as Captain Méndez."
+      "PowerPyx's walkthrough refers to him as Captain Méndez.",
+      "Rockstar's credits list Chris McKinney as Captain Aldo Méndez."
     ],
     "role": "VCPD officer",
     "group": "supporting",
@@ -1374,12 +1389,14 @@
     "facts": {
       "affiliation": "Vice City Police Department",
       "occupation": "Police officer",
-      "home": "Vice City"
+      "home": "Vice City",
+      "voice_actor": "Chris McKinney"
     },
     "confidence": "corroborated",
     "sources": [
       "gtawiki-mendez",
-      "ppx-tourist"
+      "ppx-tourist",
+      "rockstar-vi-credits"
     ],
     "verified": "2026-11-18"
   },
