@@ -76,7 +76,9 @@ if (await collab.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
   // Linux WebKit the note never reports that it has (the build stopped here).
   await page.screenshot({ path: `${out}/collaborator-note.png` });
   if (!(await collab.locator('a[href^="https://thegtawiki.com"]').count())) problems.push('the collaborator note has no link to the collaborator');
-  await collab.locator('button').click();
+  // Enter on Continue, not a click: a click also waits for the note to hold still, which it never
+  // reports on Linux WebKit (the build timed out here). Enter closes it the same way a person's would.
+  await collab.locator('button').press('Enter');
   await page.waitForTimeout(600);
   if (await collab.count()) problems.push('the collaborator note did not close');
   const saved = await page.evaluate(async () => (await fetch('/api/settings')).json());
