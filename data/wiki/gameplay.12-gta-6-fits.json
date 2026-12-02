@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "gta-6-fits",
+    "name": "GTA 6 Fits: outfits players share, and where to buy them",
+    "summary": "GTA 6 Fits (gtafits.com) is a fan site where players share their outfits for Jason and Lucia, with every piece and the store that sells it.",
+    "body": [
+      "Each outfit lists its pieces (hair, top, bottoms, shoes and so on) with the store that sells each one and its price, and a small map shows those stores so you can plan one trip.",
+      "Outfits are tagged by lead and by style, such as Lucia, cosplay or western, and each one credits the player who made it.",
+      "The site also has its own lists of items and stores, a store map, guides and outfit challenges.",
+      "As an example, the outfit Round and Round is a Lucia look made of four pieces from three stores: hair from Oomph!, a plaid shirt and bootcut jeans from Hamlet Thrift, and platform boots from Nifty Threads Island Wear, about 236 dollars in all.",
+      "GTA 6 Fits is a separate fan site run by its community. Like this app, it is not made by Rockstar Games."
+    ],
+    "tags": [
+      "clothing",
+      "outfits",
+      "fan site",
+      "stores"
+    ],
+    "facts": {
+      "type": "Fan site",
+      "shown_in": "gtafits.com"
+    },
+    "confidence": "corroborated",
+    "sources": [
+      "gtafits-home",
+      "gtafits-round-and-round"
+    ],
+    "related": [
+      "gameplay/clothing-stores-and-outfits",
+      "businesses/oomph",
+      "businesses/hamlet-thrift",
+      "businesses/nifty-threads-island-wear"
+    ],
+    "verified": "2026-12-01",
+    "spoiler": false
+  }
+]
