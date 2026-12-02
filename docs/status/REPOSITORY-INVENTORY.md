@@ -1,17 +1,17 @@
 # Repository inventory
 
-Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-01 20:55 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
 | `ui/` | 53 | 4.0 MB |
-| `data/` | 82 | 10.5 MB |
-| `images/` | 3260 | 346.1 MB |
+| `data/` | 87 | 10.5 MB |
+| `images/` | 3275 | 347.0 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
 | `scripts/` | 45 | 0.6 MB |
-| `cache/` | 1141 | 285.1 MB |
+| `cache/` | 1253 | 315.0 MB |
 | `backups/` | 1 | 0.0 MB |
 | `target/release/` | 3232 | 1182.1 MB |
 
@@ -49,7 +49,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
 | `ui/more.js` | 366 |
-| `ui/research.js` | 711 |
+| `ui/research.js` | 728 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 149 |
@@ -59,7 +59,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 541 |
+| `ui/research.css` | 546 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 461 |
 | `ui/stream.css` | 70 |
@@ -68,9 +68,9 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3300 |
+| `data/media.json` | 3315 |
 | `data/update.json` | 4 |
-| `data/wiki.json` | 1193 |
+| `data/wiki.json` | 1203 |
 | `data/wiki/achievements.json` | 2918 |
 | `data/wiki/activities.01-official-previews.json` | 60 |
 | `data/wiki/activities.02-drones-ranges-and-arcade.json` | 1027 |
@@ -83,8 +83,9 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/businesses.04-more-gang-operations-and-stores.json` | 717 |
 | `data/wiki/categories.achievements.json` | 26 |
 | `data/wiki/characters.01-official-extras.json` | 56 |
-| `data/wiki/characters.02-cast.json` | 1473 |
+| `data/wiki/characters.02-cast.json` | 1490 |
 | `data/wiki/characters.03-supporting-and-minor-characters.json` | 548 |
+| `data/wiki/characters.04-credited-cast.json` | 359 |
 | `data/wiki/collectibles.01-cocaine-flamingos.json` | 3247 |
 | `data/wiki/collectibles.02-overviews.json` | 217 |
 | `data/wiki/collectibles.03-sets-reading-and-meditation.json` | 2603 |
@@ -98,7 +99,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/factions.json` | 381 |
 | `data/wiki/gameplay.01-glitches.json` | 68 |
 | `data/wiki/gameplay.02-cheats-challenges-and-jobs.json` | 742 |
-| `data/wiki/gameplay.03-systems.json` | 1440 |
+| `data/wiki/gameplay.03-systems.json` | 1445 |
 | `data/wiki/gameplay.04-robbery-jobs.json` | 337 |
 | `data/wiki/gameplay.05-menus-and-options.json` | 339 |
 | `data/wiki/gameplay.06-interactions-easter-eggs-and-travel.json` | 491 |
@@ -106,6 +107,8 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/gameplay.08-story-endings-and-vice-city-easter-egg.json` | 90 |
 | `data/wiki/gameplay.09-systems-from-reviews.json` | 311 |
 | `data/wiki/gameplay.10-old-vice-city-and-alien-easter-eggs.json` | 283 |
+| `data/wiki/gameplay.11-credits.json` | 38 |
+| `data/wiki/gameplay.12-gta-6-fits.json` | 37 |
 | `data/wiki/locations.01-regions-districts-and-landmarks.json` | 3472 |
 | `data/wiki/locations.02-islands-and-sites.json` | 175 |
 | `data/wiki/locations.03-marinas-stations-and-towers.json` | 621 |
@@ -118,6 +121,8 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/missions.04-more-missions.json` | 463 |
 | `data/wiki/music.json` | 938 |
 | `data/wiki/news.json` | 216 |
+| `data/wiki/sources.credited-cast.json` | 79 |
+| `data/wiki/sources.gta-6-fits.json` | 16 |
 | `data/wiki/sources.gtabase-leonida-and-gta-scoop.json` | 2550 |
 | `data/wiki/sources.gtabase-strangers.json` | 163 |
 | `data/wiki/sources.launch-week.json` | 9961 |
@@ -151,7 +156,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 181 |
+| `scripts/ci_pages.mjs` | 183 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -160,7 +165,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/discord_online.py` | 236 |
 | `scripts/discord_safety.py` | 111 |
 | `scripts/discord_setup.py` | 263 |
-| `scripts/hq_assistant.py` | 920 |
+| `scripts/hq_assistant.py` | 1003 |
 | `scripts/hq_data.py` | 207 |
 | `scripts/i18n_check.py` | 60 |
 | `scripts/live_wallpaper_scenes.py` | 246 |
@@ -182,7 +187,7 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/rights_report.py` | 315 |
 | `scripts/start_stream.cmd` | 15 |
 | `scripts/suite_data.mjs` | 61 |
-| `scripts/test_assistant.py` | 291 |
+| `scripts/test_assistant.py` | 319 |
 | `scripts/ui_features.mjs` | 530 |
 | `scripts/ui_pages.mjs` | 817 |
 | `scripts/web_map_check.mjs` | 188 |

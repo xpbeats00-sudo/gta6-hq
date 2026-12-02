@@ -9,7 +9,7 @@ data does not hold must be answered as unknown. The Discord side is tested with 
 Discord's API, so nothing is posted. The hosted map itself (pan, zoom, opening at a place) is
 tested in a browser by scripts/web_map_check.mjs. Prints one line per check; exits 1 on a failure.
 """
-import argparse, os, re, sys, threading, urllib.parse
+import argparse, math, os, re, sys, threading, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -178,6 +178,34 @@ def run(data, a):
         ans = a.ask('where do I find the flux capacitor?')
         return ans.kind == 'unknown' and not ans.pins and 'won\'t guess' in ans.text
     check('9. Something not in GTA 6 HQ is answered as unknown', unknown)
+
+    # Weapon grades: the average of the four stat bars, in whole tenths (half up), as the Weapon Locker shows them.
+    def grade_of(e):
+        bars = [(e.get('facts') or {}).get(k) for k in ('damage', 'accuracy', 'handling', 'range')]
+        if not all(isinstance(b, (int, float)) for b in bars):
+            return None
+        return math.floor(sum(round(b * 10) for b in bars) / 4 + 0.5) / 10
+
+    def grade_all():
+        ans = a.ask('Grade all of the Weapon')
+        assert ans.kind == 'compare' and 'graded' in ans.title, (ans.kind, ans.title)
+        assert '**D**' in ans.text or '**C**' in ans.text, 'no tiers in the answer'
+        assert "GTA 6 HQ's own sum" in ans.text, 'it must say the grade is ours, not the game\'s'
+        assert len(ans.text) <= 3900, f'too long for a Discord message ({len(ans.text)})'
+        graded = [e for e in wiki['weapons'] if grade_of(e) is not None]
+        top = data.entry(ans.refs[0])
+        assert grade_of(top) == max(grade_of(e) for e in graded), (top['name'], grade_of(top))
+        return f'{len(graded)} graded, best {unspoil(top["name"])} {grade_of(top):.1f}'
+    check('Grading all the weapons gives a tier list from their stat bars', grade_all)
+
+    def grade_type():
+        ans = a.ask('best shotgun')
+        assert ans.kind == 'compare' and ans.refs, (ans.kind, ans.title)
+        assert all(str((data.entry(r).get('facts') or {}).get('type', '')).lower() == 'shotgun' for r in ans.refs), ans.refs
+        tiers = a.ask('tier list of pistols')
+        assert tiers.kind == 'compare' and 'Pistols graded' in tiers.title, (tiers.kind, tiers.title)
+        return f'{unspoil(data.entry(ans.refs[0])["name"])}; {tiers.title}'
+    check('A weapon type narrows the grades (best shotgun, tier list of pistols)', grade_type)
 
     # More from the brief
     def nearest():

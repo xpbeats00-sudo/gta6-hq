@@ -88,8 +88,17 @@ COMPARE_WORDS = [
     (r'accura', 'accuracy', True),
     (r'longest range|most range|range', 'range', True),
     (r'magazine|biggest mag|most ammo', 'magazine', True),
-    (r'best|top rated|highest rated|rating', 'rating', True),
+    (r'best|top rated|highest rated|rating|\bgrade|\btier|\brank|\brate\b|\bscore', 'rating', True),
 ]
+#: Questions that ask for a grade or ranking ("grade all the weapons", "tier list of guns").
+GRADE_WORDS = r'\b(grade[sd]?|grading|rate|ratings?|rank(ed|ing|ings)?|tiers?|tier list|scores?)\b'
+#: A weapon's four in-game stat bars (out of 10). Its grade is their average: GTA 6 HQ's own sum,
+#: since the game gives weapons no overall rating the way it does vehicles.
+WEAPON_BARS = ('damage', 'accuracy', 'handling', 'range')
+#: Grade letters by the lowest average that earns each.
+WEAPON_TIERS = [('S', 8.0), ('A', 7.0), ('B', 6.0), ('C', 5.0), ('D', 0.0)]
+GRADE_NOTE = ("A weapon's grade is the average of its four in-game stat bars (damage, accuracy, handling and range, "
+              "each out of 10). It is GTA 6 HQ's own sum, not a rating from the game, and it leaves out attachments and fire rate.")
 #: Attributes a player may ask to compare that GTA 6 HQ has no figures for.
 NO_FIGURES = {'fuel': 'fuel', 'tank': 'fuel', 'mpg': 'fuel', 'seats': None, 'capacity': 'capacity', 'weight': 'weight',
               'climb': 'climb rate', 'altitude': 'altitude', 'braking': 'braking', 'brakes': 'braking', 'fire rate': 'fire rate'}
@@ -103,7 +112,8 @@ VEHICLE_CLASSES = {
 }
 SECTION_WORDS = {
     'vehicles': ['car', 'cars', 'vehicle', 'vehicles', 'plane', 'aircraft', 'boat', 'bike', 'helicopter', 'truck', 'ride'],
-    'weapons': ['gun', 'guns', 'weapon', 'weapons', 'rifle', 'pistol', 'shotgun', 'smg', 'sniper', 'knife', 'melee'],
+    'weapons': ['gun', 'guns', 'weapon', 'weapons', 'rifle', 'rifles', 'pistol', 'pistols', 'shotgun', 'shotguns', 'smg', 'smgs',
+                'sniper', 'snipers', 'lmg', 'lmgs', 'revolver', 'revolvers', 'knife', 'knives', 'melee'],
     'collectibles': ['collectible', 'collectibles', 'card', 'cards', 'collectable'],
     'missions': ['mission', 'missions', 'quest', 'job'],
     'businesses': ['shop', 'store', 'business', 'restaurant', 'bar', 'club', 'dealership', 'property', 'properties'],
@@ -393,6 +403,8 @@ class Assistant:
             or bool(re.search(r"\b(fastest|cheapest|strongest|best) \w+", q)) and not wants_where
 
         if not wants_compare and re.search(r"\b(fast|quick|speedy)\b", q) and self.vehicle_class(question):
+            wants_compare = True
+        if not wants_compare and re.search(GRADE_WORDS, q) and self.wanted_section(question) == 'weapons':
             wants_compare = True
         if wants_compare:
             return self.compare(question, context)
@@ -778,15 +790,45 @@ class Assistant:
                         and not (e.get('facts') or {}).get('model') and not (e.get('facts') or {}).get('weapon_class'):
                     continue  # a page about a group (Planes and Helicopters), not one vehicle
                 pool.append((f"{section}/{e['slug']}", e))
+        weapons = bool(pool) and all(r.startswith('weapons/') for r, _ in pool)
+        wtype = None
+        if weapons:
+            # Weapons have no overall rating and their handling is one figure: grade them from their bars.
+            key = {'rating': 'grade', 'asphalt_handling': 'handling'}.get(key, key)
+            # "best shotgun", "grade the pistols": only weapons of that type.
+            types = {str((e.get('facts') or {}).get('type', '')).lower() for _, e in pool if e}
+            wtype = next((t for t in sorted(types, key=len, reverse=True)
+                          if t and re.fullmatch(r'[a-z]+', t) and (has_phrase(n, t) or has_phrase(n, t + 's'))), None)
+            if wtype:
+                pool = [(r, e) for r, e in pool if e and str((e.get('facts') or {}).get('type', '')).lower() == wtype]
+
+        def figure(e):
+            f = e.get('facts') or {}
+            if key == 'grade':
+                bars = [f.get(b) for b in WEAPON_BARS]
+                if not all(isinstance(b, (int, float)) for b in bars):
+                    return None
+                # In whole tenths, so a tie (6.05) rounds up exactly as the Weapon Locker does.
+                tenths = sum(round(b * 10) for b in bars)
+                return math.floor(tenths / len(bars) + 0.5) / 10
+            v = f.get(key)
+            if key == 'magazine' and isinstance(v, str):  # weapons write it as text ("30", "6 (12 with mod)")
+                m = re.match(r'\s*(\d+)', v)
+                v = int(m.group(1)) if m else None
+            return v if isinstance(v, (int, float)) else None
+
         scored = []
         for ref, e in pool:
             if not e:
                 continue
-            v = (e.get('facts') or {}).get(key)
-            if isinstance(v, (int, float)):
+            v = figure(e)
+            if v is not None:
                 scored.append((v, ref, e))
-        label = dict(self.fact_labels(pool[0][0].split('/')[0]) if pool else []).get(key, key.replace('_', ' '))
-        what = cls + 's' if cls else (section or 'entries')
+        label = 'grade' if key == 'grade' else \
+            dict(self.fact_labels(pool[0][0].split('/')[0]) if pool else []).get(key, key.replace('_', ' '))
+        what = cls + 's' if cls else (('SMGs' if wtype == 'smg' else 'LMGs' if wtype == 'lmg' else wtype + 's') if wtype else (section or 'entries'))
+        if key == 'grade' and scored and (re.search(GRADE_WORDS, n) or re.search(r'\b(all|every|each)\b', n)):
+            return self.with_context(self.weapon_grades(scored, len(pool), what), context)
         if not scored:
             names = [e for _, e in pool if e][:10]
             text = f"GTA 6 HQ has no {label.lower()} figures for these {what} yet, so I can't rank them. I won't guess."
@@ -800,19 +842,60 @@ class Assistant:
         scored.sort(key=lambda s: -s[0] if high else s[0])
         lines = []
         for v, ref, e in scored[:5]:
-            shown = f'${v:,.0f}' if key == 'price' else f'{v:g}'
+            shown = f'${v:,.0f}' if key == 'price' else f'{v:.1f}' if key == 'grade' else f'{v:g}'
             lines.append(f"**{spoil(e['name'], e.get('spoiler'))}**: {shown}")
         best = scored[0][2]
         text = (f"By **{label.lower()}**, from the {len(scored)} {what} GTA 6 HQ has figures for:\n" + '\n'.join(lines)
-                + ('\n\nStats are the in-game stat bars (out of 10).' if key in ('speed', 'acceleration', 'asphalt_handling', 'offroad_handling', 'strength', 'rating', 'damage', 'accuracy', 'range') else ''))
+                + (f'\n\n{GRADE_NOTE}' if key == 'grade' else
+                   '\n\nStats are the in-game stat bars (out of 10).' if key in ('speed', 'acceleration', 'asphalt_handling', 'offroad_handling', 'strength', 'rating', 'damage', 'accuracy', 'range', 'handling') else ''))
         if len(scored) < len(pool):
-            text += f'\n{len(pool) - len(scored)} others have no {label.lower()} figure yet.'
+            left = len(pool) - len(scored)
+            text += f"\n{left} {'other has' if left == 1 else 'others have'} no {label.lower()} figure yet."
         refs = [r for _, r, _ in scored[:5]]
         answer = Answer('compare', f"🏁 {'Highest' if high else 'Lowest'} {label.lower()}: {unspoil(best['name']) if not best.get('spoiler') else 'Spoiler'}",
                         text, refs=refs, focus=True, sources=self.entry_sources(best, 3))
         answer.guide_url = self.entry_link(refs[0])
         answer.guide_label = 'View in GTA 6 HQ'
         return self.with_context(answer, context)
+
+    def weapon_grades(self, scored, total, what):
+        """Every graded weapon in a tier list (S to D), best first within each tier, kept under the
+        length a Discord message's text may have: scores are dropped, then names, if it would not fit."""
+        scored = sorted(scored, key=lambda s: (-s[0], unspoil(s[2]['name'])))
+        tiers = []
+        for i, (letter, low) in enumerate(WEAPON_TIERS):
+            high = WEAPON_TIERS[i - 1][1] if i else None
+            rows = [s for s in scored if s[0] >= low and (high is None or s[0] < high)]
+            if rows:
+                tiers.append((letter, low, high, rows))
+
+        def build(with_scores, keep=None):
+            lines = []
+            for letter, low, high, rows in tiers:
+                span = f'{low:g}+' if high is None else (f'under {high:g}' if not low else f'{low:g} to {high - 0.1:.1f}')
+                shown = rows if keep is None else rows[:keep]
+                names = ', '.join(spoil(e['name'], e.get('spoiler')) + (f' {v:.1f}' if with_scores else '') for v, _, e in shown)
+                more = len(rows) - len(shown)
+                lines.append(f"**{letter}** ({span}, {len(rows)}): {names}" + (f' and {more} more' if more else ''))
+            return '\n\n'.join(lines)
+
+        head = f"Grades for the {len(scored)} {what} GTA 6 HQ has all four stat bars for, best first:\n\n"
+        tail = f"\n\n{GRADE_NOTE}" + (f"\n{total - len(scored)} {'other has' if total - len(scored) == 1 else 'others have'} no full set of bars yet." if total > len(scored) else '')
+        room = 3800 - len(head) - len(tail)
+        body = build(True)
+        if len(body) > room:
+            body = build(False)
+        keep = max(len(t[3]) for t in tiers)
+        while len(body) > room and keep > 3:
+            keep -= 2
+            body = build(False, keep)
+        refs = [r for _, r, _ in scored[:20]]
+        best = scored[0][2]
+        answer = Answer('compare', f"🏁 {what[:1].upper() + what[1:]} graded: {len(scored)}", head + body + tail,
+                        refs=refs, focus=True, sources=self.entry_sources(best, 3))
+        answer.guide_url = f'{self.site}/#/arsenal'
+        answer.guide_label = 'Weapon Locker'
+        return answer
 
     def is_class(self, e, cls):
         text = norm(' '.join(str(x) for x in ((e.get('facts') or {}).get('class', ''), e.get('class', ''), ' '.join(e.get('tags', [])))))
