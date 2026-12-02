@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-12-01 20:36 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-01 20:57 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -49,7 +49,7 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
 | `ui/more.js` | 438 |
-| `ui/research.js` | 711 |
+| `ui/research.js` | 728 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 150 |
@@ -59,9 +59,9 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 541 |
+| `ui/research.css` | 546 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 470 |
+| `ui/shell.css` | 471 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
@@ -165,7 +165,7 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/discord_online.py` | 236 |
 | `scripts/discord_safety.py` | 111 |
 | `scripts/discord_setup.py` | 263 |
-| `scripts/hq_assistant.py` | 920 |
+| `scripts/hq_assistant.py` | 1003 |
 | `scripts/hq_data.py` | 207 |
 | `scripts/i18n_check.py` | 60 |
 | `scripts/live_wallpaper_scenes.py` | 246 |
@@ -187,7 +187,7 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/rights_report.py` | 315 |
 | `scripts/start_stream.cmd` | 15 |
 | `scripts/suite_data.mjs` | 61 |
-| `scripts/test_assistant.py` | 291 |
+| `scripts/test_assistant.py` | 319 |
 | `scripts/ui_features.mjs` | 530 |
 | `scripts/ui_pages.mjs` | 817 |
 | `scripts/web_map_check.mjs` | 188 |

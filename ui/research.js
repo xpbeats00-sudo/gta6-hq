@@ -515,6 +515,17 @@
     ['Melee', /melee|knife|bat|club|machete|hammer|crowbar/i], ['Throwables and gear', /throw|grenade|molotov|explosive|flash|gear|equipment|tool|parachute/i],
   ];
   const WEAPON_STATS = [['damage', 'Damage'], ['accuracy', 'Accuracy'], ['handling', 'Handling'], ['range', 'Range']];
+  // A weapon's grade: the average of its four bars, with a letter. GTA 6 HQ's own sum (the game rates
+  // vehicles but not weapons); the Discord assistant grades the same way (scripts/hq_assistant.py).
+  const WEAPON_TIERS = [['S', 8], ['A', 7], ['B', 6], ['C', 5], ['D', 0]];
+  const weaponGrade = (e) => {
+    const bars = WEAPON_STATS.map(([k]) => num(e.facts?.[k]));
+    if (bars.some((b) => b === null)) return null;
+    // In whole tenths, so a tie (6.05) rounds up exactly, as the Discord assistant does.
+    const score = Math.round(bars.reduce((s, b) => s + Math.round(b * 10), 0) / bars.length) / 10;
+    return { score, letter: WEAPON_TIERS.find(([, low]) => score >= low)[0] };
+  };
+  const byBar = (k) => (a, b) => (num(b.facts?.[k]) ?? -1) - (num(a.facts?.[k]) ?? -1) || a.name.localeCompare(b.name);
   EXTRA_PAGES.arsenal = function renderArsenal() {
     const text = (e) => `${e.facts?.weapon_class || ''} ${e.facts?.type || ''} ${e.facts?.slot || ''} ${e.name}`;
     locker({
@@ -527,7 +538,13 @@
       },
       search: 'Search weapons', ownShort: 'my locker', ownVerb: 'Add to locker', ownedWord: 'In my locker',
       stats: WEAPON_STATS,
-      head: (e) => `<p class="gm-stat-name">${esc(e.name)}</p><p class="gm-stat-class">${esc(plain(e.facts?.weapon_class || e.facts?.type || ''))}</p>`,
+      sorts: [['name', 'Name', null], ['grade', 'Grade', (a, b) => (weaponGrade(b)?.score ?? -1) - (weaponGrade(a)?.score ?? -1) || a.name.localeCompare(b.name)],
+        ...WEAPON_STATS.map(([k, l]) => [k, l, byBar(k)])],
+      head: (e) => {
+        const g = weaponGrade(e);
+        return `<p class="gm-stat-name">${esc(e.name)}</p><p class="gm-stat-class">${esc(plain(e.facts?.weapon_class || e.facts?.type || ''))}</p>
+          ${g ? `<p class="gm-grade" title="The average of its four bars: GTA 6 HQ's own grade, not the game's"><b class="gm-grade-${g.letter.toLowerCase()}">${g.letter}</b> Grade ${g.score.toFixed(1)}</p>` : ''}`;
+      },
       facts: [['slot', 'Slot'], ['manufacturer', 'Maker'], ['magazine', 'Magazine'], ['ammo', 'Ammunition'], ['fire_mode', 'Fire mode'], ['price', 'Price'], ['mods', 'Mods'], ['where', 'Where to get it'], ['availability', 'Availability']],
     });
   };
