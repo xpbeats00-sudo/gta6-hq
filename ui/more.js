@@ -3,6 +3,7 @@
 //   #/compare     vehicles side by side, and the fastest and best by stat or class
 //   #/strangers   Strangers and Freaks, side and optional missions, by who gives them
 //   #/properties  garages and other places you can own or stay in, cheapest first
+//   #/outfits     clothing and shoe stores, salons, tattoos and magazine styles, and player outfits
 //   #/icons       the game's HUD, map, vehicle and weapon icons and what each means
 // The top bar's More menu is drawn from the same list, with the same pictures, so the two always match.
 (() => {
@@ -20,6 +21,7 @@
       { route: 'garage', label: 'Garage', blurb: 'Vehicles with the game\'s menu art and stat bars.', art: vehicleArt },
       { route: 'compare', label: 'Compare Vehicles', blurb: 'Up to three side by side, and the best of each class.', art: '/images/artwork/jason-lucia-convertible-night.webp' },
       { route: 'arsenal', label: 'Weapon Locker', blurb: 'Every weapon with its stats and attachments.', art: '/images/weapons/menu/duke-556.jpg' },
+      { route: 'outfits', label: 'Outfits', blurb: 'Where to buy clothes, hair and tattoos, and player outfits.', art: '/images/artwork/dressing-room.webp' },
       { route: 'cards', label: 'Card Collections', blurb: 'All 18 card sets, card by card.', art: '/images/ui/menu-collections.jpg' },
       { route: 'trophies', label: 'Trophy Guides', blurb: 'Each trophy as a step-by-step guide.', art: '/images/artwork/dancer-money.webp' },
       { route: 'cheats', label: 'Cheats', blurb: 'Codes for PlayStation and Xbox, and the rules.', art: '/images/artwork/jason-motorbike-police.webp' },
@@ -223,6 +225,76 @@
       <section class="block"><div class="block-head"><h2>Safehouses <span class="muted">${safehouses.length}</span></h2></div>
         <ul class="prop-list">${safehouses.map((m) => `<li><img src="/images/map-icons/safehouse.webp" alt=""><span>${esc(m.spoiler && !showSpoilers ? 'Spoiler' : m.name)}</span>
           <a class="chip-btn" href="#/map?focus=${encodeURIComponent(m.name)}">Map</a></li>`).join('')}</ul></section>`;
+  };
+
+  // ---------- #/outfits: clothes, looks and where to buy them ----------
+  // Everything about dressing Jason and Lucia in one place, drawn from the encyclopedia: the clothing
+  // and shoe stores by what they sell, salons and tattoo studios, the magazine styles you collect,
+  // and how outfits are saved. Players' own outfits live on GTA 6 Fits, which this page links to (its
+  // pictures are not copied here: the site asks AI tools to stay away, and they are players' own).
+  const FITS_URL = 'https://gtafits.com';
+  const STORE_KICKER = { casual: 'Casual and streetwear', sportswear: 'Sportswear', formal: 'Formal wear', thrift: 'Thrift store', souvenir: 'Souvenirs and swimwear', footwear: 'Shoe store' };
+  EXTRA_PAGES.outfits = function renderOutfits() {
+    const biz = state.wiki.businesses || [];
+    const col = state.wiki.collectibles || [];
+    const typeOf = (e) => String(e.facts?.type || '').toLowerCase();
+    const byName = (x, y) => x.name.localeCompare(y.name);
+    const find = (section, slug) => (state.wiki[section] || []).find((e) => e.slug === slug);
+    const clothing = biz.filter((e) => typeOf(e) === 'clothing store');
+    // What each store sells, as its summary says it ("A clothing store selling sportswear.").
+    const selling = (word) => clothing.filter((e) => new RegExp(word, 'i').test(e.summary || '')).sort(byName);
+    const groups = [
+      ['casual', 'Casual and street', selling('casual and street')],
+      ['sportswear', 'Sportswear', selling('sportswear')],
+      ['formal', 'Formal', selling('formal clothing')],
+      ['thrift', 'Thrift', selling('thrift')],
+      ['souvenir', 'Souvenir and swimwear', selling('souvenir|swimwear')],
+      ['footwear', 'Shoes', biz.filter((e) => typeOf(e) === 'footwear store').sort(byName)],
+    ];
+    const placed = new Set(groups.flatMap(([, , list]) => list));
+    // Any clothing store none of the groups caught (Stock 305, the Ultimate Edition's) still shows.
+    const otherStores = clothing.filter((e) => !placed.has(e)).sort(byName);
+    if (otherStores.length) groups.push(['other', 'Other clothing stores', otherStores]);
+    const salons = biz.filter((e) => /salon|barber/.test(typeOf(e))).sort(byName);
+    const tattoos = biz.filter((e) => /tattoo/.test(typeOf(e))).sort(byName);
+    const styles = (re) => col.filter((e) => re.test(typeOf(e))).sort(byName);
+    const looks = [
+      ['jason', "Jason's magazine styles", styles(/^jason's magazine style$/)],
+      ['lucia', "Lucia's magazine styles", styles(/^lucia's magazine style$/)],
+      ['magazine-other', 'Magazine styles for either lead', styles(/^magazine style \(/)],
+      ['magazine-tattoos', 'Magazine tattoos', styles(/^magazine tattoo$/)],
+    ].filter(([, , list]) => list.length);
+    const guides = ['gameplay/clothing-stores-and-outfits', 'gameplay/discovered-styles', 'collectibles/styles-jasons-magazine-styles', 'collectibles/styles-lucias-magazine-styles', 'gameplay/arthur-morgan-cowboy-hat']
+      .map((ref) => { const [s, slug] = ref.split('/'); const e = find(s, slug); return e && [s, e]; })
+      .filter(Boolean);
+    const fits = find('gameplay', 'gta-6-fits');
+    const kicker = (e) => String(e.facts?.type || '').replace(/^./, (c) => c.toUpperCase());
+    const section = (id, title, sec, list, kick = kicker) => `<section class="block" id="outfits-${id}"><div class="block-head"><h2>${esc(title)} <span class="muted">${list.length}</span></h2></div>
+        ${entryGrid(sec, list, kick, 'grid-3')}</section>`;
+    const jumps = [['fits', 'Player outfits'], ['how', 'How outfits work'], ...groups.map(([id, title]) => [id, title]),
+      ...(salons.length ? [['salons', 'Hair and makeup']] : []), ...(tattoos.length ? [['tattoos', 'Tattoos']] : []), ...looks.map(([id, title]) => [id, title])];
+    view.innerHTML = `${pageHead('Outfits', 'Dress Jason and Lucia: where to buy clothes, shoes, hair and tattoos, the looks you collect from magazines, and how outfits are saved.', null, STORE ? '' : '/images/artwork/dressing-room.webp')}
+      <nav class="block outfit-jumps" aria-label="On this page">${jumps.map(([id, title]) => `<a class="chip-btn" href="#/outfits" data-jump="outfits-${id}">${esc(title)}</a>`).join('')}</nav>
+      <section class="block" id="outfits-fits"><div class="panel outfit-fits">
+        <div><span class="kicker">Player outfits</span>
+          <h2>Outfits other players have put together</h2>
+          <p>GTA 6 Fits is a fan site where players share their outfits for Jason and Lucia. Each one lists every piece, the store that sells it and its price, with a map of those stores, so you can copy a look you like.</p>
+          <p class="muted">It is a separate site run by its community, not by this app or by Rockstar Games.</p></div>
+        <p class="outfit-fits-acts"><a class="btn btn-primary" href="${FITS_URL}" target="_blank" rel="noopener noreferrer">Browse player outfits on GTA 6 Fits</a>${fits ? `<a class="btn" href="${entryLink('gameplay', fits.slug)}">About the site</a>` : ''}</p>
+      </div></section>
+      ${guides.length ? `<section class="block" id="outfits-how"><div class="block-head"><h2>How outfits work</h2></div>
+        <div class="grid grid-3">${guides.map(([s, e]) => card(s, e, sectionLabel(s))).join('')}</div></section>` : ''}
+      ${groups.map(([id, title, list]) => section(id, title, 'businesses', list, () => STORE_KICKER[id] || 'Clothing store')).join('')}
+      ${salons.length ? section('salons', 'Hair and makeup', 'businesses', salons) : ''}
+      ${tattoos.length ? section('tattoos', 'Tattoos', 'businesses', tattoos) : ''}
+      ${looks.map(([id, title, list]) => section(id, title, 'collectibles', list)).join('')}`;
+    // The chips scroll to their section without touching the address (it is a hash route).
+    view.querySelector('.outfit-jumps').addEventListener('click', (e) => {
+      const a = e.target.closest('[data-jump]');
+      if (!a) return;
+      e.preventDefault();
+      document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   // ---------- #/icons: Icons explained ----------

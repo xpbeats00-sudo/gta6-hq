@@ -1,15 +1,15 @@
 # Data and manual counts
 
-Generated 2026-11-30 20:48 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-12-01 20:36 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
 | Category | Entries | Drafts | Spoilers | Without a source |
 |---|---|---|---|---|
-| Characters | 78 | 0 | 53 | 0 |
+| Characters | 90 | 0 | 65 | 0 |
 | Locations | 156 | 0 | 148 | 0 |
 | Vehicles | 632 | 0 | 506 | 0 |
-| Gameplay | 137 | 0 | 111 | 1 |
+| Gameplay | 139 | 0 | 111 | 1 |
 | Activities | 223 | 0 | 216 | 0 |
 | Wildlife | 124 | 0 | 91 | 0 |
 | Businesses | 287 | 0 | 271 | 0 |
@@ -19,9 +19,9 @@ Generated 2026-11-30 20:48 by `scripts/current_state.py` from the live data file
 | Missions and Story | 215 | 0 | 214 | 0 |
 | Collectibles | 1377 | 0 | 1377 | 0 |
 | Achievements | 55 | 0 | 55 | 0 |
-| **Total** | **3541** | 0 | 3271 | 1 |
+| **Total** | **3555** | 0 | 3283 | 1 |
 
-Sources in the registry: 1932. Map markers: 6629 in 12 categories.
+Sources in the registry: 1945. Map markers: 6629 in 12 categories.
 
 ## Field Manual
 
@@ -82,12 +82,12 @@ Manual sources: 868 checked, 1 listed but not checked.
 
 ## Media
 
-Records in `data/media.json`: 3295.
+Records in `data/media.json`: 3310.
 
 | Rights status | Records |
 |---|---|
 | approved | 35 |
-| permission_required | 3234 |
+| permission_required | 3249 |
 | unknown | 26 |
 
-Files on disk: `images/` 3260 (346.1 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1141 files (285.1 MB).
+Files on disk: `images/` 3275 (347.0 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1253 files (315.0 MB).

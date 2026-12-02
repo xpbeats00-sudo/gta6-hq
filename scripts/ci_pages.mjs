@@ -143,6 +143,7 @@ await visit('#/map?immersive=1', 'map-immersive', ['Leonida', '.map-page.is-imme
 await visit('#/intel', 'intel', ['Intel', 'section.block.split']);
 await visit('#/garage', 'garage', ['Garage', '.gm-garage .gm-list li']);
 await visit('#/arsenal', 'weapon-locker', ['Weapon Locker', '.gm-locker .gm-list li']);
+await visit('#/outfits', 'outfits', ['Outfits', '#outfits-fits a[href="https://gtafits.com"]']);
 await visit('#/cards', 'card-collections', ['Progress / Collections', '.gm-cover-grid li']);
 await visit('#/cheats', 'cheats', ['Progress / Cheats', '.gm-tabs [role="tab"]']);
 await visit('#/trophies', 'trophies', ['Progress / Trophies', '.gm-list li']);
