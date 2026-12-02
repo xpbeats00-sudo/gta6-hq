@@ -1,6 +1,6 @@
 # Repository inventory
 
-Generated 2026-12-01 20:55 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-01 20:57 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
@@ -48,11 +48,11 @@ Generated 2026-12-01 20:55 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/map3d.js` | 296 |
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
-| `ui/more.js` | 366 |
+| `ui/more.js` | 438 |
 | `ui/research.js` | 728 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
-| `ui/shell.js` | 149 |
+| `ui/shell.js` | 150 |
 | `ui/splash.js` | 184 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
@@ -61,7 +61,7 @@ Generated 2026-12-01 20:55 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 546 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 461 |
+| `ui/shell.css` | 471 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
@@ -156,7 +156,7 @@ Generated 2026-12-01 20:55 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 183 |
+| `scripts/ci_pages.mjs` | 184 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |

@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-12-01 20:55 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-12-01 20:36 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 

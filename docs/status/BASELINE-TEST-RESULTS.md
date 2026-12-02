@@ -1,6 +1,6 @@
 # Baseline test results
 
-Run 2026-12-01 20:55 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-01 20:36 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|

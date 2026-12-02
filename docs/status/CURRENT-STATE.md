@@ -1,11 +1,11 @@
 # GTA 6 HQ: current state
 
-Generated 2026-12-01 20:55 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-12-01 20:36 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
 | App version | 0.3.7 (`Cargo.toml`) |
-| Version control | Commit 5c198c2 on feature/weapon-grades, 7 uncommitted paths. |
+| Version control | Commit 5c198c2 on feature/outfits-tab, 7 uncommitted paths. |
 | Encyclopedia | 3555 entries in 13 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
 | Media records | 3310: 35 approved, 3249 permission_required, 26 unknown |
