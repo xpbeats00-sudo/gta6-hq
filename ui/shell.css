@@ -459,3 +459,13 @@ body.reduce-motion .meter-tier > span::after { display: none; }
 .collab-note .muted { font-size: 0.8125rem; }
 .collab-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
 @media (max-width: 480px) { .collab-art { flex-direction: column; gap: 6px; } }
+
+/* #/outfits: the chips that jump to each section, and the GTA 6 Fits panel at the top. */
+.outfit-jumps.block { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0 0; }
+.outfit-jumps .chip-btn { text-decoration: none; }
+#view section[id^="outfits-"] { scroll-margin-top: 72px; }
+.outfit-fits { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; padding: 22px 24px; background: linear-gradient(120deg, rgba(106, 29, 110, 0.35), rgba(224, 69, 127, 0.18)), var(--bg-panel); }
+.outfit-fits h2 { margin: 6px 0 8px; font-size: 1.35rem; }
+.outfit-fits p { margin: 0 0 6px; line-height: 1.55; max-width: 68ch; }
+.outfit-fits-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+@media (max-width: 760px) { .outfit-fits { grid-template-columns: 1fr; } }

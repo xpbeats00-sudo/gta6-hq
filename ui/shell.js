@@ -17,12 +17,13 @@
     ['', ['home', 'map', 'wiki', 'manual', 'saved']],
     ['Browse', ['characters', 'locations', 'vehicles', 'wiki/businesses', 'wiki/activities', 'intel', 'media']],
     ['Track', ['tracker', 'hundred', 'trophies', 'challenges', 'cards', 'progress', 'journal']],
-    ['Guides and gear', ['garage', 'arsenal', 'strangers', 'properties', 'cheats', 'controls', 'icons']],
+    ['Guides and gear', ['garage', 'arsenal', 'outfits', 'strangers', 'properties', 'cheats', 'controls', 'icons']],
   ];
   // Pages the top bar's menu never listed (only the More page did): they get a row here too.
   const EXTRA = [
     ['strangers', 'Strangers and Freaks', '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3-6.4 7-6.4s7 2.500 7 6.400"/><path d="M12 15.500v2.200M12 19.700v.2"/>'],
     ['properties', 'Properties', '<path d="M3.500 11 12 4l8.500 7"/><path d="M5.500 9.700V20h13V9.700"/><path d="M10 20v-5.500h4V20"/>'],
+    ['outfits', 'Outfits', '<path d="M12 7.200V6.500a2 2 0 1 1 2 2c-.900 0-2 .600-2 1.700"/><path d="M12 10.200 3.300 16.800c-.700.500-.300 1.700.600 1.700h16.200c.900 0 1.300-1.200.600-1.700z"/>'],
     ['icons', 'Icons Explained', '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><circle cx="17" cy="7" r="3.500"/><path d="M7 13.500l3.500 7h-7z"/><path d="M13.500 14h7v6.500h-7z"/>'],
   ];
   const FOOT = ['help', 'settings'];
