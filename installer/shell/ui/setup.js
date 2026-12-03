@@ -26,7 +26,7 @@ const has = (shot) => (shot.art ? ART.has(shot.art) : CLIPS.has(shot.clip));
 
 /** Behind the first page: quiet pictures, one after another, the camera drifting. */
 const BACKDROP = [
-  { art: 'vice-city-sunset', move: 'push' }, { art: 'pastel-palms', move: 'right' }, { art: 'ocean-view', move: 'left' },
+  { art: 'vice-city-sunset', move: 'push' }, { art: 'boat-day', move: 'right' }, { art: 'ocean-view', move: 'left' },
   { art: 'hilltop-sunset', move: 'rise' }, { art: 'muscle-car-couple', move: 'push' }, { art: 'skyline-at-night', move: 'pull' },
   { art: 'gas-station', move: 'right' }, { art: 'dawn-of-the-heist', move: 'left' },
 ].map((s) => ({ ...s, d: 7000 })).filter(has);
@@ -34,7 +34,7 @@ const BACKDROP = [
 /** The film, shot by shot (d: how long each is on screen, in ms). Captions are our own words. */
 const FILM = [
   { art: 'vice-city-sunset', move: 'push', d: 6000, kicker: 'The State of Leonida', title: 'Vice City' },
-  { art: 'pastel-palms', move: 'right', d: 4600 },
+  { art: 'muscle-car-couple', move: 'right', d: 4600 },
   { art: 'night-drive', move: 'left', d: 5000, title: 'After dark' },
   { art: 'hot-pursuit', move: 'chase', d: 6200, chase: true, kicker: 'Wanted', title: 'Hot pursuit' },
   { clip: 'gta-vi-canal-police-raid.mp4', d: 6000 },

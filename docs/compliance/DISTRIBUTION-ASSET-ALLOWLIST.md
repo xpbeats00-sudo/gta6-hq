@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-03 02:05 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-03 02:19 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -3336,7 +3336,7 @@ Only files listed under "Approved" may go into a public release package.
 - `wallpapers/posters/gta-vi-vice-city-skyline-night.jpg`
 - `wallpapers/posters/gta6-intro-montage.jpg`
 
-## Unknown (37)
+## Unknown (36)
 
 - `images/artwork/couple-on-muscle-car.webp`
 - `images/artwork/dawn-of-the-heist.jpg`
@@ -3356,7 +3356,6 @@ Only files listed under "Approved" may go into a public release package.
 - `images/gta6.png`
 - `images/loading/dawn-of-the-heist.jpg`
 - `images/loading/muscle-car-couple.jpg`
-- `images/loading/pastel-palms.jpg`
 - `images/loading/pier-showdown.jpg`
 - `images/loading/vice-city-sunset.jpg`
 - `images/social-preview.png`

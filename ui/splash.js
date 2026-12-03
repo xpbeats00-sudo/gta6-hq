@@ -21,7 +21,7 @@ const OFFICIAL_MS = 16300;
  * (the GTA VI artwork graded as one series, and the police chase with its lights on).
  */
 const ENTRY_ART = ['hot-pursuit', 'boat-day', 'muscle-car-couple', 'vice-city-sunset', 'ocean-view',
-  'the-duffel', 'night-drive', 'canal-police-raid', 'bank-job', 'skyline-at-night', 'pier-showdown', 'pastel-palms'];
+  'the-duffel', 'night-drive', 'canal-police-raid', 'bank-job', 'skyline-at-night', 'pier-showdown', 'gas-station'];
 /** Each picture's turn on screen; three pictures make one opening. Keep in step with styles in research.css (.entry). */
 const ENTRY_SLIDE_MS = 3600;
 const ENTRY_MS = ENTRY_SLIDE_MS * 3 + 400;
@@ -45,7 +45,7 @@ function buildEntryScreen(splash) {
   box.className = 'entry';
   box.setAttribute('aria-hidden', 'true');
   box.innerHTML = `${picks.map((name, i) => `<div class="entry-slide${i % 2 ? ' is-flip' : ''}" style="--i:${i};--img:url('/images/loading/${name}.jpg')">
-      <div class="entry-cut entry-cut-1"></div><div class="entry-cut entry-cut-2"></div><div class="entry-cut entry-cut-3"></div></div>`).join('')}
+      <div class="entry-cut entry-cut-1"><i></i></div><div class="entry-cut entry-cut-2"><i></i></div><div class="entry-cut entry-cut-3"><i></i></div></div>`).join('')}
     <div class="entry-shade"></div>
     <img class="entry-logo" src="/images/splash/logo.webp" alt="">`;
   splash.prepend(box);

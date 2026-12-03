@@ -1,13 +1,13 @@
 # Repository inventory
 
-Generated 2026-12-03 02:17 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
 | `ui/` | 53 | 4.0 MB |
 | `data/` | 87 | 10.5 MB |
-| `images/` | 3293 | 352.9 MB |
+| `images/` | 3292 | 352.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
 | `scripts/` | 46 | 0.6 MB |
@@ -59,7 +59,7 @@ Generated 2026-12-03 02:17 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 546 |
+| `ui/research.css` | 555 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 471 |
 | `ui/stream.css` | 70 |
@@ -68,7 +68,7 @@ Generated 2026-12-03 02:17 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3333 |
+| `data/media.json` | 3332 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1203 |
 | `data/wiki/achievements.json` | 2918 |
@@ -172,7 +172,7 @@ Generated 2026-12-03 02:17 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_animation.py` | 29 |
 | `scripts/make_installer_art.py` | 144 |
 | `scripts/make_live_wallpapers.py` | 282 |
-| `scripts/make_loading_art.py` | 148 |
+| `scripts/make_loading_art.py` | 147 |
 | `scripts/make_posters.py` | 23 |
 | `scripts/make_readme_art.py` | 166 |
 | `scripts/make_readme_banners.py` | 468 |

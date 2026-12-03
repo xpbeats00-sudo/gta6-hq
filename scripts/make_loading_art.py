@@ -29,7 +29,6 @@ SET = {
     'bank-job': 'jason-lucia-bank-robbery.webp',
     'night-drive': 'jason-lucia-convertible-night.webp',
     'muscle-car-couple': 'couple-on-muscle-car.webp',
-    'pastel-palms': 'muscle-car-pastel-palms.jpg',
     'vice-city-sunset': 'vice-city-sunset.jpg',
     'skyline-at-night': 'vice-city-skyline-night.webp',
     'boat-day': 'cal-hampton-boat.webp',
