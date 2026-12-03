@@ -1,16 +1,16 @@
 # Repository inventory
 
-Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 02:28 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 53 | 4.0 MB |
+| `ui/` | 53 | 4.1 MB |
 | `data/` | 87 | 10.5 MB |
-| `images/` | 3275 | 347.0 MB |
+| `images/` | 3292 | 352.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
-| `scripts/` | 45 | 0.6 MB |
+| `scripts/` | 46 | 0.6 MB |
 | `cache/` | 1253 | 315.0 MB |
 | `backups/` | 1 | 0.0 MB |
 | `target/release/` | 3232 | 1182.1 MB |
@@ -35,7 +35,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/app.js` | 615 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
-| `ui/core.js` | 1643 |
+| `ui/core.js` | 1644 |
 | `ui/encyclopedia.js` | 731 |
 | `ui/explore.js` | 809 |
 | `ui/home.js` | 378 |
@@ -53,13 +53,13 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 150 |
-| `ui/splash.js` | 184 |
+| `ui/splash.js` | 185 |
 | `ui/stream.js` | 132 |
 | `ui/design.css` | 1044 |
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 546 |
+| `ui/research.css` | 555 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 489 |
 | `ui/stream.css` | 70 |
@@ -68,7 +68,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3315 |
+| `data/media.json` | 3332 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1203 |
 | `data/wiki/achievements.json` | 2918 |
@@ -170,8 +170,9 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/i18n_check.py` | 60 |
 | `scripts/live_wallpaper_scenes.py` | 246 |
 | `scripts/make_animation.py` | 29 |
-| `scripts/make_installer_art.py` | 147 |
+| `scripts/make_installer_art.py` | 144 |
 | `scripts/make_live_wallpapers.py` | 282 |
+| `scripts/make_loading_art.py` | 147 |
 | `scripts/make_posters.py` | 23 |
 | `scripts/make_readme_art.py` | 166 |
 | `scripts/make_readme_banners.py` | 468 |

@@ -49,11 +49,11 @@ async function renderMedia() {
     // they are not artwork, and many show what the spoiler rule keeps covered.
     ...media.images.filter((i) => i.group !== 'web').map((i) => ({ ...i, type: 'image', group: i.group || 'artwork' })),
   ];
-  // Wallpapers and artwork lead; the rest follow in alphabetical order.
-  const LEAD = ['wallpapers', 'artwork'];
+  // Wallpapers, the loading-screen set and artwork lead; the rest follow in alphabetical order.
+  const LEAD = ['wallpapers', 'loading', 'artwork'];
   const found = [...new Set(items.map((i) => i.group))];
   const groups = ['all', ...LEAD.filter((g) => found.includes(g)), ...found.filter((g) => !LEAD.includes(g)).sort()];
-  const groupName = (g) => (g === 'all' ? 'All' : sectionLabel(g) !== g ? sectionLabel(g)
+  const groupName = (g) => (g === 'all' ? 'All' : g === 'loading' ? 'Loading screens' : sectionLabel(g) !== g ? sectionLabel(g)
     : g.replace(/[-_]+/g, ' ').replace(/^\p{L}/u, (c) => c.toUpperCase()));
 
   // A page of tiles at a time: the gallery holds some 2,600 pictures, and drawing them all made a
