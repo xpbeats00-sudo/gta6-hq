@@ -665,6 +665,8 @@
     return items.length ? { group, entry, items } : null;
   }
   const capital = (s) => s[0].toUpperCase() + s.slice(1);
+  // Home's "Next up" row reads the same list, in the same order, with the same done keys.
+  window.challengeGroups = () => CHALLENGE_GROUPS.map(challengeGroup).filter(Boolean);
 
   EXTRA_PAGES.challenges = function renderChallenges(wanted) {
     const groups = CHALLENGE_GROUPS.map(challengeGroup).filter(Boolean);

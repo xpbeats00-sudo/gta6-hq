@@ -112,6 +112,13 @@ await visit('#/', 'home', ['Grand Theft Auto VI', 'section.hero .hero-title'], a
   });
   console.log('home video:', JSON.stringify(video));
   if (video && video.error === 2) problems.push('the home video could not be downloaded');
+  // "What's new": the newest Intel items. "Next up": with no progress yet, one card per list, each a link.
+  const home = await page.evaluate(() => ({
+    news: document.querySelectorAll('.whats-new li a[href="#/intel"]').length,
+    next: [...document.querySelectorAll('.next-up a.next-card')].map((a) => a.getAttribute('href')),
+  }));
+  if (home.news < 1) problems.push("Home has no What's new items");
+  if (home.next.length < 3 || home.next.some((h) => !/^#\/(map|tracker|challenges|strangers)/.test(h))) problems.push(`Home's Next up cards are missing or link nowhere: ${JSON.stringify(home.next)}`);
 });
 await visit('#/wiki', 'encyclopedia', ['Encyclopedia', '.gm-wiki .gm-list li']);
 await visit('#/characters', 'characters', ['Characters', '.grid-portrait a[href^="#/characters/"]']);

@@ -1,11 +1,11 @@
 # Repository inventory
 
-Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 02:28 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 53 | 4.0 MB |
+| `ui/` | 53 | 4.1 MB |
 | `data/` | 87 | 10.5 MB |
 | `images/` | 3292 | 352.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
@@ -38,7 +38,7 @@ Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/core.js` | 1644 |
 | `ui/encyclopedia.js` | 731 |
 | `ui/explore.js` | 809 |
-| `ui/home.js` | 301 |
+| `ui/home.js` | 378 |
 | `ui/hundred.js` | 228 |
 | `ui/i18n.js` | 234 |
 | `ui/icons.js` | 55 |
@@ -49,7 +49,7 @@ Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
 | `ui/more.js` | 438 |
-| `ui/research.js` | 728 |
+| `ui/research.js` | 730 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 150 |
@@ -61,7 +61,7 @@ Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/mapside.css` | 213 |
 | `ui/research.css` | 555 |
 | `ui/rockstar.css` | 224 |
-| `ui/shell.css` | 471 |
+| `ui/shell.css` | 489 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
@@ -156,7 +156,7 @@ Generated 2026-12-03 02:20 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 184 |
+| `scripts/ci_pages.mjs` | 191 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |

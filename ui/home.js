@@ -35,6 +35,79 @@ function jumpBackIn() {
     </section>`;
 }
 
+/**
+ * Home's "Next up" row: one thing still to do from each of three lists, each a click away.
+ * - Collectible: the next unticked one in the family you have ticked most of (so you carry on where
+ *   you were), shown on the map when it has a pin.
+ * - Challenge: the first one not ticked on the Challenges screen, in the game's order.
+ * - Stranger: the first Strangers and Freaks mission (by who gives it) not marked as discovered.
+ * A card leaves once its list is done; spoiler entries show what kind of thing it is, not its name.
+ */
+function nextUp() {
+  const cards = [];
+  const items = window.trackerItems?.() || [];
+  const ticks = UserStore.get('collectible-ticks', {});
+  const todo = items.filter((it) => !ticks[it.entry.slug]);
+  if (todo.length) {
+    const doneIn = (fam) => items.filter((it) => it.family === fam && ticks[it.entry.slug]).length;
+    const families = [...new Set(todo.map((it) => it.family))];
+    const fam = families.sort((a, b) => doneIn(b) - doneIn(a))[0];
+    const it = todo.find((x) => x.family === fam);
+    const all = items.filter((x) => x.family === fam).length;
+    const ref = `collectibles/${it.entry.slug}`;
+    const hidden = isHidden('collectibles', it.entry);
+    const onMap = !hidden && mapPins().some((p) => p.ref === ref);
+    cards.push({ kicker: 'Next collectible', icon: 'gem', title: hidden ? fam : it.entry.name, group: hidden ? 'Spoilers are off, so its name is hidden' : fam,
+      count: `${doneIn(fam)} of ${all} found`,
+      href: onMap ? `#/map?focus=${encodeURIComponent(ref)}` : `#/tracker?family=${encodeURIComponent(fam)}&show=todo`, cta: onMap ? 'Show on map' : 'Open the tracker' });
+  }
+  const groups = window.challengeGroups?.() || [];
+  const doneCh = UserStore.get('challenges-done', {});
+  const allCh = groups.flatMap((g) => g.items.map((item, i) => ({ g, item, key: `${g.group}-${i + 1}` })));
+  const ch = allCh.find((c) => !doneCh[c.key]);
+  if (ch) {
+    cards.push({ kicker: 'Next challenge', icon: 'check-circle', title: ch.item.name, group: ch.item.how,
+      count: `${allCh.filter((c) => doneCh[c.key]).length} of ${allCh.length} done`, href: `#/challenges/${ch.g.group}`, cta: 'Open challenges' });
+  }
+  const giver = (e) => String(e.facts?.giver || '').split(/[;,(]/)[0].trim();
+  const strangers = (state.wiki.missions || []).filter((e) => /^stranger mission$/i.test(e.facts?.type || ''))
+    .sort((x, y) => (!giver(x) - !giver(y)) || giver(x).localeCompare(giver(y)) || x.name.localeCompare(y.name, 'en', { numeric: true }));
+  const seen = new Set(UserStore.get('discovered', []));
+  const st = strangers.find((e) => !seen.has(`missions/${e.slug}`));
+  if (st) {
+    const hidden = isHidden('missions', st);
+    cards.push({ kicker: 'Next stranger', icon: 'walk', title: hidden ? 'Strangers and Freaks' : st.name, group: hidden ? 'Spoilers are off, so its name is hidden' : (giver(st) || 'Strangers and Freaks'),
+      count: `${strangers.filter((e) => seen.has(`missions/${e.slug}`)).length} of ${strangers.length} marked`, href: `#/strangers/${st.slug}`, cta: 'Open the mission' });
+  }
+  if (!cards.length) return '';
+  return `<section class="editorial next-up">
+      <header class="editorial-head">
+        <span class="kicker">Next up</span>
+        <h2>Pick up where you left off</h2>
+        <p>One thing still to do from your collectibles, challenges and Strangers and Freaks. Tick it off there and the next one takes its place.</p>
+      </header>
+      <div class="stat-grid next-grid">
+        ${cards.map((c) => `<a class="stat-card stat-link next-card" href="${c.href}">
+          <span class="next-kicker">${icon(c.icon)}<span>${esc(c.kicker)}</span></span>
+          <b>${esc(c.title)}</b>
+          <span class="next-group">${esc(c.group)}</span>
+          <span class="next-count">${esc(c.count)}</span>
+          <em>${esc(c.cta)}</em></a>`).join('')}
+      </div>
+    </section>`;
+}
+
+/** Home's "What's new" strip: the three newest Intel items (patches and discoveries), each with its label. */
+function whatsNew() {
+  const items = (state.wiki.news || []).filter((n) => !isHidden('news', n)).slice(0, 3);
+  if (!items.length) return '';
+  return `<section class="whats-new" aria-label="What's new in the game">
+      <span class="kicker">What's new</span>
+      <ul>${items.map((n) => `<li><a href="#/intel"><time datetime="${esc(n.date)}">${esc(formatDate(n.date))}</time>${badge(n.confidence)}<b>${esc(n.name)}</b></a></li>`).join('')}</ul>
+      <a class="more" href="#/intel">All news${icon('next')}</a>
+    </section>`;
+}
+
 /** Home's "Play along" row: the tools for playing the game, with your own counts where there are some. */
 function playAlong() {
   const items = window.trackerItems?.() || [];
@@ -89,7 +162,11 @@ function renderHome() {
       ${game.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}
     </dl>
 
+    ${whatsNew()}
+
     ${jumpBackIn()}
+
+    ${nextUp()}
 
     ${playAlong()}
 
