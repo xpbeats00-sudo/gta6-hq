@@ -1,7 +1,7 @@
 //! GTA 6 HQ Setup: the installer's own window.
 //!
-//! It shows pages in the app's look (live wallpaper, sliding picture cards, the loading ring)
-//! and does the installing by running the Inno Setup installer it carries, silently, while
+//! It shows pages in the app's look (the loading-screen art behind the first page, then a short
+//! film of the art while it installs) and does the installing by running the Inno Setup installer it carries, silently, while
 //! reading that installer's log to show how far along it is. Inno Setup still does the real
 //! work: copying files, shortcuts, and the entry under "Installed apps" with its uninstaller.
 //!
@@ -227,10 +227,10 @@ fn page_info(update: bool) -> String {
         format!("[{}]", names.join(","))
     };
     format!(
-        "window.SETUP = {{ version: {}, walls: {}, cards: {}, update: {update} }};",
+        "window.SETUP = {{ version: {}, walls: {}, art: {}, update: {update} }};",
         js_string(env!("APP_VERSION")),
         list("walls/"),
-        list("cards/")
+        list("art/")
     )
 }
 

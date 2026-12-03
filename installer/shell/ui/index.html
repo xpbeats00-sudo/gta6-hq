@@ -5,11 +5,20 @@
   <title>GTA 6 HQ Setup</title>
   <link rel="stylesheet" href="setup.css">
 </head>
-<body>
-  <!-- Live wallpaper: two layers that cross-fade, as on the app's home page -->
-  <video class="wall is-on" muted playsinline autoplay aria-hidden="true"></video>
-  <video class="wall" muted playsinline aria-hidden="true"></video>
-  <div class="shade"></div>
+<body class="is-start">
+  <!-- The stage: the loading-screen art behind the first page, and the short film while installing.
+       Two layers take turns, so one shot dissolves into the next. -->
+  <div class="stage" aria-hidden="true">
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="siren"></div>
+    <div class="grain"></div>
+    <div class="shade"></div>
+  </div>
+  <!-- Letterbox bars: they close in when the film starts and open again at the end -->
+  <div class="letterbox letterbox-top" aria-hidden="true"></div>
+  <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+  <p class="caption" aria-hidden="true"><span class="caption-kicker"></span><span class="caption-title"></span></p>
 
   <header class="bar" data-drag>
     <div class="brand"><img src="logo.png" alt=""><span>GTA 6 HQ</span><em>Setup</em></div>
@@ -23,14 +32,8 @@
     </div>
   </header>
 
-  <!-- Cut-edge picture cards sliding down the right side -->
-  <div class="rails" aria-hidden="true">
-    <div class="rail"><div class="track" id="rail-a"></div></div>
-    <div class="rail rail-slow"><div class="track" id="rail-b"></div></div>
-  </div>
-
   <main>
-    <!-- 1. Before installing -->
+    <!-- 1. Before installing: the art plays behind -->
     <section id="step-start" class="step is-on">
       <p class="kicker">Unofficial fan encyclopedia</p>
       <h1>Install GTA 6 HQ</h1>
@@ -46,23 +49,6 @@
         <button type="button" class="btn" id="about-open">What it does on your computer</button>
       </div>
       <p class="small">A fan project, not published, approved or endorsed by Rockstar Games or Take-Two Interactive.</p>
-    </section>
-
-    <!-- 2. While installing -->
-    <section id="step-work" class="step" aria-live="polite">
-      <div class="dial">
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
-          <defs><linearGradient id="sunset" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffc46b"/><stop offset="0.55" stop-color="#ee3f7c"/><stop offset="1" stop-color="#8b3fd9"/>
-          </linearGradient></defs>
-          <circle class="ring-track" cx="50" cy="50" r="46"/>
-          <circle class="ring-fill" id="ring" cx="50" cy="50" r="46"/>
-        </svg>
-        <div class="coin"><img src="logo.png" alt=""><img src="logo.png" alt=""></div>
-      </div>
-      <p class="percent" id="percent">0%</p>
-      <h2 id="work-title">Installing GTA 6 HQ</h2>
-      <p class="tip" id="tip">Unpacking Leonida…</p>
     </section>
 
     <!-- 3. Finished -->
@@ -92,6 +78,19 @@
       </div>
     </section>
   </main>
+
+  <!-- 2. While installing: the film plays; how far along it is sits in the lower letterbox bar -->
+  <section id="step-work" class="hud" aria-live="polite">
+    <div class="hud-track"><i id="bar-fill"></i></div>
+    <div class="hud-left">
+      <img src="logo.png" alt="">
+      <div><h2 id="work-title">Installing GTA 6 HQ</h2><p class="tip" id="tip">Unpacking Leonida…</p></div>
+    </div>
+    <div class="hud-right">
+      <span class="percent" id="percent">0%</span>
+      <span class="spinner" aria-hidden="true"></span>
+    </div>
+  </section>
 
   <!-- The notice, shown on request -->
   <div class="sheet" id="about" hidden>

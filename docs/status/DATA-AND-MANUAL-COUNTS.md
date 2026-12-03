@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-12-03 01:45 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-12-03 15:56 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
@@ -82,12 +82,12 @@ Manual sources: 868 checked, 1 listed but not checked.
 
 ## Media
 
-Records in `data/media.json`: 3310.
+Records in `data/media.json`: 3333.
 
 | Rights status | Records |
 |---|---|
-| approved | 35 |
-| permission_required | 3249 |
-| unknown | 26 |
+| approved | 41 |
+| permission_required | 3262 |
+| unknown | 30 |
 
-Files on disk: `images/` 3275 (347.0 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1253 files (315.0 MB).
+Files on disk: `images/` 3298 (352.6 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1253 files (315.0 MB).

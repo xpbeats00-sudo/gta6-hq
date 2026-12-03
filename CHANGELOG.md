@@ -2,6 +2,21 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.8 (3 December 2026)
+
+New art across the app and the setup program, an Outfits page, weapon grades and console trophy icons.
+
+- **New art:** 17 clean 1080p loading screens made from Rockstar's artwork, including a police chase lit red and blue. They fill the page banners, the Entry start-up screen and a new **Loading screens** group in Media. On the Entry screen the picture now stays lined up across the gaps between panels.
+- **Setup plays a short film** while it installs: camera moves over the art, the canal raid and pier clips, the police chase with its lights flashing, and a few title cards, with the progress in the letterbox bar. The pictures drift behind the page before you press Install.
+- **Uninstalling** shows a "Leaving Leonida?" screen instead of Windows' plain box, and says your progress and settings are kept.
+- **Outfits:** a new page under Guides and gear with the 22 clothing and shoe stores grouped by what they sell, the salons, barbers and tattoo studios, Jason's and Lucia's magazine styles and tattoos, and a link to GTA 6 Fits for outfits other players share.
+- **Weapon grades:** each weapon in the Weapon Locker shows a grade from S to D, the average of its four stat bars, and you can sort by it. The Discord assistant can rank them too.
+- **Trophy Guides** show the console's icons: PlayStation cups in platinum, gold, silver and bronze, or Xbox achievement badges with the Mythic badge in place of the Platinum and Gamerscore on the tags. A PlayStation / Xbox switch on the page follows your Controls choice.
+- **Home:** Next up cards (your next collectible, challenge and stranger, a click away) and a What's new strip with the three newest Intel items.
+- **Characters:** the rest of the credited main cast, twelve new entries with their actors, the voice actors for eight more, and pictures for Manuel, Raina, Frankie Delight, Lorena and Kent Paul.
+- **Encyclopedia:** a Credits entry, team by team, and an entry on GTA 6 Fits.
+- The new labels are translated into all ten languages.
+
 ## 0.3.7 (30 November 2026)
 
 Real controller pictures, nearly a hundred more of the game's icons, and Rockstar's second patch.

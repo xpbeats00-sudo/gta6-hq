@@ -21,21 +21,24 @@ fn main() {
     }
     add("logo.png", &repo.join("images/gta6.png"));
     add("notice.txt", &here.join("../notice.txt"));
-    // Live wallpapers shown behind the pages, in this order.
+    // The film's moving shots: live wallpapers (the official artwork, gently moving).
     for name in [
-        "jason-and-lucia-vice-city-sunset-gta-vi.mp4",
+        "gta-vi-canal-police-raid.mp4",
         "gta-vi-pier-showdown-jason-lucia.mp4",
     ] {
         add(&format!("walls/{name}"), &repo.join("wallpapers").join(name));
     }
-    let mut cards: Vec<_> = fs::read_dir(here.join("assets/cards"))
+    // The backgrounds and the film's stills: the 1080p loading-screen set
+    // (images/loading/, made by scripts/make_loading_art.py).
+    let mut art: Vec<_> = fs::read_dir(repo.join("images/loading"))
         .unwrap()
         .flatten()
         .map(|e| e.path())
+        .filter(|p| p.extension().is_some_and(|x| x == "jpg"))
         .collect();
-    cards.sort();
-    for card in &cards {
-        add(&format!("cards/{}", card.file_name().unwrap().to_string_lossy()), card);
+    art.sort();
+    for picture in &art {
+        add(&format!("art/{}", picture.file_name().unwrap().to_string_lossy()), picture);
     }
     table.push_str("];\n");
     fs::write(out.join("assets.rs"), table).unwrap();
