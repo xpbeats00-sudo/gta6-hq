@@ -194,11 +194,12 @@
 .gm-garage .gm-stat-name { color: #fff; }
 .gm-stat-class { margin: 0 0 8px; font: 700 0.75rem var(--font-display); text-transform: uppercase; color: var(--gm-dim); }
 .gm-garage .gm-stat-class { margin: 0; }
-/* Weapon Locker: the weapon's grade (the average of its four bars) as a letter badge. */
-.gm-grade { display: flex; align-items: center; gap: 8px; white-space: nowrap; margin: 0 0 10px; font: 700 0.8125rem var(--font-display); color: var(--gm-dim); text-transform: uppercase; }
-.gm-grade b { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: 0.95rem; color: #120c1f; background: #9b93b4; }
-.gm-grade .gm-grade-s { background: #ffd166; } .gm-grade .gm-grade-a { background: #7ee081; } .gm-grade .gm-grade-b { background: #6ec6ff; }
-.gm-grade .gm-grade-c { background: #c7a6ff; } .gm-grade .gm-grade-d { background: #9b93b4; }
+/* Weapon Locker: the weapon's grade (the average of its four bars) as a letter badge. Its own class:
+   .gm-grade is the trophy list's grade mark. */
+.gm-wgrade { display: flex; align-items: center; gap: 8px; white-space: nowrap; margin: 0 0 10px; font: 700 0.8125rem var(--font-display); color: var(--gm-dim); text-transform: uppercase; }
+.gm-wgrade b { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: 0.95rem; color: #120c1f; background: #9b93b4; }
+.gm-wgrade .gm-wgrade-s { background: #ffd166; } .gm-wgrade .gm-wgrade-a { background: #7ee081; } .gm-wgrade .gm-wgrade-b { background: #6ec6ff; }
+.gm-wgrade .gm-wgrade-c { background: #c7a6ff; } .gm-wgrade .gm-wgrade-d { background: #9b93b4; }
 .gm-stat { display: grid; grid-template-columns: 1fr 34px; grid-template-rows: auto auto; column-gap: 10px; padding: 5px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .gm-stat > span:first-child { font: 700 0.75rem var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; color: #fff; }
 .gm-stat b { grid-row: 1 / span 2; grid-column: 2; align-self: end; text-align: right; font: 700 0.875rem var(--font-display); font-variant-numeric: tabular-nums; }
@@ -553,3 +554,12 @@ body:has(.update-stage) .brand-coin, body.is-paused .brand-coin { animation: spl
   .ch-grid { grid-template-columns: repeat(4, minmax(0, 88px)); }
   .ch-tile { width: auto; height: auto; aspect-ratio: 1; }
 }
+
+/* Trophy Guides: the console's own trophy or achievement icon beside each name (images/ui/trophies,
+   drawn by scripts/make_trophy_icons.py), and the PlayStation / Xbox switch. */
+.gm-trophy-ic { width: 20px; height: 20px; flex: none; object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45)); }
+.gm-title .gm-trophy-ic { width: 30px; height: 30px; }
+.gm-platform { display: inline-flex; margin-left: auto; border: 1px solid var(--gm-line, rgba(255, 255, 255, 0.25)); border-radius: 999px; overflow: hidden; }
+.gm-platform button { padding: 4px 12px; border: 0; background: transparent; color: var(--gm-dim, #cbbfdc); font: 700 0.72rem var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.gm-platform button[aria-pressed="true"] { background: #fff; color: #1c0f1a; }
+.gm-platform button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }

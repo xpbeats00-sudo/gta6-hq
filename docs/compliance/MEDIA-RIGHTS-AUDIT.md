@@ -1,17 +1,17 @@
 # Media rights audit
 
-Generated 2026-12-03 02:19 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-12-03 03:11 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3362 |
-| Records in `data/media.json` | 3362 |
+| Media files on disk (`images/`, `wallpapers/`) | 3368 |
+| Records in `data/media.json` | 3368 |
 | Files with no record | 0 |
 | Records with no file | 0 |
 | Groups of identical files | 5 |
-| Files not used anywhere | 138 |
+| Files not used anywhere | 144 |
 | Records missing source, licence, creator or description | 0 |
 | Records with no retrieval date | 21 |
 
@@ -21,7 +21,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 
 | Decision | Files | Meaning |
 |---|---|---|
-| approved_for_distribution | 35 | Cleared to ship in a public package |
+| approved_for_distribution | 41 | Cleared to ship in a public package |
 | local_personal_use_only | 3291 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
 | unknown | 36 | Origin or rights not established |
 | rejected | 0 | Must not be used |
@@ -36,7 +36,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | official_illustration | 142 |
 | owner_supplied_unverified | 237 |
 | third_party_screenshot | 2952 |
-| unrecorded_source | 8 |
+| unrecorded_source | 14 |
 
 `evidence_frame`: a frame of Rockstar's official video, used as evidence in the manual or as an entry picture. `official_illustration`: a Rockstar screenshot or artwork taken from one of Rockstar's own sites or accounts. `third_party_screenshot`: game imagery taken from another site (a wiki, a database or a news site), even when that site credits Rockstar; it is not counted as official. `owner_supplied_unverified`: supplied by the app owner, or cut from such a file; where it first came from is not recorded. `unrecorded_source`: no web address in the recorded source.
 
@@ -186,6 +186,12 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/ui/challenges/vehicle-8.webp`
 - `images/ui/challenges/vehicle-9.webp`
 - `images/ui/controller-xbox.webp`
+- `images/ui/trophies/ps-bronze.svg`
+- `images/ui/trophies/ps-gold.svg`
+- `images/ui/trophies/ps-platinum.svg`
+- `images/ui/trophies/ps-silver.svg`
+- `images/ui/trophies/xbox-achievement.svg`
+- `images/ui/trophies/xbox-mythic.svg`
 - `images/vehicles/67-transgressor.jpg`
 - `images/vehicles/benefactor-shafter-s.jpg`
 - `images/vehicles/benefactor-shafter-v12.jpg`
