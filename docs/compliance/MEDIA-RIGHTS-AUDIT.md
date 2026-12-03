@@ -1,6 +1,6 @@
 # Media rights audit
 
-Generated 2026-12-03 03:11 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-12-03 15:16 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
