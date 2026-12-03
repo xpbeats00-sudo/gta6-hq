@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-12-01 20:36 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-12-03 01:45 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
@@ -9,7 +9,7 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py` from the live data file
 | Characters | 90 | 0 | 65 | 0 |
 | Locations | 156 | 0 | 148 | 0 |
 | Vehicles | 632 | 0 | 506 | 0 |
-| Gameplay | 139 | 0 | 111 | 1 |
+| Gameplay | 139 | 0 | 111 | 0 |
 | Activities | 223 | 0 | 216 | 0 |
 | Wildlife | 124 | 0 | 91 | 0 |
 | Businesses | 287 | 0 | 271 | 0 |
@@ -19,9 +19,9 @@ Generated 2026-12-01 20:36 by `scripts/current_state.py` from the live data file
 | Missions and Story | 215 | 0 | 214 | 0 |
 | Collectibles | 1377 | 0 | 1377 | 0 |
 | Achievements | 55 | 0 | 55 | 0 |
-| **Total** | **3555** | 0 | 3283 | 1 |
+| **Total** | **3555** | 0 | 3283 | 0 |
 
-Sources in the registry: 1945. Map markers: 6629 in 12 categories.
+Sources in the registry: 1962. Map markers: 6629 in 12 categories.
 
 ## Field Manual
 

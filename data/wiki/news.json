@@ -1,17 +1,197 @@
 [
   {
+    "slug": "patch-undocumented-changes",
+    "name": "Two changes the patch notes leave out",
+    "date": "2026-12-01",
+    "summary": "Players found two things Title Update 930.087.001 changed without saying so: Threaten during a robbery works at once, and Photo Studio zooms in closer.",
+    "body": [
+      "Threaten: in a store robbery, the wait before you can threaten the clerk again seems to be gone. A player spotted it on Reddit, and Rockstar Report and Make Tech Easier picked it up.",
+      "Photo Studio: the camera can now get closer to what it is photographing. Another player posted a before-and-after comparison.",
+      "Neither change is in Rockstar's notes, and Rockstar has not commented on them."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "robbery",
+      "threaten",
+      "photo studio",
+      "photo mode"
+    ],
+    "confidence": "community",
+    "sources": [
+      "rockstarreport-undocumented",
+      "mte-undocumented",
+      "reddit-threaten-cooldown",
+      "reddit-photo-zoom"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "patch-known-issues",
+    "name": "Problems still reported after the patch",
+    "date": "2026-12-01",
+    "summary": "Players say some problems survived Title Update 930.087.001, including the stash bag money glitch and Raul's missing call in Chapter 4. Rockstar has not listed known issues.",
+    "body": [
+      "Stash bag money glitch: ComicBook.com reports it still works after the patch. The patch's only stash bag fix was for bags that could not be picked up after a dye pack went off.",
+      "Raul not calling (Chapter 4): the fan site GTA6BUGS says the call still fails for most players who reported back after the update; of 168 who said whether a fix worked, 8 got the call.",
+      "MP1st's list of player reports also includes a Chapter 3 Missing Persons softlock, crashes on PS5, lost autosave progress, frame-rate dips on Xbox Series S and audio stutter.",
+      "All of these are player reports. Rockstar has no known-issues page for the game, and its update notes list only fixes."
+    ],
+    "tags": [
+      "patch",
+      "bugs",
+      "known issues",
+      "stash bag",
+      "raul",
+      "glitch"
+    ],
+    "confidence": "community",
+    "sources": [
+      "comicbook-stash-dupe-patch",
+      "gta6bugs-raul-call",
+      "mp1st-update-1003"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "union-vote-result",
+    "name": "Rockstar's UK staff vote against union recognition",
+    "date": "2026-11-30",
+    "summary": "In the ballot on recognising the IWGB's Rockstar Game Workers Union, 75.3% of the UK studios' staff who voted said no.",
+    "body": [
+      "Game Developer reports 1,163 votes against (75.3%) and 381 for (24.7%): 1,544 votes on a 93.2% turnout, from staff at Rockstar's UK studios in Edinburgh, Leeds, Lincoln, Dundee and London.",
+      "The vote was on formal recognition of the union for collective bargaining. It ran for about two weeks and overlapped the game's launch.",
+      "Rockstar's head of publishing, Jennifer Kolbe, said the studio was proud of its team and called the ballot fair and transparent.",
+      "On December 2 Bloomberg reported that staff feared losing their GTA VI bonuses, and pointed to tensions with organisers and the timing. It also reported that executives had warned individual pay packages would end if the union won. Rockstar has not commented on that report."
+    ],
+    "tags": [
+      "rockstar",
+      "union",
+      "iwgb",
+      "vote",
+      "studio"
+    ],
+    "confidence": "official",
+    "sources": [
+      "gd-union-vote-result",
+      "bloomberg-union-bonuses"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "sideways-expansion",
+    "name": "'Sideways expansion': more GTA VI, sooner",
+    "date": "2026-12-01",
+    "summary": "Bloomberg's Jason Schreier says Rockstar told him GTA VI was built to grow 'sideways', with more content arriving faster. Rockstar has announced no single-player add-ons.",
+    "body": [
+      "Speaking on a podcast, Schreier said he asked Rockstar's leadership during a studio visit in October whether the next game would take another eight years, and was told it would not.",
+      "He said the game was made for 'sideways expansion', meaning more content, faster, and that Rockstar compared it to how GTA III's technology let it make Vice City in under a year.",
+      "The coverage also floats a paid single-player expansion and GTA Online for VI in 2027. Both are Schreier's own speculation or reporting, not Rockstar announcements.",
+      "The nearest thing on the record is co-lead Phil Hooker saying in an October interview that the studio was going more sideways than upwards."
+    ],
+    "tags": [
+      "expansion",
+      "dlc",
+      "online",
+      "future",
+      "schreier",
+      "bloomberg"
+    ],
+    "confidence": "community",
+    "sources": [
+      "purexbox-sideways-expansion"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "soundtrack-licensing-cost",
+    "name": "What the radio's licensed music reportedly cost",
+    "date": "2026-12-02",
+    "summary": "The Ankler estimates Rockstar paid $11 million to $16 million, possibly more, to license over 800 existing songs for the radio stations.",
+    "body": [
+      "The Ankler's Robert Levine bases the estimate on a Rockstar licensing rate card he saw and about a dozen music industry executives, none named.",
+      "Reported rates run from $6,875 for an artist without a gold album to $20,000 for a ten-times-platinum one, with two licences per song.",
+      "The figure covers previously released songs only: not Justice's original score or the 34 tracks of GTA VI: The Album.",
+      "Rockstar and Take-Two have not commented. The original article is paywalled; the details here come from reports on it."
+    ],
+    "tags": [
+      "music",
+      "radio",
+      "soundtrack",
+      "licensing",
+      "cost"
+    ],
+    "confidence": "community",
+    "sources": [
+      "destructoid-music-licensing",
+      "gta6news-music-licensing"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "holiday-radio-ads",
+    "name": "Holiday ads start playing on the radio",
+    "date": "2026-12-01",
+    "summary": "Players and Game Informer noticed a new satirical holiday ad on the radio from around Thanksgiving, one nobody had heard before.",
+    "body": [
+      "The spot is for the fictional chain Uncle Jack's Liquor, with a family thanking the store for their holiday shopping. Game Informer says it began airing around November 26.",
+      "Whether the game plays it because of the console's date or because Rockstar switched it on remotely is not known. Rockstar has not said, and talk of Christmas ads to come is speculation."
+    ],
+    "tags": [
+      "radio",
+      "ads",
+      "holiday",
+      "thanksgiving",
+      "easter egg"
+    ],
+    "confidence": "community",
+    "sources": [
+      "gi-holiday-radio-ads"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "boxed-launch-charts",
+    "name": "Boxed sales in the UK and Japan in launch week",
+    "date": "2026-11-27",
+    "summary": "GTA VI topped the UK boxed chart with about £32 million in its first days, and sold 200,759 boxed PS5 copies in Japan in its first four days.",
+    "body": [
+      "UK: NielsenIQ puts boxed sales at about £32 million from November 19 to 21, around 74% of all boxed game revenue that week. UK boxes hold a download code rather than a disc.",
+      "Japan: Famitsu counts 200,759 boxed PS5 copies in the week to November 22, about four days on sale. GTA V sold 304,752 in its first week in Japan in 2013.",
+      "These are figures from chart trackers, not Take-Two. US boxed figures from Circana are reported by other sites but are not included here until they can be checked."
+    ],
+    "tags": [
+      "sales",
+      "charts",
+      "uk",
+      "japan",
+      "famitsu",
+      "nielseniq"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "inven-uk-launch-week",
+      "psu-famitsu-launch"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
     "slug": "title-update-930-087-001",
     "name": "Title Update 930.087.001",
     "date": "2026-11-30",
-    "summary": "Rockstar's second patch is a long list of fixes: progress blockers in every chapter, crashes, black screens, stuck weather and a wide sweep of player, partner, police and graphics bugs.",
+    "summary": "Rockstar's second patch (version 1.0.3.0 on Xbox, 01.003.000 on PS5) is 117 fixes in ten groups: progress blockers in every chapter, crashes, black screens, stuck weather and a wide sweep of player, partner, police and graphics bugs.",
     "body": [
       "Rockstar published the notes for Title Update 930.087.001 on PS5 and Xbox Series X|S on November 30. It adds nothing new; everything in it is a fix.",
+      "Version and size: the update takes the game to 1.0.3.0 on Xbox Series X|S and 01.003.000 on PS5. Push Square reports downloads of about 1.2 GB on PS5 and 2.3 GB on Xbox.",
+      "How many fixes: RockstarINTEL and Make Tech Easier count 117 in ten groups: headline fixes (21), player (21), partner (7), people and animals (19), police and wanted level (4), stores and clothing (7), gameplay (6), graphics (17), vehicles (9) and menus and display (6). Rockstar's notes give no total; the count is theirs.",
       "Story and progress: many progress blockers across all chapters, optional missions that could get stuck, story missions that did not become available, Fully Catered appearing twice (restarting the game now clears it), being unable to switch characters after Missing Tourists in Chapter 3, and the It's a Date marker disappearing from the map.",
       "Stability and systems: crashes, black screens, missing or out-of-sync audio, weather that stopped changing or changed far too fast, time of day not moving in Chapter 2, the 'unable to autosave' warning appearing wrongly, the wrong frame rate on Xbox after resuming the game, GPS directions, missing Ultimate Edition items in stores, and BuckMe interest payments that were not being paid.",
       "Playing: players warping across the map, getting stuck in buildings or permanently sweaty, long-range shots doing no damage, custom weapons that could not be taken into missions, throwing knives, phone and camera problems, and running out of air while wearing scuba gear.",
       "Partner, people and police: weapon hand-overs and character swaps, partners getting stuck or not fighting, people who stood still or did not react to robberies, wanted levels rising or falling wrongly or with no witnesses, and alarms and CCTV that did not work as they should.",
       "Activities and progress: stunt jumps that failed to register, which kept the reward for finishing them all from unlocking; Progress menu entries that were wrong or did not update; shooting range targets reappearing; aiming in pool and mini golf; falling off the boat while fishing; and JoySystem console games.",
-      "Graphics and vehicles: textures, shadows, reflections, anti-aliasing, pop-in and ghosting; vehicles appearing suddenly, falling through the ground or weighing the wrong amount; traffic speeds; and plane behaviour after a crash."
+      "Graphics and vehicles: textures, shadows, reflections, anti-aliasing, pop-in and ghosting; vehicles appearing suddenly, falling through the ground or weighing the wrong amount; traffic speeds; and plane behaviour after a crash.",
+      "Also fixed: Jason losing Lucia's clothes bag, the camera staying in first person after using the phone, store menu tiles showing wrongly, the reduced vehicle damage setting letting cars take too much damage, owned clothes vanishing from the wardrobe, temporary clothes lasting too long, store clerks missing, Pay 'n' Sprays being unavailable, wrong prices, empty or locked bars and clubs, endless Zombix in a mission, every phone app showing as unavailable, and the photo gallery wrongly showing as full.",
+      "Two changes players noticed are not in the notes (see Two changes the patch notes leave out), and some problems are still being reported (see Problems still reported after the patch)."
     ],
     "tags": [
       "patch",
@@ -21,13 +201,19 @@
       "crashes",
       "progress blockers",
       "weather",
-      "stunt jumps"
+      "stunt jumps",
+      "1.0.3.0",
+      "01.003.000",
+      "version"
     ],
     "confidence": "official",
     "sources": [
-      "rockstar-tu-930-087-001"
+      "rockstar-tu-930-087-001",
+      "rockstarintel-1030-notes",
+      "mte-117-fixes",
+      "mp1st-update-1003"
     ],
-    "verified": "2026-11-30"
+    "verified": "2026-12-03"
   },
   {
     "slug": "first-patch-01-002-002",
