@@ -543,7 +543,7 @@
       head: (e) => {
         const g = weaponGrade(e);
         return `<p class="gm-stat-name">${esc(e.name)}</p><p class="gm-stat-class">${esc(plain(e.facts?.weapon_class || e.facts?.type || ''))}</p>
-          ${g ? `<p class="gm-grade" title="The average of its four bars: GTA 6 HQ's own grade, not the game's"><b class="gm-grade-${g.letter.toLowerCase()}">${g.letter}</b> Grade ${g.score.toFixed(1)}</p>` : ''}`;
+          ${g ? `<p class="gm-wgrade" title="The average of its four bars: GTA 6 HQ's own grade, not the game's"><b class="gm-wgrade-${g.letter.toLowerCase()}">${g.letter}</b> Grade ${g.score.toFixed(1)}</p>` : ''}`;
       },
       facts: [['slot', 'Slot'], ['manufacturer', 'Maker'], ['magazine', 'Magazine'], ['ammo', 'Ammunition'], ['fire_mode', 'Fire mode'], ['price', 'Price'], ['mods', 'Mods'], ['where', 'Where to get it'], ['availability', 'Availability']],
     });
@@ -600,6 +600,18 @@
   EXTRA_PAGES.trophies = function renderTrophies(slug) {
     const all = (state.wiki.achievements || []).slice().sort((a, b) => GRADE_ORDER.indexOf(a.facts?.grade) - GRADE_ORDER.indexOf(b.facts?.grade) || a.name.localeCompare(b.name));
     const earned = () => UserStore.get('trophies-earned', {});
+    // PlayStation trophies or Xbox achievements: the same choice as the Controls page's controller.
+    // PlayStation shows each grade's cup; Xbox shows its achievement badge, and the Mythic badge in
+    // place of the Platinum (Xbox's reward for unlocking every original achievement).
+    let platform = prefs.get('pad') === 'xbox' ? 'xbox' : 'ps';
+    const gradeOf = (e) => String(e.facts?.grade || 'bronze').toLowerCase();
+    const trophyIcon = (e) => {
+      const g = gradeOf(e);
+      const [file, label] = platform === 'xbox' ? (g === 'platinum' ? ['xbox-mythic', 'Mythic'] : ['xbox-achievement', 'Achievement'])
+        : [`ps-${g}`, `${g[0].toUpperCase() + g.slice(1)} trophy`];
+      return STORE ? `<i class="gm-grade g-${esc(g)}" aria-hidden="true"></i>`
+        : `<img class="gm-trophy-ic" src="/images/ui/trophies/${file}.svg" alt="" title="${esc(label)}" width="20" height="20">`;
+    };
     const tabs = ['All', ...GRADE_ORDER.filter((g) => all.some((e) => e.facts?.grade === g))];
     view.innerHTML = shell({ crumbs: ['Progress', 'Trophies'], tabs, body: '<p class="gm-summary"></p><div class="gm-pane"></div>' });
     const root = view.querySelector('.gm');
@@ -609,16 +621,19 @@
     const summary = () => {
       const n = all.filter((e) => earned()[e.slug]).length;
       const guided = all.filter((e) => Array.isArray(e.steps) && e.steps.length).length;
-      root.querySelector('.gm-summary').innerHTML = `<b>${n} / ${all.length}</b> earned ${meter(n, all.length)} <span class="gm-note">${guided} with a step-by-step guide</span>`;
+      root.querySelector('.gm-summary').innerHTML = `<b>${n} / ${all.length}</b> earned ${meter(n, all.length)} <span class="gm-note">${guided} with a step-by-step guide</span>
+        <span class="gm-platform" role="group" aria-label="Console">${[['ps', 'PlayStation'], ['xbox', 'Xbox']].map(([k, l]) => `<button type="button" data-platform="${k}" aria-pressed="${platform === k}">${l}</button>`).join('')}</span>`;
     };
-    const rows = () => shown.map((e) => ({ html: `<i class="gm-grade g-${esc((e.facts?.grade || 'bronze').toLowerCase())}" aria-hidden="true"></i>${esc(e.name)}`, done: Boolean(earned()[e.slug]) }));
+    const rows = () => shown.map((e) => ({ html: `${trophyIcon(e)}${esc(e.name)}`, done: Boolean(earned()[e.slug]) }));
     const detail = (i) => {
       const e = shown[i];
       const hidden = isHidden('achievements', e);
       const steps = Array.isArray(e.steps) ? e.steps : [];
-      const inner = `<h2 class="gm-title"><i class="gm-grade g-${esc((e.facts?.grade || 'bronze').toLowerCase())}" aria-hidden="true"></i>${esc(e.name)}</h2>
+      const inner = `<h2 class="gm-title">${trophyIcon(e)}${esc(e.name)}</h2>
         <p>${esc(e.summary)}</p>
-        <p class="gm-tags">${e.facts?.grade ? `<span>${esc(e.facts.grade)}</span>` : ''}${e.facts?.gamerscore !== undefined ? `<span>${esc(e.facts.gamerscore)}G</span>` : ''}${e.facts?.secret === 'Yes' ? '<span>Secret</span>' : ''}</p>
+        <p class="gm-tags">${platform === 'xbox'
+          ? (gradeOf(e) === 'platinum' ? '<span>Mythic</span>' : e.facts?.gamerscore !== undefined ? `<span>${esc(e.facts.gamerscore)}G</span>` : '')
+          : `${e.facts?.grade ? `<span>${esc(e.facts.grade)}</span>` : ''}${e.facts?.gamerscore !== undefined ? `<span>${esc(e.facts.gamerscore)}G</span>` : ''}`}${e.facts?.secret === 'Yes' ? '<span>Secret</span>' : ''}</p>
         ${(e.body || []).map((b) => `<p>${esc(plain(b))}</p>`).join('')}
         ${steps.length ? `<h3 class="gm-sub">Step by step</h3><ol class="gm-steps">${steps.map((st, n) => {
           const body = `<div class="gm-step-pic">${st.picture ? `<button type="button" class="gm-pic" data-gm-pic="${esc(st.picture)}" data-step-n="${n + 1}" aria-label="Show the step ${n + 1} picture full screen"><img src="${esc(st.picture)}" alt="" loading="lazy"></button>` : `<span>${icon('trophy')}</span>`}</div><div><span class="gm-step-n">Step ${n + 1}</span><p>${esc(plain(st.text))}</p></div>`;
@@ -628,9 +643,14 @@
         <label class="gm-foot gm-check"><span>Earned</span><input type="checkbox" data-earn="${esc(e.slug)}" ${earned()[e.slug] ? 'checked' : ''}><i>${TICK}</i></label>`;
       return hidden ? veil('achievements', e, inner) : inner;
     };
+    let tabNow = 0;
+    let keep = null; // the trophy to stay on when the list is drawn again (after a console switch)
     const show = (t) => {
+      tabNow = t;
       shown = t ? all.filter((e) => e.facts?.grade === tabs[t]) : all;
-      const start = slug && !ld ? Math.max(0, shown.findIndex((e) => e.slug === slug)) : 0;
+      const want = keep || (slug && !ld ? slug : null);
+      keep = null;
+      const start = want ? Math.max(0, shown.findIndex((e) => e.slug === want)) : 0;
       // The address follows the reader's own choice (not the first trophy shown), so it can be shared.
       let first = true;
       ld = listDetail(pane, rows(), detail, start, (i) => { if (first) { first = false; return; } const s = shown[i]?.slug; if (s && location.hash !== `#/trophies/${s}`) history.replaceState(null, '', `#/trophies/${s}`); });
@@ -643,6 +663,15 @@
       UserStore.tick('trophies-earned', e.target.dataset.earn, e.target.checked);
       ld.redraw(rows());
       summary();
+    });
+    // PlayStation or Xbox: saved as the controller choice, so Controls follows it too.
+    root.querySelector('.gm-summary').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-platform]');
+      if (!b || b.dataset.platform === platform) return;
+      platform = b.dataset.platform;
+      prefs.set('pad', platform);
+      keep = shown[ld.selected]?.slug || null;
+      show(tabNow);
     });
   };
 

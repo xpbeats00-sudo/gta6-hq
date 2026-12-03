@@ -1,16 +1,16 @@
 # Repository inventory
 
-Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 02:51 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 53 | 4.0 MB |
+| `ui/` | 53 | 4.1 MB |
 | `data/` | 87 | 10.5 MB |
-| `images/` | 3275 | 347.0 MB |
+| `images/` | 3281 | 347.0 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
-| `scripts/` | 45 | 0.6 MB |
+| `scripts/` | 46 | 0.6 MB |
 | `cache/` | 1253 | 315.0 MB |
 | `backups/` | 1 | 0.0 MB |
 | `target/release/` | 3232 | 1182.1 MB |
@@ -49,7 +49,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
 | `ui/more.js` | 438 |
-| `ui/research.js` | 730 |
+| `ui/research.js` | 759 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
 | `ui/shell.js` | 150 |
@@ -59,7 +59,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
-| `ui/research.css` | 546 |
+| `ui/research.css` | 556 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 489 |
 | `ui/stream.css` | 70 |
@@ -68,7 +68,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/index.html` | 194 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3315 |
+| `data/media.json` | 3321 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1203 |
 | `data/wiki/achievements.json` | 2918 |
@@ -178,6 +178,7 @@ Generated 2026-12-03 01:50 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_readme_svg.py` | 182 |
 | `scripts/make_social_preview.py` | 111 |
 | `scripts/make_store_art.py` | 167 |
+| `scripts/make_trophy_icons.py` | 130 |
 | `scripts/package_release.py` | 213 |
 | `scripts/package_store.py` | 313 |
 | `scripts/package_unix.py` | 158 |

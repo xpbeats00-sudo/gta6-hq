@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-01 13:56 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-03 02:50 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -39,6 +39,12 @@ Only files listed under "Approved" may go into a public release package.
 - `images/map-icons/unique-weapon.svg`
 - `images/map-icons/wyman-car.svg`
 - `images/map-icons/yellow-loot-box.svg`
+- `images/ui/trophies/ps-bronze.svg`
+- `images/ui/trophies/ps-gold.svg`
+- `images/ui/trophies/ps-platinum.svg`
+- `images/ui/trophies/ps-silver.svg`
+- `images/ui/trophies/xbox-achievement.svg`
+- `images/ui/trophies/xbox-mythic.svg`
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
