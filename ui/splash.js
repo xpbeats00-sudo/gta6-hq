@@ -17,10 +17,11 @@ const OFFICIAL_MS = 16300;
 /**
  * The Entry screen: Rockstar's loading screens (GTA V's above all) loop official artwork while the
  * game loads, each picture cut into slanted panels that drift apart, the logo in a corner and a
- * spinner with a line of text. Ours does the same with the GTA VI artwork in images/artwork/.
+ * spinner with a line of text. Ours does the same with the 1080p loading-screen set in images/loading/
+ * (the GTA VI artwork graded as one series, and the police chase with its lights on).
  */
-const ENTRY_ART = ['jason-lucia-car-window', 'cal-hampton-boat', 'couple-on-muscle-car', 'brian-heder-boat-yard', 'real-dimez-ocean-view',
-  'raul-bautista-duffel', 'boobie-ike-club', 'jason-motorbike-police', 'drequan-priest-jack-of-hearts', 'vice-city-skyline-night'];
+const ENTRY_ART = ['hot-pursuit', 'boat-day', 'muscle-car-couple', 'vice-city-sunset', 'ocean-view',
+  'the-duffel', 'night-drive', 'canal-police-raid', 'bank-job', 'skyline-at-night', 'pier-showdown', 'gas-station'];
 /** Each picture's turn on screen; three pictures make one opening. Keep in step with styles in research.css (.entry). */
 const ENTRY_SLIDE_MS = 3600;
 const ENTRY_MS = ENTRY_SLIDE_MS * 3 + 400;
@@ -43,8 +44,8 @@ function buildEntryScreen(splash) {
   const box = document.createElement('div');
   box.className = 'entry';
   box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `${picks.map((name, i) => `<div class="entry-slide${i % 2 ? ' is-flip' : ''}" style="--i:${i};--img:url('/images/artwork/${name}.webp')">
-      <div class="entry-cut entry-cut-1"></div><div class="entry-cut entry-cut-2"></div><div class="entry-cut entry-cut-3"></div></div>`).join('')}
+  box.innerHTML = `${picks.map((name, i) => `<div class="entry-slide${i % 2 ? ' is-flip' : ''}" style="--i:${i};--img:url('/images/loading/${name}.jpg')">
+      <div class="entry-cut entry-cut-1"><i></i></div><div class="entry-cut entry-cut-2"><i></i></div><div class="entry-cut entry-cut-3"><i></i></div></div>`).join('')}
     <div class="entry-shade"></div>
     <img class="entry-logo" src="/images/splash/logo.webp" alt="">`;
   splash.prepend(box);

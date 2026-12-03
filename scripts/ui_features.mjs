@@ -124,7 +124,8 @@ await check('First launch: the entry screen plays its three pictures with no cho
   const look = await run(`(() => {
     const slides = [...document.querySelectorAll('#splash .entry .entry-slide')];
     return { slides: slides.length, cuts: document.querySelectorAll('#splash .entry .entry-cut').length,
-      pictures: slides.every((el) => /artwork\\/.+\\.webp/.test(el.style.getPropertyValue('--img'))),
+      // The 1080p loading-screen set, one picture inside each panel (the panels hold still; the picture moves).
+      pictures: slides.every((el) => /loading\\/.+\\.jpg/.test(el.style.getPropertyValue('--img')) && el.querySelectorAll('.entry-cut > i').length === 3),
       chooser: !!document.querySelector('.intro-pick'), logo: !!document.querySelector('#splash .entry .entry-logo') };
   })()`);
   await shot('first-launch-entry-screen');

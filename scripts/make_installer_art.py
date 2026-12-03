@@ -130,13 +130,10 @@ print(f'installer art written for a {a.width} x {a.height} window')
 
 
 def shell_assets():
-    """Pictures carried by the setup window (installer/shell): the sliding cards and its window icon."""
+    """The setup window's own icon (installer/shell/assets). Its pictures are the loading-screen set
+    in images/loading/ (scripts/make_loading_art.py), which installer/shell/build.rs bundles."""
     out = os.path.join(OUT, 'shell', 'assets')
-    os.makedirs(os.path.join(out, 'cards'), exist_ok=True)
-    extra = ['images/locations/grassrivers.jpg', 'images/locations/port-gellhorn.jpg',
-             'images/locations/ambrosia.jpg', 'images/locations/mount-kalaga-national-park.jpg']
-    for i, path in enumerate(BAND_CARDS + extra):
-        cover(path, 300, 392, 0.3).save(os.path.join(out, 'cards', f'{i:02d}-{os.path.basename(path)}'), quality=82)
+    os.makedirs(out, exist_ok=True)
     logo = Image.open(os.path.join(ROOT, 'images', 'gta6.png')).convert('RGBA')
     size = max(logo.size)
     square = Image.new('RGBA', (size, size), (0, 0, 0, 0))

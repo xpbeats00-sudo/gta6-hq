@@ -1,6 +1,6 @@
 # Baseline test results
 
-Run 2026-12-03 01:50 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-03 02:28 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Run 2026-12-03 01:50 by `scripts/current_state.py --run-checks` against the live
 | Clippy, warnings as errors | `cargo clippy --all-targets --all-features -- -D warnings` | 0 | Pass |
 | Tests | `cargo test` | 0 | Pass. 94 passed, 0 failed |
 | Release build | `cargo build --release` | 0 | Pass |
-| Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3316 warnings; by check: duplicate-media 5, no-sources 1, rights-unconfirmed 3275, unlisted-media 35 |
+| Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, no-sources 1, rights-unconfirmed 3292, unlisted-media 35 |
 | Interface languages | `python scripts\i18n_check.py` | 0 | Pass |
 | node --check ui\app.js | `node --check ui\app.js` | 0 | Pass |
 | node --check ui\appearance.js | `node --check ui\appearance.js` | 0 | Pass |

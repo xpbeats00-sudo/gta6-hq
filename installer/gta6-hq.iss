@@ -83,6 +83,8 @@ Source: "{#PublicRoot}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 #else
 Source: "target\release\gta6-hq.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "installer\gta6-hq.ico"; DestDir: "{app}"; Flags: ignoreversion
+; The banner on the uninstaller's own screen (installer\uninstall.iss).
+Source: "installer\uninstall-art.png"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "ui\*"; DestDir: "{app}\ui"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "data\*"; DestDir: "{app}\data"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -119,3 +121,8 @@ Type: filesandordirs; Name: "{app}\data"
 ; Created by the app while it runs: the map tile cache and backups made by --import.
 Type: filesandordirs; Name: "{app}\cache"
 Type: filesandordirs; Name: "{app}\backups"
+
+; The uninstaller's own screen, with artwork, for the build that carries the game's pictures.
+#if !defined(PublicRoot) && !defined(Preview)
+#include "uninstall.iss"
+#endif

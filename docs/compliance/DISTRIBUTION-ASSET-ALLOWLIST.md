@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-03 02:50 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-03 03:11 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -48,7 +48,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3278)
+## Local personal use only (3291)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -1339,6 +1339,19 @@ Only files listed under "Approved" may go into a public release package.
 - `images/gameplay/vehicle-fencing.jpg`
 - `images/gameplay/weather.jpg`
 - `images/gameplay/zombix-adrenaline-and-healing.jpg`
+- `images/loading/bank-job.jpg`
+- `images/loading/biker-standoff.jpg`
+- `images/loading/boat-day.jpg`
+- `images/loading/canal-police-raid.jpg`
+- `images/loading/car-meet.jpg`
+- `images/loading/gas-station.jpg`
+- `images/loading/hilltop-sunset.jpg`
+- `images/loading/hot-pursuit.jpg`
+- `images/loading/motorbike-chase.jpg`
+- `images/loading/night-drive.jpg`
+- `images/loading/ocean-view.jpg`
+- `images/loading/skyline-at-night.jpg`
+- `images/loading/the-duffel.jpg`
 - `images/locations/ambrosia-police-department.jpg`
 - `images/locations/ambrosia.jpg`
 - `images/locations/belville.jpg`
@@ -3329,7 +3342,7 @@ Only files listed under "Approved" may go into a public release package.
 - `wallpapers/posters/gta-vi-vice-city-skyline-night.jpg`
 - `wallpapers/posters/gta6-intro-montage.jpg`
 
-## Unknown (32)
+## Unknown (36)
 
 - `images/artwork/couple-on-muscle-car.webp`
 - `images/artwork/dawn-of-the-heist.jpg`
@@ -3347,6 +3360,10 @@ Only files listed under "Approved" may go into a public release package.
 - `images/characters/valentina.jpg`
 - `images/community/server-icon.png`
 - `images/gta6.png`
+- `images/loading/dawn-of-the-heist.jpg`
+- `images/loading/muscle-car-couple.jpg`
+- `images/loading/pier-showdown.jpg`
+- `images/loading/vice-city-sunset.jpg`
 - `images/social-preview.png`
 - `images/ui/controller-ps.webp`
 - `images/ui/controller-xbox.webp`
