@@ -768,15 +768,16 @@ function headCards(section) {
 
 // A title and one line. With `art` (a picture path) the head becomes a banner: the picture behind,
 // darkened toward the text. The picture collage is kept for Home.
-// Which picture each page's banner shows: GTA VI artwork from images/artwork/ (records in data/media.json).
+// Which picture each page's banner shows: the 1080p loading-screen set in images/loading/ (official GTA VI
+// artwork graded as one series by scripts/make_loading_art.py; records in data/media.json).
 // Pages not listed (Search, Settings, the error pages) keep the plain head.
 const HEAD_ART = {
-  Characters: 'jason-lucia-car-window', Locations: 'vice-city-skyline-night', Intel: 'canal-police-raid', Media: 'car-meet-selfie', Saved: 'hilltop-sunset',
-  'Collectible Tracker': 'jason-lucia-gas-station', Progress: 'jason-motorbike-police', '100% Checklist': 'jason-lucia-bank-robbery',
-  'Discovery Journal': 'jason-lucia-convertible-night', 'Strangers and Freaks': 'dog-and-owner', Properties: 'real-dimez-ocean-view', More: 'rusty-anchor-bar',
+  Characters: 'muscle-car-couple', Locations: 'skyline-at-night', Intel: 'canal-police-raid', Media: 'car-meet', Saved: 'hilltop-sunset',
+  'Collectible Tracker': 'gas-station', Progress: 'hot-pursuit', '100% Checklist': 'bank-job',
+  'Discovery Journal': 'night-drive', 'Strangers and Freaks': 'biker-standoff', Properties: 'ocean-view', More: 'the-duffel',
 };
 const pageHead = (title, lede, section, art) => {
-  const pic = STORE ? '' : art || (title === 'Compare Vehicles' ? '/images/vehicles/showroom-gts.jpg' : HEAD_ART[title] ? `/images/artwork/${HEAD_ART[title]}.webp` : '');
+  const pic = STORE ? '' : art || (title === 'Compare Vehicles' ? '/images/vehicles/showroom-gts.jpg' : HEAD_ART[title] ? `/images/loading/${HEAD_ART[title]}.jpg` : '');
   return `<header class="page-head${pic ? ' page-head-art' : ''}"${pic ? ` style="--art:url('${esc(pic)}')"` : ''}>
   <div class="page-head-text"><h1>${esc(title)}</h1>${lede ? `<p>${esc(lede)}</p>` : ''}</div>
 </header>`;
