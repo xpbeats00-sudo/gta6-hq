@@ -889,7 +889,7 @@ dependencies = [
 
 [[package]]
 name = "gta6-hq"
-version = "0.3.9"
+version = "0.4.0"
 dependencies = [
  "axum",
  "discord-rich-presence",

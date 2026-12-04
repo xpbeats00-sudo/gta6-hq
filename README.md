@@ -122,6 +122,7 @@ When a new version is out, the app says so. In an installed copy, **Update now**
 <a id="whats-new"></a>
 <p align="center"><img src="docs/media/readme/h-new.svg" alt="What's new" width="860"></p>
 
+- **0.4.0**: a Library to choose between Story Mode and GTA Online, and a GTA Online section with what Rockstar has said, what's been reported and the theories.
 - **0.3.9**: Title Update 930.087.001 in full, what it left broken, and the news from November 30 to December 3.
 - **0.3.8**: new 1080p art, a setup program that plays a short film while it installs, an Outfits page, weapon grades, and console trophy icons.
 - **0.3.7**: real controller pictures, 179 game icons and new map pins, folding sidebar groups, full-screen step pictures, and Title Update 930.087.001.

@@ -2,6 +2,18 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.4.0 (3 December 2026)
+
+A Library to choose between Story Mode and GTA Online, and a GTA Online section getting ready for the online game.
+
+- **Library:** a new screen with two games to pick from. **Story Mode** is everything the app had: the game that is out. **GTA Online** gathers what is known about the online game before it arrives. The app remembers your choice, and the top of the sidebar always shows which game is open and takes you back to the Library.
+- **GTA Online:** while it is chosen, the sidebar shows Online's pages, and Home leads to the GTA Online page. It has 22 entries, each with its sources, kept apart by how well they are sourced:
+  - **What Rockstar has said:** GTA VI launched as a single-player game with no online mode yet, the FiveM team joined Rockstar, Take-Two says GTA Online for GTA V will keep being supported and that online timing is Rockstar's call, and GTA+ now has story mode perks.
+  - **What's been reported:** Bloomberg expects the online game in 2027, the Twitch CEO's comments, court papers mentioning 32-player playtests, and more.
+  - **Theories and leaks:** the Xbox file split, multiplayer labels in the preload files, a leaked "2/32" player counter, and the fake release dates going around. A theory never shows as confirmed, however many sites repeat it.
+- **A GTA Online logo** in the style of the app's GTA VI logo.
+- The new labels are translated into all ten languages.
+
 ## 0.3.9 (3 December 2026)
 
 The patch in full, and the news from November 30 to December 3.
