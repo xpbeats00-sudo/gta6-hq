@@ -151,6 +151,28 @@ await visit('#/intel', 'intel', ['Intel', 'section.block.split']);
 await visit('#/garage', 'garage', ['Garage', '.gm-garage .gm-list li']);
 await visit('#/arsenal', 'weapon-locker', ['Weapon Locker', '.gm-locker .gm-list li']);
 await visit('#/outfits', 'outfits', ['Outfits', '#outfits-fits a[href="https://gtafits.com"]']);
+// The Library: choosing GTA Online swaps the sidebar for Online's pages and sends Home there;
+// choosing Story Mode puts everything back.
+await visit('#/library', 'library', ['Choose a game', '.lib-tile[data-game="online"]'], async () => {
+  await page.click('.lib-tile[data-game="online"]');
+  const online = await page.waitForFunction(() => document.body.classList.contains('game-online') && location.hash === '#/online'
+    && document.querySelectorAll('#view .ol-card').length > 0, null, { timeout: 15000 }).then(() => true, () => false);
+  if (!online) problems.push('choosing GTA Online in the Library did not open the Online page with its entries');
+  const sidebar = await page.evaluate(() => ({
+    online: getComputedStyle(document.querySelector('#sidebar .side-online')).display !== 'none',
+    story: [...document.querySelectorAll('#sidebar .side-group:not(.side-online)')].some((g) => getComputedStyle(g).display !== 'none'),
+  }));
+  if (!sidebar.online || sidebar.story) problems.push(`in GTA Online the sidebar should show only Online's pages (${JSON.stringify(sidebar)})`);
+  await page.evaluate(() => { location.hash = '#/'; });
+  const home = await page.waitForFunction(() => location.hash === '#/online', null, { timeout: 8000 }).then(() => true, () => false);
+  if (!home) problems.push('Home did not lead to the Online page while GTA Online was chosen');
+  await page.screenshot({ path: `${out}/online.png` });
+  await page.evaluate(() => { location.hash = '#/library'; });
+  await page.waitForSelector('.lib-tile[data-game="story"]');
+  await page.click('.lib-tile[data-game="story"]');
+  const story = await page.waitForFunction(() => !document.body.classList.contains('game-online') && document.querySelector('section.hero .hero-title'), null, { timeout: 15000 }).then(() => true, () => false);
+  if (!story) problems.push('choosing Story Mode in the Library did not go back to Home');
+});
 await visit('#/cards', 'card-collections', ['Progress / Collections', '.gm-cover-grid li']);
 await visit('#/cheats', 'cheats', ['Progress / Cheats', '.gm-tabs [role="tab"]']);
 await visit('#/trophies', 'trophies', ['Progress / Trophies', '.gm-list li']);

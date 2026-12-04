@@ -21,8 +21,10 @@ use crate::content::IMAGE_EXTENSIONS;
 pub const VIDEO_EXTENSIONS: [&str; 3] = ["mp4", "webm", "mov"];
 pub const RIGHTS_STATES: [&str; 4] = ["approved", "permission_required", "unknown", "rejected"];
 /// App chrome, not gallery material.
-const HIDDEN: [&str; 6] = [
+const HIDDEN: [&str; 7] = [
     "images/gta6.png",
+    // The GTA Online version of it, for the Library (scripts/make_online_logo.py).
+    "images/gta6-online.png",
     // The link card shown when the repository is shared (scripts/make_social_preview.py).
     "images/social-preview.png",
     // The map's routing grids (road, track, land and sea cells): data for the route planner, not a picture.

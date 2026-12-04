@@ -1,6 +1,6 @@
 # Baseline test results
 
-Run 2026-12-03 15:56 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-03 22:59 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Run 2026-12-03 15:56 by `scripts/current_state.py --run-checks` against the live
 | Clippy, warnings as errors | `cargo clippy --all-targets --all-features -- -D warnings` | 0 | Pass |
 | Tests | `cargo test` | 0 | Pass. 94 passed, 0 failed |
 | Release build | `cargo build --release` | 0 | Pass |
-| Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3332 warnings; by check: duplicate-media 5, rights-unconfirmed 3292, unlisted-media 35 |
+| Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, rights-unconfirmed 3293, unlisted-media 35 |
 | Interface languages | `python scripts\i18n_check.py` | 0 | Pass |
 | node --check ui\app.js | `node --check ui\app.js` | 0 | Pass |
 | node --check ui\appearance.js | `node --check ui\appearance.js` | 0 | Pass |
@@ -27,6 +27,7 @@ Run 2026-12-03 15:56 by `scripts/current_state.py --run-checks` against the live
 | node --check ui\media.js | `node --check ui\media.js` | 0 | Pass |
 | node --check ui\menus.js | `node --check ui\menus.js` | 0 | Pass |
 | node --check ui\more.js | `node --check ui\more.js` | 0 | Pass |
+| node --check ui\online.js | `node --check ui\online.js` | 0 | Pass |
 | node --check ui\research.js | `node --check ui\research.js` | 0 | Pass |
 | node --check ui\routes.js | `node --check ui\routes.js` | 0 | Pass |
 | node --check ui\search.js | `node --check ui\search.js` | 0 | Pass |
