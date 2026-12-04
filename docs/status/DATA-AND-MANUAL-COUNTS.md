@@ -1,6 +1,6 @@
 # Data and manual counts
 
-Generated 2026-12-03 15:56 by `scripts/current_state.py` from the live data files. Do not edit by hand.
+Generated 2026-12-03 22:59 by `scripts/current_state.py` from the live data files. Do not edit by hand.
 
 ## Encyclopedia
 
@@ -19,9 +19,10 @@ Generated 2026-12-03 15:56 by `scripts/current_state.py` from the live data file
 | Missions and Story | 215 | 0 | 214 | 0 |
 | Collectibles | 1377 | 0 | 1377 | 0 |
 | Achievements | 55 | 0 | 55 | 0 |
-| **Total** | **3555** | 0 | 3283 | 0 |
+| GTA Online | 22 | 0 | 0 | 0 |
+| **Total** | **3577** | 0 | 3283 | 0 |
 
-Sources in the registry: 1962. Map markers: 6629 in 12 categories.
+Sources in the registry: 2008. Map markers: 6629 in 12 categories.
 
 ## Field Manual
 
@@ -82,12 +83,12 @@ Manual sources: 868 checked, 1 listed but not checked.
 
 ## Media
 
-Records in `data/media.json`: 3333.
+Records in `data/media.json`: 3334.
 
 | Rights status | Records |
 |---|---|
 | approved | 41 |
 | permission_required | 3262 |
-| unknown | 30 |
+| unknown | 31 |
 
-Files on disk: `images/` 3298 (352.6 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1253 files (315.0 MB).
+Files on disk: `images/` 3299 (352.8 MB), `wallpapers/` 71 (105.5 MB). Map tile cache: 1253 files (315.0 MB).

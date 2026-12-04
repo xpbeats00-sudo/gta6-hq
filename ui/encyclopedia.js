@@ -194,7 +194,7 @@ const wikiCrumbs = (root, parts) => {
 };
 /** Kinds of thing with one browsing screen of their own outside the Encyclopedia's lists. The
     Encyclopedia opens that screen, and the list address it used to have (#/wiki/characters) goes there. */
-const CATEGORY_HOME = { vehicles: '#/vehicles', characters: '#/characters', locations: '#/locations', weapons: '#/arsenal', achievements: '#/trophies' };
+const CATEGORY_HOME = { vehicles: '#/vehicles', characters: '#/characters', locations: '#/locations', weapons: '#/arsenal', achievements: '#/trophies', online: '#/online' };
 const categoryHref = (key) => CATEGORY_HOME[key] || `#/wiki/${key}`;
 /** Enter (or a double click) on a menu list opens what its selected row points at. */
 function wireOpen(pane, hrefOf) {

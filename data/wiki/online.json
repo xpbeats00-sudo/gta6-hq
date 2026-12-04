@@ -1,0 +1,522 @@
+[
+  {
+    "slug": "fake-online-dates",
+    "name": "Fake dates: 3 December, a March 2027 \"press release\" and May 2027",
+    "date": "2026-11-24",
+    "summary": "Several made-up GTA VI Online dates have gone viral: 3 December 2026, a fake Rockstar press release for March 2027 that spread from 24 November, and a 3 December post claiming 1 May 2027 with 100-player lobbies. None come from Rockstar.",
+    "body": [
+      "The 3 December date came from applying GTA V's 14-day gap between game and online to GTA VI's launch. It came and went without an online mode.",
+      "The March 2027 document was styled as a Rockstar release, but Rockstar did not issue it. The 1 May 2027 and 100-player list came from the X account SaycheeseDGTL and cited no source.",
+      "Sites or channels offering early access to GTA VI Online are scams; no such access exists."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-saffarazzi-gta-6-online-release-date-what-we-kn",
+      "online-cosmic-book-news-gta-6-online-release-date-100-player"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "launched-single-player-only",
+    "name": "GTA VI launches with no online mode",
+    "date": "2026-11-19",
+    "summary": "GTA VI launched on 19 November 2026 on PS5 and Xbox Series X|S as a single-player game, with no online mode or GTA Online tab, and as of 3 December 2026 Rockstar has not announced an online mode, date or name.",
+    "body": [
+      "Rockstar's launch messaging matches its pre-order wording. No outlet found reported a greyed-out or placeholder online option in the menus.",
+      "That breaks with past launches: GTA Online followed GTA V 14 days after release in 2013, and the Red Dead Online beta came 32 days after Red Dead Redemption 2 in 2018.",
+      "Rockstar has also not announced any transfer of GTA Online characters, money or vehicles, cross-progression, or whether a new online mode will be free for owners."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "In the game"
+    },
+    "tags": [
+      "gta online",
+      "in the game"
+    ],
+    "sources": [
+      "online-rockstar-games-newswire-grand-theft-auto-vi-now-available",
+      "online-vice-how-long-will-gta-6-online-take-to-c"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "gta-plus-story-mode-perks",
+    "name": "GTA+ now gives perks in GTA VI's story mode",
+    "date": "2026-11-19",
+    "summary": "Rockstar's GTA+ subscription, until now a GTA Online membership, includes optional perks in GTA VI's single-player story on console, such as a car and garage from Chapter 3 and shop discounts.",
+    "body": [
+      "Rockstar's GTA+ page lists a '90 Annis Venturas BLVD Elegy and a Crosstown District garage from Chapter 3, 10 percent more when selling owned vehicles, 10 percent off at some Leonida businesses, and transit perks. Players can switch the boosts off in the pause menu.",
+      "GTA+ still includes its GTA Online perks. It is the only paid recurring service tied to GTA VI so far. No Shark Card-style currency or other microtransactions for GTA VI have been reported."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "In the game"
+    },
+    "tags": [
+      "gta online",
+      "in the game"
+    ],
+    "sources": [
+      "online-rockstar-games-gta-grand-theft-auto-vi",
+      "online-player-one-gta-6-adds-optional-gta-story-mode-p"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "credits-platform-services-staff",
+    "name": "Credits list 286 people in platform services",
+    "date": "2026-11-19",
+    "summary": "Inven Global's count of GTA VI's end credits found 286 people credited in platform services, which it read as a large team for online service operations. No separate GTA Online or multiplayer team was reported in the credits.",
+    "body": [
+      "Inven Global counted 10,573 unique people in the credits. Platform services was the only part it linked to online operations, and it did not mention any Cfx.re credits.",
+      "Platform services also covers things like the Rockstar Games Launcher, accounts and GTA+, so the number does not show that an online mode is close. Only one outlet reported this count."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "In the game"
+    },
+    "tags": [
+      "gta online",
+      "in the game"
+    ],
+    "sources": [
+      "online-inven-global-78-minutes-after-the-ending-alone-gt"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "bloomberg-video-a-year-later-corrected",
+    "name": "Bloomberg video's \"a year later\" line walked back",
+    "date": "2026-11-13",
+    "summary": "A Bloomberg Originals video said multiplayer arrives a year after the game, which fans took to mean late 2027. Jason Schreier later said the narrator's script was wrong and the reporting only pointed to 2027 in general.",
+    "body": [
+      "The video, posted to YouTube around 13 November 2026, mostly recapped Bloomberg's October feature. Its narration said the real long-term engine arrives a year later with multiplayer.",
+      "Forbes first reported Schreier's correction, and Game Rant and VICE followed. So the reporting points to 2027 in general, not to an anniversary launch in November 2027."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report"
+    ],
+    "sources": [
+      "online-game-rant-no-gta-6-online-release-window-hasn",
+      "online-forbes-another-update-about-the-gta-6-onlin",
+      "online-digital-trends-yet-another-report-claims-gta-6-onli"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "preload-multiplayer-strings",
+    "name": "Preload files contain multiplayer activity labels",
+    "date": "2026-11-09",
+    "summary": "Dataminers found PlayStation activity labels such as joinSession and launchMultiplayerActivity in GTA VI's preload data, and reported that story content is stored apart from a shared base install. Unverified as evidence of an online mode.",
+    "body": [
+      "The X accounts PlayStation Game Size and GTAVI_Countdown posted the labels, and insider Tex (TexFunz2) said GTA VI separates its assets in a way GTA V did not. Insider Gaming, Gamereactor and Dexerto covered the claims.",
+      "The preload was encrypted, so dataminers saw only labels and file listings, not game content. The labels are PS5 system hooks for joining sessions, and launchActivity in particular is generic.",
+      "The finds are consistent with an online mode coming later, possibly as its own download, but they do not show when or confirm that it exists. Rockstar has not commented."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-insider-gaming-gta-6-datamine-reveals-multiplayer-r",
+      "online-gamereactor-dataminers-dig-into-newly-live-gta-6",
+      "online-dexerto-gta-6-online-files-discovered-and-sh"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "zelnick-november-2026-online-is-rockstars-call",
+    "name": "Zelnick: online timing is up to Rockstar",
+    "date": "2026-11-09",
+    "summary": "Around Take-Two's November 2026 earnings, Zelnick told IGN that Take-Two intends to keep supporting GTA Online, and told GamesBeat that questions about online, PC and user-generated content are answered by the labels in due course.",
+    "body": [
+      "To IGN, Zelnick said GTA Online has been very successful and resilient and that Take-Two intends to keep supporting it.",
+      "Asked by GamesBeat's Dean Takahashi whether PC, online and user-generated content would come soon or over time, he said such things are addressed in the fullness of time by our labels. In other words, any announcement will come from Rockstar."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-ign-take-two-boss-strauss-zelnick-on-gta",
+      "online-gamesbeat-gta-vi-awareness-and-participation-i"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "bloomberg-online-expected-2027",
+    "name": "Bloomberg: online component expected in 2027",
+    "date": "2026-10-14",
+    "summary": "Jason Schreier's Bloomberg feature on the making of GTA VI said the shared multiplayer world is expected to be released in 2027, and that Rockstar's developers were not discussing it yet.",
+    "body": [
+      "The feature, published about five weeks before launch, gave no month and did not attribute the 2027 window to a named Rockstar source. VICE, Digital Trends and other outlets repeated it.",
+      "Combined with the Twitch CEO's September comments, 2027 is the most widely cited expectation for GTA VI's online mode. Rockstar has not confirmed any window."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report"
+    ],
+    "sources": [
+      "online-bloomberg-the-making-of-grand-theft-auto-vi-fe",
+      "online-vice-how-long-will-gta-6-online-take-to-c",
+      "online-digital-trends-gta-vi-s-online-mode-could-arrive-in"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "hooker-sideways-not-upwards",
+    "name": "Phil Hooker: build sideways rather than upwards",
+    "date": "2026-10-14",
+    "summary": "In Bloomberg's making-of feature, Rockstar's Phil Hooker said the engine, tools and team built for GTA VI should let the studio build new content faster, going more sideways than upwards.",
+    "body": [
+      "Hooker said the studio could build on top of GTA VI's technology rather than starting over. Jennifer Kolbe and Aaron Garbut were also interviewed for the feature.",
+      "Hooker did not mention online. Schreier later described the plan as sideways expansion on the Pablo Torre Finds Out podcast and said it was unclear how new content and an online component would coexist. Fans often recall that GTA V's planned story expansions were dropped once GTA Online took off."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-ibtimes-uk-gta-6-took-years-to-make-as-rockstar",
+      "online-digital-trends-gta-6-could-get-expansions-before-gt"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "take-two-shareholder-meeting-single-player",
+    "name": "Shareholder meeting: no recurrent spending at launch",
+    "date": "2026-09-17",
+    "summary": "At Take-Two's annual shareholder meeting, Zelnick said GTA VI launches as a single-player game on two platforms, so no recurrent consumer spending is expected from the launch, and that GTA Online will keep being supported.",
+    "body": [
+      "Recurrent consumer spending is Take-Two's term for in-game purchases such as virtual currency and add-ons, most of which today comes from GTA Online. Zelnick called GTA Online a robust business.",
+      "Zelnick's remark means Take-Two is not counting on in-game purchases from GTA VI at launch. He gave no timeline for a GTA VI online mode and no details of a successor to GTA Online."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-inven-global-take-two-ceo-addresses-gta-6-monetis",
+      "online-video-games-chronicle-twitch-ceo-says-grand-theft-auto-6-s"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "twitch-ceo-multiplayer-next-year",
+    "name": "Twitch CEO expects GTA VI multiplayer in 2027",
+    "date": "2026-09-17",
+    "summary": "Twitch CEO Dan Clancy told Bloomberg at Tokyo Game Show that, after talks with Rockstar, he expected a bigger viewing spike the following year when GTA VI's multiplayer launches.",
+    "body": [
+      "Clancy said Twitch had spent a lot of time talking with Rockstar about its plans, and predicted an even bigger bump next year when they launch multiplayer. VGC, Kotaku, PC Gamer, Dexerto and others all reported the interview.",
+      "Clancy does not speak for Rockstar, and outlets noted it was unclear whether he was passing on plans or making an educated guess. In a later Bloomberg interview in November 2026 he reportedly said he had no idea when it would happen and denied that Rockstar had told him."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report"
+    ],
+    "sources": [
+      "online-bloomberg-twitch-ceo-urges-game-firms-to-avoid",
+      "online-video-games-chronicle-twitch-ceo-says-grand-theft-auto-6-s",
+      "online-kotaku-twitch-ceo-expects-gta-6-will-lead-t",
+      "online-game-rant-no-gta-6-online-release-window-hasn"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "zelnick-august-2026-gta-online-going-forward",
+    "name": "Q1 FY2027 call: GTA Online support continues",
+    "date": "2026-08-08",
+    "summary": "On Take-Two's first-quarter fiscal 2027 earnings call in August 2026, Zelnick said GTA Online's update cadence was steady and that the company expects to support it going forward.",
+    "body": [
+      "PCGamesN reported the comments on 8 August 2026; the exact call date was not given in the coverage found. Zelnick did not address a new version of GTA Online or a GTA VI online mode.",
+      "The same coverage cited Bloomberg's Jason Schreier saying in a video that Rockstar did not plan to talk about a new GTA Online any time soon. Schreier gave no source for this."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-pcgamesn-gta-online-will-still-be-supported-a"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "single-player-experience-wording",
+    "name": "Rockstar calls GTA VI a single-player experience",
+    "date": "2026-06-25",
+    "summary": "Rockstar's pre-order materials, the official FAQ and the PlayStation and Xbox store listings all describe GTA VI as a single-player experience, with no mention of GTA Online.",
+    "body": [
+      "When pre-orders opened on 25 June 2026, Rockstar's materials described the game as a single-player experience launching on 19 November. Eurogamer spotted the wording first, and KitGuru, GamesRadar, PC Gamer and others reported it.",
+      "The PlayStation Store FAQ and the Xbox Store listing carry the same line, and the Xbox entry has no online multiplayer flag. Unlike GTA V's current editions, no version of GTA Online is bundled.",
+      "Digital pre-orders came with one free month of GTA+, Rockstar's subscription, which until now has mainly offered GTA Online perks."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-rockstar-games-newswire-grand-theft-auto-vi-pre-orders-begin",
+      "online-kitguru-rockstar-avoids-mentioning-gta-onlin",
+      "online-gamesradar-gta-6-online-looks-unlikely-for-laun",
+      "online-xbox-grand-theft-auto-vi-store-listing"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "xbox-files-separate-story-add-on",
+    "name": "Xbox files split Story into its own add-on",
+    "date": "2026-06-25",
+    "summary": "Players looking at GTA VI's Xbox download data found the game split into add-ons, including one called Story that does not need to be installed. Fans read this as room for a separately installed online mode. Unverified.",
+    "body": [
+      "X user GlowDevs first pointed out the add-on structure, and Synth Potato shared a screenshot of the Story add-on. Insider Gaming and others reported it.",
+      "The theory is that, as with GTA V and Red Dead Redemption 2, the story and an online mode could be installed separately, or that online could even be sold on its own.",
+      "Xbox packages often split content into add-ons for many reasons, so this is not evidence that an online mode exists or how it will be sold. Rockstar has not commented."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-insider-gaming-gta-6-xbox-files-hint-at-new-gta-onl",
+      "online-all-things-how-gta-6-s-xbox-store-files-hint-at-a-s"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "zelnick-february-2026-gta-online-support",
+    "name": "Zelnick: every reason to keep supporting GTA Online",
+    "date": "2026-02-03",
+    "summary": "On Take-Two's quarterly earnings call, CEO Strauss Zelnick said he had every reason to believe the company would keep supporting GTA Online, pointing to its engaged community.",
+    "body": [
+      "Zelnick said players come back to GTA Online whenever Rockstar adds strong new content, even years after launch.",
+      "He did not say how long support would last once GTA VI has its own online mode, and gave no details about that mode."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-gamingbible-gta-online-future-confirmed"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "tribunal-32-player-playtest",
+    "name": "Court papers mention 32-player online playtests",
+    "date": "2026-01-14",
+    "summary": "Documents from a UK employment tribunal over Rockstar's October 2025 firings included a Discord message about filling 32-player playtests of an online mode, and Rockstar's lawyer called the feature confidential.",
+    "body": [
+      "More than 30 Rockstar staff were dismissed in October 2025; Rockstar says they leaked confidential information on Discord, while the union IWGB calls it union-busting. People Make Games viewed the tribunal papers at the Glasgow Tribunals Centre.",
+      "One message said Rockstar limited how many staff could take leave at once because it made 32-player sessions of the online mode harder to fill. Rockstar's barrister described the discussed feature as top secret, and its filing said the studio was gravely concerned.",
+      "Kotaku, TechRadar, Insider Gaming and others reported the same details. GTA Online for GTA V runs 30 players plus 2 spectators. A 32-player playtest does not confirm the final lobby size for GTA VI's online mode."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report"
+    ],
+    "sources": [
+      "online-kotaku-a-detail-about-gta-6-s-super-secret",
+      "online-techradar-rockstar-court-representative-says-s",
+      "online-insider-gaming-gta-6-online-could-feature-32-player"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "creator-platform-job-listings",
+    "name": "Rockstar's Creator Platform job listings",
+    "date": "2025-07-30",
+    "summary": "Rockstar has posted several jobs for its Creator Platform team, which runs FiveM, including roles to explore new user-generated content products and creator monetisation tools.",
+    "body": [
+      "Digiday reported in July 2025 on two Creator Platform openings, a senior product manager and an associate compliance manager. The product role covered FiveM and new products for emerging trends in UGC, including creator monetisation tools.",
+      "Further Creator Platform listings followed in 2026, including a lead programmer role reported in April 2026, and a platform product manager listing that named GTA Online and Red Dead Online as Rockstar's live-service games.",
+      "The listings themselves are Rockstar's own words, but they do not name GTA VI. The link to a GTA VI online mode is the press's reading of them, not something Rockstar has said."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-digiday-rockstar-games-is-staffing-up-its-cr",
+      "online-gfinity-esports-rockstar-job-listings-hint-at-dedica"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "ugc-talks-with-roblox-fortnite-creators",
+    "name": "Report: Rockstar talked to Roblox and Fortnite creators about GTA VI content",
+    "date": "2025-02-17",
+    "summary": "Digiday reported, citing three industry insiders, that Rockstar had held open-ended talks with top Roblox, Fortnite and GTA Online creators about building custom experiences inside GTA VI.",
+    "body": [
+      "According to the report, the idea was to let creators bring their own experiences and possibly their own brands into GTA VI's world, in a way similar to user-generated content on Roblox and Fortnite. The talks were described as relatively open-ended.",
+      "Coverage noted it was unclear how creators would be paid, though revenue sharing or a cut of item sales is common on such platforms. VGC, TechSpot and others picked up the report.",
+      "Rockstar did not comment on the report, and nothing about user-generated content in GTA VI has been announced."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report"
+    ],
+    "sources": [
+      "online-video-games-chronicle-gta-6-rockstar-is-reportedly-plannin",
+      "online-techspot-rockstar-talks-to-fortnite-and-roblo"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "cfx-re-joins-rockstar",
+    "name": "Rockstar acquires Cfx.re, the FiveM and RedM team",
+    "date": "2023-08-11",
+    "summary": "Rockstar announced on its Newswire that Cfx.re, the team behind the FiveM and RedM roleplay platforms for GTA V and Red Dead Redemption 2, had officially joined Rockstar Games.",
+    "body": [
+      "In a Newswire post titled Roleplay Community Update, Rockstar said Cfx.re was now part of the studio. It also said it had recently widened its mod policy to cover work made by the roleplay community, and that the partnership would help Cfx.re support its developers and players.",
+      "The deal reversed Rockstar's earlier stance: in 2015 some FiveM developers were banned from Rockstar's Social Club over the mod. Cfx.re said its day-to-day work on the GTA V and RDR2 platforms would carry on unchanged.",
+      "Rockstar did not link the acquisition to GTA VI. Outlets widely read it as a sign that roleplay or community servers could matter to GTA VI's online plans, but neither Rockstar nor Cfx.re has announced FiveM-style support for GTA VI."
+    ],
+    "confidence": "official",
+    "facts": {
+      "kind": "Announcement"
+    },
+    "tags": [
+      "gta online",
+      "announcement"
+    ],
+    "sources": [
+      "online-rockstar-games-newswire-roleplay-community-update",
+      "online-gamespot-rockstar-acquires-gta-role-playing-c",
+      "online-pc-gamer-rockstar-buys-the-makers-of-the-gta"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "leaked-footage-2-of-32-lobby",
+    "name": "Leaked clip with a \"PL: 2/32\" counter",
+    "date": "2022-09-18",
+    "summary": "Fans point to a leaked early development clip that shows a \"PL: 2/32\" counter with two players on screen, read as a 32-player online lobby. Rockstar confirmed the September 2022 leak was real, but not this reading.",
+    "body": [
+      "In September 2022 around 90 early test clips of GTA VI leaked after what Rockstar called a network intrusion. Rockstar confirmed they were genuine early development footage.",
+      "In 2023 fans circulated a clip with a 2/32 player counter in a debug overlay. Some said it was buried in the 2022 dump, while others said they had never seen it there, so where it came from is disputed.",
+      "The 32 figure lines up with the 2026 tribunal reports, but debug counters from an early build do not settle the final lobby size."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-video-games-chronicle-huge-gta-6-leak-sees-over-90-alleged",
+      "online-gamingbible-gta-6-multiplayer-gameplay-leaks-onl"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "reserved-map-space-theory",
+    "name": "Theory: map space left empty for later content",
+    "summary": "A widely shared theory says Rockstar deliberately left parts of Leonida undeveloped to fill in later, possibly for an online mode or story expansion. Unverified.",
+    "body": [
+      "TweakTown reported that the map was designed with unused areas that could be built out later, and fans tie this to a GTA Online-style evolving map. Some argue an online mode will reuse Leonida and add the content that did not fit Jason and Lucia's story.",
+      "A viral claim that Rockstar was banning players for reaching unfinished areas beyond the map appears to have started with a parody account.",
+      "Rockstar has not said any part of the map is held back for online."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-tweaktown-rockstar-purposely-left-spaces-in-gt",
+      "online-ibtimes-uk-rockstar-reportedly-bans-gta-6-playe"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "analyst-online-with-pc-early-2027",
+    "name": "Analyst claim: online alongside a PC version in early 2027",
+    "summary": "A Bank of America analyst reportedly suggested GTA VI's online mode could arrive in early 2027, possibly alongside a PC version. Only secondhand reports were found, and Rockstar has announced no PC version.",
+    "body": [
+      "EGW News attributed the claim to Bank of America via GameSpot, but neither the original note nor GameSpot's article could be found. Wedbush's Michael Pachter separately guessed a PC release around six to seven months after launch.",
+      "These are analyst forecasts, not reporting from inside Rockstar. GTA V took about 19 months to reach PC."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory"
+    ],
+    "sources": [
+      "online-egw-news-gta-6-online-is-rumored-to-launch-in"
+    ],
+    "verified": "2026-12-03"
+  }
+]

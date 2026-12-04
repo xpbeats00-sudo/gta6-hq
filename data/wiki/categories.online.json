@@ -1,0 +1,12 @@
+[
+  {
+    "key": "online",
+    "label": "GTA Online",
+    "blurb": "What is known about the online game for GTA VI before it comes out: what Rockstar has said, what outlets have reported, and the theories, each labelled by how well it is sourced.",
+    "art": "city",
+    "image": "/images/loading/skyline-at-night.jpg",
+    "fields": [
+      { "key": "kind", "label": "Kind", "type": "text" }
+    ]
+  }
+]

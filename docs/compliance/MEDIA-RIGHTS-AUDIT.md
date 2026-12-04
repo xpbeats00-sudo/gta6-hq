@@ -1,17 +1,17 @@
 # Media rights audit
 
-Generated 2026-12-03 16:39 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-12-03 22:59 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3368 |
-| Records in `data/media.json` | 3368 |
+| Media files on disk (`images/`, `wallpapers/`) | 3369 |
+| Records in `data/media.json` | 3369 |
 | Files with no record | 0 |
 | Records with no file | 0 |
 | Groups of identical files | 5 |
-| Files not used anywhere | 144 |
+| Files not used anywhere | 142 |
 | Records missing source, licence, creator or description | 0 |
 | Records with no retrieval date | 21 |
 
@@ -23,7 +23,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 |---|---|---|
 | approved_for_distribution | 41 | Cleared to ship in a public package |
 | local_personal_use_only | 3291 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
-| unknown | 36 | Origin or rights not established |
+| unknown | 37 | Origin or rights not established |
 | rejected | 0 | Must not be used |
 
 **No file is cleared for public distribution.** A public installer built today would have to leave out every picture and video.
@@ -34,7 +34,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 |---|---|
 | evidence_frame | 23 |
 | official_illustration | 142 |
-| owner_supplied_unverified | 237 |
+| owner_supplied_unverified | 238 |
 | third_party_screenshot | 2952 |
 | unrecorded_source | 14 |
 
@@ -99,9 +99,7 @@ On disk and recorded, but no entry, manual page or interface file points at them
 - `images/loading/night-drive.jpg`
 - `images/loading/ocean-view.jpg`
 - `images/loading/pier-showdown.jpg`
-- `images/loading/skyline-at-night.jpg`
 - `images/loading/the-duffel.jpg`
-- `images/loading/vice-city-sunset.jpg`
 - `images/manual/footage/circuit-race-1742.jpg`
 - `images/map-icons/meditation.svg`
 - `images/map/walker-lucia.png`

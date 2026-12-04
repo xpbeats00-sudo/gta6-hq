@@ -1,19 +1,19 @@
 # Repository inventory
 
-Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 23:00 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 53 | 4.1 MB |
-| `data/` | 88 | 10.5 MB |
-| `images/` | 3298 | 352.6 MB |
+| `ui/` | 55 | 4.1 MB |
+| `data/` | 91 | 10.6 MB |
+| `images/` | 3299 | 352.8 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
-| `scripts/` | 47 | 0.6 MB |
+| `scripts/` | 48 | 0.6 MB |
 | `cache/` | 1253 | 315.0 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3280 | 1211.8 MB |
+| `target/release/` | 3318 | 1227.3 MB |
 
 ## Source files
 
@@ -24,7 +24,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `src/discord.rs` | 286 |
 | `src/import.rs` | 1044 |
 | `src/main.rs` | 210 |
-| `src/media.rs` | 409 |
+| `src/media.rs` | 411 |
 | `src/search.rs` | 935 |
 | `src/server.rs` | 925 |
 | `src/settings.rs` | 170 |
@@ -35,7 +35,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/app.js` | 615 |
 | `ui/appearance.js` | 51 |
 | `ui/art.js` | 86 |
-| `ui/core.js` | 1644 |
+| `ui/core.js` | 1647 |
 | `ui/encyclopedia.js` | 731 |
 | `ui/explore.js` | 809 |
 | `ui/home.js` | 378 |
@@ -49,6 +49,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
 | `ui/more.js` | 438 |
+| `ui/online.js` | 154 |
 | `ui/research.js` | 759 |
 | `ui/routes.js` | 247 |
 | `ui/search.js` | 152 |
@@ -59,16 +60,17 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
 | `ui/mapside.css` | 213 |
+| `ui/online.css` | 89 |
 | `ui/research.css` | 565 |
 | `ui/rockstar.css` | 224 |
 | `ui/shell.css` | 489 |
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
-| `ui/index.html` | 194 |
+| `ui/index.html` | 196 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
-| `data/media.json` | 3338 |
+| `data/media.json` | 3339 |
 | `data/update.json` | 4 |
 | `data/wiki.json` | 1203 |
 | `data/wiki/achievements.json` | 2918 |
@@ -82,6 +84,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/businesses.03-motels-dealers-labs-and-clubs.json` | 596 |
 | `data/wiki/businesses.04-more-gang-operations-and-stores.json` | 717 |
 | `data/wiki/categories.achievements.json` | 26 |
+| `data/wiki/categories.online.json` | 12 |
 | `data/wiki/characters.01-official-extras.json` | 56 |
 | `data/wiki/characters.02-cast.json` | 1490 |
 | `data/wiki/characters.03-supporting-and-minor-characters.json` | 548 |
@@ -121,9 +124,11 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/missions.04-more-missions.json` | 463 |
 | `data/wiki/music.json` | 938 |
 | `data/wiki/news.json` | 402 |
+| `data/wiki/online.json` | 522 |
 | `data/wiki/sources.credited-cast.json` | 79 |
 | `data/wiki/sources.december-news.json` | 121 |
 | `data/wiki/sources.gta-6-fits.json` | 16 |
+| `data/wiki/sources.gta-online.json` | 356 |
 | `data/wiki/sources.gtabase-leonida-and-gta-scoop.json` | 2550 |
 | `data/wiki/sources.gtabase-strangers.json` | 163 |
 | `data/wiki/sources.launch-week.json` | 9961 |
@@ -157,7 +162,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 191 |
+| `scripts/ci_pages.mjs` | 213 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -174,6 +179,7 @@ Generated 2026-12-03 16:39 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_installer_art.py` | 144 |
 | `scripts/make_live_wallpapers.py` | 282 |
 | `scripts/make_loading_art.py` | 147 |
+| `scripts/make_online_logo.py` | 53 |
 | `scripts/make_posters.py` | 23 |
 | `scripts/make_readme_art.py` | 166 |
 | `scripts/make_readme_banners.py` | 468 |

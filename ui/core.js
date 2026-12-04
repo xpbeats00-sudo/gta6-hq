@@ -913,9 +913,12 @@ function verification(entry) {
   const publishers = [...new Set(sources.map((s) => String(s.publisher || '').split(/[,(;]/)[0].trim().toLowerCase()).filter(Boolean))];
   const official = sources.some((s) => s.type === 'official') || entry.confidence === 'official';
   const disagree = (entry.body || []).some((b) => /\bdisagree(ment|s)?\b/i.test(b));
-  const level = !sources.length ? 'unverified' : (official || publishers.length >= 2) && !disagree ? 'confirmed' : 'partial';
+  // A theory stays a theory however many outlets repeat it (GTA Online's "theory" entries).
+  const theory = (entry.tags || []).includes('theory');
+  const level = !sources.length ? 'unverified' : (official || publishers.length >= 2) && !disagree && !theory ? 'confirmed' : 'partial';
   const label = { confirmed: 'Confirmed', partial: 'Partially confirmed', unverified: 'Unverified' }[level];
   const why = level === 'unverified' ? 'No source has been recorded for this entry yet.'
+    : theory ? 'A theory, datamine or leak: outlets have reported it, but Rockstar has not confirmed it.'
     : official && !disagree ? 'Stated in Rockstar\'s own material.'
       : disagree ? `Its sources disagree on at least one detail; the text names both sides.`
         : publishers.length >= 2 ? `${publishers.length} independent publishers agree.` : 'Only one publisher has been found for it so far.';
