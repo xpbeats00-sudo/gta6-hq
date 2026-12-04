@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-03 15:56 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-03 16:39 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
