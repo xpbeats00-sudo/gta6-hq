@@ -7,7 +7,8 @@
       "This is a glitch, not a feature Rockstar describes, and it was found by GTA 6 HQ in our own game rather than by a guide or news site. It works on stolen goods carried in a stash bag: narcotics such as weed, jewelry and marked bills. A patch could stop it working at any time.",
       "The trick is in the order: drop the bag while standing still and crouched, then pick it up through the loot prompt (Y on Xbox, Triangle on PlayStation) without moving. The bag's goods are added again, doubling their value. With two bags you drop them in reverse order and pick them up in a set order, which doubles both.",
       "For the biggest profit, load the doubled bags into an SUV or van with six or more stow spaces, then sell them. Yasmani buys stolen goods at his shop, or will collect them from your garage or a drop-off point for a cut: the stash in our screenshot was worth $3,088,400 to him.",
-      "Do not take in more money than your BuckMe account can hold. Rockstar says BuckMe limits only rise as the main story goes on, and payments that cannot complete because the account is full wait until it is upgraded."
+      "Do not take in more money than your BuckMe account can hold. Rockstar says BuckMe limits only rise as the main story goes on, and payments that cannot complete because the account is full wait until it is upgraded.",
+      "ComicBook.com reports the glitch still works after Title Update 930.087.001 (November 30); the patch's only stash bag fix was for bags that could not be picked up after a dye pack went off."
     ],
     "steps": [
       {
@@ -61,7 +62,9 @@
       "weapons/duffel-bag"
     ],
     "confidence": "community",
-    "sources": [],
+    "sources": [
+      "comicbook-stash-dupe-patch"
+    ],
     "verified": "2026-11-28",
     "image": "/images/gameplay/stash-dupe-6-sell-to-yasmani.jpg"
   }

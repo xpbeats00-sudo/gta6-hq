@@ -1,12 +1,12 @@
 # Repository inventory
 
-Generated 2026-12-03 15:17 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-03 15:56 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
 | `ui/` | 53 | 4.1 MB |
-| `data/` | 87 | 10.5 MB |
+| `data/` | 88 | 10.5 MB |
 | `images/` | 3298 | 352.6 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
@@ -97,7 +97,7 @@ Generated 2026-12-03 15:17 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/collectibles.09-three-more-stunts.json` | 80 |
 | `data/wiki/collectibles.10-kenton-treasure.json` | 322 |
 | `data/wiki/factions.json` | 381 |
-| `data/wiki/gameplay.01-glitches.json` | 68 |
+| `data/wiki/gameplay.01-glitches.json` | 71 |
 | `data/wiki/gameplay.02-cheats-challenges-and-jobs.json` | 742 |
 | `data/wiki/gameplay.03-systems.json` | 1445 |
 | `data/wiki/gameplay.04-robbery-jobs.json` | 337 |
@@ -120,8 +120,9 @@ Generated 2026-12-03 15:17 by `scripts/current_state.py`. Do not edit by hand.
 | `data/wiki/missions.03-every-mission.json` | 6463 |
 | `data/wiki/missions.04-more-missions.json` | 463 |
 | `data/wiki/music.json` | 938 |
-| `data/wiki/news.json` | 216 |
+| `data/wiki/news.json` | 402 |
 | `data/wiki/sources.credited-cast.json` | 79 |
+| `data/wiki/sources.december-news.json` | 121 |
 | `data/wiki/sources.gta-6-fits.json` | 16 |
 | `data/wiki/sources.gtabase-leonida-and-gta-scoop.json` | 2550 |
 | `data/wiki/sources.gtabase-strangers.json` | 163 |
