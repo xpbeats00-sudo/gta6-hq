@@ -2,6 +2,15 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.3.9 (3 December 2026)
+
+The patch in full, and the news from November 30 to December 3.
+
+- **Title Update 930.087.001** now has its version numbers (1.0.3.0 on Xbox, 01.003.000 on PS5), the 117 fixes counted by group, and the fixes the first entry had not named.
+- **What the patch notes leave out:** Threaten now works at once in robberies, and the Photo Studio zooms closer (both reported by players).
+- **Still broken after the patch:** the stash bag money glitch, Raul's missing Chapter 4 call, and other problems players are still reporting.
+- **New Intel:** the UK union recognition vote (75.3% against), the report of a "sideways expansion", an estimate of what the licensed radio music cost, the holiday radio ads, and the boxed launch-week charts in the UK and Japan. Each is labelled official, corroborated or community.
+
 ## 0.3.8 (3 December 2026)
 
 New art across the app and the setup program, an Outfits page, weapon grades and console trophy icons.
