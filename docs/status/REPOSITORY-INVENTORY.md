@@ -1,16 +1,16 @@
 # Repository inventory
 
-Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-07 23:27 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
 | `src/` | 18 | 0.3 MB |
-| `ui/` | 55 | 4.1 MB |
+| `ui/` | 63 | 6.5 MB |
 | `data/` | 91 | 10.6 MB |
 | `images/` | 3299 | 352.8 MB |
 | `wallpapers/` | 71 | 105.5 MB |
 | `docs/` | 213 | 66.3 MB |
-| `scripts/` | 48 | 0.6 MB |
+| `scripts/` | 49 | 0.7 MB |
 | `cache/` | 1253 | 315.0 MB |
 | `backups/` | 1 | 0.0 MB |
 | `target/release/` | 3342 | 1242.1 MB |
@@ -48,7 +48,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/map3d.js` | 296 |
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
-| `ui/more.js` | 438 |
+| `ui/more.js` | 441 |
 | `ui/online.js` | 154 |
 | `ui/research.js` | 759 |
 | `ui/routes.js` | 247 |
@@ -56,6 +56,10 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/shell.js` | 150 |
 | `ui/splash.js` | 185 |
 | `ui/stream.js` | 132 |
+| `ui/wardrobe-game-items.js` | 110 |
+| `ui/wardrobe-items.js` | 85 |
+| `ui/wardrobe.js` | 483 |
+| `ui/wardrobe3d.js` | 633 |
 | `ui/design.css` | 1044 |
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
@@ -67,7 +71,8 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
-| `ui/index.html` | 196 |
+| `ui/wardrobe.css` | 115 |
+| `ui/index.html` | 201 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
 | `data/media.json` | 3339 |
@@ -162,7 +167,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 213 |
+| `scripts/ci_pages.mjs` | 285 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -187,6 +192,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_social_preview.py` | 111 |
 | `scripts/make_store_art.py` | 167 |
 | `scripts/make_trophy_icons.py` | 130 |
+| `scripts/make_wardrobe_statues.py` | 88 |
 | `scripts/package_release.py` | 213 |
 | `scripts/package_store.py` | 313 |
 | `scripts/package_unix.py` | 158 |
@@ -203,4 +209,4 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 
 ## Top level
 
-`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `rustfmt.toml`, `scripts`, `site`, `src`, `store`, `ui`, `wallpapers`, `web`
+`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `JASON AND LUCIA (GTA 6) - 7437782.zip`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `rustfmt.toml`, `scripts`, `site`, `src`, `store`, `ui`, `wallpapers`, `web`

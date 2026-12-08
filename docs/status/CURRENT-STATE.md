@@ -1,11 +1,11 @@
 # GTA 6 HQ: current state
 
-Generated 2026-12-03 23:24 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-12-07 23:27 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
 | App version | 0.4.0 (`Cargo.toml`) |
-| Version control | Commit 6a2e116 on release/0.4.0, 7 uncommitted paths. |
+| Version control | Commit e5a5b74 on feature/wardrobe-3d, 26 uncommitted paths. |
 | Encyclopedia | 3577 entries in 14 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
 | Media records | 3334: 41 approved, 3262 permission_required, 31 unknown |
@@ -16,7 +16,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. **This is the one auth
 | Release build | Pass |
 | Data validator | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, rights-unconfirmed 3293, unlisted-media 35 |
 | Interface languages | Pass |
-| JavaScript syntax | 34 of 34 files pass `node --check` |
+| JavaScript syntax | 38 of 38 files pass `node --check` |
 
 Detail: `DATA-AND-MANUAL-COUNTS.md`, `REPOSITORY-INVENTORY.md`, `BASELINE-TEST-RESULTS.md`, `../compliance/MEDIA-RIGHTS-AUDIT.md`.
 

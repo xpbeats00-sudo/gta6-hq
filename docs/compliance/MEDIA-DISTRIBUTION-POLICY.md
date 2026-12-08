@@ -28,7 +28,8 @@ The packager and the records disagree. That is a process gap. **It is not a find
 The interface code, data and bundled libraries are separate from this:
 - the Archivo font is under the SIL Open Font License (`ui/fonts/Archivo-OFL.txt`);
 - MapLibre GL is under the BSD 3-clause licence (`ui/vendor/maplibre-gl-LICENSE.txt`);
-- Leaflet is under the BSD 2-clause licence.
+- Leaflet is under the BSD 2-clause licence;
+- the Wardrobe's two statues (`ui/models/*-statue.bin`) are simplified from "JASON AND LUCIA (GTA 6)" by PAECM on Thingiverse (thing 7437782), under Creative Commons Attribution-ShareAlike, and keep that licence (`ui/models/LICENSE.txt`). The page credits PAECM wherever a statue is shown. The Wardrobe's figure and clothes are drawn by the app's own code (`ui/wardrobe3d.js`) and use no game files.
 
 Shipping these with their notices is permitted.
 

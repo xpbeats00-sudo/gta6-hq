@@ -15,3 +15,6 @@
 /shots-windows/
 /site
 __pycache__/
+
+# Model packs dropped in for scripts/make_wardrobe_statues.py (the page ships the small .bin files)
+/JASON AND LUCIA*.zip

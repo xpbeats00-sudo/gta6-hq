@@ -151,6 +151,78 @@ await visit('#/intel', 'intel', ['Intel', 'section.block.split']);
 await visit('#/garage', 'garage', ['Garage', '.gm-garage .gm-list li']);
 await visit('#/arsenal', 'weapon-locker', ['Weapon Locker', '.gm-locker .gm-list li']);
 await visit('#/outfits', 'outfits', ['Outfits', '#outfits-fits a[href="https://gtafits.com"]']);
+// The Wardrobe at the top of the Outfits page: both characters, try on, keep, take off, the rules
+// that keep the figure whole, saving to disk, and Jason's and Lucia's wardrobes staying apart.
+// Where the browser has no WebGL the figure is not drawn, but the wardrobe itself still works.
+await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], async () => {
+  const result = await page.evaluate(async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const out = [];
+    const root = document.getElementById('outfits-studio');
+    const w = root.wardrobe;
+    const essentials = (look) => ['top', 'bottom', 'shoes', 'hair'].every((s) => look[s]);
+    if (!essentials(w.shown())) out.push(`${w.state.who} starts without a full outfit`);
+    // Picking a card tries the piece on, and the figure's scene and worn list follow.
+    root.querySelector('[data-cat="jackets"]').click();
+    const before = window.wardrobeView.scene.length;
+    root.querySelector('.wd-card-btn[data-try="hq-jacket-leather"]').click();
+    await sleep(50);
+    if (w.shown().outer?.[0] !== 'hq-jacket-leather') out.push('clicking a jacket did not put it on');
+    if (window.wardrobeView.scene.length === before && w.all.jason.look.outer?.[0] !== 'hq-jacket-leather' && !w.state.trial) out.push('the figure did not change');
+    if (w.all.jason.look.outer?.[0] === 'hq-jacket-leather') out.push('trying on kept the jacket before Keep was pressed');
+    root.querySelector('[data-act="putback"]').click();
+    if (w.shown().outer?.[0] !== 'hq-shirt-camp') out.push('Put back did not restore the open shirt');
+    root.querySelector('.wd-card-btn[data-try="hq-jacket-leather"]').click();
+    root.querySelector('[data-act="keep"]').click();
+    if (w.all.jason.look.outer?.[0] !== 'hq-jacket-leather') out.push('Keep did not keep the jacket');
+    // Taking a piece off leaves the slot empty and everything else as it was.
+    const rest = JSON.stringify({ ...w.shown(), outer: undefined });
+    root.querySelector('[data-remove="outer"]').click();
+    if (w.shown().outer || JSON.stringify({ ...w.shown(), outer: undefined }) !== rest) out.push('taking off the jacket changed something else');
+    // The rules: Lucia's crop top is refused for Jason, and gloves take the watch off.
+    w.tryOn('hq-crop-tee', 0);
+    if (w.state.trial) out.push("Jason could try on Lucia's crop top");
+    w.tryOn('hq-gloves', 0);
+    if (w.shown().watch) out.push('gloves went on over the watch');
+    w.putBack();
+    // Camera: the wheel zooms and the view buttons turn the figure.
+    const dist = window.wardrobeView.target.dist;
+    root.querySelector('.wd-canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
+    if (!(window.wardrobeView.target.dist < dist)) out.push('the wheel did not zoom');
+    root.querySelector('[data-look="back"]').click();
+    if (Math.abs(Math.abs(window.wardrobeView.target.yaw) - Math.PI) > 0.01) out.push('Back did not turn the figure round');
+    // Save an outfit for Jason, then one for Lucia; neither touches the other's.
+    root.querySelector('[data-act="save"]').click();
+    await sleep(50);
+    const form = root.querySelector('.wd-name');
+    form.querySelector('input').value = 'CI Jason';
+    form.requestSubmit();
+    root.querySelector('.wd-who [data-who="lucia"]').click();
+    await sleep(50);
+    if (!essentials(w.shown())) out.push('Lucia starts without a full outfit');
+    if (w.all.lucia.outfits.length) out.push("Lucia's wardrobe shows Jason's outfit");
+    root.querySelector('[data-act="random"]').click();
+    if (!essentials(w.shown())) out.push('a random outfit left out a top, bottoms, shoes or hair');
+    root.querySelector('[data-act="save"]').click();
+    await sleep(50);
+    const form2 = root.querySelector('.wd-name');
+    form2.querySelector('input').value = 'CI Lucia';
+    form2.requestSubmit();
+    await sleep(800);
+    const disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
+    const names = (who) => (disk[who]?.outfits || []).map((o) => o.name).join(',');
+    if (names('jason') !== 'CI Jason' || names('lucia') !== 'CI Lucia') out.push(`saved outfits on disk: Jason "${names('jason')}", Lucia "${names('lucia')}"`);
+    return { problems: out, webgl: window.wardrobeView.ok };
+  });
+  console.log(`wardrobe: WebGL ${result.webgl ? 'on' : 'off (figure not drawn)'}`);
+  for (const p of result.problems) problems.push(`wardrobe: ${p}`);
+  // Leaving the page and coming back reads the saved outfits again.
+  await page.evaluate(() => { location.hash = '#/'; });
+  await page.waitForTimeout(500);
+  await page.evaluate(() => { location.hash = '#/outfits'; });
+  const back = await page.waitForFunction(() => document.getElementById('outfits-studio')?.wardrobe?.all.lucia.outfits[0]?.name === 'CI Lucia', null, { timeout: 10000 }).then(() => true, () => false);
+  if (!back) problems.push('wardrobe: the saved outfit was gone after leaving the page and coming back');
+});
 // The Library: choosing GTA Online swaps the sidebar for Online's pages and sends Home there;
 // choosing Story Mode puts everything back.
 await visit('#/library', 'library', ['Choose a game', '.lib-tile[data-game="online"]'], async () => {

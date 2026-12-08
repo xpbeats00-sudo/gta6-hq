@@ -1,6 +1,6 @@
 # Baseline test results
 
-Run 2026-12-03 22:59 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-07 23:27 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
@@ -34,6 +34,10 @@ Run 2026-12-03 22:59 by `scripts/current_state.py --run-checks` against the live
 | node --check ui\shell.js | `node --check ui\shell.js` | 0 | Pass |
 | node --check ui\splash.js | `node --check ui\splash.js` | 0 | Pass |
 | node --check ui\stream.js | `node --check ui\stream.js` | 0 | Pass |
+| node --check ui\wardrobe-game-items.js | `node --check ui\wardrobe-game-items.js` | 0 | Pass |
+| node --check ui\wardrobe-items.js | `node --check ui\wardrobe-items.js` | 0 | Pass |
+| node --check ui\wardrobe.js | `node --check ui\wardrobe.js` | 0 | Pass |
+| node --check ui\wardrobe3d.js | `node --check ui\wardrobe3d.js` | 0 | Pass |
 | node --check ui\lang\ar.js | `node --check ui\lang\ar.js` | 0 | Pass |
 | node --check ui\lang\bn.js | `node --check ui\lang\bn.js` | 0 | Pass |
 | node --check ui\lang\es.js | `node --check ui\lang\es.js` | 0 | Pass |
