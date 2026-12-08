@@ -59,6 +59,13 @@ pub fn manifest(folder: &Path) -> Value {
             let file = a.get("file").and_then(Value::as_str).unwrap_or_default();
             !item.is_empty() && safe_file(file) && folder.join(file).is_file()
         })
+        .map(|mut a| {
+            // Colour variants with a file of their own: only safely named files that are there.
+            if let Some(variants) = a.get_mut("variants").and_then(Value::as_object_mut) {
+                variants.retain(|_, f| f.as_str().is_some_and(|f| safe_file(f) && folder.join(f).is_file()));
+            }
+            a
+        })
         .collect();
     json!({ "assets": assets })
 }
@@ -90,6 +97,26 @@ mod tests {
         assert_eq!(assets[0]["item"], "game-a");
         std::fs::write(dir.join("manifest.json"), "not json").unwrap();
         assert_eq!(manifest(&dir)["assets"].as_array().unwrap().len(), 0);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn colour_variants_keep_only_files_that_are_there() {
+        let dir = std::env::temp_dir().join(format!("gta6-hq-native-v-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("tee.glb"), b"glTF").unwrap();
+        std::fs::write(dir.join("tee-red.glb"), b"glTF").unwrap();
+        std::fs::write(
+            dir.join("manifest.json"),
+            r#"{"assets":[{"item":"game-a","file":"tee.glb",
+                "variants":{"1":"tee-red.glb","2":"gone.glb","3":"../tee.glb","4":7}}]}"#,
+        )
+        .unwrap();
+        let read = manifest(&dir);
+        let variants = read["assets"][0]["variants"].as_object().unwrap();
+        assert_eq!(variants.len(), 1);
+        assert_eq!(variants["1"], "tee-red.glb");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

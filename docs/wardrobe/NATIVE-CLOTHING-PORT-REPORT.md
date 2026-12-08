@@ -28,12 +28,14 @@ No item is marked native. The card label for a reader's own model is "Your model
 | Tool to check, add and re-check models, with the eight migration states | `scripts/wardrobe_native.py` | Run on the test shape, on a file that is not a GLB (refused) and on a file inside the repository (refused) |
 | Git ignores `wardrobe-assets/`, `native-workspace/` and every `*.glb` | `.gitignore` | `git status` after the tests shows none |
 | Page test: the list comes back, a non-GLB is refused, a stand-in is never marked as the reader's model | `scripts/ci_pages.mjs` | Runs in CI |
+| Normal maps: a model's `normalTexture` bends the light on its surface (worked out from screen-space derivatives, so no tangents are needed) | `ui/wardrobe3d.js` | In the app with a made-up ribbed test garment: the ribs shade under the studio light; WebGL without standard derivatives draws it without the map |
+| One file per colour: `--variant N` adds a colour's own model; the server lists only safely named files that are there | `scripts/wardrobe_native.py`, `src/native.rs`, `ui/wardrobe.js` | 1 Rust test; in the app, choosing the second colour loaded its file and wore it |
 
 ## Not supported
 
 - Posing a skinned garment with the figure (it is shown as exported).
-- Normal, roughness and metallic maps (kept in the file, not drawn).
-- More than one colour variant per supplied model.
+- Roughness, metallic, occlusion and emission maps (kept in the file, not drawn; the material's roughness and metallic factors are used).
+- Game tints applied to one model: each colour needs a file of its own.
 - Fitting a garment cut for another body: only a scale and an offset per character.
 - An asset inventory of the game's wardrobe data: it needs the game's files.
 

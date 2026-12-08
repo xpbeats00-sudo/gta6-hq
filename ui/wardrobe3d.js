@@ -128,8 +128,15 @@
   // uTexMode: 0 plain colour; 1 the picture tinted by the colour; 2 the picture's light and shade
   // in the colour (a garment in another colour keeps its folds and stitching); uCut: see-through
   // below this (hair, lashes).
+  // A garment model's normal map (fabric weave, folds, stitching) bends the light on its surface. It needs
+  // OES_standard_derivatives to work out the surface's direction from its picture coordinates; without
+  // it the map is ignored. glTF maps have +Y up in the picture, whose v runs down: hence the -y.
+  const FS_NORMALS = `#extension GL_OES_standard_derivatives : enable
+    #define NORMALS 1
+  `;
   const FS = `precision mediump float; varying vec3 vN; varying vec3 vW; varying vec2 vUV; uniform vec3 uColor; uniform vec3 uEye; uniform float uShine; uniform float uAlpha; uniform float uMode;
     uniform sampler2D uTex; uniform float uTexMode; uniform float uLum; uniform float uCut; uniform float uClip; uniform float uClipLow; uniform vec3 uKey; uniform vec3 uFill; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uRim;
+    uniform sampler2D uNorm; uniform float uNormOn;
     void main() {
       if (vW.y > uClip || vW.y < uClipLow) discard;
       if (uMode > 0.5) { float d = length(vW.xz) / 0.62; gl_FragColor = vec4(0.0, 0.0, 0.0, 0.5 * (1.0 - smoothstep(0.15, 1.0, d))); return; }
@@ -143,6 +150,17 @@
         a *= uCut > 0.0 ? 1.0 : t.a;
       }
       vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+      #ifdef NORMALS
+      if (uNormOn > 0.0) {
+        vec3 dp1 = dFdx(vW), dp2 = dFdy(vW); vec2 du1 = dFdx(vUV), du2 = dFdy(vUV);
+        vec3 p2 = cross(dp2, n), p1 = cross(n, dp1);
+        vec3 T = p2 * du1.x + p1 * du2.x, B = p2 * du1.y + p1 * du2.y;
+        float s = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-12));
+        vec3 m = texture2D(uNorm, vUV).xyz * 2.0 - 1.0;
+        m.xy *= uNormOn; m.y = -m.y;
+        n = normalize(mat3(T * s, B * s, n) * m);
+      }
+      #endif
       vec3 v = normalize(uEye - vW);
       vec3 key = normalize(vec3(0.45, 0.75, 0.6)), fill = normalize(vec3(-0.7, 0.25, 0.4));
       float kd = max(dot(n, key) * 0.6 + 0.4, 0.0); kd *= kd;
@@ -194,12 +212,14 @@
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
       prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      const normals = Boolean(gl.getExtension('OES_standard_derivatives'));
+      view.normalMaps = normals;
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, (normals ? FS_NORMALS : '') + FS));
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { view.ok = false; gl = null; } else {
         uints = Boolean(gl.getExtension('OES_element_index_uint'));
         loc = { p: gl.getAttribLocation(prog, 'aP'), n: gl.getAttribLocation(prog, 'aN'), uv: gl.getAttribLocation(prog, 'aUV') };
-        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uShine', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uClip', 'uClipLow', 'uKey', 'uFill', 'uSky', 'uGround', 'uRim']) loc[u] = gl.getUniformLocation(prog, u);
+        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uShine', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uClip', 'uClipLow', 'uKey', 'uFill', 'uSky', 'uGround', 'uRim', 'uNorm', 'uNormOn']) loc[u] = gl.getUniformLocation(prog, u);
       }
     }
     const upload = (mesh) => {
@@ -259,6 +279,10 @@
       gl.uniform1f(loc.uClip, item.clip ?? 99);
       gl.uniform1f(loc.uClipLow, item.clipLow ?? -99);
       if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.uTex, 0); }
+      const norm = item.norm && view.normalMaps && item.mesh.uv ? texture(item.norm) : null;
+      gl.uniform1f(loc.uNormOn, norm ? (item.normScale ?? 1) || 1e-3 : 0);
+      gl.uniform1i(loc.uNorm, 1);
+      if (norm) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, norm); gl.activeTexture(gl.TEXTURE0); }
       gl.uniform3fv(loc.uColor, item.color || [0.6, 0.6, 0.6]);
       gl.uniform1f(loc.uShine, item.shine ?? 0.12);
       gl.uniform1f(loc.uPuff, puff);
@@ -592,7 +616,8 @@
         const mat = json.materials?.[prim.material] || {}, pbr = mat.pbrMetallicRoughness || {};
         const f = pbr.baseColorFactor || [1, 1, 1, 1];
         const tex = pbr.baseColorTexture ? picture(pbr.baseColorTexture.index) : null;
-        parts.push({ mesh, color: [f[0], f[1], f[2]], tex, texMode: tex ? 1 : 0, cut: mat.alphaMode === 'MASK' ? (mat.alphaCutoff ?? 0.5) : mat.alphaMode === 'BLEND' ? 0.1 : 0,
+        const norm = mat.normalTexture ? picture(mat.normalTexture.index) : null;
+        parts.push({ mesh, color: [f[0], f[1], f[2]], tex, texMode: tex ? 1 : 0, norm, normScale: mat.normalTexture?.scale ?? 1, cut: mat.alphaMode === 'MASK' ? (mat.alphaCutoff ?? 0.5) : mat.alphaMode === 'BLEND' ? 0.1 : 0,
           shine: Math.max(0.04, (1 - (pbr.roughnessFactor ?? 0.8)) * 0.6 + (pbr.metallicFactor ?? 0) * 0.4), skinned: node.skin !== undefined });
       }
       for (const child of node.children || []) walk(child, m);

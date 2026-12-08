@@ -313,15 +313,17 @@
       const entry = m.parts[it.part];
       // The reader's own model of this item, if they have supplied one; else the stand-in garment.
       const own = nativeFor(it, who);
+      // A colour with a model file of its own uses it; other colours use the main file, as exported.
+      const ownFile = own && typeof own.variants?.[v] === 'string' && !native.failed.has(own.variants[v]) ? own.variants[v] : own?.file;
       if (own) {
         try {
-          const pieces = await W.loadGLB(`/wardrobe-assets/${encodeURIComponent(own.file)}`, own.fit?.[who] || own.fit?.both || {});
+          const pieces = await W.loadGLB(`/wardrobe-assets/${encodeURIComponent(ownFile)}`, own.fit?.[who] || own.fit?.both || {});
           for (const piece of pieces) parts.push({ ...piece, puff: LAYER[slot] || 0, slot, born: t, native: true });
           if (entry?.hide && slot !== 'hair' && own.hideBody !== false) covers.push(entry.hide);
           continue;
         } catch (err) {
-          native.failed.add(own.file);
-          console.warn('wardrobe: your model could not be read, the stand-in is used:', own.file, err);
+          native.failed.add(ownFile);
+          console.warn('wardrobe: your model could not be read, the stand-in is used:', ownFile, err);
         }
       }
       if (!entry) continue;

@@ -10,6 +10,9 @@ by GTA6_HQ_WARDROBE_ASSETS. See docs/wardrobe/NATIVE-ASSET-PIPELINE.md.
     python scripts/wardrobe_native.py add <file.glb> --item <catalogue id> [--asset-id ID] [--who jason,lucia]
             [--state N] [--scale S] [--offset x,y,z] [--provenance "where it came from"] [--rights "your right to use it"]
         Check the file, copy it into the assets folder and list it in manifest.json.
+    python scripts/wardrobe_native.py add <file.glb> --item <catalogue id> --variant N
+        Add the model of one colour (N counts the item's colours from 0) to an item already added; that
+        colour then wears this file, the others the item's main file.
     python scripts/wardrobe_native.py report
         Check every listed file again and write VALIDATION-REPORT.md in the assets folder.
     python scripts/wardrobe_native.py folder
@@ -123,10 +126,11 @@ def check(path):
     for image in doc.get('images', []):
         if 'bufferView' not in image:
             problems.append(f"a picture is outside the file ({image.get('uri', '?')[:40]}); pack pictures into the .glb")
-    used = sorted({k for m in doc.get('materials', []) for k in ('normalTexture', 'occlusionTexture', 'emissiveTexture') if k in m}
+    used = sorted({k for m in doc.get('materials', []) for k in ('occlusionTexture', 'emissiveTexture') if k in m}
                   | {'metallicRoughnessTexture' for m in doc.get('materials', []) if m.get('pbrMetallicRoughness', {}).get('metallicRoughnessTexture')})
     if used:
-        warnings.append('the Wardrobe draws base colour only; these maps are kept in the file but not drawn: ' + ', '.join(used))
+        warnings.append('the Wardrobe draws base colour and normal maps; these maps are kept in the file but not drawn: ' + ', '.join(used))
+    facts['normal_maps'] = sum(1 for m in doc.get('materials', []) if 'normalTexture' in m)
     if doc.get('skins'):
         warnings.append(f"{len(doc['skins'])} skin(s): the Wardrobe shows a skinned garment as exported (bind pose); it is not posed with the figure")
     if not prims or not tris:
@@ -161,6 +165,7 @@ def main():
     a = sub.add_parser('add'); a.add_argument('file'); a.add_argument('--item', required=True); a.add_argument('--asset-id', default='')
     a.add_argument('--who', default=''); a.add_argument('--state', type=int, default=7); a.add_argument('--scale', type=float, default=1.0)
     a.add_argument('--offset', default='0,0,0'); a.add_argument('--provenance', default=''); a.add_argument('--rights', default='')
+    a.add_argument('--variant', type=int, default=None)
     sub.add_parser('report'); sub.add_parser('folder')
     args = ap.parse_args()
     base = folder()
@@ -182,6 +187,24 @@ def main():
             sys.exit('Not added:\n  ' + '\n  '.join(problems))
         if args.item not in catalogue_ids():
             sys.exit(f'{args.item} is not an item in the Wardrobe catalogue (ui/wardrobe-items.js, ui/wardrobe-game-items.js).')
+        if args.variant is not None:
+            manifest = read_manifest(base)
+            entry = next((x for x in manifest['assets'] if x.get('item') == args.item), None)
+            if not entry:
+                sys.exit(f'Add the main model for {args.item} first, then its colours with --variant.')
+            if args.variant < 0:
+                sys.exit('--variant counts from 0')
+            name = re.sub(r'[^A-Za-z0-9._-]+', '-', os.path.basename(args.file))
+            if not name.lower().endswith('.glb'):
+                name += '.glb'
+            if name == entry.get('file'):
+                sys.exit('Give the colour a file name of its own.')
+            shutil.copyfile(args.file, os.path.join(base, name))
+            entry.setdefault('variants', {})[str(args.variant)] = name
+            json.dump(manifest, open(os.path.join(base, 'manifest.json'), 'w', encoding='utf-8'), indent=1)
+            print(f'colour {args.variant} of {args.item} now wears {name}')
+            for w in warnings: print('note:', w)
+            return
         if not args.provenance or not args.rights:
             sys.exit('Say where the model came from (--provenance) and your right to use it (--rights): both are kept with it.')
         name = re.sub(r'[^A-Za-z0-9._-]+', '-', os.path.basename(args.file))
@@ -211,6 +234,9 @@ def main():
             facts, problems, warnings = check(os.path.join(base, e.get('file', '')))
             if e.get('item') not in known:
                 problems.append('its item is no longer in the catalogue')
+            for k, f in sorted((e.get('variants') or {}).items()):
+                _, vp, _ = check(os.path.join(base, str(f)))
+                problems += [f'colour {k} ({f}): {x}' for x in vp]
             bad += bool(problems)
             lines.append(f"| {e.get('item')} | {e.get('file')} | {e.get('state')} {STATES[e.get('state', 0)] if isinstance(e.get('state'), int) and 0 < e.get('state') <= 8 else ''} | {facts.get('points', '')} | {facts.get('triangles', '')} | {facts.get('pictures', '')} | {'; '.join(problems) or 'none'} | {'; '.join(warnings)} |")
         lines += ['', f"{len(manifest['assets'])} listed, {bad} with problems.", '']

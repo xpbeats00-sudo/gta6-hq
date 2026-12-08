@@ -40,8 +40,8 @@ What this means for the Wardrobe, if someone did hold lawful exports:
 - **Format:** GLB is the common export, and the Wardrobe now reads GLB.
 - **Skeleton and weights:** SixNG exports them. The Wardrobe shows a skinned garment as exported (its bind pose); it does not pose it.
 - **Fit:** a game garment is cut for the game's body, not the Wardrobe's stand-in body. A scale and an offset per character can be set; a close fit would need the garment re-fitted in a modelling program.
-- **Colour variants:** only the first tint comes out of SixNG today, so variants could not be rebuilt faithfully.
-- **Materials:** the Wardrobe draws base colour and its picture. Normal, roughness and metallic maps stay in the file and are not drawn.
+- **Colour variants:** only the first tint comes out of SixNG today, so variants could not be rebuilt faithfully. The Wardrobe can take one file per colour (step 2b below).
+- **Materials:** the Wardrobe draws base colour, its picture and the normal map (fabric weave, folds, stitching). Roughness and metallic come from the material's factors; their maps, occlusion and emission stay in the file and are not drawn.
 
 ## 3. Using your own models
 
@@ -71,6 +71,12 @@ An update to the app never touches your folder, and nothing in it is sent anywhe
    python scripts/wardrobe_native.py add C:\models\my-jacket.glb --item hq-blazer-navy --who jason --provenance "Modelled by me in Blender" --rights "Own work"
    ```
 
+2b. If the item comes in several colours, add the model of each other colour. `--variant` counts the item's colours from 0, in the order its swatches show; a colour without a file of its own wears the main file:
+
+   ```powershell
+   python scripts/wardrobe_native.py add C:\models\my-jacket-red.glb --item hq-blazer-navy --variant 1
+   ```
+
 3. Open the Wardrobe. The item's card says "Your model", and wearing it shows your model. The "Your models" button switches back to the stand-ins.
 
 4. Re-check everything you have added:
@@ -83,7 +89,7 @@ The tool refuses a file inside the repository folder, a file that is not a reada
 
 ### What a model needs
 
-- One `.glb` (glTF 2), pictures packed inside.
+- One `.glb` (glTF 2), pictures packed inside. A normal map (`normalTexture`) is drawn when the computer's WebGL has standard derivatives, which desktop browsers and the app's windows do; otherwise the garment is drawn without it.
 - Triangles with positions; normals and texture coordinates if it has them.
 - Metres, y up, feet at 0, facing +z, to stand on the figure without adjusting. Otherwise pass `--scale` and `--offset x,y,z`.
 - Under about 60,000 points is kind to the page.
@@ -103,7 +109,17 @@ Each entry carries a state. The Wardrobe shows a model only from state 7, so an 
 
 Every catalogue item is at state 1 today. The stand-in is always kept: it is used when there is no model, when a model cannot be read, and when "Your models" is switched off.
 
-## 4. What would change this
+## 4. Re-checked 8 December 2026 (later the same day)
+
+The spec was given again, so the tools were read again. Nothing that matters here changed:
+
+- **SixNG** now describes itself as an extractor "for your own GTA VI install (Xbox Series, RPF9)". It reads the `.rpf` archives in a game folder and can build a character's parts into one rigged GLB. An Xbox keeps an installed game encrypted, so a folder of readable `.rpf` files still means a console whose protection has been defeated or a leaked build.
+- **SparkIV** (version 0.9.0 alpha 12, released in early December) reads "the archives' cipher … from the game's own executable (eboot.bin on the PS5)". A readable eboot.bin comes only from a PS5 whose protection has been defeated.
+- No PC version is listed by either tool.
+
+So the position in section 1 stands: no game garment was extracted, and the work went into making supplied models look right (normal maps, one file per colour).
+
+## 5. What would change this
 
 - Rockstar releasing a PC version with a mod-friendly licence, or publishing models.
 - The owner of this project supplying garments they have the right to share.
