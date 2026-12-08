@@ -155,7 +155,8 @@ await visit('#/outfits', 'outfits', ['Outfits', '#outfits-fits a[href="https://g
 // that keep the figure whole, saving to disk, and Jason's and Lucia's wardrobes staying apart.
 // Where the browser has no WebGL the figure is not drawn, but the wardrobe itself still works.
 await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], async () => {
-  const result = await page.evaluate(async () => {
+  // The whole run has a time limit: a hang is reported with the step it stopped at, not left to the runner.
+  const run = page.evaluate(async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const out = [];
     const root = document.getElementById('outfits-studio');
@@ -164,6 +165,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     const essentials = (look) => ['top', 'bottom', 'shoes', 'hair'].every((s) => look[s]);
     if (!essentials(w.shown())) out.push(`${w.state.who} starts without a full outfit`);
     // Picking a card tries the piece on, and the 3D figure is dressed in it (models load first).
+    window.__wdStep = 'Picking a card tries the piece on, and the 3D figure is dres';
     const drawn = async (slot, on) => {
       for (let t = 0; t < 60; t++) {
         const worn = (root.querySelector('.wd').dataset.drawn || '').split(' ');
@@ -185,21 +187,25 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     root.querySelector('[data-act="keep"]').click();
     if (w.all.jason.look.outer?.[0] !== 'hq-blazer-navy') out.push('Keep did not keep the jacket');
     // Taking a piece off leaves the slot empty and everything else as it was.
+    window.__wdStep = 'Taking a piece off leaves the slot empty and everything else';
     const rest = JSON.stringify({ ...w.shown(), outer: undefined });
     root.querySelector('[data-remove="outer"]').click();
     if (w.shown().outer || JSON.stringify({ ...w.shown(), outer: undefined }) !== rest) out.push('taking off the jacket changed something else');
     // Taking off the top and bottoms leaves the base layer on, never an undressed figure.
+    window.__wdStep = 'Taking off the top and bottoms leaves the base layer on, nev';
     w.takeOff('top'); w.takeOff('bottom');
     await drawn('top', false);
     if (window.wardrobeView.ok && !window.wardrobeView.scene.some((p) => p.slot === 'base')) out.push('with no top or bottoms the base layer was not drawn');
     root.querySelector('[data-act="reset"]').click();
     // The rules: a piece only Lucia wears is refused for Jason, and gloves take the watch off.
+    window.__wdStep = 'The rules: a piece only Lucia wears is refused for Jason, an';
     const luciaOnly = window.WARDROBE.items.find((it) => it.who === 'lucia');
     if (luciaOnly) { w.tryOn(luciaOnly.id, 0); if (w.state.trial) out.push(`Jason could try on ${luciaOnly.name}, which only Lucia wears`); }
     w.tryOn('hq-gloves', 0);
     if (w.shown().watch) out.push('gloves went on over the watch');
     w.putBack();
     // Undo and redo step a change to the look back and forward.
+    window.__wdStep = 'Undo and redo step a change to the look back and forward.';
     const lookBefore = JSON.stringify(w.all.jason.look);
     w.tryOn('hq-blazer-navy', 0); w.keep();
     w.act('undo');
@@ -208,6 +214,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (w.all.jason.look.outer?.[0] !== 'hq-blazer-navy') out.push('Redo did not put the jacket back');
     w.act('undo');
     // Search finds items in any category; every game item shows one of the four evidence statuses.
+    window.__wdStep = 'Search finds items in any category; every game item shows on';
     const search = root.querySelector('.wd-search');
     search.value = 'jeans'; search.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(400);
@@ -220,6 +227,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(300);
     // Choosing a store lists what is known of its clothing, with a link to it on the map.
+    window.__wdStep = 'Choosing a store lists what is known of its clothing, with a';
     const pick = root.querySelector('.wd-store-pick');
     const store = [...pick.options].map((o) => o.value).find(Boolean);
     if (!store) out.push('no store to filter by');
@@ -231,6 +239,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
       pick.value = ''; pick.dispatchEvent(new Event('change', { bubbles: true }));
     }
     // Close-up views, lighting and the turntable change the viewer; a picture can be made.
+    window.__wdStep = 'Close-up views, lighting and the turntable change the viewer';
     root.querySelector('[data-inspect="face"]').click();
     await sleep(600);
     if (!(window.wardrobeView.target.dist < 1.5)) out.push('the Face view did not move in');
@@ -241,6 +250,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     light.value = 'studio'; light.dispatchEvent(new Event('change', { bubbles: true }));
     if (window.wardrobeView.ok && !window.wardrobeView.snapshot(1).startsWith('data:image/png')) out.push('no picture could be made of the figure');
     // The reader's own models: the list is read (empty on a fresh install, so the stand-ins are used),
+    window.__wdStep = "The reader's own models: the list is read (empty on a fresh ";
     // and a file that is not a GLB is refused rather than drawn.
     const own = await (await fetch('/api/wardrobe-assets', { cache: 'no-store' })).json();
     if (!Array.isArray(own.assets)) out.push('the list of your own models did not come back as a list');
@@ -249,12 +259,14 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (!refused) out.push('a file that is not a GLB was not refused');
     if (!own.assets.length && window.wardrobeView.scene.some((p) => p.native)) out.push('a stand-in garment is marked as your own model');
     // Camera: the wheel zooms and the view buttons turn the figure.
+    window.__wdStep = 'Camera: the wheel zooms and the view buttons turn the figure';
     const dist = window.wardrobeView.target.dist;
     root.querySelector('.wd-canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
     if (!(window.wardrobeView.target.dist < dist)) out.push('the wheel did not zoom');
     root.querySelector('[data-look="back"]').click();
     if (Math.abs(Math.abs(window.wardrobeView.target.yaw) - Math.PI) > 0.01) out.push('Back did not turn the figure round');
     // Save an outfit for Jason, then one for Lucia; neither touches the other's.
+    window.__wdStep = 'Save an outfit for Jason, then one for Lucia; neither touche';
     root.querySelector('[data-act="save"]').click();
     await sleep(50);
     const form = root.querySelector('.wd-name');
@@ -273,6 +285,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     form2.requestSubmit();
     await sleep(100);
     // Tags and notes are kept; copying to the other character leaves out what they cannot wear.
+    window.__wdStep = 'Tags and notes are kept; copying to the other character leav';
     root.querySelector('.wd-who [data-who="jason"]').click();
     await sleep(50);
     root.querySelector('[data-rename]').click();
@@ -291,6 +304,12 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (Object.values(copied).some(([id]) => { const it = window.WARDROBE.items.find((x) => x.id === id); return !it || it.who === 'jason'; })) out.push("the copy gave Lucia a piece only Jason wears");
     return { problems: out, webgl: window.wardrobeView.ok };
   });
+  const result = await Promise.race([run, new Promise((done) => setTimeout(async () => {
+    const at = await Promise.race([page.evaluate(() => `${window.__wdStep || 'the start'}; WebGL ${window.wardrobeView?.ok ? 'on' : 'off'}`).catch(() => 'unknown'),
+      new Promise((r) => setTimeout(() => r('the page stopped answering'), 5000))]);
+    done({ problems: [`timed out after 4 minutes at: ${at}`], webgl: false, timedOut: true });
+  }, 240000))]);
+  if (result.timedOut) run.catch(() => {});
   console.log(`wardrobe: WebGL ${result.webgl ? 'on' : 'off (figure not drawn)'}`);
   for (const p of result.problems) problems.push(`wardrobe: ${p}`);
   // Leaving the page and coming back reads the saved outfits again.
