@@ -59,6 +59,8 @@ Also in the app:
 - **Cheats and Controls**: every cheat code, and a controller diagram for PlayStation and Xbox.
 - **Trophy Guides**: step-by-step guides with pictures.
 - **Help**: the Field Manual's topics, laid out like the game's Help menu.
+- **Library**: choose **Story Mode** or **GTA Online** when the app opens. The GTA Online section keeps what Rockstar has said, what has been reported and the theories apart.
+- **Outfits**: where to buy clothes, shoes, hair and tattoos for Jason and Lucia, the looks you collect from magazines, and how outfits are saved.
 - A **pause menu** on Esc, **Intel** (release timeline and editions), **search** across everything, a **Discovery Journal**, **Saved** favourites and collections, and separate progress for Jason and Lucia.
 
 Everything you save stays on your computer.
@@ -277,6 +279,13 @@ The update check and the Discord status can each be turned off in the app's `dat
 - **Pictures, footage frames and artwork** are official Rockstar Games material and remain the property of Rockstar Games and Take-Two Interactive. Their source and rights status are recorded per file in `data/media.json`; none is licensed for redistribution, as [`docs/compliance/MEDIA-RIGHTS-AUDIT.md`](docs/compliance/MEDIA-RIGHTS-AUDIT.md) sets out. If you are a rights holder and want something removed, [open a rights request](https://github.com/xpbeats00-sudo/gta6-hq/issues/new/choose).
 - **Map tiles**: the GTA VI mapping community via gtadb.org, CC BY 4.0, served by gta6-wiki.org and cached locally on first view.
 - **Live wallpapers and the logo** were supplied by the app's owner; where they first came from is not recorded.
+
+<a id="community"></a>
+### Community and partners
+
+- **[Discord server](https://discord.gg/YhMHr8N4an)**: news, release announcements, help, and the HQ bot that answers from the app's data.
+- **[The GTA Wiki](https://thegtawiki.com)**: a structured GTA data directory run by a moderator of r/grandtheftauto, and GTA 6 HQ's collaborator since 0.3.1.
+- **[r/thegtawiki](https://www.reddit.com/r/thegtawiki/wiki/index/)**: The GTA Wiki's subreddit and its wiki of guides.
 
 Grand Theft Auto and related names are trademarks of their owners.
 
