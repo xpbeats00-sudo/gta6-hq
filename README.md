@@ -285,7 +285,7 @@ The update check and the Discord status can each be turned off in the app's `dat
 
 - **[Discord server](https://discord.gg/YhMHr8N4an)**: news, release announcements, help, and the HQ bot that answers from the app's data.
 - **[The GTA Wiki](https://thegtawiki.com)**: a structured GTA data directory run by a moderator of r/grandtheftauto, and GTA 6 HQ's collaborator since 0.3.1.
-- **[r/thegtawiki](https://www.reddit.com/r/thegtawiki/wiki/index/)**: the subreddit's wiki, with guides made from GTA 6 HQ's data.
+- **[r/thegtawiki](https://www.reddit.com/r/thegtawiki/wiki/index/)**: The GTA Wiki's subreddit and its wiki of guides.
 
 Grand Theft Auto and related names are trademarks of their owners.
 
