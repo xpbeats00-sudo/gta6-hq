@@ -448,6 +448,7 @@
             </div>
           </div>
           <p class="wd-nogl" hidden>This window cannot draw 3D (WebGL is switched off or not available), so the figure cannot be shown. Everything else here still works, and your looks are saved.</p>
+          <figure class="wd-game-pic" hidden><img alt=""><figcaption></figcaption></figure>
           <div class="wd-trial" hidden></div>
           <p class="wd-statue-note" hidden></p>
           <p class="wd-note" role="status" aria-live="polite"></p>
@@ -558,7 +559,7 @@
           const v = on ? pick[1] : 0;
           return `<li class="wd-card${on ? ' is-on' : ''}" data-id="${it.id}">
             <button type="button" class="wd-card-btn" data-try="${it.id}" aria-pressed="${Boolean(on)}">
-              <img class="wd-thumb" alt="" data-thumb="${it.id}:${v}" loading="lazy">
+              ${it.image ? `<span class="wd-pic"><img class="wd-real" src="${esc(it.image)}" alt="" title="${esc(it.imageCredit || '')}" loading="lazy"><img class="wd-thumb wd-thumb-mini" alt="" title="The stand-in garment the figure wears" data-thumb="${it.id}:${v}" loading="lazy"></span>` : `<img class="wd-thumb" alt="" data-thumb="${it.id}:${v}" loading="lazy">`}
               <b translate="no">${esc(it.name)}</b>
               <span class="wd-tags"><span class="wd-src wd-src-${kind(it)}" title="${esc(KIND[kind(it)][1])}">${KIND[kind(it)][0]}</span>${native.byItem.has(it.id) ? `<span class="wd-src wd-src-native" title="${native.failed.has(native.byItem.get(it.id).file) ? 'Your model could not be read, so the stand-in is shown' : 'Shown with the model from your own folder'}">Your model</span>` : ''}<span>${it.wearerUnstated ? 'Wearer not stated' : it.who === 'both' ? 'Jason and Lucia' : esc(WHO[it.who].split(' ')[0]) + ' only'}</span></span>
             </button>
@@ -624,6 +625,15 @@
     }
     function drawTrial() {
       const box = $('.wd-trial');
+      // The item's picture from the game, where there is one, beside the stand-in on the figure.
+      const pic = $('.wd-game-pic');
+      const shownItem = st.trial && st.trial.v !== null ? item(st.trial.id) : null;
+      pic.hidden = !(shownItem && shownItem.image);
+      if (!pic.hidden) {
+        pic.querySelector('img').src = shownItem.image;
+        pic.querySelector('figcaption').innerHTML = `<span>The item in the game</span>${shownItem.imageCredit ? ` <small translate="no">${shownItem.imagePage ? `<a href="${esc(shownItem.imagePage)}" target="_blank" rel="noopener noreferrer">${esc(shownItem.imageCredit)}</a>` : esc(shownItem.imageCredit)}</small>` : ''}`;
+        pic.querySelector('img').alt = `${shownItem.name} in the game`;
+      }
       if (!st.trial) { box.hidden = true; return; }
       const it = item(st.trial.id);
       box.hidden = false;

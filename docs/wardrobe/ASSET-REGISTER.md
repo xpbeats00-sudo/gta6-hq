@@ -4,12 +4,13 @@ Every 3D asset the Wardrobe ships, where it came from and under what licence. Wr
 
 ## What is and is not here
 
-- **No Rockstar asset is used.** No model, texture or file from GTA VI or any other game is in the Wardrobe. Rockstar publishes no character or clothing models.
+- **No Rockstar 3D asset is used.** No model, texture or file from GTA VI or any other game is in the Wardrobe (the item pictures below are captures of the game, not its files). Rockstar publishes no character or clothing models.
 - **Bodies:** MakeHuman's base mesh, shape targets, skin weights and skins (CC0), from `github.com/makehumancommunity/mpfb2` (`src/mpfb/data`) and the MakeHuman system assets pack. Shaped to Jason's and Lucia's builds by `scripts/make_wardrobe_models.py`. They are stand-ins, not likenesses.
 - **Clothes, hair, glasses, hats, shoes:** MakeHuman community asset packs from `static.makehumancommunity.org/assets/assetpacks.html`, each CC0 or CC-BY as listed below. CC-BY assets are credited here and in `CREDITS.txt`, which ships with the app.
 - **Watch, chain, earrings, belt:** drawn in code by `ui/wardrobe.js`; no asset.
 - **Statues:** `ui/models/jason-statue.bin`, `lucia-statue.bin`: simplified from "JASON AND LUCIA (GTA 6)" by PAECM (Thingiverse thing 7437782), CC BY-SA, kept under that licence (`ui/models/LICENSE.txt`). Fan art of Rockstar's characters.
 - **Icons on item cards** (pocket cash, store types): the game's own icons, already in the app with their rights records in `data/media.json` (rights status as recorded there).
+- **Pictures of the real items** (`images/wardrobe/`, listed by `ui/wardrobe-pictures.js`): in-game captures of each item, shown on its card and beside the figure. They come from two fan sites whose robots.txt allows AI agents (checked 8 December 2026): **GTA Town** (`gtatown.com/style/clothes`, 400 × 400 crops of the item worn in the game, used first) and **GTA 6 Easter Eggs** (`gta6eastereggs.com/gta-6/clothing`, 256 × 198 store shots, only where GTA Town has none). Fetched by `scripts/fetch_wardrobe_pictures.py`, matched to the catalogue by exact item name (no guessing: an item with no exact match gets no picture), checked to be a real image, re-saved as WebP. The game imagery is Rockstar's and the captures are the sites'; neither site's terms license reuse (GTA Town's data licence covers vehicles, weapons, missions and the like, not images), so every record in `data/media.json` is `permission_required`, every picture credits and links its source, and any will be removed on request. Not ported game assets: these are photos of the game, like the screenshots elsewhere in the app.
 - **Considered and not used:** fan models of Jason and Lucia on Sketchfab (rips, re-uploads or AI meshes; an uploader's CC tag cannot license Rockstar's characters); Mixamo (redistribution forbidden); paid Daz and marketplace clothing (not redistributable); InZOI assets (a commercial game's).
 
 ## Assets (112: 50 CC0, 62 CC-BY)
