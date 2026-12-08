@@ -46,7 +46,9 @@
 .wd-trial > span { overflow: hidden; text-overflow: ellipsis; font-size: 0.875rem; color: var(--text-secondary); }
 .wd-trial b { color: var(--text-primary); }
 .wd-trial small { display: block; color: var(--text-muted); font-size: 0.75rem; white-space: normal; }
-.wd-note { position: absolute; left: 16px; top: 58px; margin: 0; max-width: 60%; color: var(--text-secondary); font-size: 0.8125rem; pointer-events: none; }
+.wd-note { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); margin: 0; max-width: calc(100% - 32px); padding: 0; color: var(--text-secondary); font-size: 0.8125rem; text-align: center; pointer-events: none; }
+.wd-note:not(:empty) { padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg-deep) 85%, transparent); }
+.wd.is-loading .wd-canvas { cursor: progress; }
 .wd.is-statue .wd-trial, .wd.is-statue .wd-note { display: none; }
 
 /* Right: the rack */
@@ -77,6 +79,13 @@
 .wd-swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
 .wd-ref { display: block; padding: 0 8px 8px; color: var(--text-muted); font-size: 0.6875rem; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wd-ref:hover { color: var(--text-primary); text-decoration: underline; }
+.wd-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 0 8px 6px; }
+.wd-price { display: inline-flex; align-items: center; gap: 4px; color: #8fe39b; font: 800 0.8125rem var(--font-display); letter-spacing: 0.02em; }
+.wd-price img { width: 18px; height: 18px; }
+.wd-store { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 2px 7px 2px 3px; border-radius: 999px; background: var(--bg-deep); color: var(--text-secondary); font-size: 0.6875rem; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-store img { flex: none; width: 16px; height: 16px; }
+.wd-store:hover { color: var(--text-primary); }
+.wd-store.is-note { padding: 2px 7px; white-space: normal; }
 
 /* Bottom: worn now, and outfits */
 .wd-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }

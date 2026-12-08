@@ -162,26 +162,39 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     const w = root.wardrobe;
     const essentials = (look) => ['top', 'bottom', 'shoes', 'hair'].every((s) => look[s]);
     if (!essentials(w.shown())) out.push(`${w.state.who} starts without a full outfit`);
-    // Picking a card tries the piece on, and the figure's scene and worn list follow.
+    // Picking a card tries the piece on, and the 3D figure is dressed in it (models load first).
+    const drawn = async (slot, on) => {
+      for (let t = 0; t < 60; t++) {
+        const worn = (root.querySelector('.wd').dataset.drawn || '').split(' ');
+        if (worn.includes(slot) === on) return true;
+        await sleep(250);
+      }
+      return false;
+    };
     root.querySelector('[data-cat="jackets"]').click();
-    const before = window.wardrobeView.scene.length;
-    root.querySelector('.wd-card-btn[data-try="hq-jacket-leather"]').click();
-    await sleep(50);
-    if (w.shown().outer?.[0] !== 'hq-jacket-leather') out.push('clicking a jacket did not put it on');
-    if (window.wardrobeView.scene.length === before && w.all.jason.look.outer?.[0] !== 'hq-jacket-leather' && !w.state.trial) out.push('the figure did not change');
-    if (w.all.jason.look.outer?.[0] === 'hq-jacket-leather') out.push('trying on kept the jacket before Keep was pressed');
+    root.querySelector('.wd-card-btn[data-try="hq-blazer-navy"]').click();
+    if (w.shown().outer?.[0] !== 'hq-blazer-navy') out.push('clicking a jacket did not put it on');
+    if (!(await drawn('outer', true))) out.push('the figure was not dressed in the jacket');
+    if (window.wardrobeView.ok && !window.wardrobeView.scene.some((p) => p.slot === 'outer')) out.push('the jacket is not in the 3D scene');
+    if (w.all.jason.look.outer) out.push('trying on kept the jacket before Keep was pressed');
     root.querySelector('[data-act="putback"]').click();
-    if (w.shown().outer?.[0] !== 'hq-shirt-camp') out.push('Put back did not restore the open shirt');
-    root.querySelector('.wd-card-btn[data-try="hq-jacket-leather"]').click();
+    if (w.shown().outer) out.push('Put back did not take the jacket off again');
+    if (!(await drawn('outer', false))) out.push('the figure still wore the jacket after Put back');
+    root.querySelector('.wd-card-btn[data-try="hq-blazer-navy"]').click();
     root.querySelector('[data-act="keep"]').click();
-    if (w.all.jason.look.outer?.[0] !== 'hq-jacket-leather') out.push('Keep did not keep the jacket');
+    if (w.all.jason.look.outer?.[0] !== 'hq-blazer-navy') out.push('Keep did not keep the jacket');
     // Taking a piece off leaves the slot empty and everything else as it was.
     const rest = JSON.stringify({ ...w.shown(), outer: undefined });
     root.querySelector('[data-remove="outer"]').click();
     if (w.shown().outer || JSON.stringify({ ...w.shown(), outer: undefined }) !== rest) out.push('taking off the jacket changed something else');
-    // The rules: Lucia's crop top is refused for Jason, and gloves take the watch off.
-    w.tryOn('hq-crop-tee', 0);
-    if (w.state.trial) out.push("Jason could try on Lucia's crop top");
+    // Taking off the top and bottoms leaves the base layer on, never an undressed figure.
+    w.takeOff('top'); w.takeOff('bottom');
+    await drawn('top', false);
+    if (window.wardrobeView.ok && !window.wardrobeView.scene.some((p) => p.slot === 'base')) out.push('with no top or bottoms the base layer was not drawn');
+    root.querySelector('[data-act="reset"]').click();
+    // The rules: a piece only Lucia wears is refused for Jason, and gloves take the watch off.
+    const luciaOnly = window.WARDROBE.items.find((it) => it.who === 'lucia');
+    if (luciaOnly) { w.tryOn(luciaOnly.id, 0); if (w.state.trial) out.push(`Jason could try on ${luciaOnly.name}, which only Lucia wears`); }
     w.tryOn('hq-gloves', 0);
     if (w.shown().watch) out.push('gloves went on over the watch');
     w.putBack();
