@@ -129,7 +129,7 @@
   // in the colour (a garment in another colour keeps its folds and stitching); uCut: see-through
   // below this (hair, lashes).
   const FS = `precision mediump float; varying vec3 vN; varying vec3 vW; varying vec2 vUV; uniform vec3 uColor; uniform vec3 uEye; uniform float uShine; uniform float uAlpha; uniform float uMode;
-    uniform sampler2D uTex; uniform float uTexMode; uniform float uLum; uniform float uCut; uniform float uClip; uniform float uClipLow;
+    uniform sampler2D uTex; uniform float uTexMode; uniform float uLum; uniform float uCut; uniform float uClip; uniform float uClipLow; uniform vec3 uKey; uniform vec3 uFill; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uRim;
     void main() {
       if (vW.y > uClip || vW.y < uClipLow) discard;
       if (uMode > 0.5) { float d = length(vW.xz) / 0.62; gl_FragColor = vec4(0.0, 0.0, 0.0, 0.5 * (1.0 - smoothstep(0.15, 1.0, d))); return; }
@@ -148,13 +148,21 @@
       float kd = max(dot(n, key) * 0.6 + 0.4, 0.0); kd *= kd;
       float fd = max(dot(n, fill), 0.0);
       float sky = n.y * 0.5 + 0.5;
-      vec3 amb = mix(vec3(0.20, 0.15, 0.24), vec3(0.50, 0.47, 0.55), sky);
+      vec3 amb = mix(uGround, uSky, sky);
       float spec = pow(max(dot(n, normalize(key + v)), 0.0), 36.0) * uShine;
       float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-      vec3 c = base * (amb + vec3(1.0, 0.95, 0.88) * kd * 0.85 + vec3(0.55, 0.45, 0.75) * fd * 0.22) + vec3(spec) + vec3(0.95, 0.5, 0.75) * rim * 0.16;
+      vec3 c = base * (amb + uKey * kd * 0.85 + uFill * fd * 0.22) + uKey * spec + uRim * rim * 0.16;
       gl_FragColor = vec4(pow(c, vec3(0.9)), a);
     }`;
   const VIEWS = { front: 0, right: Math.PI / 2, back: Math.PI, left: -Math.PI / 2 };
+  // Lighting set-ups: the colour of the main light, the fill, the light from above and below, and the edge glow.
+  const LIGHTS = {
+    studio: { key: [1.0, 0.95, 0.88], fill: [0.55, 0.45, 0.75], sky: [0.50, 0.47, 0.55], ground: [0.20, 0.15, 0.24], rim: [0.95, 0.5, 0.75] },
+    daylight: { key: [1.08, 1.02, 0.92], fill: [0.55, 0.7, 0.95], sky: [0.62, 0.68, 0.78], ground: [0.30, 0.27, 0.22], rim: [0.7, 0.85, 1.0] },
+    sunset: { key: [1.15, 0.72, 0.42], fill: [0.75, 0.35, 0.65], sky: [0.52, 0.36, 0.42], ground: [0.22, 0.12, 0.2], rim: [1.0, 0.45, 0.3] },
+    neon: { key: [0.95, 0.4, 0.85], fill: [0.2, 0.75, 0.95], sky: [0.3, 0.22, 0.45], ground: [0.1, 0.07, 0.18], rim: [0.2, 0.9, 1.0] },
+    night: { key: [0.6, 0.68, 0.95], fill: [0.25, 0.3, 0.55], sky: [0.26, 0.29, 0.42], ground: [0.08, 0.08, 0.14], rim: [0.55, 0.65, 1.0] },
+  };
   const reduced = () => document.body.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function perspective(fov, aspect, near, far) {
@@ -179,7 +187,7 @@
     let gl = null;
     try { gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: !interactive }); } catch { /* no WebGL here */ }
     const HOME = { yaw: 0.35, pitch: 0.06, dist: 4.0, focus: 0.9 };
-    const view = { ok: Boolean(gl), scene: [], ...HOME, target: { ...HOME }, home: { ...HOME }, shadow: true };
+    const view = { ok: Boolean(gl), scene: [], ...HOME, target: { ...HOME }, home: { ...HOME }, shadow: true, light: 'studio', spin: false, sharp: 1 };
     let prog = null, loc = null, uints = false, raf = 0, dead = false;
     const buffers = new WeakMap();
     if (gl) {
@@ -191,7 +199,7 @@
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { view.ok = false; gl = null; } else {
         uints = Boolean(gl.getExtension('OES_element_index_uint'));
         loc = { p: gl.getAttribLocation(prog, 'aP'), n: gl.getAttribLocation(prog, 'aN'), uv: gl.getAttribLocation(prog, 'aUV') };
-        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uShine', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uClip', 'uClipLow']) loc[u] = gl.getUniformLocation(prog, u);
+        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uShine', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uClip', 'uClipLow', 'uKey', 'uFill', 'uSky', 'uGround', 'uRim']) loc[u] = gl.getUniformLocation(prog, u);
       }
     }
     const upload = (mesh) => {
@@ -261,10 +269,11 @@
     function draw(now) {
       raf = 0;
       if (dead || !gl) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2) * view.sharp;
       const w = Math.max(Math.round(canvas.clientWidth * dpr), 2), h = Math.max(Math.round(canvas.clientHeight * dpr), 2);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       let moving = false;
+      if (view.spin && !reduced()) { view.target.yaw += 0.006; view.yaw += 0.006; moving = true; }
       const ease = reduced() ? 1 : 0.16;
       for (const key of ['yaw', 'pitch', 'dist', 'focus']) {
         const gap = view.target[key] - view[key];
@@ -278,6 +287,8 @@
       gl.useProgram(prog);
       gl.uniformMatrix4fv(loc.uVP, false, new Float32Array(vp));
       gl.uniform3fv(loc.uEye, eye);
+      const L = LIGHTS[view.light] || LIGHTS.studio;
+      gl.uniform3fv(loc.uKey, L.key); gl.uniform3fv(loc.uFill, L.fill); gl.uniform3fv(loc.uSky, L.sky); gl.uniform3fv(loc.uGround, L.ground); gl.uniform3fv(loc.uRim, L.rim);
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.enable(gl.BLEND);
@@ -311,13 +322,33 @@
       const f = { yaw: 0.5, pitch: 0.12, dist: Math.max(size * pad / (2 * Math.tan(0.25)), 0.35), focus: (lo[1] + hi[1]) / 2 };
       Object.assign(view, f); Object.assign(view.target, f);
     };
-    view.zoom = (factor) => { view.target.dist = Math.min(Math.max(view.target.dist * factor, 1.1), 7); request(); };
+    view.zoom = (factor) => { view.target.dist = Math.min(Math.max(view.target.dist * factor, 0.45), 7); request(); };
     view.turn = (dYaw, dPitch) => {
       view.target.yaw += dYaw;
       view.target.pitch = Math.min(Math.max(view.target.pitch + dPitch, -0.25), 1.1);
       request();
     };
     view.drawNow = () => draw(performance.now());
+    /** Look at one part of a figure `tall` metres high: full, face, upper, lower or feet. */
+    view.inspect = (part, tall) => {
+      // Each view looks a little above its subject, so the figure sits below the buttons at the top of the stage.
+      const P = { full: [0.6 * tall, 2.75 * tall], face: [0.96 * tall, 0.5 * tall], upper: [0.8 * tall, 1.25 * tall], lower: [0.38 * tall, 1.5 * tall], feet: [0.13 * tall, 0.8 * tall] }[part];
+      if (!P) return;
+      view.target.focus = P[0]; view.target.dist = P[1]; view.target.pitch = part === 'feet' ? 0.3 : 0.05;
+      view.home = { ...view.home, focus: 0.6 * tall, dist: 2.75 * tall };
+      request();
+    };
+    /** A picture of the figure as it stands, `sharp` times the canvas's size, as a PNG address. */
+    view.snapshot = (sharp = 2) => {
+      if (!gl) return '';
+      view.sharp = sharp;
+      draw(performance.now());
+      let url = '';
+      try { url = canvas.toDataURL('image/png'); } catch { url = ''; }
+      view.sharp = 1;
+      request();
+      return url;
+    };
     /** Resolves once these pictures are loaded into this viewer (or failed to load). */
     view.texturesReady = (urls) => {
       if (!gl) return Promise.resolve();
@@ -486,5 +517,111 @@
     return lums.get(url);
   }
 
-  window.Wardrobe3D = { createView, thumbnail, loadStatue, finish, torus, ellipsoid, merge, box, loadManifest, loadPart, bodyIndices, pictureLum, MODEL_DIR };
+  // ---------- garments the reader supplies (GLB) ----------
+  // A .glb from the reader's own folder (src/native.rs), read here without a library: every mesh
+  // of every node, each with its material's colour and picture. Skins are not animated: a skinned
+  // garment is shown as it was exported (its bind pose).
+  const GL_TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+  const GL_SIZES = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+  function nodeMatrix(node) {
+    if (node.matrix) return node.matrix;
+    const t = node.translation || [0, 0, 0], q = node.rotation || [0, 0, 0, 1], sc = node.scale || [1, 1, 1];
+    const [x, y, z, w] = q;
+    return [
+      (1 - 2 * (y * y + z * z)) * sc[0], (2 * (x * y + z * w)) * sc[0], (2 * (x * z - y * w)) * sc[0], 0,
+      (2 * (x * y - z * w)) * sc[1], (1 - 2 * (x * x + z * z)) * sc[1], (2 * (y * z + x * w)) * sc[1], 0,
+      (2 * (x * z + y * w)) * sc[2], (2 * (y * z - x * w)) * sc[2], (1 - 2 * (x * x + y * y)) * sc[2], 0,
+      t[0], t[1], t[2], 1];
+  }
+  /** The parts of a GLB file: [{ mesh, color, tex, cut, shine }]. Throws on a file it cannot read. */
+  function readGLB(buf) {
+    const dv = new DataView(buf);
+    if (buf.byteLength < 20 || dv.getUint32(0, true) !== 0x46546c67) throw new Error('not a GLB file');
+    if (dv.getUint32(4, true) !== 2) throw new Error('only glTF 2 is read');
+    let at = 12, json = null, bin = null;
+    while (at + 8 <= buf.byteLength) {
+      const len = dv.getUint32(at, true), type = dv.getUint32(at + 4, true);
+      if (type === 0x4e4f534a) json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, at + 8, len)));
+      else if (type === 0x004e4942) bin = buf.slice(at + 8, at + 8 + len);
+      at += 8 + len + ((4 - (len % 4)) % 4);
+    }
+    if (!json || !bin) throw new Error('the GLB has no data');
+    const view = (k) => { const v = json.bufferViews[k]; return { off: v.byteOffset || 0, len: v.byteLength, stride: v.byteStride || 0 }; };
+    const read = (k) => {
+      const a = json.accessors[k], T = GL_TYPES[a.componentType], n = GL_SIZES[a.type];
+      if (!T || !n || a.bufferView === undefined) throw new Error('an accessor of a kind that is not read');
+      const v = view(a.bufferView), start = v.off + (a.byteOffset || 0), step = v.stride || T.BYTES_PER_ELEMENT * n;
+      const out = new Float32Array(a.count * n), d = new DataView(bin);
+      const get = { 5120: 'getInt8', 5121: 'getUint8', 5122: 'getInt16', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[a.componentType];
+      const norm = a.normalized ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[a.componentType] || 1 : 1;
+      if (start + (a.count - 1) * step + T.BYTES_PER_ELEMENT * n > bin.byteLength) throw new Error('an accessor reaches past the end of the file');
+      for (let i = 0; i < a.count; i++) for (let c = 0; c < n; c++) out[i * n + c] = d[get](start + i * step + c * T.BYTES_PER_ELEMENT, true) / norm;
+      return { data: out, count: a.count };
+    };
+    const images = new Map();
+    const picture = (texIndex) => {
+      const img = json.images?.[json.textures?.[texIndex]?.source];
+      if (!img || img.bufferView === undefined) return null;
+      if (!images.has(img)) { const v = view(img.bufferView); images.set(img, URL.createObjectURL(new Blob([new Uint8Array(bin, v.off, v.len)], { type: img.mimeType || 'image/png' }))); }
+      return images.get(img);
+    };
+    const parts = [];
+    const walk = (index, parent) => {
+      const node = json.nodes[index];
+      const m = matMul(parent, nodeMatrix(node));
+      for (const prim of (node.mesh !== undefined ? json.meshes[node.mesh].primitives : [])) {
+        if ((prim.mode ?? 4) !== 4 || prim.attributes.POSITION === undefined) continue;
+        const pos = read(prim.attributes.POSITION);
+        const nor = prim.attributes.NORMAL !== undefined ? read(prim.attributes.NORMAL).data : null;
+        const uv = prim.attributes.TEXCOORD_0 !== undefined ? read(prim.attributes.TEXCOORD_0).data : null;
+        const p = [];
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.data[i * 3], y = pos.data[i * 3 + 1], z = pos.data[i * 3 + 2];
+          p.push(m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]);
+        }
+        const idx = prim.indices !== undefined ? Array.from(read(prim.indices).data) : Array.from({ length: pos.count }, (_, i) => i);
+        const mesh = finish({ p, i: idx });
+        if (nor) {
+          for (let i = 0; i < pos.count; i++) {
+            const x = nor[i * 3], y = nor[i * 3 + 1], z = nor[i * 3 + 2];
+            const nx = m[0] * x + m[4] * y + m[8] * z, ny = m[1] * x + m[5] * y + m[9] * z, nz = m[2] * x + m[6] * y + m[10] * z, l = Math.hypot(nx, ny, nz) || 1;
+            mesh.n[i * 3] = nx / l; mesh.n[i * 3 + 1] = ny / l; mesh.n[i * 3 + 2] = nz / l;
+          }
+        }
+        if (uv) mesh.uv = uv;
+        const mat = json.materials?.[prim.material] || {}, pbr = mat.pbrMetallicRoughness || {};
+        const f = pbr.baseColorFactor || [1, 1, 1, 1];
+        const tex = pbr.baseColorTexture ? picture(pbr.baseColorTexture.index) : null;
+        parts.push({ mesh, color: [f[0], f[1], f[2]], tex, texMode: tex ? 1 : 0, cut: mat.alphaMode === 'MASK' ? (mat.alphaCutoff ?? 0.5) : mat.alphaMode === 'BLEND' ? 0.1 : 0,
+          shine: Math.max(0.04, (1 - (pbr.roughnessFactor ?? 0.8)) * 0.6 + (pbr.metallicFactor ?? 0) * 0.4), skinned: node.skin !== undefined });
+      }
+      for (const child of node.children || []) walk(child, m);
+    };
+    const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    const roots = json.scenes?.[json.scene ?? 0]?.nodes || json.nodes.map((_, i) => i);
+    for (const r of roots) walk(r, identity);
+    if (!parts.length) throw new Error('the GLB has no triangle meshes');
+    return parts;
+  }
+  const glbs = new Map();
+  /** The parts of a GLB at `url`, moved to fit: fit is { scale, offset: [x, y, z] } (both optional). */
+  function loadGLB(url, fit = {}) {
+    const key = `${url}|${JSON.stringify(fit)}`;
+    if (!glbs.has(key)) {
+      glbs.set(key, fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((buf) => {
+        const parts = readGLB(buf);
+        const s = Number(fit.scale) || 1, o = Array.isArray(fit.offset) ? fit.offset : [0, 0, 0];
+        for (const part of parts) {
+          const p = part.mesh.p;
+          for (let k = 0; k < p.length; k += 3) { p[k] = p[k] * s + (o[0] || 0); p[k + 1] = p[k + 1] * s + (o[1] || 0); p[k + 2] = p[k + 2] * s + (o[2] || 0); }
+          for (let a = 0; a < 3; a++) { part.mesh.lo[a] = part.mesh.lo[a] * s + (o[a] || 0); part.mesh.hi[a] = part.mesh.hi[a] * s + (o[a] || 0); }
+        }
+        return parts;
+      }));
+      glbs.get(key).catch(() => glbs.delete(key));
+    }
+    return glbs.get(key);
+  }
+
+  window.Wardrobe3D = { createView, thumbnail, loadStatue, LIGHTS, finish, torus, ellipsoid, merge, box, loadManifest, loadPart, bodyIndices, pictureLum, MODEL_DIR, readGLB, loadGLB };
 }());

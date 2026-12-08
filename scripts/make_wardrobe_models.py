@@ -284,7 +284,9 @@ def build(tools):
             entry['box'] = [[round(float(x), 3) for x in pts[used].min(axis=0)], [round(float(x), 3) for x in pts[used].max(axis=0)]]
             manifest['parts'][part] = entry
             licence = 'CC-BY' if re.search(r'cc-?by', pack.lower()) else 'CC0'
-            credits[asset] = (clo.author or 'MakeHuman community', licence, pack)
+            # Community assets are named "<author>_<what>": the author's handle is the credit CC-BY asks for.
+            handle = asset.split('_')[0] if '_' in asset and not pack.startswith('makehuman_system') else ''
+            credits[asset] = (clo.author or (f'{handle} (MakeHuman community)' if handle else 'MakeHuman team'), licence, pack)
         with open(os.path.join(OUT, f'{who}.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(manifest, f, separators=(',', ':'))
         size = sum(os.path.getsize(os.path.join(folder, n)) for n in os.listdir(folder))

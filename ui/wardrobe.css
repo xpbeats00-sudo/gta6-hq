@@ -30,10 +30,10 @@
 .wd-group button[aria-pressed="true"] { background: var(--surface-2); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--accent); }
 
 /* Centre: the stage */
-.wd-stage { position: relative; min-height: 520px; background: radial-gradient(ellipse at 50% 92%, rgba(255, 255, 255, 0.06), transparent 45%), radial-gradient(ellipse at 50% 35%, rgba(241, 122, 181, 0.10), transparent 60%); }
+.wd-stage { position: relative; min-height: 600px; background: radial-gradient(ellipse at 50% 92%, rgba(255, 255, 255, 0.06), transparent 45%), radial-gradient(ellipse at 50% 35%, rgba(241, 122, 181, 0.10), transparent 60%); }
 .wd-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .wd-canvas.is-turning { cursor: grabbing; }
-.wd-stage-top { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; pointer-events: none; }
+.wd-stage-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 12px 0; pointer-events: none; }
 .wd-modes, .wd-cams { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 10px; background: color-mix(in srgb, var(--bg-deep) 80%, transparent); backdrop-filter: blur(6px); pointer-events: auto; }
 .wd-modes button, .wd-cams button { min-width: 32px; padding: 5px 10px; border: 0; border-radius: 7px; background: none; color: var(--text-secondary); font: 700 0.75rem var(--font-display); letter-spacing: 0.03em; cursor: pointer; }
 .wd-modes button:hover, .wd-cams button:hover { background: var(--surface-2); color: var(--text-primary); }
@@ -122,3 +122,51 @@
 .wd-out-tools button:hover { color: var(--text-primary); border-color: var(--border-strong); }
 .wd-about { margin: 0; padding: 10px 18px 16px 34px; font-size: 0.75rem; border-top: 1px solid var(--border-subtle); }
 .wd-about li + li { margin-top: 3px; }
+
+/* ---------- V2: studio tools, finder, evidence, undo ---------- */
+.wd-studio { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px 12px 0; pointer-events: none; }
+.wd-inspect, .wd-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 10px; background: color-mix(in srgb, var(--bg-deep) 80%, transparent); backdrop-filter: blur(6px); pointer-events: auto; }
+.wd-inspect button, .wd-set button { padding: 5px 10px; border: 0; border-radius: 7px; background: none; color: var(--text-secondary); font: 700 0.75rem var(--font-display); cursor: pointer; }
+.wd-inspect button:hover, .wd-set button:hover { background: var(--surface-2); color: var(--text-primary); }
+.wd-set button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.wd-set label { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; color: var(--text-muted); font: 700 0.6875rem var(--font-display); }
+.wd-set select, .wd-find select, .wd-find input, .wd-out-search { padding: 5px 8px; border: 1px solid var(--border-subtle); border-radius: 7px; background: var(--bg-deep); color: var(--text-primary); font: 600 0.75rem var(--font-body); }
+.wd.is-statue .wd-studio .wd-inspect { display: none; }
+.wd-note { bottom: 74px; }
+/* Backdrops behind the figure */
+.wd-stage[data-bg="sunset"] { background: radial-gradient(ellipse at 50% 96%, rgba(255, 255, 255, 0.10), transparent 40%), linear-gradient(180deg, #2a1a52 0%, #8a2f7a 42%, #f17a55 78%, #ffb16e 100%); }
+.wd-stage[data-bg="neon"] { background: radial-gradient(ellipse at 20% 30%, rgba(241, 60, 180, 0.45), transparent 45%), radial-gradient(ellipse at 82% 35%, rgba(60, 200, 255, 0.4), transparent 45%), linear-gradient(180deg, #0d0718, #170b2a 70%, #241038); }
+.wd-stage[data-bg="beach"] { background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.18), transparent 45%), linear-gradient(180deg, #5fb6e6 0%, #a9dcf2 48%, #f3e2b6 49%, #e6c98c 100%); }
+.wd-stage[data-bg="plain"] { background: radial-gradient(ellipse at 50% 92%, rgba(255, 255, 255, 0.25), transparent 50%), linear-gradient(180deg, #8f9197, #b9bbc0 70%, #a4a6ab); }
+/* Finder above the rack */
+.wd-find { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 10px; }
+.wd-find input, .wd-find select { width: 100%; padding: 7px 10px; font-size: 0.8125rem; }
+.wd-items-head h3 small { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; }
+.wd-store-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.wd-store-acts .chip-btn { text-decoration: none; font-size: 0.75rem; }
+.wd-store-note { margin: 0; font-size: 0.75rem; }
+.wd-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 10px; color: var(--text-muted); font-size: 0.6875rem; }
+.wd-recent > span { width: 100%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.wd-recent button { max-width: 100%; padding: 3px 9px; border: 1px solid var(--border-subtle); border-radius: 999px; background: none; color: var(--text-secondary); font: 600 0.6875rem var(--font-body); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-recent button:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.wd-src-official { background: rgba(255, 196, 60, 0.18); color: #ffd36b; }
+.wd-src-unverified { background: rgba(170, 163, 177, 0.18); color: var(--text-muted); }
+.wd-store-row { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.wd-map { padding: 2px 7px; border: 1px solid var(--border-subtle); border-radius: 999px; color: var(--accent); font-size: 0.6875rem; font-weight: 700; text-decoration: none; }
+.wd-map:hover { border-color: var(--accent); }
+.wd-disagree { margin: 0; padding: 0 8px 6px; color: var(--sunset-orange); font-size: 0.6875rem; }
+/* Undo / redo and outfit extras */
+.wd-eq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.wd-eq-head h3 { margin: 0; }
+.wd-undo { display: inline-flex; gap: 4px; }
+.wd-undo button { padding: 4px 10px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-deep); color: var(--text-secondary); font: 700 0.75rem var(--font-display); cursor: pointer; }
+.wd-undo button:disabled { opacity: 0.4; cursor: default; }
+.wd-undo button:not(:disabled):hover { color: var(--text-primary); border-color: var(--border-strong); }
+.wd-out-search { width: 100%; margin: 0 0 8px; padding: 7px 10px; font-size: 0.8125rem; }
+.wd-out-note { display: block; margin-top: 2px; color: var(--text-secondary); font-size: 0.75rem; font-style: italic; }
+.wd-name { align-items: flex-end; }
+.wd-name label { flex-wrap: wrap; }
+@media (max-width: 860px) { .wd-stage { height: auto; min-height: 560px; } }
+
+.wd-src-native { background: rgba(99, 220, 235, 0.16); color: var(--cyan); }
+.wd-set button[hidden] { display: none; }

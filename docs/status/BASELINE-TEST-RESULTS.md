@@ -1,12 +1,12 @@
 # Baseline test results
 
-Run 2026-12-07 23:27 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-08 02:43 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
 | Formatting | `cargo fmt --all -- --check` | 0 | Pass |
 | Clippy, warnings as errors | `cargo clippy --all-targets --all-features -- -D warnings` | 0 | Pass |
-| Tests | `cargo test` | 0 | Pass. 94 passed, 0 failed |
+| Tests | `cargo test` | 0 | Pass. 97 passed, 0 failed |
 | Release build | `cargo build --release` | 0 | Pass |
 | Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, rights-unconfirmed 3293, unlisted-media 35 |
 | Interface languages | `python scripts\i18n_check.py` | 0 | Pass |

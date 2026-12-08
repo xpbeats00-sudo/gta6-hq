@@ -21,13 +21,23 @@
   // Pieces that sit in the same place on the body: wearing one takes the other off.
   const CLASH = [['hands', 'watch', 'Gloves cover the wrist, so the watch comes off.']];
   const MAX_OUTFITS = 60;
+  // The backdrops' colours, top to bottom, for saved pictures (the page paints them in wardrobe.css).
+  const BACKDROP = {
+    studio: [[0, '#241630'], [1, '#110f15']], sunset: [[0, '#2a1a52'], [0.42, '#8a2f7a'], [0.78, '#f17a55'], [1, '#ffb16e']],
+    neon: [[0, '#0d0718'], [0.7, '#170b2a'], [1, '#241038']], beach: [[0, '#5fb6e6'], [0.48, '#a9dcf2'], [0.49, '#f3e2b6'], [1, '#e6c98c']],
+    plain: [[0, '#8f9197'], [0.7, '#b9bbc0'], [1, '#a4a6ab']],
+  };
   /** Where an item comes from, as its card says it. */
   const KIND = {
-    game: ['In the game', 'Named in the released game, read from its menus, stores or collectible lists by the source shown'],
-    reported: ['Reported, unverified', 'Named in a published outfit guide, but not from a capture of the game’s menus'],
+    official: ['Rockstar Official', 'Shown or named in Rockstar Games’ own published material'],
+    game: ['Gameplay Verified', 'Read from the released game: its menus, shops, collectible lists or purchase screen, by the source shown'],
+    reported: ['Community Reported', 'Listed with a name, price or store by a guide or database that shows no capture of the game'],
+    unverified: ['Unverified', 'Reported, but a detail (its store, its colour or who wears it) was worked out, not stated: treat it as a lead'],
     hq: ['Wardrobe piece', 'A 3D garment from MakeHuman’s open clothing, offered as it is: not from the game'],
   };
-  const kind = (it) => (it.source === 'game' ? (it.confidence === 'confirmed' ? 'game' : 'reported') : 'hq');
+  /** An item's evidence status, as its card says it. Only game items carry one of the first four. */
+  const kind = (it) => (it.source !== 'game' ? 'hq' : it.evidence === 'official' ? 'official'
+    : (it.evidence === 'gameplay' || (!it.evidence && it.confidence === 'confirmed')) ? 'game' : it.evidence === 'unverified' ? 'unverified' : 'reported');
 
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rgb = (hex) => { const n = parseInt(String(hex || '#888888').slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map((c) => c ** 2.2 * 1.0); };
@@ -47,6 +57,7 @@
         outfits: (Array.isArray(s.outfits) ? s.outfits : []).filter((o) => o && o.id && o.look).map((o) => ({ ...o, look: clean(who, o.look) || {} })).slice(0, MAX_OUTFITS),
         collections: (Array.isArray(s.collections) ? s.collections : []).filter((c) => typeof c === 'string').slice(0, 30),
         active: typeof s.active === 'string' ? s.active : null,
+        recent: (Array.isArray(s.recent) ? s.recent : []).filter((id) => typeof id === 'string').slice(0, 12),
       };
     }
     return out;
@@ -80,7 +91,8 @@
       else if (/jewel/.test(type)) icon = 'map-high-end-jewelry-store';
       else if (/tattoo/.test(type)) icon = 'map-tattoos';
       else if (/cloth/.test(type)) icon = (SELLS.find(([re]) => re.test(e.summary || '')) || [null, 'clothing-store'])[1];
-      return icon && { name: e.name, slug: e.slug, icon };
+      // Sources write some names short ("Stock 305" for "Stock 305 Clothing Store"): both are looked for.
+      return icon && { name: e.name.replace(/ (Clothing Store|Tattoo Parlor)$/i, ''), slug: e.slug, icon };
     }).filter(Boolean).sort((a, b) => b.name.length - a.name.length);
     return storeIndex;
   }
@@ -96,12 +108,14 @@
     }
     return found.sort((a, b) => a[0] - b[0]).map(([, st]) => st);
   }
+  /** The names of the encyclopedia's stores an item is sold at (worked out once per item). */
+  const soldAt = (it) => { if (!it.soldAt) it.soldAt = storesIn(it.store).map((st) => st.name); return it.soldAt; };
   /** A card's "where": store chips with the game's icons, or the note as written, and the price. */
   function buyLine(it) {
     if (!it.store && !it.price) return '';
     const named = storesIn(it.store);
     const where = named.length
-      ? named.map((st) => `<a class="wd-store" href="${typeof entryLink === 'function' ? entryLink('businesses', st.slug) : '#/outfits'}" translate="no"><img src="/images/ui/hud/${st.icon}.png" alt="">${esc(st.name)}</a>`).join('')
+      ? named.map((st) => `<span class="wd-store-row"><a class="wd-store" href="${typeof entryLink === 'function' ? entryLink('businesses', st.slug) : '#/outfits'}" translate="no"><img src="/images/ui/hud/${st.icon}.png" alt="">${esc(st.name)}</a><a class="wd-map" href="#/map?focus=${encodeURIComponent(`businesses/${st.slug}`)}" title="Show this store on the map">Map</a></span>`).join('')
       : (it.store ? `<span class="wd-store is-note" translate="no">${esc(it.store)}</span>` : '');
     const price = it.price ? `<span class="wd-price" title="Price in the game"><img src="${CASH_ICON}" alt="Price">${esc(String(it.price).replace(/^\$?/, '$'))}</span>` : '';
     return `<div class="wd-buy">${price}${where}</div>`;
@@ -248,6 +262,21 @@
     if (entry.alpha) out.cut = 0.45;
     return out;
   }
+  // ---------- the reader's own garment models ----------
+  // Models the reader keeps in a folder of their own (src/native.rs, docs/wardrobe/NATIVE-ASSET-PIPELINE.md),
+  // by catalogue item. Only an entry whose work is finished (state 7 or 8) replaces the stand-in;
+  // the stand-in stays the fallback if the model cannot be read, and can be switched back to.
+  const native = { byItem: new Map(), on: true, failed: new Set() };
+  const nativeReady = (typeof fetch === 'function' ? fetch('/api/wardrobe-assets', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { assets: [] })) : Promise.resolve({ assets: [] }))
+    .then((m) => { for (const a of m.assets || []) if (Number(a.state) >= 7 && typeof a.item === 'string') native.byItem.set(a.item, a); })
+    .catch(() => {});
+  /** The reader's model for an item on this character, if there is one to use. */
+  const nativeFor = (it, who) => {
+    const a = native.on && native.byItem.get(it.id);
+    if (!a || native.failed.has(a.file)) return null;
+    if (Array.isArray(a.who) && a.who.length && !a.who.includes(who)) return null;
+    return a;
+  };
   /** Which parts a look puts on the body, by slot: worn items, then the base layers for empty slots. */
   function wornParts(look) {
     const out = [];
@@ -282,6 +311,19 @@
       const t = born[slot] ? performance.now() : 0;
       if (it.acc) continue;
       const entry = m.parts[it.part];
+      // The reader's own model of this item, if they have supplied one; else the stand-in garment.
+      const own = nativeFor(it, who);
+      if (own) {
+        try {
+          const pieces = await W.loadGLB(`/wardrobe-assets/${encodeURIComponent(own.file)}`, own.fit?.[who] || own.fit?.both || {});
+          for (const piece of pieces) parts.push({ ...piece, puff: LAYER[slot] || 0, slot, born: t, native: true });
+          if (entry?.hide && slot !== 'hair' && own.hideBody !== false) covers.push(entry.hide);
+          continue;
+        } catch (err) {
+          native.failed.add(own.file);
+          console.warn('wardrobe: your model could not be read, the stand-in is used:', own.file, err);
+        }
+      }
       if (!entry) continue;
       const mesh = await W.loadPart(who, entry.mesh);
       if (slot === 'bottom') bottomMesh = mesh;
@@ -347,10 +389,20 @@
     const all = loadAll();
     const st = {
       who: (typeof prefs !== 'undefined' && prefs.get('wardrobe-who') === 'lucia') ? 'lucia' : 'jason',
-      group: 'upper', cat: 'tees', trial: null, mode: 'build', note: '', editing: null, confirm: null, filter: 'all',
+      group: 'upper', cat: 'tees', trial: null, mode: 'build', note: '', editing: null, confirm: null, filter: 'all', q: '', store: '', oq: '',
     };
     const me = () => all[st.who];
+    // Undo and redo, per character, for this visit: each change to what is worn can be stepped back.
+    const hist = { jason: { undo: [], redo: [] }, lucia: { undo: [], redo: [] } };
+    const remember = () => { const h = hist[st.who]; h.undo.push(JSON.stringify(me().look)); if (h.undo.length > 60) h.undo.shift(); h.redo.length = 0; };
+    // Pieces put on lately, newest first (kept with the wardrobe).
+    const used = (id) => { const m = me(); m.recent = [id, ...(m.recent || []).filter((x) => x !== id)].slice(0, 12); };
     let saveTimer = 0;
+    /** Write pending changes to storage immediately (used when switching characters or unloading). */
+    const flushPersist = () => {
+      clearTimeout(saveTimer);
+      if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all));
+    };
     const persist = () => {
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => { if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); }, 250);
@@ -385,20 +437,36 @@
               <button type="button" data-zoom="0.85" aria-label="Zoom in">+</button><button type="button" data-zoom="1.18" aria-label="Zoom out">−</button>
               <button type="button" data-look="reset">Reset camera</button></div>
           </div>
+          <div class="wd-studio">
+            <div class="wd-inspect" role="group" aria-label="Look closer">${[['full', 'Full body'], ['face', 'Face'], ['upper', 'Upper body'], ['lower', 'Lower body'], ['feet', 'Footwear']].map(([k, l]) => `<button type="button" data-inspect="${k}">${l}</button>`).join('')}</div>
+            <div class="wd-set">
+              <label><span>Lighting</span> <select data-light>${[['studio', 'Studio'], ['daylight', 'Daylight'], ['sunset', 'Sunset'], ['neon', 'Neon'], ['night', 'Night']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+              <label><span>Backdrop</span> <select data-bg>${[['studio', 'Studio'], ['sunset', 'Vice sunset'], ['neon', 'Neon club'], ['beach', 'Beach'], ['plain', 'Plain grey']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+              <button type="button" data-act="spin" aria-pressed="false">Turntable</button>
+              <button type="button" data-act="photo">Save picture</button>
+              <button type="button" data-act="native" aria-pressed="true" hidden>Your models</button>
+            </div>
+          </div>
           <p class="wd-nogl" hidden>This window cannot draw 3D (WebGL is switched off or not available), so the figure cannot be shown. Everything else here still works, and your looks are saved.</p>
           <div class="wd-trial" hidden></div>
           <p class="wd-statue-note" hidden></p>
           <p class="wd-note" role="status" aria-live="polite"></p>
         </div>
-        <aside class="wd-items" aria-label="Items"></aside>
+        <aside class="wd-items" aria-label="Items">
+          <div class="wd-find">
+            <input type="search" class="wd-search" placeholder="Search all clothing" aria-label="Search all clothing">
+            <select class="wd-store-pick" aria-label="Show a store's clothing"><option value="">Any store</option></select>
+          </div>
+          <div class="wd-list"></div>
+        </aside>
       </div>
       <div class="wd-foot">
         <div class="wd-equipped" aria-label="Worn now"></div>
         <div class="wd-outfits"></div>
       </div>
       <ul class="wd-about muted">
-        <li>In the game: named in the released game, read from its menus or shops by the source shown. Reported, unverified: named with a price in a published guide that shows no capture of the game. Wardrobe piece: a 3D garment offered as it is, not from the game.</li>
-        <li>Bodies and clothes are MakeHuman's open models (CC0 and CC-BY), fitted to Jason's and Lucia's builds: realistic stand-ins, not the game's characters. Items from the game are worn on the nearest garment, in the colour their source gives. The statues are fan sculpts by PAECM (CC BY-SA).</li>
+        <li>Every item from the game carries a status. Rockstar Official: in Rockstar's own material. Gameplay Verified: read from the released game by the source shown. Community Reported: listed by a guide or database with no capture of the game. Unverified: a detail was worked out, not stated. Wardrobe piece: a 3D garment offered as it is, not from the game.</li>
+        <li>Bodies and clothes are MakeHuman's open models (CC0 and CC-BY), fitted to Jason's and Lucia's builds: realistic stand-ins, not the game's characters or its clothing models. Items from the game are worn on the nearest garment, in the colour their source gives. The statues are fan sculpts by PAECM (CC BY-SA).</li>
       </ul>
     </div>`;
     const $ = (sel) => root.querySelector(sel);
@@ -408,6 +476,16 @@
     if (!view.ok) $('.wd-nogl').hidden = false;
     if (typeof onLeave === 'function') onLeave(() => { view.destroy(); clearTimeout(saveTimer); if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); window.wardrobeView = null; });
 
+    const storePick = $('.wd-store-pick');
+    const fillStores = () => {
+      const names = new Set();
+      for (const it of CAT().items) if (it.store && (it.who === 'both' || it.who === st.who)) for (const n of soldAt(it)) names.add(n);
+      storePick.innerHTML = `<option value="">Any store</option>${[...names].sort().map((n) => `<option${n === st.store ? ' selected' : ''} translate="no">${esc(n)}</option>`).join('')}`;
+    };
+    const P = (k) => (typeof prefs !== 'undefined' ? prefs.get(k) : null);
+    if (W3().LIGHTS[P('wardrobe-light')]) { view.light = P('wardrobe-light'); $('[data-light]').value = view.light; }
+    const setBackdrop = (name) => { root.querySelector('.wd-stage').dataset.bg = name; };
+    if (['studio', 'sunset', 'neon', 'beach', 'plain'].includes(P('wardrobe-bg'))) { setBackdrop(P('wardrobe-bg')); $('[data-bg]').value = P('wardrobe-bg'); } else setBackdrop('studio');
     const note = (text, name = '') => { st.note = name ? `${text} ${name}` : text; $('.wd-note').innerHTML = text ? `<span>${esc(text)}</span>${name ? ` <b translate="no">${esc(name)}</b>` : ''}` : ''; };
     let lastShown = {}, drawing = 0;
     /** Dress the figure in what is shown. Models load as needed; a newer call wins over an older one. */
@@ -459,28 +537,38 @@
       const look = shown();
       // Only what this character can wear: the other's own pieces are in their wardrobe.
       const wearable = (it) => it.who === 'both' || it.who === st.who;
-      const list = CAT().items.filter((it) => it.cat === st.cat && wearable(it) && (st.filter === 'all' || kind(it) === st.filter));
+      const q = st.q.trim().toLowerCase();
+      // Three ways in: a search over everything, one store's known clothing, or a category.
+      const scope = q ? (it) => `${it.name} ${it.store || ''} ${it.variants.map((v) => v.name).join(' ')}`.toLowerCase().includes(q)
+        : st.store ? (it) => soldAt(it).includes(st.store) : (it) => it.cat === st.cat;
+      const inScope = CAT().items.filter((it) => wearable(it) && scope(it));
+      const list = inScope.filter((it) => st.filter === 'all' || kind(it) === st.filter).slice(0, 120);
       const catName = CAT().groups.flatMap(([, , cats]) => cats).find(([c]) => c === st.cat)?.[1] || '';
-      const has = (k) => CAT().items.some((it) => it.cat === st.cat && wearable(it) && kind(it) === k);
-      $('.wd-items').innerHTML = `<div class="wd-items-head"><h3>${esc(catName)}</h3>
+      const has = (k) => inScope.some((it) => kind(it) === k);
+      const storeHit = st.store && !q ? stores().find((x) => x.name === st.store) : null;
+      const recent = !q && !st.store ? (me().recent || []).map(item).filter((it) => it && wearable(it)).slice(0, 6) : [];
+      $('.wd-list').innerHTML = `<div class="wd-items-head"><h3>${q ? `<span>Search</span> <small>${inScope.length}</small>` : st.store ? `<span translate="no">${esc(st.store)}</span> <small>${inScope.length}</small>` : esc(catName)}</h3>
+          ${storeHit ? `<p class="wd-store-acts"><a class="chip-btn" href="#/map?focus=${encodeURIComponent(`businesses/${storeHit.slug}`)}">Show on the map</a><a class="chip-btn" href="${typeof entryLink === 'function' ? entryLink('businesses', storeHit.slug) : '#/outfits'}">About the store</a></p><p class="muted wd-store-note">What sources list for this store. It is not its full stock.</p>` : ''}
           <div class="wd-filter" role="group" aria-label="Show">${[['all', 'All'], ...Object.entries(KIND).map(([k, [l]]) => [k, l])].map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${st.filter === k}"${k !== 'all' && !has(k) ? ' disabled' : ''}>${l}</button>`).join('')}</div></div>
+        ${recent.length ? `<div class="wd-recent"><span>Recently worn</span>${recent.map((it) => `<button type="button" data-goto="${it.id}" translate="no">${esc(it.name)}</button>`).join('')}</div>` : ''}
         ${list.length ? `<ul class="wd-grid">${list.map((it) => {
           const pick = look[it.slot];
           const on = pick && pick[0] === it.id;
-          const fits = it.who === 'both' || it.who === st.who;
+          const fits = true;
           const v = on ? pick[1] : 0;
-          return `<li class="wd-card${on ? ' is-on' : ''}${fits ? '' : ' is-other'}" data-id="${it.id}">
-            <button type="button" class="wd-card-btn" data-try="${it.id}" aria-pressed="${Boolean(on)}"${fits ? '' : ` aria-disabled="true" title="Made for ${esc(WHO[it.who])} only"`}>
-              <img class="wd-thumb" alt="" data-thumb="${it.id}:${v}">
+          return `<li class="wd-card${on ? ' is-on' : ''}" data-id="${it.id}">
+            <button type="button" class="wd-card-btn" data-try="${it.id}" aria-pressed="${Boolean(on)}">
+              <img class="wd-thumb" alt="" data-thumb="${it.id}:${v}" loading="lazy">
               <b translate="no">${esc(it.name)}</b>
-              <span class="wd-tags"><span class="wd-src wd-src-${kind(it)}" title="${esc(KIND[kind(it)][1])}">${KIND[kind(it)][0]}</span><span>${it.wearerUnstated ? 'Wearer not stated' : it.who === 'both' ? 'Jason and Lucia' : esc(WHO[it.who].split(' ')[0]) + ' only'}</span></span>
+              <span class="wd-tags"><span class="wd-src wd-src-${kind(it)}" title="${esc(KIND[kind(it)][1])}">${KIND[kind(it)][0]}</span>${native.byItem.has(it.id) ? `<span class="wd-src wd-src-native" title="${native.failed.has(native.byItem.get(it.id).file) ? 'Your model could not be read, so the stand-in is shown' : 'Shown with the model from your own folder'}">Your model</span>` : ''}<span>${it.wearerUnstated ? 'Wearer not stated' : it.who === 'both' ? 'Jason and Lucia' : esc(WHO[it.who].split(' ')[0]) + ' only'}</span></span>
             </button>
             ${it.variants.length > 1 ? `<span class="wd-swatches" role="group" aria-label="Colours" translate="no">${it.variants.map((vv, k) => `<button type="button" data-try="${it.id}" data-v="${k}" style="--sw:${vv.main || 'conic-gradient(#e25 0 25%, #fb3 0 50%, #3be 0 75%, #8d5 0)'}" aria-label="${esc(vv.name)}" title="${esc(vv.name)}" aria-pressed="${on && pick[1] === k}"></button>`).join('')}</span>` : ''}
             ${buyLine(it)}
+            ${it.disagree ? `<p class="wd-disagree" title="Sources give different values; both are kept">${esc(it.disagree)}</p>` : ''}
             ${it.ref ? `<a class="wd-ref" href="${esc(it.ref.url)}" target="_blank" rel="noopener noreferrer"><span>Source:</span> <span translate="no">${esc(it.ref.publisher)}</span></a>` : ''}
           </li>`;
-        }).join('')}</ul>` : '<p class="muted">Nothing here for this filter.</p>'}`;
-      // Pictures are drawn after the list is on screen, a few at a time.
+        }).join('')}</ul>${inScope.length > 120 ? '<p class="muted">Showing the first 120. Search to narrow it down.</p>' : ''}` : '<p class="muted">Nothing here for this filter.</p>'}`;
+      // Pictures are drawn after the list is on screen.
       const who = st.who;
       for (const img of $('.wd-items').querySelectorAll('[data-thumb]')) {
         const [id, v] = img.dataset.thumb.split(':');
@@ -495,7 +583,8 @@
     // ----- the bottom: what is worn, and the saved outfits -----
     function drawEquipped() {
       const look = shown();
-      $('.wd-equipped').innerHTML = `<h3>Worn now</h3><ul>${CAT().slots.map(([slot, label]) => {
+      const h = hist[st.who];
+      $('.wd-equipped').innerHTML = `<div class="wd-eq-head"><h3>Worn now</h3><span class="wd-undo"><button type="button" data-act="undo"${h.undo.length ? '' : ' disabled'}>Undo</button><button type="button" data-act="redo"${h.redo.length ? '' : ' disabled'}>Redo</button></span></div><ul>${CAT().slots.map(([slot, label]) => {
         const pick = look[slot];
         const it = pick && item(pick[0]);
         const trial = st.trial && st.trial.slot === slot;
@@ -518,14 +607,16 @@
             <button type="button" class="btn" data-act="random">Random outfit</button>
             <button type="button" class="btn" data-act="reset">Reset to default</button>
           </div></div>
-        ${st.editing ? `<form class="wd-name" data-form="${st.editing.kind}"><label>${st.editing.kind === 'collection' ? 'New collection' : 'Name'} <input name="name" maxlength="40" value="${esc(st.editing.value)}" required></label><button class="btn btn-primary">${st.editing.kind === 'rename' ? 'Rename' : st.editing.kind === 'collection' ? 'Add' : 'Save'}</button><button type="button" class="btn" data-act="cancel">Cancel</button></form>` : ''}
+        ${st.editing ? `<form class="wd-name" data-form="${st.editing.kind}"><label>${st.editing.kind === 'collection' ? 'New collection' : 'Name'} <input name="name" maxlength="40" value="${esc(st.editing.value)}" required></label>${st.editing.kind === 'rename' ? `<label>Tags <input name="tags" maxlength="80" value="${esc(st.editing.tags || '')}" placeholder="beach, night out"></label><label>Notes <input name="note" maxlength="200" value="${esc(st.editing.noteText || '')}"></label>` : ''}<button class="btn btn-primary">${st.editing.kind === 'rename' ? 'Rename' : st.editing.kind === 'collection' ? 'Add' : 'Save'}</button><button type="button" class="btn" data-act="cancel">Cancel</button></form>` : ''}
         ${st.confirm ? `<div class="wd-confirm" role="alertdialog" aria-label="Delete outfit"><span>Delete this outfit? This cannot be undone.</span> <b translate="no">${esc(m.outfits.find((o) => o.id === st.confirm)?.name)}</b><button type="button" class="btn btn-danger" data-act="delete-yes">Delete</button><button type="button" class="btn" data-act="cancel">Keep it</button></div>` : ''}
         <div class="wd-out-filter" role="group" aria-label="Show outfits">${groups.map(([k, l]) => `<button type="button" data-ofilter="${esc(k)}" aria-pressed="${filter === k}">${k === '*' ? '★ ' : ''}${esc(l)}</button>`).join('')}<button type="button" data-act="new-collection">+ Collection</button></div>
-        ${list.length ? `<ul class="wd-out-list">${list.map((o) => `<li class="${o.id === m.active ? 'is-active' : ''}" data-outfit="${o.id}">
-            <button type="button" class="wd-out-open" data-open="${o.id}"><b translate="no">${esc(o.name)}</b><small>${Object.keys(o.look).length} pieces${o.collection ? ` · ${esc(o.collection)}` : ''}</small></button>
+        ${m.outfits.length > 3 ? `<input type="search" class="wd-out-search" placeholder="Search outfits, tags and notes" aria-label="Search outfits, tags and notes" value="${esc(st.oq)}">` : ''}
+        ${list.length ? `<ul class="wd-out-list">${list.map((o) => `<li class="${o.id === m.active ? 'is-active' : ''}" data-outfit="${o.id}" data-text="${esc(`${o.name} ${(o.tags || []).join(' ')} ${o.note || ''} ${o.collection || ''}`.toLowerCase())}"${st.oq && !`${o.name} ${(o.tags || []).join(' ')} ${o.note || ''} ${o.collection || ''}`.toLowerCase().includes(st.oq.toLowerCase()) ? ' hidden' : ''}>
+            <button type="button" class="wd-out-open" data-open="${o.id}"><b translate="no">${esc(o.name)}</b><small><span>${Object.keys(o.look).length} pieces</span>${o.collection ? ` <span translate="no">· ${esc(o.collection)}</span>` : ''}${(o.tags || []).length ? ` <span translate="no">· ${o.tags.map((t) => `#${esc(t)}`).join(' ')}</span>` : ''}</small>${o.note ? `<small class="wd-out-note" translate="no">${esc(o.note)}</small>` : ''}</button>
             <button type="button" class="wd-star" data-fav="${o.id}" aria-pressed="${Boolean(o.fav)}" aria-label="${o.fav ? 'Remove from favourites' : 'Add to favourites'}" title="Favourite">★</button>
             <span class="wd-out-tools">
-              <button type="button" data-rename="${o.id}">Rename</button>
+              <button type="button" data-rename="${o.id}">Edit</button>
+              <button type="button" data-copy="${o.id}">${st.who === 'jason' ? 'Copy to Lucia' : 'Copy to Jason'}</button>
               <button type="button" data-dup="${o.id}">Duplicate</button>
               ${m.collections.length ? `<select data-coll="${o.id}" aria-label="Collection"><option value="">No collection</option>${m.collections.map((c) => `<option${o.collection === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}
               <button type="button" data-del="${o.id}">Delete</button>
@@ -559,6 +650,8 @@
     function keep() {
       if (!st.trial) return;
       const m = me();
+      remember();
+      if (st.trial.v !== null) used(st.trial.id);
       if (st.trial.v === null) delete m.look[st.trial.slot]; else m.look[st.trial.slot] = [st.trial.id, st.trial.v];
       for (const s of st.trial.off || []) delete m.look[s];
       const it = item(st.trial.id);
@@ -577,6 +670,7 @@
       const m = me();
       if (st.trial && st.trial.slot === slot) { putBack(); return; }
       const it = item(m.look[slot]?.[0]);
+      if (m.look[slot]) remember();
       delete m.look[slot];
       note(it ? 'Took off' : '', it?.name);
       persist();
@@ -606,8 +700,27 @@
         if (active) { active.look = structuredClone(m.look); active.at = Date.now(); persist(); note('Saved', active.name); drawOutfits(); }
         else { st.editing = { kind: 'save', value: `${WHO[st.who].split(' ')[0]}'s look ${m.outfits.length + 1}` }; drawOutfits(); $('.wd-name input')?.select(); }
       } else if (name === 'save-new') { st.editing = { kind: 'save', value: `${active?.name || 'Look'} (new)` }; drawOutfits(); $('.wd-name input')?.select(); }
-      else if (name === 'random') { st.trial = null; m.look = randomLook(); m.active = null; persist(); note('A random outfit. Save it if you like it.'); all4(); }
-      else if (name === 'reset') { st.trial = null; m.look = structuredClone(CAT().defaults[st.who]); m.active = null; persist(); note(`Back to ${WHO[st.who].split(' ')[0]}'s default outfit.`); all4(); }
+      else if (name === 'random') { st.trial = null; remember(); m.look = randomLook(); m.active = null; persist(); note('A random outfit. Save it if you like it.'); all4(); }
+      else if (name === 'reset') { st.trial = null; remember(); m.look = structuredClone(CAT().defaults[st.who]); m.active = null; persist(); note(`Back to ${WHO[st.who].split(' ')[0]}'s default outfit.`); all4(); }
+      else if (name === 'undo' || name === 'redo') {
+        const h = hist[st.who];
+        const from = name === 'undo' ? h.undo : h.redo, to = name === 'undo' ? h.redo : h.undo;
+        if (!from.length) return;
+        st.trial = null;
+        to.push(JSON.stringify(m.look));
+        m.look = clean(st.who, JSON.parse(from.pop())) || {};
+        persist(); note(name === 'undo' ? 'Undone.' : 'Redone.'); all4();
+      } else if (name === 'spin') {
+        view.spin = !view.spin;
+        root.querySelector('[data-act="spin"]').setAttribute('aria-pressed', String(view.spin));
+        view.request();
+      } else if (name === 'photo') savePicture();
+      else if (name === 'native') {
+        native.on = !native.on;
+        root.querySelector('[data-act="native"]').setAttribute('aria-pressed', String(native.on));
+        note(native.on ? 'Showing your own models where you have them.' : 'Showing the stand-in garments.');
+        lastShown = {}; drawItems(); draw();
+      }
       else if (name === 'cancel') { st.editing = null; st.confirm = null; drawOutfits(); }
       else if (name === 'new-collection') { st.editing = { kind: 'collection', value: '' }; drawOutfits(); $('.wd-name input')?.focus(); }
       else if (name === 'delete-yes') {
@@ -617,7 +730,53 @@
         st.confirm = null; persist(); note(gone ? 'Deleted' : '', gone?.name); drawOutfits();
       }
     }
-    function submitName(kind, value) {
+    /** Save a picture of the figure as it stands: to the Downloads folder in the app, as a download in a browser. */
+    async function savePicture() {
+      if (!view.ok) { note('This window cannot draw 3D, so there is no picture to save.'); return; }
+      const shot = view.snapshot(2);
+      if (!shot) { note('The picture could not be made.'); return; }
+      // The figure is drawn on a clear ground: put the chosen backdrop's colours behind it.
+      const url = await new Promise((done) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.width; c.height = img.height;
+          const g = c.getContext('2d');
+          const stops = BACKDROP[root.querySelector('.wd-stage').dataset.bg] || BACKDROP.studio;
+          const grad = g.createLinearGradient(0, 0, 0, c.height);
+          stops.forEach(([at, colour]) => grad.addColorStop(at, colour));
+          g.fillStyle = grad; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(img, 0, 0);
+          g.fillStyle = 'rgba(255,255,255,0.55)'; g.font = `${Math.round(c.height / 60)}px sans-serif`; g.textAlign = 'right';
+          g.fillText('GTA 6 HQ Wardrobe · fan-made stand-in, not a game model', c.width - 16, c.height - 14);
+          done(c.toDataURL('image/png'));
+        };
+        img.onerror = () => done(shot);
+        img.src = shot;
+      });
+      try {
+        const bytes = Uint8Array.from(atob(url.split(',')[1]), (c) => c.charCodeAt(0));
+        const answer = await fetch('/api/snapshot', { method: 'POST', headers: { 'Content-Type': 'image/png' }, body: bytes });
+        if (answer.ok) { note('Picture saved:', (await answer.json()).path); return; }
+      } catch { /* no app behind this page: offer it as a download */ }
+      const a = document.createElement('a');
+      a.href = url; a.download = `gta6-hq-${st.who}-outfit.png`;
+      document.body.append(a); a.click(); a.remove();
+      note('Picture downloaded.');
+    }
+    /** Copy a saved outfit to the other character, leaving out what they cannot wear. */
+    function copyAcross(id) {
+      const o = me().outfits.find((x) => x.id === id);
+      const other = st.who === 'jason' ? 'lucia' : 'jason';
+      if (!o) return;
+      if (all[other].outfits.length >= MAX_OUTFITS) { note(`This wardrobe is full (${MAX_OUTFITS} outfits): delete one to save another.`); return; }
+      const look = clean(other, o.look) || {};
+      const dropped = Object.keys(o.look).length - Object.keys(look).length;
+      all[other].outfits.unshift({ id: uid(), name: o.name, look, fav: false, collection: null, tags: [...(o.tags || [])], note: o.note || '', at: Date.now() });
+      persist();
+      note(dropped ? `Copied to ${WHO[other].split(' ')[0]}, without ${dropped} piece(s) only ${WHO[st.who].split(' ')[0]} wears:` : `Copied to ${WHO[other].split(' ')[0]}:`, o.name);
+    }
+    function submitName(kind, value, form) {
       const m = me();
       const name = value.trim().slice(0, 40);
       if (!name) return;
@@ -628,7 +787,12 @@
         m.outfits.unshift(o); m.active = o.id; note('Saved', name);
       } else if (kind === 'rename') {
         const o = m.outfits.find((x) => x.id === st.editing.id);
-        if (o) { o.name = name; note('Renamed to', name); }
+        if (o) {
+          o.name = name;
+          o.tags = String(form?.querySelector('[name="tags"]')?.value || '').split(',').map((t) => t.trim().replace(/^#/, '').slice(0, 20)).filter(Boolean).slice(0, 8);
+          o.note = String(form?.querySelector('[name="note"]')?.value || '').trim().slice(0, 200);
+          note('Saved', name);
+        }
       } else if (kind === 'collection') {
         if (!m.collections.includes(name)) m.collections.push(name);
         st.outfitFilter = name; note('Collection added. Pick it on an outfit to put the outfit in it:', name);
@@ -637,12 +801,14 @@
     }
     function chooseWho(who) {
       if (who === st.who) return;
-      st.who = who; st.trial = null; st.editing = null; st.confirm = null; st.outfitFilter = '';
+      flushPersist();
+      st.who = who; st.trial = null; st.editing = null; st.confirm = null; st.outfitFilter = ''; st.oq = '';
       if (typeof prefs !== 'undefined') prefs.set('wardrobe-who', who);
       root.querySelector('.wd').dataset.who = who;
       root.querySelectorAll('.wd-who [data-who]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.who === who)));
       lastShown = {};
       if (st.mode === 'statue') showStatue();
+      fillStores();
       all4();
       note('Dressing', WHO[who]);
     }
@@ -652,13 +818,15 @@
       if (!t || !root.contains(t)) return;
       const d = t.dataset;
       if (d.who && t.closest('.wd-who')) chooseWho(d.who);
-      else if (d.cat) { st.cat = d.cat; st.group = d.group; drawCats(); drawItems(); }
+      else if (d.cat) { st.cat = d.cat; st.group = d.group; st.q = ''; st.store = ''; $('.wd-search').value = ''; storePick.value = ''; drawCats(); drawItems(); }
+      else if (d.inspect) { W3().loadManifest(st.who).then((m) => view.inspect(d.inspect, m.height)); }
+      else if (d.copy) { copyAcross(d.copy); drawOutfits(); }
       else if (d.filter) { st.filter = d.filter; drawItems(); }
       else if (d.try) {
         if (t.getAttribute('aria-disabled') === 'true') { const it = item(d.try); note(`Made for ${WHO[it.who]} only:`, it.name); return; }
         tryOn(d.try, d.v !== undefined ? Number(d.v) : undefined);
       } else if (d.remove) takeOff(d.remove);
-      else if (d.goto) { const it = item(d.goto); if (it) { st.cat = it.cat; st.group = CAT().groups.find(([, , cats]) => cats.some(([c]) => c === it.cat))?.[0] || st.group; drawCats(); drawItems(); } }
+      else if (d.goto) { const it = item(d.goto); if (it) { st.q = ''; st.store = ''; $('.wd-search').value = ''; storePick.value = ''; st.cat = it.cat; st.group = CAT().groups.find(([, , cats]) => cats.some(([c]) => c === it.cat))?.[0] || st.group; drawCats(); drawItems(); } }
       else if (d.look) view.look(d.look);
       else if (d.zoom) view.zoom(Number(d.zoom));
       else if (d.mode) {
@@ -670,15 +838,18 @@
       else if (d.ofilter !== undefined) { st.outfitFilter = d.ofilter; drawOutfits(); }
       else if (d.open) {
         const o = me().outfits.find((x) => x.id === d.open);
-        if (o) { st.trial = null; me().look = structuredClone(o.look); me().active = o.id; persist(); note('Wearing', o.name); drawItems(); drawEquipped(); drawOutfits(); drawTrial(); draw(); }
+        if (o) { st.trial = null; remember(); me().look = structuredClone(o.look); me().active = o.id; persist(); note('Wearing', o.name); drawItems(); drawEquipped(); drawOutfits(); drawTrial(); draw(); }
       } else if (d.fav) { const o = me().outfits.find((x) => x.id === d.fav); if (o) { o.fav = !o.fav; persist(); drawOutfits(); } }
-      else if (d.rename) { const o = me().outfits.find((x) => x.id === d.rename); if (o) { st.editing = { kind: 'rename', id: o.id, value: o.name }; drawOutfits(); $('.wd-name input')?.select(); } }
+      else if (d.rename) { const o = me().outfits.find((x) => x.id === d.rename); if (o) { st.editing = { kind: 'rename', id: o.id, value: o.name, tags: (o.tags || []).join(', '), noteText: o.note || '' }; drawOutfits(); $('.wd-name input')?.select(); } }
       else if (d.dup) {
         const m = me(), o = m.outfits.find((x) => x.id === d.dup);
         if (o && m.outfits.length < MAX_OUTFITS) { const copy = { ...structuredClone(o), id: uid(), name: `${o.name} (copy)`.slice(0, 40), at: Date.now() }; m.outfits.splice(m.outfits.indexOf(o) + 1, 0, copy); persist(); note('Duplicated as', copy.name); drawOutfits(); }
       } else if (d.del) { st.confirm = d.del; drawOutfits(); }
     });
     root.addEventListener('change', (e) => {
+      if (e.target.matches('[data-light]')) { view.light = e.target.value; if (typeof prefs !== 'undefined') prefs.set('wardrobe-light', view.light); view.request(); return; }
+      if (e.target.matches('[data-bg]')) { setBackdrop(e.target.value); if (typeof prefs !== 'undefined') prefs.set('wardrobe-bg', e.target.value); return; }
+      if (e.target === storePick) { st.store = storePick.value; st.q = ''; $('.wd-search').value = ''; st.filter = 'all'; drawItems(); return; }
       const sel = e.target.closest('select[data-coll]');
       if (!sel) return;
       const o = me().outfits.find((x) => x.id === sel.dataset.coll);
@@ -688,20 +859,39 @@
       const form = e.target.closest('form[data-form]');
       if (!form) return;
       e.preventDefault();
-      submitName(form.dataset.form, form.querySelector('input').value);
+      submitName(form.dataset.form, form.querySelector('input').value, form);
+    });
+    let typing = 0;
+    root.addEventListener('input', (e) => {
+      if (e.target.matches('.wd-search')) {
+        clearTimeout(typing);
+        typing = setTimeout(() => { st.q = e.target.value; st.filter = 'all'; drawItems(); }, 180);
+      } else if (e.target.matches('.wd-out-search')) {
+        st.oq = e.target.value;
+        const q = st.oq.trim().toLowerCase();
+        root.querySelectorAll('.wd-out-list li').forEach((li) => { li.hidden = Boolean(q) && !li.dataset.text.includes(q); });
+      }
     });
     root.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'z' && !e.target.closest('input, textarea')) { e.preventDefault(); act(e.shiftKey ? 'redo' : 'undo'); return; }
       if (e.target.closest('input, select, textarea')) return;
       if (st.trial && e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); keep(); }
       if (st.trial && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); putBack(); }
     });
+    fillStores();
     all4();
+    nativeReady.then(() => {
+      if (!native.byItem.size || !document.body.contains(root)) return;
+      root.querySelector('[data-act="native"]').hidden = false;
+      lastShown = {}; drawItems(); draw();
+    });
+    W3().loadManifest(st.who).then((m) => view.inspect('full', m.height)).catch(() => {});
     // The Escape key also opens the pause menu: while something is being tried on, it puts it back instead.
     const onEsc = (e) => { if (e.key === 'Escape' && st.trial && document.body.contains(root)) { e.stopImmediatePropagation(); e.preventDefault(); putBack(); } };
     window.addEventListener('keydown', onEsc, true);
     if (typeof onLeave === 'function') onLeave(() => window.removeEventListener('keydown', onEsc, true));
     // For the tests: the state of the wardrobe, read-only.
-    root.wardrobe = { state: st, all, shown, keep, putBack, tryOn, chooseWho, takeOff, act, scene: (who, look) => scene(who, look) };
+    root.wardrobe = { native, state: st, all, shown, keep, putBack, tryOn, chooseWho, takeOff, act, hist, copyAcross, kind, scene: (who, look) => scene(who, look) };
   }
 
   window.Wardrobe = { mount };

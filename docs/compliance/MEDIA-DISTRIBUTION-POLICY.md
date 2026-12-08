@@ -29,7 +29,8 @@ The interface code, data and bundled libraries are separate from this:
 - the Archivo font is under the SIL Open Font License (`ui/fonts/Archivo-OFL.txt`);
 - MapLibre GL is under the BSD 3-clause licence (`ui/vendor/maplibre-gl-LICENSE.txt`);
 - Leaflet is under the BSD 2-clause licence;
-- the Wardrobe's two statues (`ui/models/*-statue.bin`) are simplified from "JASON AND LUCIA (GTA 6)" by PAECM on Thingiverse (thing 7437782), under Creative Commons Attribution-ShareAlike, and keep that licence (`ui/models/LICENSE.txt`). The page credits PAECM wherever a statue is shown. The Wardrobe's figure and clothes are drawn by the app's own code (`ui/wardrobe3d.js`) and use no game files.
+- the Wardrobe's two statues (`ui/models/*-statue.bin`) are simplified from "JASON AND LUCIA (GTA 6)" by PAECM on Thingiverse (thing 7437782), under Creative Commons Attribution-ShareAlike, and keep that licence (`ui/models/LICENSE.txt`). The page credits PAECM wherever a statue is shown.
+- the Wardrobe's figure and clothes (`ui/models/wardrobe/`) are built from MakeHuman's open assets (http://www.makehumancommunity.org) by `scripts/make_wardrobe_models.py`. The base body, its shapes and skins are CC0. Each clothing and hair asset is CC0 unless marked CC-BY (which requires attribution per https://creativecommons.org/licenses/by/4.0/); the full list with licences is in `ui/models/wardrobe/CREDITS.txt`. The Wardrobe's figure and clothes are drawn by the app's own code (`ui/wardrobe3d.js`) and use no game files.
 
 Shipping these with their notices is permitted.
 

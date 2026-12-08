@@ -160,6 +160,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     const out = [];
     const root = document.getElementById('outfits-studio');
     const w = root.wardrobe;
+    w.chooseWho('jason'); // the wardrobe opens on whoever was dressed last
     const essentials = (look) => ['top', 'bottom', 'shoes', 'hair'].every((s) => look[s]);
     if (!essentials(w.shown())) out.push(`${w.state.who} starts without a full outfit`);
     // Picking a card tries the piece on, and the 3D figure is dressed in it (models load first).
@@ -198,6 +199,55 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     w.tryOn('hq-gloves', 0);
     if (w.shown().watch) out.push('gloves went on over the watch');
     w.putBack();
+    // Undo and redo step a change to the look back and forward.
+    const lookBefore = JSON.stringify(w.all.jason.look);
+    w.tryOn('hq-blazer-navy', 0); w.keep();
+    w.act('undo');
+    if (JSON.stringify(w.all.jason.look) !== lookBefore) out.push('Undo did not restore the look');
+    w.act('redo');
+    if (w.all.jason.look.outer?.[0] !== 'hq-blazer-navy') out.push('Redo did not put the jacket back');
+    w.act('undo');
+    // Search finds items in any category; every game item shows one of the four evidence statuses.
+    const search = root.querySelector('.wd-search');
+    search.value = 'jeans'; search.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(400);
+    const found = [...root.querySelectorAll('.wd-card b')].map((b) => b.textContent.toLowerCase());
+    if (!found.length || !found.every((n) => n.includes('jeans'))) out.push(`searching "jeans" listed ${found.length} items, not all jeans`);
+    const statuses = new Set(['Rockstar Official', 'Gameplay Verified', 'Community Reported', 'Unverified', 'Wardrobe piece']);
+    const odd = window.WARDROBE.items.map((it) => w.kind(it)).filter((k) => !['official', 'game', 'reported', 'unverified', 'hq'].includes(k));
+    if (odd.length) out.push(`${odd.length} items have no evidence status`);
+    if ([...root.querySelectorAll('.wd-src')].some((el) => !statuses.has(el.textContent))) out.push('a card shows an unknown evidence status');
+    search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(300);
+    // Choosing a store lists what is known of its clothing, with a link to it on the map.
+    const pick = root.querySelector('.wd-store-pick');
+    const store = [...pick.options].map((o) => o.value).find(Boolean);
+    if (!store) out.push('no store to filter by');
+    else {
+      pick.value = store; pick.dispatchEvent(new Event('change', { bubbles: true }));
+      await sleep(200);
+      if (!root.querySelectorAll('.wd-card').length) out.push(`${store}: no items listed`);
+      if (!/^#\/map\?focus=businesses/.test(root.querySelector('.wd-store-acts a')?.getAttribute('href') || '')) out.push(`${store}: no map link`);
+      pick.value = ''; pick.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // Close-up views, lighting and the turntable change the viewer; a picture can be made.
+    root.querySelector('[data-inspect="face"]').click();
+    await sleep(600);
+    if (!(window.wardrobeView.target.dist < 1.5)) out.push('the Face view did not move in');
+    root.querySelector('[data-inspect="full"]').click();
+    const light = root.querySelector('[data-light]');
+    light.value = 'sunset'; light.dispatchEvent(new Event('change', { bubbles: true }));
+    if (window.wardrobeView.light !== 'sunset') out.push('the lighting did not change');
+    light.value = 'studio'; light.dispatchEvent(new Event('change', { bubbles: true }));
+    if (window.wardrobeView.ok && !window.wardrobeView.snapshot(1).startsWith('data:image/png')) out.push('no picture could be made of the figure');
+    // The reader's own models: the list is read (empty on a fresh install, so the stand-ins are used),
+    // and a file that is not a GLB is refused rather than drawn.
+    const own = await (await fetch('/api/wardrobe-assets', { cache: 'no-store' })).json();
+    if (!Array.isArray(own.assets)) out.push('the list of your own models did not come back as a list');
+    let refused = false;
+    try { window.Wardrobe3D.readGLB(new ArrayBuffer(64)); } catch { refused = true; }
+    if (!refused) out.push('a file that is not a GLB was not refused');
+    if (!own.assets.length && window.wardrobeView.scene.some((p) => p.native)) out.push('a stand-in garment is marked as your own model');
     // Camera: the wheel zooms and the view buttons turn the figure.
     const dist = window.wardrobeView.target.dist;
     root.querySelector('.wd-canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
@@ -221,10 +271,24 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     const form2 = root.querySelector('.wd-name');
     form2.querySelector('input').value = 'CI Lucia';
     form2.requestSubmit();
+    await sleep(100);
+    // Tags and notes are kept; copying to the other character leaves out what they cannot wear.
+    root.querySelector('.wd-who [data-who="jason"]').click();
+    await sleep(50);
+    root.querySelector('[data-rename]').click();
+    await sleep(50);
+    const edit = root.querySelector('.wd-name');
+    edit.querySelector('[name="tags"]').value = 'ci, night';
+    edit.querySelector('[name="note"]').value = 'made by the page test';
+    edit.requestSubmit();
+    root.querySelector('[data-copy]').click();
     await sleep(800);
     const disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
     const names = (who) => (disk[who]?.outfits || []).map((o) => o.name).join(',');
-    if (names('jason') !== 'CI Jason' || names('lucia') !== 'CI Lucia') out.push(`saved outfits on disk: Jason "${names('jason')}", Lucia "${names('lucia')}"`);
+    if (names('jason') !== 'CI Jason' || names('lucia') !== 'CI Jason,CI Lucia') out.push(`saved outfits on disk: Jason "${names('jason')}", Lucia "${names('lucia')}"`);
+    if ((disk.jason?.outfits[0]?.tags || []).join() !== 'ci,night' || disk.jason?.outfits[0]?.note !== 'made by the page test') out.push('tags and notes were not saved');
+    const copied = disk.lucia?.outfits[0]?.look || {};
+    if (Object.values(copied).some(([id]) => { const it = window.WARDROBE.items.find((x) => x.id === id); return !it || it.who === 'jason'; })) out.push("the copy gave Lucia a piece only Jason wears");
     return { problems: out, webgl: window.wardrobeView.ok };
   });
   console.log(`wardrobe: WebGL ${result.webgl ? 'on' : 'off (figure not drawn)'}`);
@@ -233,7 +297,7 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
   await page.evaluate(() => { location.hash = '#/'; });
   await page.waitForTimeout(500);
   await page.evaluate(() => { location.hash = '#/outfits'; });
-  const back = await page.waitForFunction(() => document.getElementById('outfits-studio')?.wardrobe?.all.lucia.outfits[0]?.name === 'CI Lucia', null, { timeout: 10000 }).then(() => true, () => false);
+  const back = await page.waitForFunction(() => document.getElementById('outfits-studio')?.wardrobe?.all.lucia.outfits.some((o) => o.name === 'CI Lucia'), null, { timeout: 10000 }).then(() => true, () => false);
   if (!back) problems.push('wardrobe: the saved outfit was gone after leaving the page and coming back');
 });
 // The Library: choosing GTA Online swaps the sidebar for Online's pages and sends Home there;
