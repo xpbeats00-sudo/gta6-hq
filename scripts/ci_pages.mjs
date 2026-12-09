@@ -413,6 +413,12 @@ await page.locator('.m-skyswitch').click();
 await page.waitForTimeout(1500);
 if ((await page.locator('.manual.manual-night').count() > 0) !== nightAtFirst) problems.push(`the manual did not switch back to ${nightAtFirst ? 'night' : 'day'}`);
 
+// The outfits saved in the Wardrobe's own page are still saved after this page, which opened the
+// Outfits page earlier and has since moved on, left it: an idle window must not write over them.
+begin('saved outfits kept by the other window');
+const kept = await page.evaluate(async () => ((await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe?.lucia?.outfits || []).map((o) => o.name));
+if (!kept.includes('CI Lucia')) problems.push(`the outfits saved in the Wardrobe's page were written over by another window (saved now: ${kept.join(', ') || 'none'})`);
+
 // Search answers.
 begin('search');
 const hits = await page.evaluate(async () => (await (await fetch('/api/search?q=vice')).json()).total);
