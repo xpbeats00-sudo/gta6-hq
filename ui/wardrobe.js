@@ -250,10 +250,22 @@
     return { p, i };
   }
   const variantOf = (it, v) => it.variants[v] || it.variants[0];
+  // How rough and how metallic a stand-in garment's surface is, from what it is made of (its name and
+  // colour name say so: "Leather", "Satin", "Denim"...). Cotton is the default.
+  const MATERIALS = [
+    [/latex|vinyl|patent|pvc/i, 0.22, 0], [/satin|silk|sequin|metallic|shiny/i, 0.34, 0], [/leather|suede/i, 0.46, 0],
+    [/denim|jean|canvas|cargo|chino/i, 0.9, 0], [/knit|wool|fleece|cable|beanie|sweater|cardigan/i, 0.97, 0], [/puffer|nylon|windbreaker|track|bomber/i, 0.5, 0],
+  ];
+  function material(words) {
+    for (const [re, rough, metal] of MATERIALS) if (re.test(words)) return { rough, metal };
+    return { rough: 0.85, metal: 0 };
+  }
+  // The bone each small piece rides on as the figure moves.
+  const ACC_BONE = { watch: 'lowerarm_l', necklace: 'spine_03', earrings: 'head', belt: 'pelvis' };
   /** How a part is coloured: its own picture, or the picture's light and shade in the variant's colour. */
   async function paint(it, v, entry) {
     const vv = variantOf(it, v);
-    const out = { shine: /leather|satin|latex|vinyl|patent/i.test(`${it.name} ${vv.name}`) ? 0.35 : 0.08 };
+    const out = it.slot === 'hair' ? { rough: 0.55, metal: 0 } : material(`${it.name} ${vv.name} ${it.cat || ''}`);
     if (entry.tex) {
       out.tex = TEX(entry.tex);
       if (vv.main) { out.texMode = 2; out.color = rgb(vv.main); out.lum = await W3().pictureLum(out.tex); }
@@ -277,6 +289,8 @@
     if (Array.isArray(a.who) && a.who.length && !a.who.includes(who)) return null;
     return a;
   };
+  /** A character's bone numbers by name (from its manifest's skeleton). */
+  const skeletonIndex = (m) => (m.boneIndex ||= new Map((m.skeleton?.bones || []).map((b, k) => [b.name, k])));
   /** Which parts a look puts on the body, by slot: worn items, then the base layers for empty slots. */
   function wornParts(look) {
     const out = [];
@@ -291,7 +305,7 @@
   async function scene(who, look, born = {}) {
     const W = W3();
     const m = await manifest(who);
-    const body = await W.loadPart(who, m.body.mesh);
+    const body = await W.loadPart(who, m.body.mesh, m.body.skin);
     const worn = wornParts(look);
     const parts = [];
     const covers = [];
@@ -303,7 +317,7 @@
     for (const id of base) {
       const entry = m.parts[`${id}-${who}`] || m.parts[id];
       if (!entry) continue;
-      parts.push({ mesh: await W.loadPart(who, entry.mesh), tex: entry.tex ? TEX(entry.tex) : null, texMode: 2, color: rgb('#2b2930'), lum: entry.tex ? await W.pictureLum(TEX(entry.tex)) : 0.5, shine: 0.06, slot: 'base' });
+      parts.push({ mesh: await W.loadPart(who, entry.mesh, entry.skin), tex: entry.tex ? TEX(entry.tex) : null, texMode: 2, color: rgb('#2b2930'), lum: entry.tex ? await W.pictureLum(TEX(entry.tex)) : 0.5, rough: 0.9, metal: 0, slot: 'base' });
       if (entry.hide) covers.push(entry.hide);
     }
     let bottomMesh = null, topMesh = null;
@@ -317,7 +331,11 @@
       const ownFile = own && typeof own.variants?.[v] === 'string' && !native.failed.has(own.variants[v]) ? own.variants[v] : own?.file;
       if (own) {
         try {
-          const pieces = await W.loadGLB(`/wardrobe-assets/${encodeURIComponent(ownFile)}`, own.fit?.[who] || own.fit?.both || {});
+          const pieces = await W.loadGLB(`/wardrobe-assets/${encodeURIComponent(ownFile)}`, { ...(own.fit?.[who] || own.fit?.both || {}), who }, own.sha256 || '');
+          // It moves with the figure: by its own bones if it was rigged to the Wardrobe's skeleton,
+          // else by the body's nearest points (their skin arrives with the body's).
+          W.useOwnSkin(pieces, skeletonIndex(m));
+          if (m.body.skin) await W.loadSkin(who, m.body.skin, body).then(() => { for (const piece of pieces) W.borrowSkin(piece.mesh, body); }).catch(() => {});
           for (const piece of pieces) parts.push({ ...piece, puff: LAYER[slot] || 0, slot, born: t, native: true });
           if (entry?.hide && slot !== 'hair' && own.hideBody !== false) covers.push(entry.hide);
           continue;
@@ -327,7 +345,7 @@
         }
       }
       if (!entry) continue;
-      const mesh = await W.loadPart(who, entry.mesh);
+      const mesh = await W.loadPart(who, entry.mesh, entry.skin);
       if (slot === 'bottom') bottomMesh = mesh;
       if (slot === 'top') topMesh = mesh;
       // A hat sits over the hair: the hair is drawn, the hat's own shape covers its top.
@@ -345,7 +363,7 @@
       const pieces = await once(`acc:${who}:${it.acc}:${under ? (it.acc === 'belt' ? look.bottom?.[0] : look.top?.[0]) : ''}`, () => accessory(it.acc, m, body, under));
       const vv = variantOf(it, v);
       for (const [role, mesh] of Object.entries(pieces)) {
-        parts.push({ mesh, color: rgb(role === 'metal' ? (vv.metal || vv.main) : vv.main), shine: role === 'metal' ? 0.9 : 0.2, slot, born: t });
+        parts.push({ mesh, color: rgb(role === 'metal' ? (vv.metal || vv.main) : vv.main), ...(role === 'metal' ? { rough: 0.28, metal: 1 } : material(`${it.name} ${vv.name}`)), bone: ACC_BONE[it.acc], slot, born: t });
       }
     }
     // A top is tucked into the bottoms: cut off just below their waistband, so its hem never breaks
@@ -353,6 +371,17 @@
     const bottomPick = look.bottom && item(look.bottom[0]);
     const bottomEntry = bottomPick && m.parts[bottomPick.part];
     if (bottomEntry?.box) for (const p of parts) if (p.slot === 'top') p.clipLow = bottomEntry.box[1][1] - (look.belt ? 0.011 : 0.025);
+    // Under a jacket or coat, what of the top lies under its cloth is not drawn (W.coveredIndices), so
+    // a top cut for another body cannot break through the jacket's back in patches; collars and cuffs
+    // that show past it still show.
+    const outerPart = parts.find((p) => p.slot === 'outer' && !p.native);
+    if (outerPart) {
+      for (const p of parts) {
+        if ((p.slot === 'top' || p.slot === 'base') && !p.native && p.mesh.p.length > 9) {
+          p.indices = W.coveredIndices(p.mesh, outerPart.mesh, `${who}:${look.outer?.[0]}:${p.slot === 'top' ? look.top?.[0] : 'base'}:${p.mesh.p.length}`);
+        }
+      }
+    }
     // Under a hat the hair is cut off at the hat's lower edge, so none of it shows through the crown.
     const hatPick = look.hat && item(look.hat[0]);
     const hatEntry = hatPick && hatPick.part && m.parts[hatPick.part];
@@ -360,11 +389,11 @@
     // The body, less what the clothes cover, and the face's own small parts.
     const key = `${who}:${covers.map((c) => c.length + ':' + c[0]).join('|')}`;
     const indices = covers.length ? W.bodyIndices(body, covers, key) : null;
-    parts.unshift({ mesh: body, indices, tex: TEX(m.body.tex), texMode: 1, color: m.body.tint, shine: 0.12, slot: 'body' });
+    parts.unshift({ mesh: body, indices, tex: TEX(m.body.tex), texMode: 1, color: m.body.tint, rough: 0.62, metal: 0, slot: 'body' });
     for (const id of ['eyes', 'brows', 'lashes']) {
       const entry = m.parts[id];
       if (!entry) continue;
-      parts.splice(1, 0, { mesh: await W.loadPart(who, entry.mesh), tex: entry.tex ? TEX(entry.tex) : null, texMode: 1, color: [1, 1, 1], cut: entry.alpha && id !== 'eyes' ? 0.45 : 0, shine: id === 'eyes' ? 0.6 : 0.05, slot: 'face' });
+      parts.splice(1, 0, { mesh: await W.loadPart(who, entry.mesh, entry.skin), tex: entry.tex ? TEX(entry.tex) : null, texMode: 1, color: [1, 1, 1], cut: entry.alpha && id !== 'eyes' ? 0.45 : 0, rough: id === 'eyes' ? 0.18 : 0.8, metal: 0, slot: 'face' });
     }
     return parts;
   }
@@ -444,6 +473,7 @@
             <div class="wd-set">
               <label><span>Lighting</span> <select data-light>${[['studio', 'Studio'], ['daylight', 'Daylight'], ['sunset', 'Sunset'], ['neon', 'Neon'], ['night', 'Night']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
               <label><span>Backdrop</span> <select data-bg>${[['studio', 'Studio'], ['sunset', 'Vice sunset'], ['neon', 'Neon club'], ['beach', 'Beach'], ['plain', 'Plain grey']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+              <label><span>Motion</span> <select data-motion>${[['', 'Still'], ['idle', 'Standing'], ['walk', 'Walking'], ['reach', 'Arms up']].map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
               <button type="button" data-act="spin" aria-pressed="false">Turntable</button>
               <button type="button" data-act="photo">Save picture</button>
               <button type="button" data-act="native" aria-pressed="true" hidden>Your models</button>
@@ -504,6 +534,8 @@
       try {
         const parts = await scene(st.who, look, born);
         if (ticket !== drawing || st.mode === 'statue') return;
+        const mf = await W3().loadManifest(st.who);
+        if (view.rigFor !== st.who) { view.rig(mf.skeleton?.bones || null); view.rigFor = st.who; }
         view.set(parts);
         root.querySelector('.wd').dataset.drawn = Object.keys(look).sort().join(' ');
       } catch (err) {
@@ -860,6 +892,7 @@
     });
     root.addEventListener('change', (e) => {
       if (e.target.matches('[data-light]')) { view.light = e.target.value; if (typeof prefs !== 'undefined') prefs.set('wardrobe-light', view.light); view.request(); return; }
+      if (e.target.matches('[data-motion]')) { view.move(e.target.value || null); return; }
       if (e.target.matches('[data-bg]')) { setBackdrop(e.target.value); if (typeof prefs !== 'undefined') prefs.set('wardrobe-bg', e.target.value); return; }
       if (e.target === storePick) { st.store = storePick.value; st.q = ''; $('.wd-search').value = ''; st.filter = 'all'; drawItems(); return; }
       const sel = e.target.closest('select[data-coll]');
