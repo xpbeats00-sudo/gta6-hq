@@ -1,16 +1,16 @@
 # Media rights audit
 
-Generated 2026-12-03 23:23 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-12-08 13:00 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3369 |
-| Records in `data/media.json` | 3369 |
+| Media files on disk (`images/`, `wallpapers/`) | 3682 |
+| Records in `data/media.json` | 3682 |
 | Files with no record | 0 |
 | Records with no file | 0 |
-| Groups of identical files | 5 |
+| Groups of identical files | 7 |
 | Files not used anywhere | 142 |
 | Records missing source, licence, creator or description | 0 |
 | Records with no retrieval date | 21 |
@@ -22,7 +22,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | Decision | Files | Meaning |
 |---|---|---|
 | approved_for_distribution | 41 | Cleared to ship in a public package |
-| local_personal_use_only | 3291 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
+| local_personal_use_only | 3604 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
 | unknown | 37 | Origin or rights not established |
 | rejected | 0 | Must not be used |
 
@@ -35,7 +35,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | evidence_frame | 23 |
 | official_illustration | 142 |
 | owner_supplied_unverified | 238 |
-| third_party_screenshot | 2952 |
+| third_party_screenshot | 3265 |
 | unrecorded_source | 14 |
 
 `evidence_frame`: a frame of Rockstar's official video, used as evidence in the manual or as an entry picture. `official_illustration`: a Rockstar screenshot or artwork taken from one of Rockstar's own sites or accounts. `third_party_screenshot`: game imagery taken from another site (a wiki, a database or a news site), even when that site credits Rockstar; it is not counted as official. `owner_supplied_unverified`: supplied by the app owner, or cut from such a file; where it first came from is not recorded. `unrecorded_source`: no web address in the recorded source.
@@ -55,6 +55,8 @@ None.
 - `images/ui/hud/map-book-swap.png` = `images/ui/hud/map-magazine.png`
 - `images/ui/hud/map-curiosity.png` = `images/ui/hud/map-landmark.png` = `images/ui/hud/map-sculpture.png`
 - `images/ui/hud/map-golf-course.png` = `images/ui/hud/map-mini-golf-course.png`
+- `images/wardrobe/game-hawaiian-shirt-black-gray-floral-black.webp` = `images/wardrobe/game-hawaiian-shirt-teal-palms-teal.webp`
+- `images/wardrobe/game-slim-fit-long-sleeve-shirt-baby-blue-pinstripe-light-blue.webp` = `images/wardrobe/game-slim-fit-long-sleeve-shirt-black-black.webp`
 
 ## Files not used anywhere
 

@@ -140,6 +140,8 @@ jobs:
           kill %1
       - name: Open every page in WebKit
         # WebKit is the engine behind the Linux and macOS windows. Fails on any script error.
+        # The test stops itself on a stuck stage (scripts/ci_pages.mjs); this limit is the backstop.
+        timeout-minutes: 20
         run: |
           npm install --no-save --silent playwright
           npx playwright install --with-deps webkit
@@ -245,6 +247,7 @@ jobs:
           curl --fail --silent http://127.0.0.1:4611/api/health
           kill %1
       - name: Open every page in WebKit
+        timeout-minutes: 20
         run: |
           npm install --no-save --silent playwright
           npx playwright install webkit

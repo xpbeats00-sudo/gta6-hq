@@ -1,22 +1,22 @@
 # GTA 6 HQ: current state
 
-Generated 2026-12-03 23:24 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
+Generated 2026-12-08 02:43 by `scripts/current_state.py`. **This is the one authoritative status report.** Older reports are history; see `REPORT-INDEX.md`.
 
 | Item | Now |
 |---|---|
 | App version | 0.4.0 (`Cargo.toml`) |
-| Version control | Commit 6a2e116 on release/0.4.0, 7 uncommitted paths. |
+| Version control | Commit 2a49fca on feature/wardrobe-3d, 35 uncommitted paths. |
 | Encyclopedia | 3577 entries in 14 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
 | Media records | 3334: 41 approved, 3262 permission_required, 31 unknown |
-| Map | 6629 markers; tile cache 1253 files, 315.0 MB; never pruned, limited to 1,365 tiles by the zoom limit |
+| Map | 6629 markers; tile cache 2015 files, 2112.8 MB; never pruned, limited to 1,365 tiles by the zoom limit |
 | Formatting | Pass |
 | Clippy, warnings as errors | Pass |
-| Tests | Pass. 94 passed, 0 failed |
+| Tests | Pass. 97 passed, 0 failed |
 | Release build | Pass |
 | Data validator | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, rights-unconfirmed 3293, unlisted-media 35 |
 | Interface languages | Pass |
-| JavaScript syntax | 34 of 34 files pass `node --check` |
+| JavaScript syntax | 38 of 38 files pass `node --check` |
 
 Detail: `DATA-AND-MANUAL-COUNTS.md`, `REPOSITORY-INVENTORY.md`, `BASELINE-TEST-RESULTS.md`, `../compliance/MEDIA-RIGHTS-AUDIT.md`.
 

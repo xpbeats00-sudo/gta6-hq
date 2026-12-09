@@ -144,11 +144,19 @@ pub fn router(state: AppState) -> Router {
             "/api/backup",
             post(backup_write).layer(DefaultBodyLimit::max(backup::MAX_REQUEST_BYTES)),
         )
+        // A picture of an outfit from the Wardrobe, written beside the backups.
+        .route(
+            "/api/snapshot",
+            post(snapshot_write).layer(DefaultBodyLimit::max(backup::MAX_PICTURE_BYTES + 1024)),
+        )
         .route("/api/update", get(update_status))
         .route("/api/update/download", post(update_download))
         .route("/api/update/progress", get(update_progress))
         .route("/api/update/install", post(update_install))
         .route("/tiles/{z}/{y}/{file}", get(tile))
+        // Garment models the reader supplies for the Wardrobe, from a folder of their own (native.rs).
+        .route("/api/wardrobe-assets", get(wardrobe_assets))
+        .nest_service("/wardrobe-assets", ServeDir::new(crate::native::folder(&root)))
         .nest_service("/images", ServeDir::new(root.join("images")))
         .nest_service("/wallpapers", ServeDir::new(root.join("wallpapers")))
         // The UI is small and local: always revalidate so edits show up at once.
@@ -386,6 +394,26 @@ async fn userdata_write(State(state): State<AppState>, Json(changes): Json<Value
 async fn backup_write(State(state): State<AppState>, Json(body): Json<Value>) -> Response {
     let root = state.root.clone();
     match tokio::task::spawn_blocking(move || backup::write(&backup::folder(&root), &body)).await {
+        Ok(Ok(path)) => Json(serde_json::json!({ "path": path.display().to_string() })).into_response(),
+        Ok(Err(reason)) => (StatusCode::BAD_REQUEST, reason).into_response(),
+        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+    }
+}
+
+/// The reader's own garment models for the Wardrobe: `{ "assets": [...] }`, empty when there are none.
+async fn wardrobe_assets(State(state): State<AppState>) -> Response {
+    let root = state.root.clone();
+    let listed = tokio::task::spawn_blocking(move || crate::native::manifest(&crate::native::folder(&root))).await;
+    match listed {
+        Ok(value) => ([(header::CACHE_CONTROL, "no-store")], Json(value)).into_response(),
+        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+    }
+}
+
+/// Write the outfit picture the page drew (a PNG) and answer with where it went: `{ "path": "…" }`.
+async fn snapshot_write(State(state): State<AppState>, body: axum::body::Bytes) -> Response {
+    let root = state.root.clone();
+    match tokio::task::spawn_blocking(move || backup::write_picture(&backup::folder(&root), &body)).await {
         Ok(Ok(path)) => Json(serde_json::json!({ "path": path.display().to_string() })).into_response(),
         Ok(Err(reason)) => (StatusCode::BAD_REQUEST, reason).into_response(),
         Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
