@@ -250,7 +250,7 @@ class GLBChecks(unittest.TestCase):
         doc['skins'] = [{'joints': [1, 2, 0], 'inverseBindMatrices': ibm}]
         _, problems, warnings = self.run_check(pack_glb(doc, binary))
         self.assertEqual(problems, [])
-        self.assertTrue(any('bind pose' in w for w in warnings))
+        self.assertTrue(any('moves a garment with the figure' in w for w in warnings))
         del doc['meshes'][0]['primitives'][0]['attributes']['WEIGHTS_0']
         self.assertProblem(self.run_check(pack_glb(doc, binary))[1], 'skinned node', 'WEIGHTS_0')
 

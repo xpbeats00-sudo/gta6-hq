@@ -38,10 +38,10 @@ CodeWalker and OpenIV do not support GTA VI. SixNG's page lists its own limits: 
 What this means for the Wardrobe, if someone did hold lawful exports:
 
 - **Format:** GLB is the common export, and the Wardrobe now reads GLB.
-- **Skeleton and weights:** SixNG exports them. The Wardrobe shows a skinned garment as exported (its bind pose); it does not pose it.
+- **Skeleton and weights:** SixNG exports them. The Wardrobe now has a skeleton of its own (MakeHuman's game-engine rig) and moves garments with the figure: by the file's own weights when its bones are named as the Wardrobe's, otherwise by the weights of the nearest body point (`WARDROBE-RIGGING-REPORT.md`). A game skeleton's bones are named differently, so a game garment would borrow weights.
 - **Fit:** a game garment is cut for the game's body, not the Wardrobe's stand-in body. A scale and an offset per character can be set; a close fit would need the garment re-fitted in a modelling program.
 - **Colour variants:** only the first tint comes out of SixNG today, so variants could not be rebuilt faithfully. The Wardrobe can take one file per colour (step 2b below).
-- **Materials:** the Wardrobe draws base colour, its picture and the normal map (fabric weave, folds, stitching). Roughness and metallic come from the material's factors; their maps, occlusion and emission stay in the file and are not drawn.
+- **Materials:** the Wardrobe draws glTF's metal-roughness model in full: base colour, metal-roughness, normal, occlusion and emissive pictures with their factors, samplers and alpha modes (`WARDROBE-RENDERER-REPORT.md`).
 
 ## 3. Using your own models
 

@@ -306,6 +306,27 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (!(window.wardrobeView.target.dist < dist)) out.push('the wheel did not zoom');
     root.querySelector('[data-look="back"]').click();
     if (Math.abs(Math.abs(window.wardrobeView.target.yaw) - Math.PI) > 0.01) out.push('Back did not turn the figure round');
+    // Motion: the figure has a skeleton; walking turns its bones, and what is worn carries skin weights,
+    // so the clothes move with it. Materials are set per garment (roughness, metalness), not one shine.
+    window.__wdStep = 'Motion: the figure and its clothes move with its bones';
+    {
+      const v = window.wardrobeView;
+      if (v.ok && v.skinning) {
+        if (v.boneIndex.size < 50) out.push(`the figure has ${v.boneIndex.size} bones, not the rig's 53`);
+        const motion = root.querySelector('[data-motion]');
+        motion.value = 'walk'; motion.dispatchEvent(new Event('change', { bubbles: true }));
+        v.pose(0.3);
+        const thigh = v.boneMatrix(v.boneIndex.get('thigh_l'));
+        if (Math.abs(thigh[5] - 1) < 1e-4 && Math.abs(thigh[6]) < 1e-4) out.push('walking did not turn the left thigh');
+        for (let k = 0; k < 40 && v.scene.some((p) => ['body', 'top', 'bottom', 'shoes'].includes(p.slot) && !p.mesh.skin); k++) await sleep(100);
+        const bare = v.scene.filter((p) => ['body', 'top', 'bottom', 'shoes'].includes(p.slot) && !p.mesh.skin).map((p) => p.slot);
+        if (bare.length) out.push(`no skin weights arrived for: ${bare.join(', ')}`);
+        motion.value = ''; motion.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (!window.wardrobeView.scene.every((p) => typeof p.rough === 'number' || typeof p.shine === 'number')) out.push('a part has no material');
+      const s = window.wardrobeView.stats?.();
+      if (window.wardrobeView.ok && !(s && s.megabytes > 0)) out.push('the viewer does not report what it holds on the graphics card');
+    }
     // Save an outfit for Jason, then one for Lucia; neither touches the other's.
     window.__wdStep = 'Save an outfit for Jason, then one for Lucia; neither touche';
     root.querySelector('[data-act="save"]').click();
@@ -336,8 +357,14 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     edit.querySelector('[name="note"]').value = 'made by the page test';
     edit.requestSubmit();
     root.querySelector('[data-copy]').click();
-    await sleep(800);
-    const disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
+    // Saving is batched (a quarter of a second) and sent in the background: wait up to 5 s for the
+    // copy and the tags to reach the disk, rather than a fixed moment a slow runner can miss.
+    let disk = {};
+    for (let k = 0; k < 50; k++) {
+      await sleep(100);
+      disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
+      if ((disk.lucia?.outfits || []).length >= 2 && (disk.jason?.outfits?.[0]?.tags || []).length) break;
+    }
     const names = (who) => (disk[who]?.outfits || []).map((o) => o.name).join(',');
     if (names('jason') !== 'CI Jason' || names('lucia') !== 'CI Jason,CI Lucia') out.push(`saved outfits on disk: Jason "${names('jason')}", Lucia "${names('lucia')}"`);
     if ((disk.jason?.outfits[0]?.tags || []).join() !== 'ci,night' || disk.jason?.outfits[0]?.note !== 'made by the page test') out.push('tags and notes were not saved');
@@ -412,6 +439,12 @@ await page.screenshot({ path: `${out}/manual-${nightAtFirst ? 'day' : 'night'}.p
 await page.locator('.m-skyswitch').click();
 await page.waitForTimeout(1500);
 if ((await page.locator('.manual.manual-night').count() > 0) !== nightAtFirst) problems.push(`the manual did not switch back to ${nightAtFirst ? 'night' : 'day'}`);
+
+// The outfits saved in the Wardrobe's own page are still saved after this page, which opened the
+// Outfits page earlier and has since moved on, left it: an idle window must not write over them.
+begin('saved outfits kept by the other window');
+const kept = await page.evaluate(async () => ((await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe?.lucia?.outfits || []).map((o) => o.name));
+if (!kept.includes('CI Lucia')) problems.push(`the outfits saved in the Wardrobe's page were written over by another window (saved now: ${kept.join(', ') || 'none'})`);
 
 // Search answers.
 begin('search');

@@ -123,22 +123,78 @@
   }
 
   // ---------- the viewer ----------
-  const VS = `attribute vec3 aP; attribute vec3 aN; attribute vec2 aUV; uniform mat4 uVP; uniform float uPuff; varying vec3 vN; varying vec3 vW; varying vec2 vUV;
-    void main() { vec3 p = aP + aN * uPuff; vW = p; vN = aN; vUV = aUV; gl_Position = uVP * vec4(p, 1.0); }`;
-  // uTexMode: 0 plain colour; 1 the picture tinted by the colour; 2 the picture's light and shade
-  // in the colour (a garment in another colour keeps its folds and stitching); uCut: see-through
-  // below this (hair, lashes).
-  // A garment model's normal map (fabric weave, folds, stitching) bends the light on its surface. It needs
-  // OES_standard_derivatives to work out the surface's direction from its picture coordinates; without
-  // it the map is ignored. glTF maps have +Y up in the picture, whose v runs down: hence the -y.
+  // Skinning: every point carries up to four bones (aJ) and their weights (aW, summing to 1). A part
+  // with no weights of its own is given one bone for all its points (a watch rides the forearm), or
+  // the last slot, which never moves. Bone matrices are uploaded each frame the figure moves.
+  // uPuff pushes a layer out along its normal (a jacket over a shirt); vR is the point where it stands
+  // at rest, so a hem cut (uClip, uClipLow) stays on the garment as the figure moves.
+  const BONES = 54; // 53 MakeHuman game-engine bones and one that never moves
+  const VS = `attribute vec3 aP; attribute vec3 aN; attribute vec2 aUV; attribute vec4 aJ; attribute vec4 aW;
+    uniform mat4 uVP; uniform float uPuff; varying vec3 vN; varying vec3 vW; varying vec2 vUV; varying vec3 vR;
+    #ifdef SKIN
+    uniform mat4 uBones[${BONES}];
+    #endif
+    void main() {
+      vec3 p = aP, n = aN;
+      #ifdef SKIN
+      mat4 m = uBones[int(aJ.x)] * aW.x + uBones[int(aJ.y)] * aW.y + uBones[int(aJ.z)] * aW.z + uBones[int(aJ.w)] * aW.w;
+      p = (m * vec4(aP, 1.0)).xyz;
+      n = mat3(m[0].xyz, m[1].xyz, m[2].xyz) * aN;
+      #endif
+      vR = aP + aN * uPuff;
+      p += n * uPuff;
+      vW = p; vN = n; vUV = aUV;
+      gl_Position = uVP * vec4(p, 1.0);
+    }`;
+  // Materials are glTF's metal-roughness model: base colour (a picture in sRGB, times a factor),
+  // metalness and roughness (factors, and a picture: green roughness, blue metalness), a normal map,
+  // an occlusion map (red) and emission (a picture in sRGB, times a colour). Light is GGX: a key and a
+  // fill light, light from the sky and the ground, and an edge glow, set by the lighting choice.
+  // The Wardrobe's own garments use the same model with a roughness and metalness per material
+  // (cotton, leather, satin, metal...). uTexMode: 0 plain colour; 1 the picture times the colour;
+  // 2 the picture's light and shade in the colour (a garment in another colour keeps its folds and
+  // stitching). uCut: see-through below this alpha (alphaMode MASK); uBlend: alpha kept (BLEND).
+  // A normal map needs OES_standard_derivatives to work out the surface's direction from the picture
+  // coordinates; without it the map is left out. glTF normal maps have +Y up in the picture, whose
+  // v runs down: hence the -y.
   const FS_NORMALS = `#extension GL_OES_standard_derivatives : enable
     #define NORMALS 1
   `;
-  const FS = `precision mediump float; varying vec3 vN; varying vec3 vW; varying vec2 vUV; uniform vec3 uColor; uniform vec3 uEye; uniform float uShine; uniform float uAlpha; uniform float uMode;
-    uniform sampler2D uTex; uniform float uTexMode; uniform float uLum; uniform float uCut; uniform float uClip; uniform float uClipLow; uniform vec3 uKey; uniform vec3 uFill; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uRim;
-    uniform sampler2D uNorm; uniform float uNormOn;
+  const FS = `precision mediump float; varying vec3 vN; varying vec3 vW; varying vec2 vUV; varying vec3 vR;
+    uniform vec3 uColor; uniform vec3 uEye; uniform float uAlpha; uniform float uMode;
+    uniform sampler2D uTex; uniform float uTexMode; uniform float uLum; uniform float uCut; uniform float uBlend; uniform float uClip; uniform float uClipLow;
+    uniform vec3 uKey; uniform vec3 uFill; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uRim;
+    uniform float uRough; uniform float uMetal; uniform sampler2D uMR; uniform float uMROn;
+    uniform sampler2D uNorm; uniform float uNormOn; uniform sampler2D uOcc; uniform float uOccOn;
+    uniform sampler2D uEmis; uniform float uEmisOn; uniform vec3 uEmisColor; uniform vec3 uFlat;
+    const float PI = 3.14159265;
+    vec3 ggx(vec3 n, vec3 v, vec3 l, vec3 f0, float rough, out vec3 fres) {
+      vec3 h = normalize(l + v);
+      float nl = max(dot(n, l), 0.0), nv = max(dot(n, v), 0.001), nh = max(dot(n, h), 0.0), vh = max(dot(v, h), 0.0);
+      float a = rough * rough, a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0;
+      float D = a2 / (PI * d * d);
+      float k = (rough + 1.0) * (rough + 1.0) / 8.0;
+      float G = nv / (nv * (1.0 - k) + k) * nl / (nl * (1.0 - k) + k);
+      fres = f0 + (1.0 - f0) * pow(1.0 - vh, 5.0);
+      return D * G * fres / (4.0 * nv * max(nl, 0.001) + 0.0001) * nl;
+    }
     void main() {
-      if (vW.y > uClip || vW.y < uClipLow) discard;
+      if (vR.y > uClip || vR.y < uClipLow) discard;
+      // Flat colour (uMode 2), for measuring what shows where: cut-outs still cut.
+      // Measuring modes. 2: flat colour; 3: flat, only the side facing the camera (a garment's outside,
+      // not its inside seen through a neckline); 4: distance from the eye packed into the colour (up to
+      // 10 m, in 24 bits); 5: distance, facing side only. Cut-outs still cut.
+      if ((uMode > 2.5 && uMode < 3.5) || uMode > 4.5) { if (dot(vN, uEye - vW) < 0.0) discard; }
+      if (uMode > 1.5) {
+        if (uTexMode > 0.5 && uCut > 0.0 && texture2D(uTex, vUV).a < uCut) discard;
+        if (uMode > 3.5) {
+          float d = clamp(length(uEye - vW) / 10.0, 0.0, 0.99999);
+          vec3 e = fract(d * vec3(1.0, 255.0, 65025.0));
+          e -= e.yzz * vec3(1.0 / 255.0, 1.0 / 255.0, 0.0);
+          gl_FragColor = vec4(e, 1.0); return;
+        }
+        gl_FragColor = vec4(uFlat, 1.0); return;
+      }
       if (uMode > 0.5) { float d = length(vW.xz) / 0.62; gl_FragColor = vec4(0.0, 0.0, 0.0, 0.5 * (1.0 - smoothstep(0.15, 1.0, d))); return; }
       vec3 base = uColor; float a = uAlpha;
       if (uTexMode > 0.5) {
@@ -147,7 +203,7 @@
         vec3 lin = pow(t.rgb, vec3(2.2));
         if (uTexMode > 1.5) { float l = dot(lin, vec3(0.2126, 0.7152, 0.0722)); base = uColor * clamp(l / max(uLum, 0.02), 0.0, 2.2); }
         else base = lin * uColor;
-        a *= uCut > 0.0 ? 1.0 : t.a;
+        if (uBlend > 0.5) a *= t.a;
       }
       vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
       #ifdef NORMALS
@@ -161,15 +217,27 @@
         n = normalize(mat3(T * s, B * s, n) * m);
       }
       #endif
+      float rough = uRough, metal = uMetal;
+      if (uMROn > 0.5) { vec4 mr = texture2D(uMR, vUV); rough *= mr.g; metal *= mr.b; }
+      rough = clamp(rough, 0.045, 1.0); metal = clamp(metal, 0.0, 1.0);
+      float occ = uOccOn > 0.0 ? mix(1.0, texture2D(uOcc, vUV).r, uOccOn) : 1.0;
       vec3 v = normalize(uEye - vW);
+      vec3 f0 = mix(vec3(0.04), base, metal), diff = base * (1.0 - metal);
       vec3 key = normalize(vec3(0.45, 0.75, 0.6)), fill = normalize(vec3(-0.7, 0.25, 0.4));
+      // Wrapped diffuse keeps the soft studio look the Wardrobe has always had.
       float kd = max(dot(n, key) * 0.6 + 0.4, 0.0); kd *= kd;
       float fd = max(dot(n, fill), 0.0);
-      float sky = n.y * 0.5 + 0.5;
-      vec3 amb = mix(uGround, uSky, sky);
-      float spec = pow(max(dot(n, normalize(key + v)), 0.0), 36.0) * uShine;
-      float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-      vec3 c = base * (amb + uKey * kd * 0.85 + uFill * fd * 0.22) + uKey * spec + uRim * rim * 0.16;
+      vec3 fk, ff;
+      vec3 sk = ggx(n, v, key, f0, rough, fk), sf = ggx(n, v, fill, f0, rough, ff);
+      vec3 amb = mix(uGround, uSky, n.y * 0.5 + 0.5);
+      vec3 r = reflect(-v, n);
+      vec3 env = mix(uGround, uSky, r.y * 0.5 + 0.5);
+      float nv = max(dot(n, v), 0.0);
+      vec3 fenv = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0);
+      float rim = pow(1.0 - nv, 3.0);
+      vec3 c = diff * amb * occ + diff * (1.0 - fk) * uKey * kd * 0.85 + diff * (1.0 - ff) * uFill * fd * 0.22
+        + (sk * uKey * 0.85 + sf * uFill * 0.22) * PI * 0.25 + env * fenv * (1.0 - rough * 0.7) * occ * 0.9 + uRim * rim * 0.16 * occ;
+      if (uEmisOn > -0.5) c += uEmisColor * (uEmisOn > 0.5 ? pow(texture2D(uEmis, vUV).rgb, vec3(2.2)) : vec3(1.0));
       gl_FragColor = vec4(pow(c, vec3(0.9)), a);
     }`;
   const VIEWS = { front: 0, right: Math.PI / 2, back: Math.PI, left: -Math.PI / 2 };
@@ -196,6 +264,36 @@
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
     return o;
   }
+  const translate = (v) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, v[0], v[1], v[2], 1];
+  /** A turn by [x, y, z] radians about the figure's own axes (x first, then y, then z). */
+  function rotation([x, y, z]) {
+    const cx = Math.cos(x), sx = Math.sin(x), cy = Math.cos(y), sy = Math.sin(y), cz = Math.cos(z), sz = Math.sin(z);
+    const X = [1, 0, 0, 0, 0, cx, sx, 0, 0, -sx, cx, 0, 0, 0, 0, 1];
+    const Y = [cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1];
+    const Z = [cz, sz, 0, 0, -sz, cz, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    return matMul(Z, matMul(Y, X));
+  }
+  // Motions for trying clothes on a figure that moves: each gives, at t seconds, the turns of the
+  // bones it moves (MakeHuman game-engine names). The figure faces +z, its left side is +x. Turning a
+  // leg forward is a negative turn about x; raising a left arm sideways is a positive turn about z.
+  const MOTIONS = {
+    idle: (t) => {
+      const b = Math.sin(t * 1.3) * 0.018, look = Math.sin(t * 0.45) * 0.22;
+      return { spine_02: [b, 0, 0], spine_03: [b, 0, 0], neck_01: [0, look * 0.4, 0], head: [Math.sin(t * 0.6) * 0.04, look * 0.6, 0],
+        upperarm_l: [Math.sin(t * 1.3) * 0.03, 0, 0.03], upperarm_r: [Math.sin(t * 1.3 + 0.4) * 0.03, 0, -0.03] };
+    },
+    walk: (t) => {
+      const w = t * 5.4, s = Math.sin(w);
+      return { thigh_l: [-0.42 * s, 0, 0], thigh_r: [0.42 * s, 0, 0], calf_l: [0.55 * Math.max(0, Math.sin(w + 1.3)), 0, 0], calf_r: [0.55 * Math.max(0, -Math.sin(w + 1.3)), 0, 0],
+        foot_l: [0.18 * s, 0, 0], foot_r: [-0.18 * s, 0, 0],
+        upperarm_l: [0.38 * s, 0, 0.04], upperarm_r: [-0.38 * s, 0, -0.04], lowerarm_l: [-0.25 - 0.15 * Math.max(0, s), 0, 0], lowerarm_r: [-0.25 - 0.15 * Math.max(0, -s), 0, 0],
+        spine_02: [0.03, 0.08 * s, 0], pelvis: [0, -0.06 * s, 0], head: [0, -0.05 * s, 0] };
+    },
+    reach: (t) => {
+      const up = 1.25 * (0.5 - 0.5 * Math.cos(t * 1.4)), bend = 0.35 * (0.5 - 0.5 * Math.cos(t * 1.4));
+      return { upperarm_l: [0, 0, up], upperarm_r: [0, 0, -up], lowerarm_l: [-bend, 0, 0], lowerarm_r: [-bend, 0, 0], spine_03: [-0.04 * up, 0, 0] };
+    },
+  };
   const GROUND = finish(tube([ringY(0.001, 0.0001, 0.0001), ringY(0.001, 0.62, 0.62)], { segs: 32 }));
 
   /** A viewer on a canvas. Its scene is a list of { mesh, color, shine, alpha?, born? } it is given
@@ -205,94 +303,218 @@
     let gl = null;
     try { gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: !interactive }); } catch { /* no WebGL here */ }
     const HOME = { yaw: 0.35, pitch: 0.06, dist: 4.0, focus: 0.9 };
-    const view = { ok: Boolean(gl), scene: [], ...HOME, target: { ...HOME }, home: { ...HOME }, shadow: true, light: 'studio', spin: false, sharp: 1 };
+    const view = { ok: Boolean(gl), scene: [], ...HOME, target: { ...HOME }, home: { ...HOME }, shadow: true, light: 'studio', spin: false, sharp: 1, skinning: false, normalMaps: false, motion: null };
     let prog = null, loc = null, uints = false, raf = 0, dead = false;
-    const buffers = new WeakMap();
     if (gl) {
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      view.normalMaps = Boolean(gl.getExtension('OES_standard_derivatives'));
+      // Skinning needs room for the bone matrices among the vertex shader's uniforms (4 vectors each).
+      view.skinning = gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) >= BONES * 4 + 16;
       prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
-      const normals = Boolean(gl.getExtension('OES_standard_derivatives'));
-      view.normalMaps = normals;
-      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, (normals ? FS_NORMALS : '') + FS));
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, (view.skinning ? '#define SKIN 1\n' : '') + VS));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, (view.normalMaps ? FS_NORMALS : '') + FS));
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { view.ok = false; gl = null; } else {
         uints = Boolean(gl.getExtension('OES_element_index_uint'));
-        loc = { p: gl.getAttribLocation(prog, 'aP'), n: gl.getAttribLocation(prog, 'aN'), uv: gl.getAttribLocation(prog, 'aUV') };
-        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uShine', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uClip', 'uClipLow', 'uKey', 'uFill', 'uSky', 'uGround', 'uRim', 'uNorm', 'uNormOn']) loc[u] = gl.getUniformLocation(prog, u);
+        loc = { p: gl.getAttribLocation(prog, 'aP'), n: gl.getAttribLocation(prog, 'aN'), uv: gl.getAttribLocation(prog, 'aUV'), j: gl.getAttribLocation(prog, 'aJ'), w: gl.getAttribLocation(prog, 'aW') };
+        for (const u of ['uVP', 'uPuff', 'uColor', 'uEye', 'uAlpha', 'uMode', 'uTex', 'uTexMode', 'uLum', 'uCut', 'uBlend', 'uClip', 'uClipLow', 'uKey', 'uFill', 'uSky', 'uGround', 'uRim',
+          'uRough', 'uMetal', 'uMR', 'uMROn', 'uNorm', 'uNormOn', 'uOcc', 'uOccOn', 'uEmis', 'uEmisOn', 'uEmisColor', 'uFlat', 'uBones']) loc[u] = gl.getUniformLocation(prog, u);
+        if (!loc.uBones) loc.uBones = gl.getUniformLocation(prog, 'uBones[0]');
       }
     }
+    // ---- what this viewer holds on the graphics card, and letting go of it ----
+    // Meshes and pictures are uploaded when first drawn and kept while used; past a limit, the ones
+    // used longest ago (and not in the scene) are deleted from the card. Counts are in view.stats().
+    const MAX_MESHES = 160, MAX_TEXTURES = 96, MAX_BYTES = 64 * 1048576;
+    const stats = { meshesUploaded: 0, meshesFreed: 0, texturesUploaded: 0, texturesFreed: 0, bytes: 0 };
+    const meshGPU = new Map(); // mesh -> { p, n, uv, i, j, w, type, count, bytes, used }
+    let frame = 0;
+    const bytesOf = (...arrays) => arrays.reduce((s, a) => s + (a ? a.byteLength : 0), 0);
     const upload = (mesh) => {
-      let b = buffers.get(mesh);
-      if (b) return b;
-      b = { p: gl.createBuffer(), n: gl.createBuffer(), uv: gl.createBuffer(), i: gl.createBuffer(), type: mesh.i instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, count: mesh.i.length };
-      gl.bindBuffer(gl.ARRAY_BUFFER, b.uv); gl.bufferData(gl.ARRAY_BUFFER, mesh.uv || new Float32Array((mesh.p.length / 3) * 2), gl.STATIC_DRAW);
+      let b = meshGPU.get(mesh);
+      if (b) { b.used = frame; return b; }
+      const uv = mesh.uv || new Float32Array((mesh.p.length / 3) * 2);
+      b = { p: gl.createBuffer(), n: gl.createBuffer(), uv: gl.createBuffer(), i: gl.createBuffer(), type: mesh.i instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, count: mesh.i.length, used: frame };
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.uv); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, b.p); gl.bufferData(gl.ARRAY_BUFFER, mesh.p, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, b.n); gl.bufferData(gl.ARRAY_BUFFER, mesh.n, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.i, gl.STATIC_DRAW);
-      buffers.set(mesh, b);
+      b.bytes = bytesOf(uv, mesh.p, mesh.n, mesh.i);
+      meshGPU.set(mesh, b);
+      stats.meshesUploaded++; stats.bytes += b.bytes;
       return b;
     };
-    // Pictures, loaded once per viewer; a mesh is drawn plain until its picture has arrived.
-    const textures = new Map();
-    const texture = (url) => {
-      if (textures.has(url)) return textures.get(url).ready ? textures.get(url).tex : null;
-      const t = { tex: gl.createTexture(), ready: false };
+    // A mesh's bones and weights go up separately, once it has them (they arrive after the mesh).
+    const uploadSkin = (mesh, b) => {
+      if (b.j || !mesh.skin) return;
+      b.j = gl.createBuffer(); b.w = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.j); gl.bufferData(gl.ARRAY_BUFFER, mesh.skin.j, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.w); gl.bufferData(gl.ARRAY_BUFFER, mesh.skin.w, gl.STATIC_DRAW);
+      b.bytes += bytesOf(mesh.skin.j, mesh.skin.w); stats.bytes += bytesOf(mesh.skin.j, mesh.skin.w);
+    };
+    const freeMesh = (mesh, b) => {
+      for (const k of ['p', 'n', 'uv', 'i', 'j', 'w']) if (b[k]) gl.deleteBuffer(b[k]);
+      meshGPU.delete(mesh); stats.meshesFreed++; stats.bytes -= b.bytes;
+    };
+    // Pictures, loaded once per viewer and sampler; a mesh is drawn without one until it has arrived.
+    const textures = new Map(); // key -> { tex, ready, loaded, used, url }
+    const WRAP = { 33071: 'CLAMP_TO_EDGE', 33648: 'MIRRORED_REPEAT', 10497: 'REPEAT' };
+    const texKey = (url, sampler) => (sampler ? `${url}|${sampler.wrapS || 10497}|${sampler.wrapT || 10497}|${sampler.magFilter || 0}|${sampler.minFilter || 0}` : url);
+    const texture = (url, sampler) => {
+      const key = texKey(url, sampler);
+      const known = textures.get(key);
+      if (known) { known.used = frame; return known.ready ? known.tex : null; }
+      const t = { tex: gl.createTexture(), ready: false, used: frame, url };
       t.loaded = new Promise((done) => { t.done = done; });
-      textures.set(url, t);
+      textures.set(key, t);
       const img = new Image();
       img.onerror = () => t.done();
       img.onload = () => {
         t.done();
-        if (dead) return;
+        if (dead || !textures.has(key)) return;
         gl.bindTexture(gl.TEXTURE_2D, t.tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        // glTF samplers: wrapping and filtering as the file asks, where WebGL 1 allows it (a picture
+        // whose sides are not powers of two can only be clamped and has no mipmaps).
         const pow2 = (n) => (n & (n - 1)) === 0;
-        if (pow2(img.width) && pow2(img.height)) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
-        else { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
-        t.ready = true;
+        const full = pow2(img.width) && pow2(img.height);
+        const wrap = (w) => (full ? gl[WRAP[w || 10497]] : gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, sampler ? wrap(sampler.wrapS) : (full ? gl.REPEAT : gl.CLAMP_TO_EDGE));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, sampler ? wrap(sampler.wrapT) : (full ? gl.REPEAT : gl.CLAMP_TO_EDGE));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, sampler?.magFilter === 9728 ? gl.NEAREST : gl.LINEAR);
+        const mips = full && ![9728, 9729].includes(sampler?.minFilter);
+        if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? (sampler?.minFilter || gl.LINEAR_MIPMAP_LINEAR) : (sampler?.minFilter === 9728 ? gl.NEAREST : gl.LINEAR));
+        t.ready = true; t.bytes = img.width * img.height * 4 * (mips ? 1.34 : 1);
+        stats.texturesUploaded++; stats.bytes += t.bytes;
         request();
       };
       img.src = url;
       return null;
     };
+    // After a scene change: let go of what has not been used for the longest, past the limits.
+    const trim = () => {
+      if (meshGPU.size > MAX_MESHES) {
+        const live = new Set(view.scene.map((s) => s.mesh));
+        const old = [...meshGPU].filter(([m]) => !live.has(m)).sort((a, b) => a[1].used - b[1].used);
+        for (const [m, b] of old.slice(0, meshGPU.size - MAX_MESHES)) freeMesh(m, b);
+      }
+      if (textures.size > MAX_TEXTURES) {
+        const live = new Set(view.scene.flatMap((s) => [s.tex, s.norm, s.mr, s.occ, s.emis]).filter(Boolean));
+        const old = [...textures].filter(([, t]) => !live.has(t.url) && t.ready).sort((a, b) => a[1].used - b[1].used);
+        for (const [k, t] of old.slice(0, textures.size - MAX_TEXTURES)) { gl.deleteTexture(t.tex); textures.delete(k); stats.texturesFreed++; stats.bytes -= t.bytes || 0; }
+      }
+      // And a budget in bytes (meshes and pictures together): past it, the longest unused go first.
+      if (stats.bytes > MAX_BYTES) {
+        const liveMeshes = new Set(view.scene.map((s) => s.mesh));
+        const liveUrls = new Set(view.scene.flatMap((s) => [s.tex, s.norm, s.mr, s.occ, s.emis]).filter(Boolean));
+        const candidates = [
+          ...[...meshGPU].filter(([m]) => !liveMeshes.has(m)).map(([m, b]) => ({ used: b.used, free: () => freeMesh(m, b) })),
+          ...[...textures].filter(([, t]) => t.ready && !liveUrls.has(t.url)).map(([k, t]) => ({ used: t.used, free: () => { gl.deleteTexture(t.tex); textures.delete(k); stats.texturesFreed++; stats.bytes -= t.bytes || 0; } })),
+        ].sort((a, b) => a.used - b.used);
+        for (const c of candidates) { if (stats.bytes <= MAX_BYTES * 0.8) break; c.free(); }
+      }
+    };
+    view.stats = () => ({ ...stats, meshesHeld: meshGPU.size, texturesHeld: textures.size, megabytes: Math.round(stats.bytes / 1048576 * 10) / 10 });
     const indexBuffers = new WeakMap();
     const indexBuffer = (arr) => {
       let b = indexBuffers.get(arr);
       if (!b) { b = { buf: gl.createBuffer(), count: arr.length }; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.buf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, arr, gl.STATIC_DRAW); indexBuffers.set(arr, b); }
       return b;
     };
+    // ---- the skeleton and its motion ----
+    // view.rig(bones): the figure's bones ({ name, parent, head }); view.move(name): a motion from
+    // MOTIONS, or null to stand still. Each frame the motion gives some bones a turn about their head;
+    // a bone's matrix is its parent's, then that turn: the bind pose is the stance the figure is built in.
+    let bones = null, boneMats = new Float32Array(BONES * 16), still = true;
+    const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    for (let b = 0; b < BONES; b++) boneMats.set(IDENTITY, b * 16);
+    view.rig = (list) => { bones = list && list.length < BONES ? list : null; view.boneIndex = new Map((bones || []).map((b, k) => [b.name, k])); pose(0); request(); };
+    view.boneIndex = new Map();
+    view.move = (name) => { view.motion = name && MOTIONS[name] ? name : null; view.motionStart = performance.now(); if (!view.motion) pose(0); request(); };
+    function pose(t) {
+      boneMats = new Float32Array(BONES * 16);
+      for (let b = 0; b < BONES; b++) boneMats.set(IDENTITY, b * 16);
+      still = true;
+      // A motion plays only when the reader picks one (and stops when they pick Still), so it plays
+      // under reduced motion too: it was asked for.
+      if (!bones || !view.motion) return;
+      const turns = MOTIONS[view.motion](t);
+      const world = [];
+      bones.forEach((bone, k) => {
+        const parent = bone.parent >= 0 ? world[bone.parent] : IDENTITY;
+        const r = turns[bone.name];
+        let local = IDENTITY;
+        if (r) {
+          const h = bone.head, R = rotation(r);
+          local = matMul(matMul(translate(h), R), translate([-h[0], -h[1], -h[2]]));
+        }
+        const m = r ? matMul(parent, local) : parent;
+        world[k] = m;
+        boneMats.set(m, k * 16);
+      });
+      still = false;
+    }
+    view.pose = pose;
+    view.boneMatrix = (k) => Array.from(boneMats.subarray(k * 16, k * 16 + 16));
     const drawMesh = (item, puff, alpha, mode) => {
       if (item.mesh.i instanceof Uint32Array && !uints) return;
       const b = upload(item.mesh);
+      uploadSkin(item.mesh, b);
       gl.bindBuffer(gl.ARRAY_BUFFER, b.p); gl.enableVertexAttribArray(loc.p); gl.vertexAttribPointer(loc.p, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, b.n); gl.enableVertexAttribArray(loc.n); gl.vertexAttribPointer(loc.n, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, b.uv); gl.enableVertexAttribArray(loc.uv); gl.vertexAttribPointer(loc.uv, 2, gl.FLOAT, false, 0, 0);
+      // Bones: the mesh's own, else one bone for the whole part (item.bone), else the one that never moves.
+      if (loc.j >= 0) {
+        if (b.j) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, b.j); gl.enableVertexAttribArray(loc.j); gl.vertexAttribPointer(loc.j, 4, gl.UNSIGNED_BYTE, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, b.w); gl.enableVertexAttribArray(loc.w); gl.vertexAttribPointer(loc.w, 4, gl.UNSIGNED_BYTE, true, 0, 0);
+        } else {
+          const one = typeof item.bone === 'string' ? view.boneIndex.get(item.bone) : item.bone;
+          gl.disableVertexAttribArray(loc.j); gl.disableVertexAttribArray(loc.w);
+          gl.vertexAttrib4f(loc.j, Number.isInteger(one) ? one : BONES - 1, 0, 0, 0);
+          gl.vertexAttrib4f(loc.w, 1, 0, 0, 0);
+        }
+      }
       // Some meshes draw only part of their triangles (the body under clothes): their own index list.
       const indices = item.indices ? indexBuffer(item.indices) : null;
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices ? indices.buf : b.i);
-      const tex = item.tex ? texture(item.tex) : null;
+      const tex = item.tex ? texture(item.tex, item.sampler) : null;
       gl.uniform1f(loc.uTexMode, tex ? (item.texMode ?? 1) : 0);
       gl.uniform1f(loc.uLum, item.lum ?? 0.5);
       gl.uniform1f(loc.uCut, item.cut ?? 0);
+      gl.uniform1f(loc.uBlend, item.blend ? 1 : 0);
       gl.uniform1f(loc.uClip, item.clip ?? 99);
       gl.uniform1f(loc.uClipLow, item.clipLow ?? -99);
-      if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc.uTex, 0); }
-      const norm = item.norm && view.normalMaps && item.mesh.uv ? texture(item.norm) : null;
+      gl.uniform1i(loc.uTex, 0); gl.uniform1i(loc.uNorm, 1); gl.uniform1i(loc.uMR, 2); gl.uniform1i(loc.uOcc, 3); gl.uniform1i(loc.uEmis, 4);
+      if (tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); }
+      // Material: a supplied model's own factors and maps; the Wardrobe's garments name theirs
+      // (rough, metal); older callers pass a single shine, turned into the nearest pair.
+      const shine = item.shine ?? 0.12;
+      const rough = item.rough ?? (shine >= 0.85 ? 0.32 : shine >= 0.5 ? 0.3 : shine >= 0.3 ? 0.45 : shine >= 0.15 ? 0.6 : 0.85);
+      const metal = item.metal ?? (shine >= 0.85 ? 1 : 0);
+      gl.uniform1f(loc.uRough, rough); gl.uniform1f(loc.uMetal, metal);
+      const map = (url, unit) => { const t = url && item.mesh.uv ? texture(url, item.sampler) : null; if (t) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); } return t; };
+      const norm = view.normalMaps ? map(item.norm, 1) : null;
       gl.uniform1f(loc.uNormOn, norm ? (item.normScale ?? 1) || 1e-3 : 0);
-      gl.uniform1i(loc.uNorm, 1);
-      if (norm) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, norm); gl.activeTexture(gl.TEXTURE0); }
+      gl.uniform1f(loc.uMROn, map(item.mr, 2) ? 1 : 0);
+      gl.uniform1f(loc.uOccOn, map(item.occ, 3) ? (item.occStrength ?? 1) : 0);
+      const emis = item.emissive && (item.emissive[0] || item.emissive[1] || item.emissive[2]);
+      gl.uniform1f(loc.uEmisOn, emis ? (map(item.emis, 4) ? 1 : item.emis ? -1 : 0) : -1);
+      gl.uniform3fv(loc.uEmisColor, item.emissive || [0, 0, 0]);
+      gl.activeTexture(gl.TEXTURE0);
       gl.uniform3fv(loc.uColor, item.color || [0.6, 0.6, 0.6]);
-      gl.uniform1f(loc.uShine, item.shine ?? 0.12);
+      gl.uniform3fv(loc.uFlat, item.flat || [0, 0, 0]);
       gl.uniform1f(loc.uPuff, puff);
       gl.uniform1f(loc.uAlpha, alpha);
-      gl.uniform1f(loc.uMode, mode);
+      gl.uniform1f(loc.uMode, item.depth ? (item.frontOnly ? 5 : 4) : item.flat ? (item.frontOnly ? 3 : 2) : mode);
       gl.drawElements(gl.TRIANGLES, indices ? indices.count : b.count, b.type, 0);
     };
     function draw(now) {
       raf = 0;
       if (dead || !gl) return;
+      frame++;
       const dpr = Math.min(window.devicePixelRatio || 1, 2) * view.sharp;
       const w = Math.max(Math.round(canvas.clientWidth * dpr), 2), h = Math.max(Math.round(canvas.clientHeight * dpr), 2);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -313,23 +535,32 @@
       gl.uniform3fv(loc.uEye, eye);
       const L = LIGHTS[view.light] || LIGHTS.studio;
       gl.uniform3fv(loc.uKey, L.key); gl.uniform3fv(loc.uFill, L.fill); gl.uniform3fv(loc.uSky, L.sky); gl.uniform3fv(loc.uGround, L.ground); gl.uniform3fv(loc.uRim, L.rim);
+      if (view.motion && bones && view.skinning) { pose((now - view.motionStart) / 1000); moving = true; }
+      if (view.skinning && loc.uBones) gl.uniformMatrix4fv(loc.uBones, false, boneMats);
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       if (view.shadow) { gl.depthMask(false); drawMesh({ mesh: GROUND }, 0, 1, 1); gl.depthMask(true); }
-      const fading = [];
+      const fading = [], blended = [];
       for (const item of view.scene) {
         // A garment that was just put on eases in: a touch puffed out, and see-through, for a moment.
         const age = item.born && !reduced() ? Math.min((now - item.born) / 260, 1) : 1;
-        if (age < 1) { fading.push([item, age]); moving = true; } else if ((item.alpha ?? 1) < 1) fading.push([item, 1]); else drawMesh(item, item.puff || 0, 1, 0);
+        if (age < 1) { fading.push([item, age]); moving = true; } else if (item.blend) blended.push(item); else if ((item.alpha ?? 1) < 1) fading.push([item, 1]); else drawMesh(item, item.puff || 0, 1, 0);
       }
+      // See-through materials (glTF BLEND) after everything solid, furthest first, without hiding
+      // what is behind them from later ones.
+      const far = (item) => { const c = [0, 1, 2].map((a) => (item.mesh.lo[a] + item.mesh.hi[a]) / 2); return -((c[0] - eye[0]) ** 2 + (c[1] - eye[1]) ** 2 + (c[2] - eye[2]) ** 2); };
+      blended.sort((a, b) => far(a) - far(b));
+      gl.depthMask(false);
+      for (const item of blended) drawMesh(item, item.puff || 0, item.alpha ?? 1, 0);
+      gl.depthMask(true);
       for (const [item, age] of fading) drawMesh(item, (item.puff || 0) + (1 - age) * 0.02, (item.alpha ?? 1) * (0.25 + 0.75 * age), 0);
       if (moving) request();
     }
     const request = () => { if (!raf && !dead) raf = requestAnimationFrame(draw); };
     view.request = request;
-    view.set = (scene) => { view.scene = scene; request(); };
+    view.set = (scene) => { view.scene = scene; if (gl) trim(); request(); };
     view.look = (name) => {
       if (name === 'reset') Object.assign(view.target, view.home);
       else if (name in VIEWS) {
@@ -353,6 +584,17 @@
       request();
     };
     view.drawNow = () => draw(performance.now());
+    /** Draws now and returns the canvas's pixels (RGBA, bottom row first), for measuring. */
+    view.pixels = () => {
+      if (!gl) return null;
+      const keep = view.shadow; view.shadow = false;
+      draw(performance.now());
+      view.shadow = keep;
+      const out = new Uint8Array(canvas.width * canvas.height * 4);
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, out);
+      request();
+      return { data: out, width: canvas.width, height: canvas.height };
+    };
     /** Look at one part of a figure `tall` metres high: full, face, upper, lower or feet. */
     view.inspect = (part, tall) => {
       // Each view looks a little above its subject, so the figure sits below the buttons at the top of the stage.
@@ -379,12 +621,28 @@
       for (const u of urls) texture(u);
       return Promise.all(urls.map((u) => textures.get(u).loaded));
     };
+    /** Resolves once every picture these parts use (base colour and every map, with its sampler) is
+        loaded into this viewer, so a snapshot is never taken with one missing. */
+    view.partsReady = (parts) => {
+      if (!gl) return Promise.resolve();
+      const jobs = [];
+      for (const p of parts) for (const url of [p.tex, p.norm, p.mr, p.occ, p.emis]) {
+        if (!url) continue;
+        texture(url, p.sampler);
+        jobs.push(textures.get(texKey(url, p.sampler)).loaded);
+      }
+      return Promise.all(jobs);
+    };
     view.destroy = () => { dead = true; cancelAnimationFrame(raf); observer?.disconnect(); };
     let observer = null;
     if (interactive) {
       const pointers = new Map();
       let pinch = 0;
-      canvas.addEventListener('pointerdown', (e) => { pointers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-turning'); });
+      canvas.addEventListener('pointerdown', (e) => {
+        pointers.set(e.pointerId, [e.clientX, e.clientY]);
+        try { canvas.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer knows: turning still works */ }
+        canvas.classList.add('is-turning');
+      });
       const up = (e) => { pointers.delete(e.pointerId); pinch = 0; if (!pointers.size) canvas.classList.remove('is-turning'); };
       canvas.addEventListener('pointerup', up);
       canvas.addEventListener('pointercancel', up);
@@ -432,7 +690,7 @@
       for (const part of parts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], part.mesh.lo[a]); hi[a] = Math.max(hi[a], part.mesh.hi[a]); }
       thumbView.frame(lo, hi);
       thumbView.scene = parts;
-      await thumbView.texturesReady(parts.map((p) => p.tex).filter(Boolean));
+      await thumbView.partsReady(parts);
       thumbView.drawNow();
       try { return thumbCanvasEl.toDataURL('image/png'); } catch { return ''; }
     });
@@ -461,7 +719,7 @@
 
   // ---------- the MakeHuman bodies and clothes (ui/models/wardrobe, scripts/make_wardrobe_models.py) ----------
   const MODEL_DIR = '/models/wardrobe';
-  const manifests = new Map(), parts = new Map();
+  const manifests = new Map(), partCache = lru(260);
   /** A character's list of parts: { who, height, body, parts: {id: entry}, joints }. */
   function loadManifest(who) {
     if (!manifests.has(who)) manifests.set(who, fetch(`${MODEL_DIR}/${who}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
@@ -492,10 +750,72 @@
     }
     return { p, n, uv, i: idx, lo, hi };
   }
-  function loadPart(who, file) {
+  /** A small cache that forgets what was used longest ago once it holds `max` things. */
+  function lru(max, forget = () => {}) {
+    const m = new Map();
+    return {
+      get(k) { if (!m.has(k)) return undefined; const v = m.get(k); m.delete(k); m.set(k, v); return v; },
+      set(k, v) { m.delete(k); m.set(k, v); while (m.size > max) { const [old, ov] = m.entries().next().value; m.delete(old); forget(ov, old); } },
+      has: (k) => m.has(k), delete: (k) => m.delete(k), get size() { return m.size; },
+    };
+  }
+  /** One HQS1 skin file: per point four bone numbers and four weights (bytes). */
+  function readSkin(buf, count) {
+    const head = new DataView(buf);
+    if (head.getUint32(0, true) !== 0x31535148 || head.getUint32(4, true) !== count) throw new Error('the skin file does not match its mesh');
+    return { j: new Uint8Array(buf, 8, count * 4), w: new Uint8Array(buf, 8 + count * 4, count * 4) };
+  }
+  /** A part's mesh; with `skinFile` its bones and weights follow (mesh.skin), without holding it up. */
+  function loadPart(who, file, skinFile) {
     const key = `${who}/${file}`;
-    if (!parts.has(key)) parts.set(key, fetch(`${MODEL_DIR}/${key}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then(readHQM2));
-    return parts.get(key);
+    let job = partCache.get(key);
+    if (!job) {
+      job = fetch(`${MODEL_DIR}/${key}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then(readHQM2);
+      job.catch(() => partCache.delete(key));
+      partCache.set(key, job);
+    }
+    if (skinFile) job.then((mesh) => loadSkin(who, skinFile, mesh)).catch(() => {});
+    return job;
+  }
+  const skinJobs = new Map();
+  /** Fetches a part's bones and weights once and hangs them on the mesh. Resolves to the mesh. */
+  function loadSkin(who, file, mesh) {
+    if (mesh.skin) return Promise.resolve(mesh);
+    const key = `${who}/${file}`;
+    if (!skinJobs.has(key)) {
+      skinJobs.set(key, fetch(`${MODEL_DIR}/${key}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); })
+        .then((buf) => { mesh.skin = readSkin(buf, mesh.p.length / 3); return mesh; })
+        .catch((err) => { skinJobs.delete(key); throw err; }));
+    }
+    return skinJobs.get(key);
+  }
+  // Weights for a garment that has none of its own (a model the reader supplies): each point takes
+  // the bones of the nearest point of the body, as it stands in the bind pose, so the garment moves
+  // with the figure. A grid of the body's points keeps the search short.
+  function borrowSkin(mesh, body) {
+    if (mesh.skin || !body?.skin) return false;
+    const cell = 0.04, grid = new Map();
+    const bp = body.p, n = bp.length / 3;
+    const keyOf = (x, y, z) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
+    for (let k = 0; k < n; k++) { const key = keyOf(bp[k * 3], bp[k * 3 + 1], bp[k * 3 + 2]); let c = grid.get(key); if (!c) grid.set(key, c = []); c.push(k); }
+    const count = mesh.p.length / 3, j = new Uint8Array(count * 4), w = new Uint8Array(count * 4);
+    for (let k = 0; k < count; k++) {
+      const x = mesh.p[k * 3], y = mesh.p[k * 3 + 1], z = mesh.p[k * 3 + 2];
+      let best = -1, bestD = Infinity;
+      for (let r = 1; r <= 4 && best < 0; r++) {
+        const cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
+        for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) {
+          for (const q of grid.get(`${cx + a},${cy + b},${cz + c}`) || []) {
+            const d = (bp[q * 3] - x) ** 2 + (bp[q * 3 + 1] - y) ** 2 + (bp[q * 3 + 2] - z) ** 2;
+            if (d < bestD) { bestD = d; best = q; }
+          }
+        }
+      }
+      if (best < 0) { j[k * 4] = BONES - 1; w[k * 4] = 255; continue; }
+      j.set(body.skin.j.subarray(best * 4, best * 4 + 4), k * 4); w.set(body.skin.w.subarray(best * 4, best * 4 + 4), k * 4);
+    }
+    mesh.skin = { j, w, borrowed: true };
+    return true;
   }
   /** The body's triangles less those in `runs` ([start, count, ...] lists of triangles to hide). */
   const bodyCache = new Map();
@@ -511,6 +831,64 @@
     for (let t = 0; t < tris; t++) if (!hidden[t]) { out[o++] = mesh.i[t * 3]; out[o++] = mesh.i[t * 3 + 1]; out[o++] = mesh.i[t * 3 + 2]; }
     if (bodyCache.size > 40) bodyCache.clear();
     bodyCache.set(key, out);
+    return out;
+  }
+  // ---------- a garment hidden under another ----------
+  // The triangles of an inner garment (a sweater) that lie under an outer one (a jacket) are not
+  // drawn, as the body's are not under clothes: where the two were cut for different bodies the
+  // inner one can break through the outer in patches, and nothing of it should show there. A point of
+  // the inner garment counts as covered when the outer cloth is within 8 cm of it, it is no more than
+  // 5 cm outside that cloth (a ribbed hem stands out past a tight waist), and it is more than 3 cm from the outer garment's open edges (collar,
+  // cuffs, hem), so a collar or a cuff that shows past a jacket still shows. A triangle is hidden when
+  // all three of its points are covered. Worked out in the bind pose; both garments move with the
+  // same bones, so it holds as the figure moves.
+  const coverCache = new Map();
+  function coveredIndices(inner, outer, key, { reach = 0.08, outside = 0.05, edge = 0.03 } = {}) {
+    if (coverCache.has(key)) return coverCache.get(key);
+    const op = outer.p, on = outer.n, oc = op.length / 3;
+    const cell = 0.03, grid = new Map();
+    const cellOf = (x, y, z) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
+    for (let k = 0; k < oc; k++) { const c = cellOf(op[k * 3], op[k * 3 + 1], op[k * 3 + 2]); let l = grid.get(c); if (!l) grid.set(c, l = []); l.push(k); }
+    // The outer garment's open edges: edges used by one triangle, once points in the same place
+    // (split at the picture's seams) are counted as one.
+    const weld = new Map(), id = new Int32Array(oc);
+    for (let k = 0; k < oc; k++) { const q = `${Math.round(op[k * 3] * 1000)},${Math.round(op[k * 3 + 1] * 1000)},${Math.round(op[k * 3 + 2] * 1000)}`; if (!weld.has(q)) weld.set(q, weld.size); id[k] = weld.get(q); }
+    const uses = new Map();
+    for (let t = 0; t < outer.i.length; t += 3) for (let e = 0; e < 3; e++) {
+      const a = id[outer.i[t + e]], b = id[outer.i[t + (e + 1) % 3]];
+      const k = a < b ? `${a}_${b}` : `${b}_${a}`;
+      uses.set(k, (uses.get(k) || 0) + 1);
+    }
+    const open = [];
+    const firstOf = new Map(); for (let k = 0; k < oc; k++) if (!firstOf.has(id[k])) firstOf.set(id[k], k);
+    for (const [k, n] of uses) if (n === 1) for (const w of k.split('_')) open.push(firstOf.get(Number(w)));
+    const near = (x, y, z, r, test) => {
+      const R = Math.ceil(r / cell), cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
+      for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) for (let c = -R; c <= R; c++) for (const q of grid.get(`${cx + a},${cy + b},${cz + c}`) || []) test(q);
+    };
+    const openGrid = new Map();
+    for (const k of open) { const c = cellOf(op[k * 3], op[k * 3 + 1], op[k * 3 + 2]); let l = openGrid.get(c); if (!l) openGrid.set(c, l = []); l.push(k); }
+    const nearOpen = (x, y, z) => {
+      const R = Math.ceil(edge / cell), cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
+      for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) for (let c = -R; c <= R; c++) for (const q of openGrid.get(`${cx + a},${cy + b},${cz + c}`) || []) {
+        if ((op[q * 3] - x) ** 2 + (op[q * 3 + 1] - y) ** 2 + (op[q * 3 + 2] - z) ** 2 < edge * edge) return true;
+      }
+      return false;
+    };
+    const ip = inner.p, ic = ip.length / 3, covered = new Uint8Array(ic);
+    for (let k = 0; k < ic; k++) {
+      const x = ip[k * 3], y = ip[k * 3 + 1], z = ip[k * 3 + 2];
+      let best = -1, bestD = reach * reach;
+      near(x, y, z, reach, (q) => { const d = (op[q * 3] - x) ** 2 + (op[q * 3 + 1] - y) ** 2 + (op[q * 3 + 2] - z) ** 2; if (d < bestD) { bestD = d; best = q; } });
+      if (best < 0) continue;
+      const s = (x - op[best * 3]) * on[best * 3] + (y - op[best * 3 + 1]) * on[best * 3 + 1] + (z - op[best * 3 + 2]) * on[best * 3 + 2];
+      if (s < outside && !nearOpen(op[best * 3], op[best * 3 + 1], op[best * 3 + 2])) covered[k] = 1;
+    }
+    const src = inner.i, keep = [];
+    for (let t = 0; t < src.length; t += 3) if (!(covered[src[t]] && covered[src[t + 1]] && covered[src[t + 2]])) keep.push(src[t], src[t + 1], src[t + 2]);
+    const out = src instanceof Uint32Array ? new Uint32Array(keep) : new Uint16Array(keep);
+    if (coverCache.size > 60) coverCache.delete(coverCache.keys().next().value);
+    coverCache.set(key, out);
     return out;
   }
   /** The average brightness of a picture, so a garment drawn in another colour keeps its own light and shade. */
@@ -638,12 +1016,32 @@
           }
         }
         if (uv) mesh.uv = uv;
+        // Bones, where the model was rigged to the Wardrobe's own skeleton (bone names as MakeHuman's
+        // game-engine rig): its weights are used as they are. Otherwise the Wardrobe lends it the
+        // body's (borrowSkin) when it is worn.
+        const skin = node.skin !== undefined ? json.skins?.[node.skin] : null;
+        if (skin && prim.attributes.JOINTS_0 !== undefined && prim.attributes.WEIGHTS_0 !== undefined) {
+          const names = skin.joints.map((n) => json.nodes[n]?.name);
+          const J = read(prim.attributes.JOINTS_0).data, Wt = read(prim.attributes.WEIGHTS_0).data;
+          mesh.skinNames = names; mesh.skinJ = J; mesh.skinW = Wt;
+        }
+        // The material as glTF describes it (metal-roughness): factors, the five pictures, how
+        // see-through it is, and how its pictures are sampled.
         const mat = json.materials?.[prim.material] || {}, pbr = mat.pbrMetallicRoughness || {};
         const f = pbr.baseColorFactor || [1, 1, 1, 1];
         const tex = pbr.baseColorTexture ? picture(pbr.baseColorTexture.index) : null;
-        const norm = mat.normalTexture ? picture(mat.normalTexture.index) : null;
-        parts.push({ mesh, color: [f[0], f[1], f[2]], tex, texMode: tex ? 1 : 0, norm, normScale: mat.normalTexture?.scale ?? 1, cut: mat.alphaMode === 'MASK' ? (mat.alphaCutoff ?? 0.5) : mat.alphaMode === 'BLEND' ? 0.1 : 0,
-          shine: Math.max(0.04, (1 - (pbr.roughnessFactor ?? 0.8)) * 0.6 + (pbr.metallicFactor ?? 0) * 0.4), skinned: node.skin !== undefined });
+        const samplerOf = (info) => json.samplers?.[json.textures?.[info?.index]?.sampler] || null;
+        const mode = mat.alphaMode || 'OPAQUE';
+        const strength = mat.extensions?.KHR_materials_emissive_strength?.emissiveStrength ?? 1;
+        parts.push({
+          mesh, color: [f[0], f[1], f[2]], tex, texMode: tex ? 1 : 0, sampler: samplerOf(pbr.baseColorTexture),
+          rough: pbr.roughnessFactor ?? 1, metal: pbr.metallicFactor ?? 1, mr: pbr.metallicRoughnessTexture ? picture(pbr.metallicRoughnessTexture.index) : null,
+          norm: mat.normalTexture ? picture(mat.normalTexture.index) : null, normScale: mat.normalTexture?.scale ?? 1,
+          occ: mat.occlusionTexture ? picture(mat.occlusionTexture.index) : null, occStrength: mat.occlusionTexture?.strength ?? 1,
+          emis: mat.emissiveTexture ? picture(mat.emissiveTexture.index) : null, emissive: (mat.emissiveFactor || [0, 0, 0]).map((x) => x * strength),
+          cut: mode === 'MASK' ? (mat.alphaCutoff ?? 0.5) : 0, blend: mode === 'BLEND', alpha: mode === 'BLEND' ? f[3] : 1,
+          doubleSided: Boolean(mat.doubleSided), skinned: node.skin !== undefined,
+        });
       }
       for (const child of node.children || []) walk(child, m);
     };
@@ -652,21 +1050,56 @@
     const roots = json.scenes?.[json.scene ?? 0]?.nodes || (json.nodes || []).map((_, i) => i).filter((i) => !children.has(i));
     for (const r of roots) walk(r, identity);
     if (!parts.length) throw new Error('the GLB has no triangle meshes');
+    parts.urls = [...images.values()];
     return parts;
   }
-  const glbs = new Map();
-  /** The parts of a GLB at `url`, moved to fit: fit is { scale, offset: [x, y, z] } (both optional). */
-  function loadGLB(url, fit = {}) {
+  /** Gives a model's parts the skeleton's own bone numbers where its bones are named as the
+      Wardrobe's (MakeHuman game-engine). Parts whose bones do not all match are left to borrowSkin. */
+  function useOwnSkin(parts, boneIndex) {
+    for (const part of parts) {
+      const m = part.mesh;
+      if (!m.skinNames || m.skin) continue;
+      const map = m.skinNames.map((n) => boneIndex.get(n));
+      const count = m.p.length / 3, j = new Uint8Array(count * 4), w = new Uint8Array(count * 4);
+      let ok = true;
+      for (let k = 0; k < count * 4 && ok; k++) {
+        const weight = m.skinW[k];
+        if (weight <= 0) continue;
+        const b = map[m.skinJ[k]];
+        if (b === undefined) ok = false; else { j[k] = b; w[k] = Math.round(weight * 255); }
+      }
+      if (ok) m.skin = { j, w, own: true };
+    }
+    return parts;
+  }
+  // Supplied models in memory: the 24 used most recently (pictures let go of with them). The same file
+  // under two names is read once (by its SHA-256), and a file whose SHA-256 is not the one its list
+  // records is refused.
+  const glbs = lru(24, (job) => job.then((parts) => { for (const u of parts.urls || []) URL.revokeObjectURL(u); }).catch(() => {}));
+  const glbByHash = new Map();
+  const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  async function digest(buf) {
+    try { return crypto?.subtle ? hex(await crypto.subtle.digest('SHA-256', buf)) : ''; } catch { return ''; }
+  }
+  /** The parts of a GLB at `url`, moved to fit: fit is { scale, offset: [x, y, z] } (both optional);
+      `sha256`, if given, must match the file. */
+  function loadGLB(url, fit = {}, sha256 = '') {
     const key = `${url}|${JSON.stringify(fit)}`;
     if (!glbs.has(key)) {
-      glbs.set(key, fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((buf) => {
+      glbs.set(key, fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then(async (buf) => {
+        const sum = await digest(buf);
+        if (sha256 && sum && sum !== sha256.toLowerCase()) throw new Error('the file is not the one its list describes (SHA-256 differs)');
+        const same = sum && glbByHash.get(`${sum}|${JSON.stringify(fit)}`);
+        if (same) return same;
         const parts = readGLB(buf);
+        parts.sha256 = sum;
         const s = Number(fit.scale) || 1, o = Array.isArray(fit.offset) ? fit.offset : [0, 0, 0];
         for (const part of parts) {
           const p = part.mesh.p;
           for (let k = 0; k < p.length; k += 3) { p[k] = p[k] * s + (o[0] || 0); p[k + 1] = p[k + 1] * s + (o[1] || 0); p[k + 2] = p[k + 2] * s + (o[2] || 0); }
           for (let a = 0; a < 3; a++) { part.mesh.lo[a] = part.mesh.lo[a] * s + (o[a] || 0); part.mesh.hi[a] = part.mesh.hi[a] * s + (o[a] || 0); }
         }
+        if (sum) { glbByHash.set(`${sum}|${JSON.stringify(fit)}`, parts); if (glbByHash.size > 48) glbByHash.delete(glbByHash.keys().next().value); }
         return parts;
       }));
       glbs.get(key).catch(() => glbs.delete(key));
@@ -674,5 +1107,5 @@
     return glbs.get(key);
   }
 
-  window.Wardrobe3D = { createView, thumbnail, loadStatue, LIGHTS, finish, torus, ellipsoid, merge, box, loadManifest, loadPart, bodyIndices, pictureLum, MODEL_DIR, readGLB, loadGLB };
+  window.Wardrobe3D = { createView, thumbnail, loadStatue, LIGHTS, MOTIONS, finish, torus, ellipsoid, merge, box, loadManifest, loadPart, loadSkin, borrowSkin, useOwnSkin, bodyIndices, coveredIndices, pictureLum, MODEL_DIR, readGLB, loadGLB };
 }());
