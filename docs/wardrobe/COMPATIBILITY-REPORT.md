@@ -7,8 +7,8 @@ A figure is the share of the inner points under a cloth (more than 2.5 cm from i
 
 | Character | Parts | Garments with skin showing above 3% | Layer pairs | Pairs above 3% | Broken files |
 |---|---:|---:|---:|---:|---:|
-| Jason | 117 | 8 | 597 | 287 | 0 |
-| Lucia | 117 | 9 | 618 | 272 | 0 |
+| Jason | 117 | 7 | 599 | 279 | 0 |
+| Lucia | 117 | 6 | 623 | 272 | 0 |
 
 Other rules the page applies, checked by the page test (`scripts/ci_pages.mjs`) rather than here: one item per slot; a piece for one character is refused for the other; gloves and a watch take each other off; hair is cut off under a hat (not under a visor); tall boots go over trousers; with no top or bottoms a base layer is worn.
 
@@ -20,109 +20,109 @@ Other rules the page applies, checked by the page test (`scripts/ci_pages.mjs`) 
 
 | Garment | Slot | Body points near it | Outside the cloth | Share |
 |---|---|---:|---:|---:|
-| blazer-black | outer | 96 | 6 | 6.2% ⚠ |
-| blazer-fitted | outer | 32 | 0 | 0.0% |
-| blazer-navy | outer | 47 | 1 | 2.1% |
-| blouse-lace | top | 1611 | 32 | 2.0% |
-| blouse-office | top | 155 | 19 | 12.3% ⚠ |
+| blazer-black | outer | 87 | 6 | 6.9% ⚠ |
+| blazer-fitted | outer | 23 | 0 | 0.0% |
+| blazer-navy | outer | 54 | 4 | 7.4% ⚠ |
+| blouse-lace | top | 1611 | 24 | 1.5% |
+| blouse-office | top | 159 | 11 | 6.9% ⚠ |
 | cami | top | 20 | 0 | 0.0% |
 | camisole-print | top | 98 | 0 | 0.0% |
 | cargo | bottom | 344 | 0 | 0.0% |
-| coat-long | outer | 1168 | 16 | 1.4% |
-| crop-highneck | top | 41 | 0 | 0.0% |
-| crop-sleeveless | top | 38 | 0 | 0.0% |
-| crop-tee | top | 195 | 0 | 0.0% |
-| hoodie-zip | outer | 1334 | 83 | 6.2% ⚠ |
-| jeans-bootcut | bottom | 1218 | 2 | 0.2% |
+| coat-long | outer | 1186 | 5 | 0.4% |
+| crop-highneck | top | 38 | 0 | 0.0% |
+| crop-sleeveless | top | 34 | 0 | 0.0% |
+| crop-tee | top | 191 | 2 | 1.0% |
+| hoodie-zip | outer | 1319 | 44 | 3.3% ⚠ |
+| jeans-bootcut | bottom | 1198 | 2 | 0.2% |
 | jeans-classic | bottom | 28 | 0 | 0.0% |
 | jeans-light | bottom | 66 | 0 | 0.0% |
-| jeans-straight | bottom | 1331 | 2 | 0.2% |
-| keyhole-tank | top | 88 | 0 | 0.0% |
+| jeans-straight | bottom | 1311 | 2 | 0.2% |
+| keyhole-tank | top | 90 | 0 | 0.0% |
 | leggings | bottom | 14 | 0 | 0.0% |
-| muscle-tee | top | 172 | 0 | 0.0% |
-| polo | top | 1483 | 11 | 0.7% |
-| puffer | outer | 133 | 19 | 14.3% ⚠ |
-| shirt-button | top | 293 | 0 | 0.0% |
+| muscle-tee | top | 174 | 0 | 0.0% |
+| polo | top | 1483 | 7 | 0.5% |
+| puffer | outer | 112 | 19 | 17.0% ⚠ |
+| shirt-button | top | 296 | 0 | 0.0% |
 | shirt-check | top | 547 | 38 | 6.9% ⚠ |
-| shirt-stripe-crop | top | 468 | 0 | 0.0% |
+| shirt-stripe-crop | top | 464 | 0 | 0.0% |
 | shorts-chain | bottom | 714 | 0 | 0.0% |
 | shorts-denim | bottom | 53 | 0 | 0.0% |
 | shorts-denim-cut | bottom | 32 | 0 | 0.0% |
 | shorts-swim | bottom | 504 | 0 | 0.0% |
-| skirt-denim | bottom | 257 | 0 | 0.0% |
+| skirt-denim | bottom | 254 | 0 | 0.0% |
 | skirt-denim-short | bottom | 213 | 0 | 0.0% |
-| skirt-midi | bottom | 573 | 1 | 0.2% |
+| skirt-midi | bottom | 573 | 0 | 0.0% |
 | skirt-mini | bottom | 364 | 0 | 0.0% |
-| skirt-pencil | bottom | 800 | 5 | 0.6% |
-| skirt-plaid | bottom | 372 | 6 | 1.6% |
+| skirt-pencil | bottom | 800 | 0 | 0.0% |
+| skirt-plaid | bottom | 371 | 7 | 1.9% |
 | skirt-suit | bottom | 60 | 0 | 0.0% |
 | suit-jacket | outer | 56 | 8 | 14.3% ⚠ |
 | suit-trousers | bottom | 60 | 0 | 0.0% |
-| sweater-cable | top | 2147 | 1 | 0.0% |
+| sweater-cable | top | 2143 | 1 | 0.0% |
 | sweater-knit | top | 252 | 0 | 0.0% |
-| tank-fitted | top | 734 | 0 | 0.0% |
+| tank-fitted | top | 737 | 0 | 0.0% |
 | tank-rib | top | 24 | 0 | 0.0% |
 | tank-vest | top | 117 | 0 | 0.0% |
 | tee-camo | top | 186 | 0 | 0.0% |
-| tee-crew | top | 536 | 0 | 0.0% |
-| tee-fitted | top | 24 | 1 | 4.2% ⚠ |
-| tee-tucked | top | 1515 | 0 | 0.0% |
-| top-offshoulder | top | 1292 | 16 | 1.2% |
-| top-retro | top | 6 | 0 | 0.0% |
-| trousers-dark | bottom | 1223 | 0 | 0.0% |
-| trousers-worn | bottom | 28 | 1 | 3.6% ⚠ |
-| tube-top | top | 54 | 0 | 0.0% |
-| vneck-cami | top | 14 | 0 | 0.0% |
+| tee-crew | top | 538 | 0 | 0.0% |
+| tee-fitted | top | 24 | 0 | 0.0% |
+| tee-tucked | top | 1506 | 0 | 0.0% |
+| top-offshoulder | top | 1302 | 6 | 0.5% |
+| top-retro | top | 8 | 0 | 0.0% |
+| trousers-dark | bottom | 1203 | 0 | 0.0% |
+| trousers-worn | bottom | 26 | 0 | 0.0% |
+| tube-top | top | 46 | 0 | 0.0% |
+| vneck-cami | top | 16 | 0 | 0.0% |
 
-8 garment(s) above 3%.
+7 garment(s) above 3%.
 
 ### Layers
 
-597 pairs measured (each top under each jacket, each pair of bottoms under each top). 287 above 3%.
+599 pairs measured (each top under each jacket, each pair of bottoms under each top). 279 above 3%.
 
 | Inner | Outer | Inner points near | Outside | Share |
 |---|---|---:|---:|---:|
-| suit-trousers-fitted | tank-fitted | 1 | 1 | 100.0% |
 | skirt-denim-short | tee-tucked | 6 | 6 | 100.0% |
-| skirt-denim-short | cami | 18 | 16 | 88.9% |
-| skirt-denim-short | tank-fitted | 27 | 23 | 85.2% |
+| skirt-denim-short | cami | 17 | 15 | 88.2% |
+| skirt-denim-short | tank-fitted | 28 | 24 | 85.7% |
 | skirt-denim-short | tee-crew | 30 | 20 | 66.7% |
 | suit-trousers-fitted | tee-fitted | 19 | 11 | 57.9% |
 | suit-trousers-fitted | tee-crew | 19 | 11 | 57.9% |
+| skirt-denim-short | blouse-office | 30 | 17 | 56.7% |
 | skirt-mini | shirt-stripe-crop | 13 | 7 | 53.8% |
-| skirt-denim-short | blouse-office | 29 | 15 | 51.7% |
-| skirt-denim-short | tee-fitted | 30 | 15 | 50.0% |
-| trousers-dark | sweater-cable | 580 | 273 | 47.1% |
-| trousers-dark | tank-fitted | 416 | 190 | 45.7% |
-| jeans-straight | tank-fitted | 436 | 194 | 44.5% |
-| jeans-bootcut | tank-fitted | 436 | 194 | 44.5% |
-| shorts-denim-cut | camisole-print | 7 | 3 | 42.9% |
-| jeans-straight | tee-crew | 548 | 232 | 42.3% |
-| jeans-bootcut | tee-crew | 548 | 232 | 42.3% |
-| trousers-dark | tee-crew | 529 | 222 | 42.0% |
-| trousers-dark | blouse-office | 321 | 133 | 41.4% |
-| jeans-straight | blouse-office | 335 | 137 | 40.9% |
-| jeans-bootcut | blouse-office | 335 | 137 | 40.9% |
+| skirt-denim-short | tee-fitted | 30 | 16 | 53.3% |
+| suit-trousers-fitted | tank-fitted | 2 | 1 | 50.0% |
+| trousers-dark | sweater-cable | 579 | 232 | 40.1% |
 | suit-trousers-fitted | tank-rib | 30 | 12 | 40.0% |
-| jeans-skinny | camisole-print | 5 | 2 | 40.0% |
-| blouse-lace | dinner-jacket | 1865 | 733 | 39.3% |
-| jeans-straight | sweater-cable | 744 | 283 | 38.0% |
-| jeans-bootcut | sweater-cable | 744 | 283 | 38.0% |
-| trousers-dark | tee-fitted | 547 | 208 | 38.0% |
-| skirt-plaid | shirt-stripe-crop | 94 | 35 | 37.2% |
-| jeans-straight | tee-fitted | 571 | 211 | 37.0% |
-| jeans-bootcut | tee-fitted | 571 | 211 | 37.0% |
-| blouse-lace | blazer-fitted | 2045 | 754 | 36.9% |
-| jeans-classic | top-retro | 22 | 8 | 36.4% |
-| shorts-chain | blouse-office | 888 | 317 | 35.7% |
-| shorts-chain | tank-fitted | 1793 | 631 | 35.2% |
-| blouse-lace | blazer-navy | 1915 | 652 | 34.0% |
-| trousers-dark | cami | 217 | 73 | 33.6% |
+| jeans-straight | tee-crew | 551 | 220 | 39.9% |
+| jeans-bootcut | tee-crew | 551 | 220 | 39.9% |
+| trousers-dark | tee-crew | 535 | 213 | 39.8% |
+| blouse-lace | dinner-jacket | 1862 | 734 | 39.4% |
+| skirt-plaid | shirt-stripe-crop | 85 | 32 | 37.6% |
+| shorts-denim-cut | camisole-print | 8 | 3 | 37.5% |
+| trousers-dark | tee-fitted | 539 | 194 | 36.0% |
+| jeans-straight | tee-fitted | 556 | 198 | 35.6% |
+| jeans-bootcut | tee-fitted | 556 | 198 | 35.6% |
+| blouse-lace | blazer-fitted | 2048 | 727 | 35.5% |
+| trousers-dark | tank-fitted | 403 | 143 | 35.5% |
+| jeans-straight | tank-fitted | 430 | 151 | 35.1% |
+| jeans-bootcut | tank-fitted | 430 | 151 | 35.1% |
+| shorts-chain | tee-crew | 1659 | 577 | 34.8% |
+| blouse-lace | blazer-navy | 1913 | 644 | 33.7% |
 | suit-trousers | tee-crew | 51 | 17 | 33.3% |
-| shorts-chain | sweater-cable | 2144 | 694 | 32.4% |
-| shorts-chain | tee-crew | 1845 | 596 | 32.3% |
-| jeans-straight | cami | 220 | 71 | 32.3% |
-| … | 247 more | | | |
+| trousers-dark | blouse-office | 361 | 118 | 32.7% |
+| jeans-straight | sweater-cable | 737 | 240 | 32.6% |
+| jeans-bootcut | sweater-cable | 737 | 240 | 32.6% |
+| jeans-straight | blouse-office | 373 | 120 | 32.2% |
+| jeans-bootcut | blouse-office | 373 | 120 | 32.2% |
+| shorts-chain | tank-fitted | 1605 | 512 | 31.9% |
+| shorts-chain | blouse-office | 943 | 300 | 31.8% |
+| jeans-classic | top-retro | 19 | 6 | 31.6% |
+| suit-trousers | tee-fitted | 51 | 16 | 31.4% |
+| blouse-lace | blazer-black | 2020 | 619 | 30.6% |
+| shorts-chain | tee-fitted | 1643 | 497 | 30.2% |
+| shorts-chain | sweater-cable | 1817 | 535 | 29.4% |
+| … | 239 more | | | |
 
 ## Lucia
 
@@ -132,108 +132,108 @@ Other rules the page applies, checked by the page test (`scripts/ci_pages.mjs`) 
 
 | Garment | Slot | Body points near it | Outside the cloth | Share |
 |---|---|---:|---:|---:|
-| blazer-black | outer | 71 | 12 | 16.9% ⚠ |
-| blazer-fitted | outer | 21 | 6 | 28.6% ⚠ |
-| blazer-navy | outer | 13 | 1 | 7.7% ⚠ |
-| blouse-lace | top | 1723 | 52 | 3.0% ⚠ |
+| blazer-black | outer | 59 | 9 | 15.3% ⚠ |
+| blazer-fitted | outer | 13 | 0 | 0.0% |
+| blazer-navy | outer | 12 | 1 | 8.3% ⚠ |
+| blouse-lace | top | 1721 | 37 | 2.1% |
 | blouse-office | top | 164 | 23 | 14.0% ⚠ |
 | cami | top | 32 | 0 | 0.0% |
 | camisole-print | top | 146 | 0 | 0.0% |
 | cargo | bottom | 436 | 0 | 0.0% |
-| coat-long | outer | 1368 | 24 | 1.8% |
+| coat-long | outer | 1374 | 18 | 1.3% |
 | crop-highneck | top | 52 | 0 | 0.0% |
-| crop-sleeveless | top | 40 | 0 | 0.0% |
-| crop-tee | top | 165 | 0 | 0.0% |
-| dinner-jacket | outer | 5 | 0 | 0.0% |
-| hoodie-zip | outer | 1483 | 132 | 8.9% ⚠ |
-| jeans-bootcut | bottom | 1234 | 11 | 0.9% |
+| crop-sleeveless | top | 36 | 0 | 0.0% |
+| crop-tee | top | 163 | 2 | 1.2% |
+| dinner-jacket | outer | 1 | 0 | 0.0% |
+| hoodie-zip | outer | 1449 | 67 | 4.6% ⚠ |
+| jeans-bootcut | bottom | 1197 | 2 | 0.2% |
 | jeans-classic | bottom | 48 | 0 | 0.0% |
 | jeans-light | bottom | 59 | 0 | 0.0% |
-| jeans-straight | bottom | 1381 | 11 | 0.8% |
-| keyhole-tank | top | 88 | 2 | 2.3% |
+| jeans-straight | bottom | 1344 | 2 | 0.1% |
+| keyhole-tank | top | 86 | 0 | 0.0% |
 | leggings | bottom | 4 | 0 | 0.0% |
-| muscle-tee | top | 168 | 0 | 0.0% |
-| polo | top | 1615 | 19 | 1.2% |
-| puffer | outer | 101 | 0 | 0.0% |
+| muscle-tee | top | 166 | 0 | 0.0% |
+| polo | top | 1615 | 17 | 1.1% |
+| puffer | outer | 102 | 0 | 0.0% |
 | shirt-button | top | 285 | 0 | 0.0% |
-| shirt-check | top | 623 | 32 | 5.1% ⚠ |
-| shirt-stripe-crop | top | 494 | 6 | 1.2% |
-| shorts-chain | bottom | 701 | 8 | 1.1% |
+| shirt-check | top | 616 | 25 | 4.1% ⚠ |
+| shirt-stripe-crop | top | 494 | 5 | 1.0% |
+| shorts-chain | bottom | 692 | 2 | 0.3% |
 | shorts-denim | bottom | 65 | 0 | 0.0% |
 | shorts-denim-cut | bottom | 30 | 0 | 0.0% |
 | shorts-swim | bottom | 535 | 0 | 0.0% |
 | skirt-denim | bottom | 278 | 0 | 0.0% |
 | skirt-denim-short | bottom | 225 | 0 | 0.0% |
-| skirt-midi | bottom | 614 | 0 | 0.0% |
-| skirt-mini | bottom | 399 | 0 | 0.0% |
+| skirt-midi | bottom | 613 | 0 | 0.0% |
+| skirt-mini | bottom | 392 | 0 | 0.0% |
 | skirt-pencil | bottom | 816 | 0 | 0.0% |
-| skirt-plaid | bottom | 349 | 0 | 0.0% |
+| skirt-plaid | bottom | 349 | 7 | 2.0% |
 | skirt-suit | bottom | 79 | 0 | 0.0% |
-| suit-jacket | outer | 81 | 15 | 18.5% ⚠ |
+| suit-jacket | outer | 78 | 15 | 19.2% ⚠ |
 | suit-trousers | bottom | 79 | 0 | 0.0% |
-| sweater-cable | top | 2206 | 12 | 0.5% |
+| sweater-cable | top | 2204 | 5 | 0.2% |
 | sweater-knit | top | 320 | 0 | 0.0% |
-| tank-fitted | top | 703 | 0 | 0.0% |
-| tank-rib | top | 64 | 2 | 3.1% ⚠ |
-| tank-vest | top | 129 | 0 | 0.0% |
+| tank-fitted | top | 701 | 0 | 0.0% |
+| tank-rib | top | 52 | 0 | 0.0% |
+| tank-vest | top | 133 | 0 | 0.0% |
 | tee-camo | top | 190 | 0 | 0.0% |
-| tee-crew | top | 519 | 0 | 0.0% |
+| tee-crew | top | 518 | 2 | 0.4% |
 | tee-fitted | top | 18 | 0 | 0.0% |
-| tee-tucked | top | 1500 | 7 | 0.5% |
-| top-offshoulder | top | 1243 | 3 | 0.2% |
+| tee-tucked | top | 1495 | 5 | 0.3% |
+| top-offshoulder | top | 1236 | 9 | 0.7% |
 | top-retro | top | 2 | 0 | 0.0% |
-| trousers-dark | bottom | 1255 | 9 | 0.7% |
-| trousers-worn | bottom | 22 | 0 | 0.0% |
+| trousers-dark | bottom | 1219 | 0 | 0.0% |
+| trousers-worn | bottom | 21 | 0 | 0.0% |
 | tube-top | top | 54 | 0 | 0.0% |
-| vneck-cami | top | 40 | 0 | 0.0% |
+| vneck-cami | top | 38 | 0 | 0.0% |
 
-9 garment(s) above 3%.
+6 garment(s) above 3%.
 
 ### Layers
 
-618 pairs measured (each top under each jacket, each pair of bottoms under each top). 272 above 3%.
+623 pairs measured (each top under each jacket, each pair of bottoms under each top). 272 above 3%.
 
 | Inner | Outer | Inner points near | Outside | Share |
 |---|---|---:|---:|---:|
 | skirt-denim-short | tank-fitted | 25 | 25 | 100.0% |
-| skirt-denim-short | tee-crew | 34 | 28 | 82.4% |
-| suit-trousers-fitted | sweater-cable | 19 | 14 | 73.7% |
-| skirt-denim-short | sweater-cable | 32 | 22 | 68.8% |
-| jeans-straight | tee-crew | 371 | 173 | 46.6% |
-| jeans-bootcut | tee-crew | 371 | 173 | 46.6% |
+| skirt-denim-short | tee-crew | 35 | 29 | 82.9% |
+| suit-trousers-fitted | sweater-cable | 23 | 18 | 78.3% |
+| skirt-denim-short | sweater-cable | 32 | 21 | 65.6% |
 | suit-trousers-fitted | tee-crew | 35 | 16 | 45.7% |
-| jeans-straight | tank-fitted | 336 | 152 | 45.2% |
-| jeans-bootcut | tank-fitted | 336 | 152 | 45.2% |
-| trousers-dark | tee-crew | 352 | 159 | 45.2% |
-| trousers-dark | tank-fitted | 322 | 143 | 44.4% |
+| jeans-straight | muscle-tee | 46 | 20 | 43.5% |
+| jeans-bootcut | muscle-tee | 46 | 20 | 43.5% |
 | suit-trousers | sweater-cable | 51 | 21 | 41.2% |
+| shorts-chain | tank-vest | 39 | 16 | 41.0% |
 | suit-trousers | tee-fitted | 44 | 18 | 40.9% |
-| jeans-classic | tee-fitted | 112 | 44 | 39.3% |
-| blouse-lace | blazer-fitted | 1896 | 690 | 36.4% |
-| blouse-lace | dinner-jacket | 1960 | 706 | 36.0% |
-| jeans-straight | tee-fitted | 359 | 127 | 35.4% |
-| jeans-bootcut | tee-fitted | 359 | 127 | 35.4% |
-| jeans-straight | sweater-cable | 225 | 79 | 35.1% |
-| jeans-bootcut | sweater-cable | 225 | 79 | 35.1% |
+| jeans-straight | tank-vest | 40 | 16 | 40.0% |
+| jeans-bootcut | tank-vest | 40 | 16 | 40.0% |
+| shorts-chain | muscle-tee | 38 | 15 | 39.5% |
+| trousers-dark | muscle-tee | 38 | 14 | 36.8% |
+| blouse-lace | dinner-jacket | 1962 | 689 | 35.1% |
+| jeans-classic | tee-fitted | 114 | 40 | 35.1% |
+| blouse-lace | blazer-fitted | 1895 | 660 | 34.8% |
+| trousers-dark | tee-crew | 110 | 38 | 34.5% |
 | skirt-denim-short | tee-fitted | 29 | 10 | 34.5% |
-| shorts-chain | tee-crew | 1283 | 441 | 34.4% |
-| trousers-dark | tee-fitted | 342 | 116 | 33.9% |
-| shorts-chain | cami | 1012 | 342 | 33.8% |
-| trousers-dark | sweater-cable | 219 | 74 | 33.8% |
-| trousers-dark | tank-rib | 328 | 110 | 33.5% |
+| jeans-straight | tee-crew | 116 | 39 | 33.6% |
+| jeans-bootcut | tee-crew | 116 | 39 | 33.6% |
 | suit-trousers-fitted | tee-fitted | 30 | 10 | 33.3% |
 | skirt-denim-short | blouse-office | 30 | 10 | 33.3% |
-| jeans-straight | tank-rib | 352 | 117 | 33.2% |
-| jeans-bootcut | tank-rib | 352 | 117 | 33.2% |
-| shorts-chain | tank-fitted | 1016 | 335 | 33.0% |
 | suit-trousers | tank-rib | 49 | 16 | 32.7% |
-| jeans-straight | cami | 261 | 83 | 31.8% |
-| jeans-bootcut | cami | 261 | 83 | 31.8% |
-| trousers-dark | cami | 256 | 81 | 31.6% |
-| shorts-chain | sweater-cable | 376 | 117 | 31.1% |
-| skirt-denim-short | tank-rib | 42 | 13 | 31.0% |
-| jeans-classic | tee-crew | 114 | 35 | 30.7% |
-| suit-trousers | tee-crew | 36 | 11 | 30.6% |
-| jeans-classic | blouse-office | 96 | 29 | 30.2% |
+| shorts-chain | tee-crew | 160 | 52 | 32.5% |
+| shorts-chain | cami | 243 | 77 | 31.7% |
+| suit-trousers | tee-crew | 38 | 12 | 31.6% |
+| jeans-straight | cami | 142 | 44 | 31.0% |
+| jeans-bootcut | cami | 142 | 44 | 31.0% |
+| jeans-straight | sweater-cable | 243 | 74 | 30.5% |
+| jeans-bootcut | sweater-cable | 243 | 74 | 30.5% |
+| jeans-straight | tee-fitted | 116 | 35 | 30.2% |
+| jeans-bootcut | tee-fitted | 116 | 35 | 30.2% |
+| shorts-chain | tank-fitted | 641 | 193 | 30.1% |
+| trousers-dark | tee-fitted | 108 | 32 | 29.6% |
+| shorts-chain | camisole-print | 702 | 207 | 29.5% |
+| trousers-dark | cami | 130 | 38 | 29.2% |
+| trousers-dark | sweater-cable | 242 | 70 | 28.9% |
+| jeans-classic | blouse-office | 97 | 28 | 28.9% |
+| skirt-denim-short | tank-rib | 42 | 12 | 28.6% |
 | … | 232 more | | | |
 
