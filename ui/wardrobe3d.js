@@ -547,6 +547,8 @@
   // garment is shown as it was exported (its bind pose).
   const GL_TYPES = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
   const GL_SIZES = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+  // Required extensions this reader copes with (quantized attributes are read like any other).
+  const GLB_REQUIRED_OK = new Set(['KHR_mesh_quantization']);
   function nodeMatrix(node) {
     if (node.matrix) return node.matrix;
     const t = node.translation || [0, 0, 0], q = node.rotation || [0, 0, 0, 1], sc = node.scale || [1, 1, 1];
@@ -562,37 +564,57 @@
     const dv = new DataView(buf);
     if (buf.byteLength < 20 || dv.getUint32(0, true) !== 0x46546c67) throw new Error('not a GLB file');
     if (dv.getUint32(4, true) !== 2) throw new Error('only glTF 2 is read');
+    const end = Math.min(dv.getUint32(8, true), buf.byteLength);
     let at = 12, json = null, bin = null;
-    while (at + 8 <= buf.byteLength) {
+    while (at + 8 <= end) {
       const len = dv.getUint32(at, true), type = dv.getUint32(at + 4, true);
+      if (at + 8 + len > end) throw new Error('the GLB is cut short');
+      if (at === 12 && type !== 0x4e4f534a) throw new Error('the GLB does not start with its JSON');
       if (type === 0x4e4f534a) json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, at + 8, len)));
-      else if (type === 0x004e4942) bin = buf.slice(at + 8, at + 8 + len);
+      else if (type === 0x004e4942 && !bin) bin = buf.slice(at + 8, at + 8 + len);
       at += 8 + len + ((4 - (len % 4)) % 4);
     }
     if (!json || !bin) throw new Error('the GLB has no data');
-    const view = (k) => { const v = json.bufferViews[k]; return { off: v.byteOffset || 0, len: v.byteLength, stride: v.byteStride || 0 }; };
+    // Extensions a file cannot be drawn without (Draco, meshopt, KTX2 ...): say so rather than draw nonsense.
+    const missing = (json.extensionsRequired || []).filter((e) => !GLB_REQUIRED_OK.has(e));
+    if (missing.length) throw new Error(`the GLB needs ${missing.join(', ')}, which the Wardrobe cannot read`);
+    const view = (k) => {
+      const v = json.bufferViews?.[k];
+      if (!v || (v.buffer ?? 0) !== 0) throw new Error('a buffer view that is not there');
+      const off = v.byteOffset || 0;
+      if (off + v.byteLength > bin.byteLength) throw new Error('a buffer view reaches past the end of the file');
+      return { off, len: v.byteLength, stride: v.byteStride || 0 };
+    };
     const read = (k) => {
-      const a = json.accessors[k], T = GL_TYPES[a.componentType], n = GL_SIZES[a.type];
-      if (!T || !n || a.bufferView === undefined) throw new Error('an accessor of a kind that is not read');
+      const a = json.accessors?.[k];
+      if (!a) throw new Error('an accessor that is not there');
+      const T = GL_TYPES[a.componentType], n = GL_SIZES[a.type];
+      if (!T || !n || a.bufferView === undefined || !(a.count >= 1)) throw new Error('an accessor of a kind that is not read');
       const v = view(a.bufferView), start = v.off + (a.byteOffset || 0), step = v.stride || T.BYTES_PER_ELEMENT * n;
+      if (start % T.BYTES_PER_ELEMENT) throw new Error('an accessor that is not aligned');
       const out = new Float32Array(a.count * n), d = new DataView(bin);
       const get = { 5120: 'getInt8', 5121: 'getUint8', 5122: 'getInt16', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[a.componentType];
       const norm = a.normalized ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[a.componentType] || 1 : 1;
-      if (start + (a.count - 1) * step + T.BYTES_PER_ELEMENT * n > bin.byteLength) throw new Error('an accessor reaches past the end of the file');
+      if ((a.byteOffset || 0) + (a.count - 1) * step + T.BYTES_PER_ELEMENT * n > v.len) throw new Error('an accessor reaches past the end of its buffer view');
       for (let i = 0; i < a.count; i++) for (let c = 0; c < n; c++) out[i * n + c] = d[get](start + i * step + c * T.BYTES_PER_ELEMENT, true) / norm;
       return { data: out, count: a.count };
     };
     const images = new Map();
     const picture = (texIndex) => {
       const img = json.images?.[json.textures?.[texIndex]?.source];
-      if (!img || img.bufferView === undefined) return null;
+      if (!img || img.bufferView === undefined || !json.bufferViews?.[img.bufferView]) return null;
       if (!images.has(img)) { const v = view(img.bufferView); images.set(img, URL.createObjectURL(new Blob([new Uint8Array(bin, v.off, v.len)], { type: img.mimeType || 'image/png' }))); }
       return images.get(img);
     };
     const parts = [];
+    const seen = new Set();
     const walk = (index, parent) => {
-      const node = json.nodes[index];
+      const node = json.nodes?.[index];
+      if (!node) throw new Error('a node that is not there');
+      if (seen.has(index)) throw new Error('the GLB node tree loops');
+      seen.add(index);
       const m = matMul(parent, nodeMatrix(node));
+      if (node.mesh !== undefined && !json.meshes?.[node.mesh]) throw new Error('a mesh that is not there');
       for (const prim of (node.mesh !== undefined ? json.meshes[node.mesh].primitives : [])) {
         if ((prim.mode ?? 4) !== 4 || prim.attributes.POSITION === undefined) continue;
         const pos = read(prim.attributes.POSITION);
@@ -603,7 +625,10 @@
           const x = pos.data[i * 3], y = pos.data[i * 3 + 1], z = pos.data[i * 3 + 2];
           p.push(m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]);
         }
+        if (prim.indices !== undefined && ![5121, 5123, 5125].includes(json.accessors?.[prim.indices]?.componentType)) throw new Error('indices that are not unsigned integers');
         const idx = prim.indices !== undefined ? Array.from(read(prim.indices).data) : Array.from({ length: pos.count }, (_, i) => i);
+        for (const x of idx) if (x >= pos.count) throw new Error(`an index (${x}) past the mesh's ${pos.count} points`);
+        idx.length -= idx.length % 3;
         const mesh = finish({ p, i: idx });
         if (nor) {
           for (let i = 0; i < pos.count; i++) {
@@ -623,7 +648,8 @@
       for (const child of node.children || []) walk(child, m);
     };
     const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-    const roots = json.scenes?.[json.scene ?? 0]?.nodes || json.nodes.map((_, i) => i);
+    const children = new Set((json.nodes || []).flatMap((n) => n.children || []));
+    const roots = json.scenes?.[json.scene ?? 0]?.nodes || (json.nodes || []).map((_, i) => i).filter((i) => !children.has(i));
     for (const r of roots) walk(r, identity);
     if (!parts.length) throw new Error('the GLB has no triangle meshes');
     return parts;
