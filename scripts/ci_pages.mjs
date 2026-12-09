@@ -357,8 +357,14 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     edit.querySelector('[name="note"]').value = 'made by the page test';
     edit.requestSubmit();
     root.querySelector('[data-copy]').click();
-    await sleep(800);
-    const disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
+    // Saving is batched (a quarter of a second) and sent in the background: wait up to 5 s for the
+    // copy and the tags to reach the disk, rather than a fixed moment a slow runner can miss.
+    let disk = {};
+    for (let k = 0; k < 50; k++) {
+      await sleep(100);
+      disk = (await (await fetch('/api/userdata', { cache: 'no-store' })).json()).wardrobe || {};
+      if ((disk.lucia?.outfits || []).length >= 2 && (disk.jason?.outfits?.[0]?.tags || []).length) break;
+    }
     const names = (who) => (disk[who]?.outfits || []).map((o) => o.name).join(',');
     if (names('jason') !== 'CI Jason' || names('lucia') !== 'CI Jason,CI Lucia') out.push(`saved outfits on disk: Jason "${names('jason')}", Lucia "${names('lucia')}"`);
     if ((disk.jason?.outfits[0]?.tags || []).join() !== 'ci,night' || disk.jason?.outfits[0]?.note !== 'made by the page test') out.push('tags and notes were not saved');
