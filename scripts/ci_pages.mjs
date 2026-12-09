@@ -11,32 +11,63 @@ import { webkit } from 'playwright';
 
 const [base, out = 'shots'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const browser = await webkit.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+// Progress and a watchdog. Each stage is printed as it starts, so a log always shows how far the run
+// got. A stage that runs past its limit (WebKit stops answering, a page never settles) ends the run
+// with the stage's name, the Wardrobe's own last step and a picture of the page, instead of hanging
+// until the CI runner cancels the job with nothing to show (Linux, December 2026).
+const started = Date.now();
+const secs = () => Math.round((Date.now() - started) / 1000);
+let stage = 'starting WebKit', stageAt = Date.now(), stageLimit = 120000, stuck = false;
+const begin = (name, limit = 120000) => { stage = name; stageAt = Date.now(); stageLimit = limit; console.log(`[${secs()}s] ${name}`); };
+const within = (promise, ms, fallback) => Promise.race([promise.catch(() => fallback), new Promise((r) => setTimeout(() => r(fallback), ms))]);
+const VIEWPORT = { width: 1440, height: 900 };
 const problems = [];
-page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
-// Console errors fail the run. The one kind let through is the browser's own "Failed to load resource"
-// line for a request this script already allows below: a map tile (fetched from the internet and
-// missing offline) or a video that WebKit stops fetching part-way.
-const ALLOWED_LOAD_FAILURE = /\/tiles\/|\.(mp4|webm)(\?|$)/;
-page.on('console', (m) => {
-  if (m.type() !== 'error') return;
-  const where = m.location()?.url || '';
-  if (/^Failed to load resource/.test(m.text()) && ALLOWED_LOAD_FAILURE.test(where)) {
-    console.log(`allowed console error (${m.text()}): ${where}`);
-    return;
+let browser = null, page = null;
+setInterval(async () => {
+  if (stuck || Date.now() - stageAt < stageLimit) return;
+  stuck = true;
+  console.log(`
+STUCK: "${stage}" did not finish in ${Math.round(stageLimit / 1000)} s (${secs()} s into the run).`);
+  if (page) {
+    const at = await within(page.evaluate(() => `Wardrobe step: ${window.__wdStep || 'none'}; hash ${location.hash}; loading ${document.body.classList.contains('is-loading')}`), 5000, 'the page did not answer');
+    console.log(at);
+    await within(page.screenshot({ path: `${out}/stuck.png`, timeout: 10000 }), 12000, null);
   }
-  problems.push(`console error: ${m.text()}${where ? ` (${where})` : ''}`);
-});
-// WebKit cancels and re-asks for parts of a video as it plays, which shows up here as a failed
-// request; that is normal. Whether the video really plays is checked on Home below.
-page.on('requestfailed', (r) => {
-  if (!r.url().startsWith(base)) return;
-  const why = r.failure()?.errorText || '';
-  if (/\.(mp4|webm)(\?|$)/.test(r.url())) console.log(`video request ended early (${why}): ${r.url()}`);
-  else problems.push(`request failed (${why}): ${r.url()}`);
-});
-page.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes('/tiles/')) problems.push(`${r.status()}: ${r.url()}`); });
+  if (problems.length) { console.log('PROBLEMS before it stopped'); for (const p of problems) console.log(' -', p); }
+  await within(browser?.close() ?? Promise.resolve(), 10000, null);
+  process.exit(3);
+}, 2000).unref();
+begin('starting WebKit');
+browser = await webkit.launch();
+// Every page the test opens reports script errors, console errors and failed requests the same way.
+const watch = (page) => {
+  page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
+  // Console errors fail the run. The one kind let through is the browser's own "Failed to load resource"
+  // line for a request this script already allows below: a map tile (fetched from the internet and
+  // missing offline) or a video that WebKit stops fetching part-way.
+  const ALLOWED_LOAD_FAILURE = /\/tiles\/|\.(mp4|webm)(\?|$)/;
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const where = m.location()?.url || '';
+    if (/^Failed to load resource/.test(m.text()) && ALLOWED_LOAD_FAILURE.test(where)) {
+      console.log(`allowed console error (${m.text()}): ${where}`);
+      return;
+    }
+    problems.push(`console error: ${m.text()}${where ? ` (${where})` : ''}`);
+  });
+  // WebKit cancels and re-asks for parts of a video as it plays, which shows up here as a failed
+  // request; that is normal. Whether the video really plays is checked on Home below.
+  page.on('requestfailed', (r) => {
+    if (!r.url().startsWith(base)) return;
+    const why = r.failure()?.errorText || '';
+    if (/\.(mp4|webm)(\?|$)/.test(r.url())) console.log(`video request ended early (${why}): ${r.url()}`);
+    else problems.push(`request failed (${why}): ${r.url()}`);
+  });
+  page.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes('/tiles/')) problems.push(`${r.status()}: ${r.url()}`); });
+};
+page = await browser.newPage({ viewport: VIEWPORT });
+watch(page);
+begin('first opening: entry screen, spoiler warning, collaborator note');
 
 await page.goto(base, { waitUntil: 'load' });
 // A first opening plays the entry screen (artwork cut into panels), with nothing to choose first.
@@ -76,9 +107,9 @@ if (await collab.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
   // Linux WebKit the note never reports that it has (the build stopped here).
   await page.screenshot({ path: `${out}/collaborator-note.png` });
   if (!(await collab.locator('a[href^="https://thegtawiki.com"]').count())) problems.push('the collaborator note has no link to the collaborator');
-  // Enter on Continue, not a click: a click also waits for the note to hold still, which it never
-  // reports on Linux WebKit (the build timed out here). Enter closes it the same way a person's would.
-  await collab.locator('button').press('Enter');
+  // Continue is pressed from inside the page: Playwright's click and press first wait for the note
+  // to hold still, which it never reports on Linux WebKit (the build timed out here twice).
+  await page.evaluate(() => document.querySelector('dialog.collab-note button')?.click());
   await page.waitForTimeout(600);
   if (await collab.count()) problems.push('the collaborator note did not close');
   const saved = await page.evaluate(async () => (await fetch('/api/settings')).json());
@@ -91,7 +122,8 @@ if (await collab.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
 // whose heading is its entry's name) and an element only that page draws (`selector`). The not-found
 // page ("Wasted") has a heading and text too, so neither alone proves the right page opened.
 // Waits up to 15 s for both (a slow runner; the manual loads its own data).
-const visit = async (hash, name, [heading, selector], check) => {
+const visit = async (hash, name, [heading, selector], check, limit) => {
+  begin(`${hash} (${name})`, limit);
   await page.evaluate((h) => { location.hash = h; }, hash);
   const shown = await page.waitForFunction(([h, sel]) => {
     const title = (document.querySelector('#view h1')?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -154,6 +186,15 @@ await visit('#/outfits', 'outfits', ['Outfits', '#outfits-fits a[href="https://g
 // The Wardrobe at the top of the Outfits page: both characters, try on, keep, take off, the rules
 // that keep the figure whole, saving to disk, and Jason's and Lucia's wardrobes staying apart.
 // Where the browser has no WebGL the figure is not drawn, but the wardrobe itself still works.
+// The Wardrobe runs in a page of its own (the app's data is on the server, so it opens with the same
+// settings), so a WebGL problem there cannot leave the rest of the run stuck on a busy page.
+const mainPage = page;
+begin('opening the Wardrobe in a page of its own');
+page = await browser.newPage({ viewport: VIEWPORT });
+watch(page);
+await page.goto(`${base}#/outfits`, { waitUntil: 'load' });
+await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 30000 })
+  .catch(() => problems.push('wardrobe: the splash screen never left its own page'));
 await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], async () => {
   // The whole run has a time limit: a hang is reported with the step it stopped at, not left to the runner.
   const run = page.evaluate(async () => {
@@ -304,11 +345,13 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (Object.values(copied).some(([id]) => { const it = window.WARDROBE.items.find((x) => x.id === id); return !it || it.who === 'jason'; })) out.push("the copy gave Lucia a piece only Jason wears");
     return { problems: out, webgl: window.wardrobeView.ok };
   });
-  const result = await Promise.race([run, new Promise((done) => setTimeout(async () => {
+  let limit;
+  const result = await Promise.race([run, new Promise((done) => { limit = setTimeout(async () => {
     const at = await Promise.race([page.evaluate(() => `${window.__wdStep || 'the start'}; WebGL ${window.wardrobeView?.ok ? 'on' : 'off'}`).catch(() => 'unknown'),
       new Promise((r) => setTimeout(() => r('the page stopped answering'), 5000))]);
     done({ problems: [`timed out after 4 minutes at: ${at}`], webgl: false, timedOut: true });
-  }, 240000))]);
+  }, 240000); })]);
+  clearTimeout(limit);
   if (result.timedOut) run.catch(() => {});
   console.log(`wardrobe: WebGL ${result.webgl ? 'on' : 'off (figure not drawn)'}`);
   for (const p of result.problems) problems.push(`wardrobe: ${p}`);
@@ -318,7 +361,9 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
   await page.evaluate(() => { location.hash = '#/outfits'; });
   const back = await page.waitForFunction(() => document.getElementById('outfits-studio')?.wardrobe?.all.lucia.outfits.some((o) => o.name === 'CI Lucia'), null, { timeout: 10000 }).then(() => true, () => false);
   if (!back) problems.push('wardrobe: the saved outfit was gone after leaving the page and coming back');
-});
+}, 330000);
+await within(page.close(), 10000, null);
+page = mainPage;
 // The Library: choosing GTA Online swaps the sidebar for Online's pages and sends Home there;
 // choosing Story Mode puts everything back.
 await visit('#/library', 'library', ['Choose a game', '.lib-tile[data-game="online"]'], async () => {
@@ -369,13 +414,18 @@ await page.waitForTimeout(1500);
 if ((await page.locator('.manual.manual-night').count() > 0) !== nightAtFirst) problems.push(`the manual did not switch back to ${nightAtFirst ? 'night' : 'day'}`);
 
 // Search answers.
+begin('search');
 const hits = await page.evaluate(async () => (await (await fetch('/api/search?q=vice')).json()).total);
 if (!(hits > 0)) problems.push('search for "vice" found nothing');
 
+begin('closing WebKit', 30000);
 await browser.close();
+console.log(`[${secs()}s] done`);
+stuck = true; // finished: the watchdog has nothing left to watch
 if (problems.length) {
   console.log('\nPROBLEMS');
   for (const p of problems) console.log(' -', p);
   process.exit(1);
 }
 console.log('\nEvery page opened without a script error.');
+process.exit(0);
