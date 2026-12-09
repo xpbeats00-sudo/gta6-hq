@@ -429,14 +429,16 @@
     // Pieces put on lately, newest first (kept with the wardrobe).
     const used = (id) => { const m = me(); m.recent = [id, ...(m.recent || []).filter((x) => x !== id)].slice(0, 12); };
     let saveTimer = 0;
-    /** Write pending changes to storage immediately (used when switching characters or unloading). */
+    /** Write a change still waiting to be saved, now (used when switching characters). Nothing is
+        written if nothing changed here, so this window never writes over what another one saved. */
     const flushPersist = () => {
-      clearTimeout(saveTimer);
+      if (!saveTimer) return;
+      clearTimeout(saveTimer); saveTimer = 0;
       if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all));
     };
     const persist = () => {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => { if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); }, 250);
+      saveTimer = setTimeout(() => { saveTimer = 0; if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); }, 250);
     };
     /** The look as shown: the kept look with the piece being tried on, if any. */
     const shown = () => {
@@ -507,7 +509,28 @@
     const view = W3().createView(canvas);
     window.wardrobeView = view; // read by the page tests
     if (!view.ok) $('.wd-nogl').hidden = false;
-    if (typeof onLeave === 'function') onLeave(() => { view.destroy(); clearTimeout(saveTimer); if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); window.wardrobeView = null; });
+    // Another window (a second copy of the app, a browser tab) may have saved outfits since this one
+    // read them. On coming back to this window, with nothing of its own waiting to be saved, the
+    // wardrobe is read again, so a change made here starts from what is saved, not from a stale copy.
+    const refresh = async () => {
+      if (saveTimer || document.hidden || typeof UserStore === 'undefined') return;
+      try {
+        const saved = await (await fetch('/api/userdata', { cache: 'no-store' })).json();
+        const k = UserStore.key(PART);
+        if (saveTimer || JSON.stringify(saved[k] ?? null) === JSON.stringify(UserStore.data[k] ?? null)) return;
+        if (saved[k] === undefined) delete UserStore.data[k]; else UserStore.data[k] = saved[k];
+        const fresh = loadAll();
+        for (const who of Object.keys(fresh)) all[who] = fresh[who];
+        st.trial = null;
+        all4();
+      } catch { /* kept as it is */ }
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    if (typeof onLeave === 'function') onLeave(() => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); });
+    // Leaving the page writes only a change still waiting to be saved: writing the whole wardrobe
+    // every time let a second window, opened earlier and left idle, overwrite outfits saved since.
+    if (typeof onLeave === 'function') onLeave(() => { view.destroy(); if (saveTimer) { clearTimeout(saveTimer); saveTimer = 0; if (typeof UserStore !== 'undefined') UserStore.set(PART, structuredClone(all)); } window.wardrobeView = null; });
 
     const storePick = $('.wd-store-pick');
     const fillStores = () => {
