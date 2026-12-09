@@ -138,6 +138,12 @@ jobs:
           curl --fail --silent http://127.0.0.1:4611/api/health
           curl --fail --silent --output /dev/null http://127.0.0.1:4611/
           kill %1
+      - name: Check nothing that must not ship would
+        # No model files, nothing from a models folder, no home paths, no rejected media (scripts/check_distribution.py).
+        run: python3 scripts/check_distribution.py
+      - name: Test the model import checks
+        # 25 tests on made-up GLBs and one MakeHuman garment (scripts/test_wardrobe_native.py).
+        run: python3 scripts/test_wardrobe_native.py
       - name: Open every page in WebKit
         # WebKit is the engine behind the Linux and macOS windows. Fails on any script error.
         # The test stops itself on a stuck stage (scripts/ci_pages.mjs); this limit is the backstop.

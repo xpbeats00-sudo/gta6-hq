@@ -85,7 +85,7 @@ An update to the app never touches your folder, and nothing in it is sent anywhe
    python scripts/wardrobe_native.py report
    ```
 
-The tool refuses a file inside the repository folder, a file that is not a readable GLB, an unknown item, and an entry with no provenance or rights note.
+The tool refuses a file inside the repository folder, a file with any problem in its import report (below), an unknown item, and an entry with no provenance or rights note.
 
 ### What a model needs
 
@@ -93,6 +93,64 @@ The tool refuses a file inside the repository folder, a file that is not a reada
 - Triangles with positions; normals and texture coordinates if it has them.
 - Metres, y up, feet at 0, facing +z, to stand on the figure without adjusting. Otherwise pass `--scale` and `--offset x,y,z`.
 - Under about 60,000 points is kind to the page.
+
+### Validation and limits
+
+`check`, `add` and `report` read the whole file, not only its header. `check` and `add` print an import report first. A **problem** blocks the import; a **note** does not. `check --json` prints the same report as JSON.
+
+Problems:
+
+- **Container:** the header (magic `glTF`, version 2, a length that matches the file). Chunks must be 4-byte aligned and inside the file, with JSON first.
+- **Data layout:** accessors need a known type and component type, a count of at least 1, an aligned start, and must fit in their buffer view. Buffer views must fit in the BIN chunk. POSITION needs min and max. Nothing may point at a separate file.
+- **Indices:** unsigned. The tool reads every index and checks each one is below the mesh's point count.
+- **References:** every reference must exist: material, texture, image, sampler, mesh, child node and scene node. The node tree must not loop.
+- **Pictures:** each embedded picture must be PNG or JPEG (checked from its bytes). WebP, KTX2 or AVIF is a problem unless the file declares the extension for it. If it does, that is a note, because the Wardrobe does not draw those.
+- **Required extensions:** an extension the Wardrobe cannot read is a problem, for example Draco, meshopt or KTX2/Basis. `KHR_mesh_quantization` is read. An extension that is only used is a note: the file is drawn without it.
+- **Skins:** joints must be nodes, and the inverse bind matrices must be MAT4 floats, one per joint. A skinned mesh needs JOINTS_0 and WEIGHTS_0. Weights that do not add up to 1 on a sample of up to 1,000 points are a note.
+- **Animations:** channels must target real nodes, and samplers must point at real accessors with float times. Animations are kept but not played (a note).
+
+The limits below block an import when a file is over them. The report gives the actual figure and the limit.
+
+| Limit | Default | Key in `limits.json` | Flag |
+|---|---|---|---|
+| File size | 64 MB | `max_file_mb` | `--max-file-mb` |
+| Points (vertices) | 300,000 | `max_vertices` | `--max-vertices` |
+| Triangles | 500,000 | `max_triangles` | `--max-triangles` |
+| Picture width or height (read from the PNG or JPEG header) | 4096 | `max_texture_px` | `--max-texture-px` |
+| Materials | 32 | `max_materials` | `--max-materials` |
+| Models in the folder | 500 | `max_assets` | `--max-assets` |
+
+`limits.json` lives in your assets folder, for example `{"max_vertices": 100000}`. Flags override it. The app reads the same file:
+
+- it lists at most `max_assets` entries (never more than 5,000);
+- it serves only safely named `.glb` files that start with `glTF` and are within `max_file_mb` (never more than 1,024 MB).
+
+Anything else in the folder, such as `manifest.json` or the report, is not served.
+
+**Khronos glTF Validator (optional).** `--khronos` also runs the official validator (npm package `gltf-validator`, Apache-2.0) and adds its errors as problems and its warnings as notes. Install it locally once; it goes into `node_modules/`, which git ignores, and is never part of the repository:
+
+```powershell
+npm install --prefix . --no-save --no-package-lock gltf-validator
+python scripts/wardrobe_native.py check C:\models\my-jacket.glb --khronos
+```
+
+Without Node or the package, the report says so and the built-in checks still run.
+
+The tool's tests build small made-up GLBs and one from the repository's own MakeHuman boots (27,870 points, a 1024 x 1024 picture): `python scripts/test_wardrobe_native.py`.
+
+### Nothing of yours can ship
+
+`python scripts/check_distribution.py` fails if a release would carry any of these:
+
+- a `.glb` or `.gltf` file, tracked in git or present in a packaging input (`ui/`, `data/`, `images/`, `wallpapers/`, `README.md`, `installer/`, `store/`, `web/`);
+- anything under a `wardrobe-assets` or `native-workspace` folder;
+- a models folder inside an input;
+- an absolute path into a home folder in a shipped text file;
+- a picture whose record in `data/media.json` is rejected.
+
+It also checks that `.gitignore` covers `wardrobe-assets/`, `native-workspace/` and `*.glb`.
+
+The packagers copy those folders from disk, so a git-ignored file in them would ship too; this check looks at the disk, not only at git. The media policy (`docs/compliance/MEDIA-DISTRIBUTION-POLICY.md`) ships every picture, so the check counts pictures by rights status and does not fail on them. CI runs it on Linux.
 
 ### Migration states
 
