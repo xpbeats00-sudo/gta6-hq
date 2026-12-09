@@ -306,6 +306,27 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     if (!(window.wardrobeView.target.dist < dist)) out.push('the wheel did not zoom');
     root.querySelector('[data-look="back"]').click();
     if (Math.abs(Math.abs(window.wardrobeView.target.yaw) - Math.PI) > 0.01) out.push('Back did not turn the figure round');
+    // Motion: the figure has a skeleton; walking turns its bones, and what is worn carries skin weights,
+    // so the clothes move with it. Materials are set per garment (roughness, metalness), not one shine.
+    window.__wdStep = 'Motion: the figure and its clothes move with its bones';
+    {
+      const v = window.wardrobeView;
+      if (v.ok && v.skinning) {
+        if (v.boneIndex.size < 50) out.push(`the figure has ${v.boneIndex.size} bones, not the rig's 53`);
+        const motion = root.querySelector('[data-motion]');
+        motion.value = 'walk'; motion.dispatchEvent(new Event('change', { bubbles: true }));
+        v.pose(0.3);
+        const thigh = v.boneMatrix(v.boneIndex.get('thigh_l'));
+        if (Math.abs(thigh[5] - 1) < 1e-4 && Math.abs(thigh[6]) < 1e-4) out.push('walking did not turn the left thigh');
+        for (let k = 0; k < 40 && v.scene.some((p) => ['body', 'top', 'bottom', 'shoes'].includes(p.slot) && !p.mesh.skin); k++) await sleep(100);
+        const bare = v.scene.filter((p) => ['body', 'top', 'bottom', 'shoes'].includes(p.slot) && !p.mesh.skin).map((p) => p.slot);
+        if (bare.length) out.push(`no skin weights arrived for: ${bare.join(', ')}`);
+        motion.value = ''; motion.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (!window.wardrobeView.scene.every((p) => typeof p.rough === 'number' || typeof p.shine === 'number')) out.push('a part has no material');
+      const s = window.wardrobeView.stats?.();
+      if (window.wardrobeView.ok && !(s && s.megabytes > 0)) out.push('the viewer does not report what it holds on the graphics card');
+    }
     // Save an outfit for Jason, then one for Lucia; neither touches the other's.
     window.__wdStep = 'Save an outfit for Jason, then one for Lucia; neither touche';
     root.querySelector('[data-act="save"]').click();
