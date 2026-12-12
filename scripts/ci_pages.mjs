@@ -192,7 +192,10 @@ const mainPage = page;
 begin('opening the Wardrobe in a page of its own');
 page = await browser.newPage({ viewport: VIEWPORT });
 watch(page);
-await page.goto(`${base}#/outfits`, { waitUntil: 'load' });
+// Not the browser's "load" event: it waits for every picture and video on the page, and with the
+// first page still open that did not come within 30 s on a Linux runner. The page is ready when the
+// app says so (the wait below).
+await page.goto(`${base}#/outfits`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 30000 })
   .catch(() => problems.push('wardrobe: the splash screen never left its own page'));
 await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], async () => {
