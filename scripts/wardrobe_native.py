@@ -677,7 +677,7 @@ def full_check(path, limits, with_khronos=False):
 
 def catalogue_ids():
     ids = set()
-    for name in ('wardrobe-items.js', 'wardrobe-game-items.js'):
+    for name in ('wardrobe-items.js', 'wardrobe-game-items.js', 'wardrobe-store-items.js'):
         text = open(os.path.join(ROOT, 'ui', name), encoding='utf-8').read()
         ids |= set(re.findall(r'"id": "([^"]+)"', text)) | set(re.findall(r"HQ\('([^']+)'", text))
     return ids
@@ -734,7 +734,7 @@ def main():
         if problems:
             sys.exit('Not added: fix the problems above first.')
         if args.item not in catalogue_ids():
-            sys.exit(f'{args.item} is not an item in the Wardrobe catalogue (ui/wardrobe-items.js, ui/wardrobe-game-items.js).')
+            sys.exit(f'{args.item} is not an item in the Wardrobe catalogue (ui/wardrobe-items.js, ui/wardrobe-game-items.js, ui/wardrobe-store-items.js).')
         if args.variant is not None:
             entry = next((x for x in manifest['assets'] if x.get('item') == args.item), None)
             if not entry:

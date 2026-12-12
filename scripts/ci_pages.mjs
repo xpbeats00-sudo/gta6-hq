@@ -299,6 +299,23 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
     try { window.Wardrobe3D.readGLB(new ArrayBuffer(64)); } catch { refused = true; }
     if (!refused) out.push('a file that is not a GLB was not refused');
     if (!own.assets.length && window.wardrobeView.scene.some((p) => p.native)) out.push('a stand-in garment is marked as your own model');
+    // V3 store items: each has a store, a source, its in-game picture and a stand-in the figure can wear;
+    // none shares an id with another item; trying one on dresses the figure in its stand-in.
+    window.__wdStep = 'Store items (V3) have a source, a store, a picture and a stand-in';
+    {
+      const all = window.WARDROBE.items, store = all.filter((x) => x.id.startsWith('store-'));
+      if (store.length < 100) out.push(`only ${store.length} store items loaded`);
+      const ids = new Set(all.map((x) => x.id));
+      if (ids.size !== all.length) out.push('two wardrobe items share an id');
+      const m = await window.Wardrobe3D.loadManifest('jason');
+      const bad = store.filter((x) => !x.ref?.url || !x.store || !x.image || x.evidence !== 'gameplay' || !(x.acc || m.parts[x.part]) || !x.variants.length);
+      if (bad.length) out.push(`store items missing a source, store, picture or stand-in: ${bad.slice(0, 3).map((x) => x.id).join(', ')}`);
+      const boots = store.find((x) => x.slot === 'shoes' && x.who !== 'lucia');
+      w.tryOn(boots.id, 0);
+      await sleep(600);
+      if (w.shown().shoes?.[0] !== boots.id) out.push('a store item could not be tried on');
+      w.putBack();
+    }
     // Camera: the wheel zooms and the view buttons turn the figure.
     window.__wdStep = 'Camera: the wheel zooms and the view buttons turn the figure';
     const dist = window.wardrobeView.target.dist;

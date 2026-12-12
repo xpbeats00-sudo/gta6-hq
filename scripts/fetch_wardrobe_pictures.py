@@ -152,7 +152,7 @@ def main():
     if not dry:
         keep = {os.path.basename(p['src']) for p in pictures.values()}
         for name in os.listdir(OUT_DIR):
-            if name not in keep:
+            if name not in keep and not name.startswith('store-'):  # store-*: scripts/add_wardrobe_store_items.py's
                 os.remove(os.path.join(OUT_DIR, name))
     if dry:
         return
@@ -168,7 +168,7 @@ def main():
     # Rights records: replace this script's earlier ones, keep the rest.
     raw = open(MEDIA, encoding='utf-8', newline='').read()
     nl = '\r\n' if '\r\n' in raw else '\n'
-    lines = [l for l in raw.split(nl) if '"file": "images/wardrobe/' not in l]
+    lines = [l for l in raw.split(nl) if '"file": "images/wardrobe/' not in l or '"file": "images/wardrobe/store-' in l]
     anchor = max(i for i, l in enumerate(lines) if l.strip().startswith('{"file"'))
     if not lines[anchor].rstrip().endswith(','):
         lines[anchor] = lines[anchor].rstrip() + ','
