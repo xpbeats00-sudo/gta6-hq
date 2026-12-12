@@ -546,9 +546,11 @@ def check(path, limits=None):
                         warnings.append(f'{where}: {len(off)} of {len(sums)} sampled skin weights do not add up to 1 (e.g. {off[0]:.3f})')
                 if 'JOINTS_0' in attrs and valid(attrs['JOINTS_0'], accessors) and accessors[attrs['JOINTS_0']].get('componentType') not in (5121, 5123):
                     problems.append(f'{where} JOINTS_0 must be unsigned byte or unsigned short')
-    facts['viewer_ignores'] = sorted({s for s in texture_slots if s not in ('baseColorTexture', 'normalTexture')})
+    # The viewer draws all five of glTF's metal-roughness pictures (ui/wardrobe3d.js).
+    drawn_maps = ('baseColorTexture', 'normalTexture', 'metallicRoughnessTexture', 'occlusionTexture', 'emissiveTexture')
+    facts['viewer_ignores'] = sorted({s for s in texture_slots if s not in drawn_maps})
     if facts['viewer_ignores']:
-        warnings.append('the Wardrobe draws base colour and normal maps; these maps are kept in the file but not drawn: ' + ', '.join(facts['viewer_ignores']))
+        warnings.append('these pictures are kept in the file but the Wardrobe does not draw them: ' + ', '.join(facts['viewer_ignores']))
 
     # Skins.
     for k, s in enumerate(skins):
@@ -569,7 +571,7 @@ def check(path, limits=None):
                 if acc['count'] != len(joints):
                     problems.append(f'skin {k} has {len(joints)} joints but {acc["count"]} inverse bind matrices')
     if skins:
-        warnings.append(f'{len(skins)} skin(s): the Wardrobe shows a skinned garment as exported (bind pose); it is not posed with the figure')
+        warnings.append(f"{len(skins)} skin(s): the Wardrobe moves a garment with the figure by its own weights when its bones are named as the Wardrobe's (MakeHuman game-engine rig), otherwise by the weights of the nearest body point")
 
     # Animations.
     for k, anim in enumerate(animations):

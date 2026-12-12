@@ -96,8 +96,9 @@ def smooth_normals(points, tri):
     return n / np.where(length == 0, 1, length)
 
 
-def write_mesh(path, points, normals, vt, tri, tuv):
-    """Split points where the picture's seams need it, and write the HQM2 file. Returns (points, triangles)."""
+def write_mesh(path, points, normals, vt, tri, tuv, skin=None):
+    """Split points where the picture's seams need it, and write the HQM2 file. Returns (points, triangles).
+    With `skin` (bones, weights: n x 4 each, per source point) it also writes `<part>.skin` beside it."""
     pairs = np.stack([tri.reshape(-1), tuv.reshape(-1)], axis=1)
     uniq, inverse = np.unique(pairs, axis=0, return_inverse=True)
     if len(uniq) > 65535:
@@ -115,7 +116,91 @@ def write_mesh(path, points, normals, vt, tri, tuv):
         f.write(n8.tobytes())
         f.write(np.round(np.clip(np.stack([uv[:, 0], 1 - uv[:, 1]], axis=1), 0, 1) * 65535).astype('<u2').tobytes())
         f.write(inverse.reshape(-1, 3).astype('<u2').tobytes())
+    if skin is not None:
+        write_skin(path[:-4] + '.skin', skin[0][uniq[:, 0]], skin[1][uniq[:, 0]])
     return len(p), len(tri)
+
+
+# ---------- keeping garments out of the body ----------
+# A garment fitted to MakeHuman's body can sink into it where the body was shaped or posed after the
+# garment was made (long hair through the chest, a skirt into the thighs). Each garment point within
+# 4 cm inside the body, or closer than 3 mm above it, is moved out along the body's normal at its
+# nearest body point to 3 mm above the skin. Points further inside are left alone (they belong to
+# something else, as the other leg), and nothing else moves: this is not a general push outward.
+SKIN_GAP, REACH_IN = 0.003, 0.04
+
+
+def push_out(points, body, body_normals, chunk=384):
+    out = points.copy()
+    moved = 0
+    bp = body.astype(np.float32)
+    for at in range(0, len(points), chunk):
+        p = points[at:at + chunk].astype(np.float32)
+        d2 = ((p[:, None, :] - bp[None, :, :]) ** 2).sum(axis=2)
+        near = d2.argmin(axis=1)
+        b, n = body[near], body_normals[near]
+        s = ((points[at:at + chunk] - b) * n).sum(axis=1)
+        dist = np.sqrt(d2[np.arange(len(p)), near])
+        fix = (s < SKIN_GAP) & (s > -REACH_IN) & (dist < 0.05)
+        out[at:at + chunk][fix] += (SKIN_GAP - s[fix])[:, None] * n[fix]
+        moved += int(fix.sum())
+    return out, moved
+
+
+# ---------- the skeleton ----------
+# MakeHuman's "game engine" rig (rigs/standard/rig.game_engine.json and weights.game_engine.json,
+# CC0): 53 bones. Each bone's head is placed on the finished figure (arms already lowered) at the
+# middle of its joint's points, so the stance the figure is built in is the bind pose. Every point of
+# the body keeps its four strongest bones; a garment's point takes the bones of the body points it is
+# fitted to (its .mhclo references), so clothes move with the body.
+def rig(data):
+    bones = json.load(open(os.path.join(data, 'rigs', 'standard', 'rig.game_engine.json')))
+    order, seen = [], set()
+
+    def visit(name):
+        if name in seen:
+            return
+        parent = bones[name]['parent']
+        if parent:
+            visit(parent)
+        seen.add(name)
+        order.append(name)
+    for name in sorted(bones):
+        visit(name)
+    weights = json.load(open(os.path.join(data, 'rigs', 'standard', 'weights.game_engine.json')))['weights']
+    return order, bones, weights
+
+
+def body_weights(order, weights, count):
+    """count x bones matrix of the body's skin weights, each row summing to 1."""
+    w = np.zeros((count, len(order)), dtype=np.float32)
+    for b, name in enumerate(order):
+        for idx, weight in weights.get(name, []):
+            if idx < count:
+                w[idx, b] += weight
+    sums = w.sum(axis=1, keepdims=True)
+    lone = sums[:, 0] == 0
+    w[lone, order.index('pelvis')] = 1.0  # points no bone claims (helpers) ride on the pelvis
+    return w / np.maximum(w.sum(axis=1, keepdims=True), 1e-9)
+
+
+def top4(w):
+    """Four strongest bones per row and their weights, renormalised."""
+    idx = np.argsort(-w, axis=1)[:, :4]
+    val = np.take_along_axis(w, idx, axis=1)
+    val = val / np.maximum(val.sum(axis=1, keepdims=True), 1e-9)
+    return idx, val
+
+
+def write_skin(path, idx, val):
+    """HQS1: count, then per point four bone numbers (u8) and four weights (u8, summing to 255)."""
+    q = np.round(val * 255).astype(np.int32)
+    q[:, 0] += 255 - q.sum(axis=1)
+    idx = np.where(q > 0, idx, 0)  # a slot with no weight names no bone (glTF asks for 0)
+    with open(path, 'wb') as f:
+        f.write(b'HQS1' + struct.pack('<I', len(idx)))
+        f.write(idx.astype('u1').tobytes())
+        f.write(np.clip(q, 0, 255).astype('u1').tobytes())
 
 
 def save_picture(data, name, size, written):
@@ -207,6 +292,9 @@ def build(tools):
         shoulders = {side: rest[sorted(joint_idx[f'{side}-shoulder'])].mean(axis=0) for side in ('l', 'r')}
         aw = arm_weights(data, len(rest))
         shaped = lower_arms(rest, aw, shoulders)
+        order, bone_spec, bone_weights = rig(data)
+        bw = body_weights(order, bone_weights, len(rest))
+        body_skin = top4(bw)
 
         def pose_clothes(clo, fitted):
             per = {side: tuple((w[clo.refs] * clo.weights).sum(axis=1) for w in aw[side]) for side in ('l', 'r')}
@@ -222,19 +310,24 @@ def build(tools):
 
         world = metres(shaped)
         normals = smooth_normals(world, btri)
-        nv, nt = write_mesh(os.path.join(folder, 'body.bin'), world, normals, base.vt, btri, btuv)
+        nv, nt = write_mesh(os.path.join(folder, 'body.bin'), world, normals, base.vt, btri, btuv, body_skin)
         skin = packs.file(spec['skin'])
         tex, _ = save_picture(skin, os.path.basename(spec['skin'])[:-4], 1024, pictures)
-        manifest['body'] = {'mesh': 'body.bin', 'tex': tex, 'tint': spec['tint'], 'points': nv, 'tris': nt}
+        manifest['body'] = {'mesh': 'body.bin', 'skin': 'body.skin', 'tex': tex, 'tint': spec['tint'], 'points': nv, 'tris': nt}
         # Places the page hangs small things on (a watch, a necklace, earrings), read off the body.
         joint = {}
         for f, g in zip(base.faces, base.groups):
             if g.startswith('joint-'):
                 joint.setdefault(g[6:], []).extend(f)
+        head_at = {name: world[sorted(set(idx))].mean(axis=0) for name, idx in joint.items()}
+        manifest['skeleton'] = {'rig': 'MakeHuman game_engine (CC0)', 'bones': [
+            {'name': n, 'parent': order.index(bone_spec[n]['parent']) if bone_spec[n]['parent'] else -1,
+             'head': [round(float(x), 4) for x in head_at[bone_spec[n]['head']['cube_name'][6:]]]} for n in order]}
         manifest['joints'] = {name: [round(float(x), 4) for x in world[sorted(set(idx))].mean(axis=0)] for name, idx in joint.items()
                               if name in ('l-hand', 'r-hand', 'l-elbow', 'r-elbow', 'neck', 'head', 'l-ankle', 'r-ankle', 'pelvis', 'spine-1', 'spine-2', 'spine-3', 'l-shoulder', 'r-shoulder', 'l-eye', 'r-eye')}
 
         always = FACE + [('brows', spec['brows'], ALL)]
+        pushed = {}
         for part, asset, sel in always + PARTS:
             if asset not in packs.assets:
                 if (part, asset) not in missing:
@@ -245,6 +338,10 @@ def build(tools):
             if len(fitted) != len(obj.v):
                 print(f'!! {asset}: its point list does not match its mesh'); continue
             pts = metres(fitted)
+            if part not in ('eyes', 'lashes', 'brows'):
+                pts, moved = push_out(pts, world[body_points], normals[body_points])
+                if moved:
+                    pushed[part] = moved
             w = mh.weld(obj.v)
             comp = mh.components([list(np.where(w == j)[0]) for j in np.unique(w) if (w == j).sum() > 1] + obj.faces, len(obj.v))
             keep = set()
@@ -258,10 +355,11 @@ def build(tools):
                 print(f'!! {part}: nothing of {asset} matches {sel}'); continue
             tri, tuv = triangles(faces, fuv)
             try:
-                nv, nt = write_mesh(os.path.join(folder, f'{part}.bin'), pts, smooth_normals(pts, tri), obj.vt, tri, tuv)
+                garment_skin = top4(np.einsum('nk,nkb->nb', np.asarray(clo.weights, dtype=np.float32), bw[np.asarray(clo.refs)]))
+                nv, nt = write_mesh(os.path.join(folder, f'{part}.bin'), pts, smooth_normals(pts, tri), obj.vt, tri, tuv, garment_skin)
             except ValueError as err:  # too detailed for a 16-bit mesh: left out, and said so
                 print(f'!! {part}: {err}'); continue
-            entry = {'mesh': f'{part}.bin', 'points': nv, 'tris': nt, 'color': [round(c, 3) for c in mat['diffuse']], 'depth': clo.z_depth}
+            entry = {'mesh': f'{part}.bin', 'skin': f'{part}.skin', 'points': nv, 'tris': nt, 'color': [round(c, 3) for c in mat['diffuse']], 'depth': clo.z_depth}
             if part == 'eyes':  # the eye mesh names no picture of its own: the iris colour is a separate material
                 picture = packs.file(f'eyes/materials/{spec["eyes"]}_eye.png') or picture
             if picture:
@@ -287,6 +385,7 @@ def build(tools):
             # Community assets are named "<author>_<what>": the author's handle is the credit CC-BY asks for.
             handle = asset.split('_')[0] if '_' in asset and not pack.startswith('makehuman_system') else ''
             credits[asset] = (clo.author or (f'{handle} (MakeHuman community)' if handle else 'MakeHuman team'), licence, pack)
+        manifest['pushedOut'] = pushed  # garment points moved out of the body, by part (push_out)
         with open(os.path.join(OUT, f'{who}.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(manifest, f, separators=(',', ':'))
         size = sum(os.path.getsize(os.path.join(folder, n)) for n in os.listdir(folder))

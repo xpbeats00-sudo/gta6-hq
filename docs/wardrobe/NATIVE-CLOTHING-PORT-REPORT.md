@@ -33,8 +33,7 @@ No item is marked native. The card label for a reader's own model is "Your model
 
 ## Not supported
 
-- Posing a skinned garment with the figure (it is shown as exported).
-- Roughness, metallic, occlusion and emission maps (kept in the file, not drawn; the material's roughness and metallic factors are used).
+- Animation clips and morph targets in a supplied file (not read). Roughness, metallic, occlusion and emission maps are drawn since V2.2 (`WARDROBE-RENDERER-REPORT.md`), and skinned garments move with the figure (`WARDROBE-RIGGING-REPORT.md`).
 - Game tints applied to one model: each colour needs a file of its own.
 - Fitting a garment cut for another body: only a scale and an offset per character.
 - An asset inventory of the game's wardrobe data: it needs the game's files.

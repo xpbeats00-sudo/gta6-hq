@@ -154,6 +154,8 @@ jobs:
           ./target/release/gta6-hq --serve --port 4612 &
           for i in $(seq 60); do curl --fail --silent --output /dev/null http://127.0.0.1:4612/ && break; sleep 1; done
           node scripts/ci_pages.mjs http://127.0.0.1:4612 shots
+          # The Wardrobe on phone and tablet sizes, with touch (scripts/wardrobe_mobile.mjs).
+          node scripts/wardrobe_mobile.mjs http://127.0.0.1:4612 shots/mobile
           kill %1
       - uses: actions/setup-node@v4
         with:
