@@ -73,7 +73,11 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
   });
   await page.evaluate(() => document.querySelector('#outfits-studio .wd-stage')?.scrollIntoView({ block: 'start' }));
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${out}/mobile-${name}.png`, fullPage: false });
+  // The picture is for the record; the checks above are the test. WebKit on a Linux runner sometimes
+  // never finishes "waiting for fonts to load" for a screenshot, so a picture that cannot be taken in
+  // 15 s is noted and skipped, not a failure.
+  const shot = await page.screenshot({ path: `${out}/mobile-${name}.png`, fullPage: false, timeout: 15000 }).then(() => true, () => false);
+  if (!shot) console.log(`${name}: (no picture: the screenshot did not finish in 15 s)`);
   r.errors = errors;
   report[name] = r;
   failed += r.problems.length + errors.length;
