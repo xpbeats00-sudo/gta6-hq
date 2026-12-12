@@ -156,7 +156,7 @@ pub fn router(state: AppState) -> Router {
         .route("/tiles/{z}/{y}/{file}", get(tile))
         // Garment models the reader supplies for the Wardrobe, from a folder of their own (native.rs).
         .route("/api/wardrobe-assets", get(wardrobe_assets))
-        .nest_service("/wardrobe-assets", ServeDir::new(crate::native::folder(&root)))
+        .route("/wardrobe-assets/{file}", get(wardrobe_file))
         .nest_service("/images", ServeDir::new(root.join("images")))
         .nest_service("/wallpapers", ServeDir::new(root.join("wallpapers")))
         // The UI is small and local: always revalidate so edits show up at once.
@@ -396,6 +396,28 @@ async fn backup_write(State(state): State<AppState>, Json(body): Json<Value>) ->
     match tokio::task::spawn_blocking(move || backup::write(&backup::folder(&root), &body)).await {
         Ok(Ok(path)) => Json(serde_json::json!({ "path": path.display().to_string() })).into_response(),
         Ok(Err(reason)) => (StatusCode::BAD_REQUEST, reason).into_response(),
+        Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
+    }
+}
+
+/// One of the reader's own garment models: only a safely named `.glb` that starts with the GLB
+/// magic and is within the folder's size limit (native.rs); 404, 413 or 415 otherwise.
+async fn wardrobe_file(State(state): State<AppState>, Path(file): Path<String>) -> Response {
+    let root = state.root.clone();
+    let read =
+        tokio::task::spawn_blocking(move || crate::native::read_model(&crate::native::folder(&root), &file)).await;
+    match read {
+        Ok(Ok(bytes)) => (
+            [
+                (header::CONTENT_TYPE, "model/gltf-binary"),
+                (header::CACHE_CONTROL, "no-cache"),
+            ],
+            bytes,
+        )
+            .into_response(),
+        Ok(Err(crate::native::Refused::NotFound)) => StatusCode::NOT_FOUND.into_response(),
+        Ok(Err(crate::native::Refused::TooLarge)) => StatusCode::PAYLOAD_TOO_LARGE.into_response(),
+        Ok(Err(crate::native::Refused::NotGlb)) => StatusCode::UNSUPPORTED_MEDIA_TYPE.into_response(),
         Err(_) => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
 }
