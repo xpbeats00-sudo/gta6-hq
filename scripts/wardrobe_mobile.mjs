@@ -21,7 +21,8 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`${base}#/outfits`, { waitUntil: 'load' });
+  // Ready when the app says so (below), not at the browser's "load" event, which waits for every picture and video.
+  await page.goto(`${base}#/outfits`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => document.getElementById('outfits-studio')?.wardrobe && !document.body.classList.contains('is-loading'), null, { timeout: 60000 }).catch(() => {});
   await page.evaluate(() => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); });
   const r = await page.evaluate(async () => {
