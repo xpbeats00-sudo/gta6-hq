@@ -35,7 +35,9 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     const problems = [];
     const box = (el) => el?.getBoundingClientRect();
     if (document.documentElement.scrollWidth > innerWidth + 1) problems.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide on a ${innerWidth} px screen)`);
-    const wide = [...root.querySelectorAll('*')].filter((el) => { const b = box(el); return b.width && b.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.wd-cats, [style*="overflow"]'); });
+    // Text cut off with an ellipsis inside a box that is itself on screen is not sticking out.
+    const clipped = (el) => { for (let p = el.parentElement; p && p !== root; p = p.parentElement) { if (getComputedStyle(p).overflowX !== 'visible' && box(p).right <= innerWidth + 1) return true; } return false; };
+    const wide = [...root.querySelectorAll('*')].filter((el) => { const b = box(el); return b.width && b.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.wd-cats, [style*="overflow"]') && !clipped(el); });
     const overflowing = wide.filter((el) => !wide.includes(el.parentElement)).slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`);
     if (overflowing.length) problems.push(`these reach past the right edge: ${overflowing.join(', ')}`);
     const canvas = root.querySelector('.wd-canvas'), cb = box(canvas);

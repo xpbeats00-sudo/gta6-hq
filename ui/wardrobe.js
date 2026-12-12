@@ -623,6 +623,8 @@
             ${it.variants.length > 1 ? `<span class="wd-swatches" role="group" aria-label="Colours" translate="no">${it.variants.map((vv, k) => `<button type="button" data-try="${it.id}" data-v="${k}" style="--sw:${vv.main || 'conic-gradient(#e25 0 25%, #fb3 0 50%, #3be 0 75%, #8d5 0)'}" aria-label="${esc(vv.name)}" title="${esc(vv.name)}" aria-pressed="${on && pick[1] === k}"></button>`).join('')}</span>` : ''}
             ${buyLine(it)}
             ${it.disagree ? `<p class="wd-disagree" title="Sources give different values; both are kept">${esc(it.disagree)}</p>` : ''}
+            ${it.priceNote ? `<p class="wd-pricenote" translate="no">${esc(it.priceNote)}</p>` : ''}
+            ${it.note ? `<p class="wd-pricenote" translate="no">${esc(it.note)}</p>` : ''}
             ${it.ref ? `<a class="wd-ref" href="${esc(it.ref.url)}" target="_blank" rel="noopener noreferrer"><span>Source:</span> <span translate="no">${esc(it.ref.publisher)}</span></a>` : ''}
           </li>`;
         }).join('')}</ul>${inScope.length > 120 ? '<p class="muted">Showing the first 120. Search to narrow it down.</p>' : ''}` : '<p class="muted">Nothing here for this filter.</p>'}`;

@@ -155,6 +155,7 @@
 .wd-map { padding: 2px 7px; border: 1px solid var(--border-subtle); border-radius: 999px; color: var(--accent); font-size: 0.6875rem; font-weight: 700; text-decoration: none; }
 .wd-map:hover { border-color: var(--accent); }
 .wd-disagree { margin: 0; padding: 0 8px 6px; color: var(--sunset-orange); font-size: 0.6875rem; }
+.wd-pricenote { margin: 0; padding: 0 8px 6px; color: var(--text-muted); font-size: 0.6875rem; }
 /* Undo / redo and outfit extras */
 .wd-eq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .wd-eq-head h3 { margin: 0; }
