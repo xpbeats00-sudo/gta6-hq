@@ -2,6 +2,14 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## 0.4.1 (15 December 2026)
+
+A Windows fix for the setup program. Nothing else in the app changes.
+
+- **The setup now says what it is.** `GTA6HQ-0.4.1-Setup.exe` carries its file details (GTA 6 HQ, its version and its publisher, shown under Properties > Details and on Windows' prompts) and a manifest saying it runs as you, with no administrator rights. 0.4.0's setup carried none of these, so Windows showed it as an unnamed program, which SmartScreen and antivirus programs are more wary of.
+- **Every release is checked before it is published:** file details, the manifest, a Microsoft Defender scan and the signature (`scripts/check_windows_release.py`). 0.4.0's files were checked too: Defender finds no threats in them.
+- The app is still not code-signed, so SmartScreen can still say "Windows protected your PC" for a new version: choose **More info**, then **Run anyway**.
+
 ## 0.4.0 (3 December 2026)
 
 A Library to choose between Story Mode and GTA Online, and a GTA Online section getting ready for the online game.

@@ -4,7 +4,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. **This is the one auth
 
 | Item | Now |
 |---|---|
-| App version | 0.4.0 (`Cargo.toml`) |
+| App version | 0.4.1 (`Cargo.toml`) |
 | Version control | Commit 6a2e116 on release/0.4.0, 7 uncommitted paths. |
 | Encyclopedia | 3577 entries in 14 categories; 0 categories empty |
 | Field Manual | 23 chapters, 536 pages; 0 chapter in development |
