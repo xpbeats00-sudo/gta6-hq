@@ -38,6 +38,10 @@ jobs:
         run: cargo clippy --release --all-targets -- -D warnings
       - name: Build
         run: cargo build --release
+      - name: Check the program as Windows will meet it
+        # File details (publisher, product, version), a Microsoft Defender scan and the signature
+        # (scripts/check_windows_release.py). The release script runs the same check on the setup.
+        run: python scripts/check_windows_release.py target\release\gta6-hq.exe
       - name: Check the data and the server
         # --validate exits 1 when the data has errors (warnings do not fail it). The server is asked
         # once a second until it answers, for at most 60 seconds, instead of waiting a fixed time.
