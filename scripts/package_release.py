@@ -5,7 +5,9 @@
 
 Writes dist/GTA6HQ-<version>-Setup.exe (the setup window in installer/shell carrying the Inno
 Setup installer, when Inno Setup 6 is installed), the portable zip and dist/SHA256SUMS.txt,
-taking the version from Cargo.toml. Then publish with:
+taking the version from Cargo.toml, then checks them as Windows will meet them (file details,
+manifest, a Microsoft Defender scan: scripts/check_windows_release.py) and stops if they fail.
+Then publish with:
 
     gh release create v<version> dist/GTA6HQ-<version>-Setup.exe dist/GTA6HQ-<version>-windows-portable.zip dist/SHA256SUMS.txt --title "GTA 6 HQ <version>" --notes "..."
 
@@ -207,6 +209,12 @@ def full():
     else:
         print('Inno Setup 6 not found: only the portable zip was built.')
     checksums(out_dir, built, 'SHA256SUMS.txt')
+    # As Windows will meet them: file details, manifest, a Defender scan, the signature
+    # (scripts/check_windows_release.py). A release that fails is not to be published.
+    if os.name == 'nt':
+        check = subprocess.run([sys.executable, os.path.join('scripts', 'check_windows_release.py')] + [os.path.join(out_dir, f) for f in built])
+        if check.returncode != 0:
+            sys.exit('The Windows checks failed: do not publish this build (see above).')
 
 
 if __name__ == '__main__':
