@@ -54,6 +54,44 @@ fn stamp(backup: &Value) -> String {
     }
 }
 
+/// The largest outfit picture `/api/snapshot` writes.
+pub const MAX_PICTURE_BYTES: usize = 16 * 1024 * 1024;
+
+/// Write a picture of an outfit the page drew (the Wardrobe's "Save picture") and answer with its
+/// path. It must be a PNG; an existing file is never replaced.
+pub fn write_picture(folder: &Path, png: &[u8]) -> Result<PathBuf, String> {
+    if png.len() < 8 || png[..8] != [0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A] {
+        return Err("That is not a PNG picture.".into());
+    }
+    if png.len() > MAX_PICTURE_BYTES {
+        return Err(format!("A picture is limited to {MAX_PICTURE_BYTES} bytes."));
+    }
+    std::fs::create_dir_all(folder).map_err(|e| format!("The folder {} could not be made: {e}", folder.display()))?;
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or_default();
+    for n in 1..1000 {
+        let name = if n == 1 {
+            format!("GTA6-HQ-outfit-{secs}.png")
+        } else {
+            format!("GTA6-HQ-outfit-{secs}-{n}.png")
+        };
+        let path = folder.join(name);
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+            Ok(mut file) => {
+                use std::io::Write;
+                file.write_all(png)
+                    .map_err(|e| format!("The picture could not be written: {e}"))?;
+                return Ok(path);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(format!("The picture could not be written to {}: {e}", folder.display())),
+        }
+    }
+    Err("Too many pictures were saved in the same second.".into())
+}
+
 /// Write one backup and answer with its path. It must be a GTA 6 HQ backup (an object with
 /// `"app": "GTA 6 HQ"`, `"kind": "backup"` and a `userdata` object); an existing file is never
 /// replaced: a second backup in the same minute gets "-2", "-3" and so on.
@@ -113,6 +151,24 @@ mod tests {
         assert_eq!(second.file_name().unwrap(), "GTA6-HQ-backup-2026-11-22-1530-2.json");
         let read: Value = serde_json::from_str(&std::fs::read_to_string(&first).unwrap()).unwrap();
         assert_eq!(read["userdata"]["favourites"][0], "e:x");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn writes_an_outfit_picture_and_refuses_what_is_not_a_png() {
+        let dir = temp("picture");
+        let png = [0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3];
+        let first = write_picture(&dir, &png).unwrap();
+        let second = write_picture(&dir, &png).unwrap();
+        assert_ne!(first, second);
+        assert!(first
+            .file_name()
+            .unwrap()
+            .to_string_lossy()
+            .starts_with("GTA6-HQ-outfit-"));
+        assert_eq!(std::fs::read(&first).unwrap(), png);
+        assert!(write_picture(&dir, b"<html>not a picture</html>").is_err());
+        assert!(write_picture(&dir, &[]).is_err());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

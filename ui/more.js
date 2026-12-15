@@ -271,10 +271,11 @@
     const kicker = (e) => String(e.facts?.type || '').replace(/^./, (c) => c.toUpperCase());
     const section = (id, title, sec, list, kick = kicker) => `<section class="block" id="outfits-${id}"><div class="block-head"><h2>${esc(title)} <span class="muted">${list.length}</span></h2></div>
         ${entryGrid(sec, list, kick, 'grid-3')}</section>`;
-    const jumps = [['fits', 'Player outfits'], ['how', 'How outfits work'], ...groups.map(([id, title]) => [id, title]),
+    const jumps = [['studio', 'Wardrobe'], ['fits', 'Player outfits'], ['how', 'How outfits work'], ...groups.map(([id, title]) => [id, title]),
       ...(salons.length ? [['salons', 'Hair and makeup']] : []), ...(tattoos.length ? [['tattoos', 'Tattoos']] : []), ...looks.map(([id, title]) => [id, title])];
     view.innerHTML = `${pageHead('Outfits', 'Dress Jason and Lucia: where to buy clothes, shoes, hair and tattoos, the looks you collect from magazines, and how outfits are saved.', null, STORE ? '' : '/images/artwork/dressing-room.webp')}
       <nav class="block outfit-jumps" aria-label="On this page">${jumps.map(([id, title]) => `<a class="chip-btn" href="#/outfits" data-jump="outfits-${id}">${esc(title)}</a>`).join('')}</nav>
+      <section class="block" id="outfits-studio"></section>
       <section class="block" id="outfits-fits"><div class="panel outfit-fits">
         <div><span class="kicker">Player outfits</span>
           <h2>Outfits other players have put together</h2>
@@ -288,6 +289,8 @@
       ${salons.length ? section('salons', 'Hair and makeup', 'businesses', salons) : ''}
       ${tattoos.length ? section('tattoos', 'Tattoos', 'businesses', tattoos) : ''}
       ${looks.map(([id, title, list]) => section(id, title, 'collectibles', list)).join('')}`;
+    // The Wardrobe: a 3D dressing room for Jason and Lucia (wardrobe.js).
+    window.Wardrobe?.mount(document.getElementById('outfits-studio'));
     // The chips scroll to their section without touching the address (it is a hash route).
     view.querySelector('.outfit-jumps').addEventListener('click', (e) => {
       const a = e.target.closest('[data-jump]');

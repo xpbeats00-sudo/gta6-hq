@@ -17,6 +17,7 @@ mod content;
 mod discord;
 mod import;
 mod media;
+mod native;
 mod search;
 mod server;
 mod settings;

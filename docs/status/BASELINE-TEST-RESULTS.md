@@ -1,12 +1,12 @@
 # Baseline test results
 
-Run 2026-12-03 22:59 by `scripts/current_state.py --run-checks` against the live checkout.
+Run 2026-12-08 02:43 by `scripts/current_state.py --run-checks` against the live checkout.
 
 | Check | Command | Exit code | Result |
 |---|---|---|---|
 | Formatting | `cargo fmt --all -- --check` | 0 | Pass |
 | Clippy, warnings as errors | `cargo clippy --all-targets --all-features -- -D warnings` | 0 | Pass |
-| Tests | `cargo test` | 0 | Pass. 94 passed, 0 failed |
+| Tests | `cargo test` | 0 | Pass. 97 passed, 0 failed |
 | Release build | `cargo build --release` | 0 | Pass |
 | Data validator | `target\release\gta6-hq.exe --validate` | 0 | Pass. 0 errors, 3333 warnings; by check: duplicate-media 5, rights-unconfirmed 3293, unlisted-media 35 |
 | Interface languages | `python scripts\i18n_check.py` | 0 | Pass |
@@ -34,6 +34,10 @@ Run 2026-12-03 22:59 by `scripts/current_state.py --run-checks` against the live
 | node --check ui\shell.js | `node --check ui\shell.js` | 0 | Pass |
 | node --check ui\splash.js | `node --check ui\splash.js` | 0 | Pass |
 | node --check ui\stream.js | `node --check ui\stream.js` | 0 | Pass |
+| node --check ui\wardrobe-game-items.js | `node --check ui\wardrobe-game-items.js` | 0 | Pass |
+| node --check ui\wardrobe-items.js | `node --check ui\wardrobe-items.js` | 0 | Pass |
+| node --check ui\wardrobe.js | `node --check ui\wardrobe.js` | 0 | Pass |
+| node --check ui\wardrobe3d.js | `node --check ui\wardrobe3d.js` | 0 | Pass |
 | node --check ui\lang\ar.js | `node --check ui\lang\ar.js` | 0 | Pass |
 | node --check ui\lang\bn.js | `node --check ui\lang\bn.js` | 0 | Pass |
 | node --check ui\lang\es.js | `node --check ui\lang\es.js` | 0 | Pass |

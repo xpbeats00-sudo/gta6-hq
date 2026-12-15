@@ -1,32 +1,33 @@
 # Repository inventory
 
-Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
+Generated 2026-12-08 02:46 by `scripts/current_state.py`. Do not edit by hand.
 
 | Folder | Files | Size |
 |---|---|---|
-| `src/` | 18 | 0.3 MB |
-| `ui/` | 55 | 4.1 MB |
+| `src/` | 19 | 0.3 MB |
+| `ui/` | 415 | 33.7 MB |
 | `data/` | 91 | 10.6 MB |
 | `images/` | 3299 | 352.8 MB |
 | `wallpapers/` | 71 | 105.5 MB |
-| `docs/` | 213 | 66.3 MB |
-| `scripts/` | 48 | 0.6 MB |
-| `cache/` | 1253 | 315.0 MB |
+| `docs/` | 219 | 66.4 MB |
+| `scripts/` | 54 | 0.7 MB |
+| `cache/` | 2015 | 2112.8 MB |
 | `backups/` | 1 | 0.0 MB |
-| `target/release/` | 3342 | 1242.1 MB |
+| `target/release/` | 3380 | 1258.1 MB |
 
 ## Source files
 
 | File | Lines |
 |---|---|
-| `src/backup.rs` | 130 |
+| `src/backup.rs` | 186 |
 | `src/content.rs` | 673 |
 | `src/discord.rs` | 286 |
 | `src/import.rs` | 1044 |
-| `src/main.rs` | 210 |
+| `src/main.rs` | 211 |
 | `src/media.rs` | 411 |
+| `src/native.rs` | 104 |
 | `src/search.rs` | 935 |
-| `src/server.rs` | 925 |
+| `src/server.rs` | 953 |
 | `src/settings.rs` | 170 |
 | `src/tiles.rs` | 154 |
 | `src/update.rs` | 540 |
@@ -48,7 +49,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/map3d.js` | 296 |
 | `ui/media.js` | 157 |
 | `ui/menus.js` | 380 |
-| `ui/more.js` | 438 |
+| `ui/more.js` | 441 |
 | `ui/online.js` | 154 |
 | `ui/research.js` | 759 |
 | `ui/routes.js` | 247 |
@@ -56,6 +57,10 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/shell.js` | 150 |
 | `ui/splash.js` | 185 |
 | `ui/stream.js` | 132 |
+| `ui/wardrobe-game-items.js` | 586 |
+| `ui/wardrobe-items.js` | 146 |
+| `ui/wardrobe.js` | 898 |
+| `ui/wardrobe3d.js` | 627 |
 | `ui/design.css` | 1044 |
 | `ui/i18n.css` | 29 |
 | `ui/manual.css` | 539 |
@@ -67,7 +72,8 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `ui/stream.css` | 70 |
 | `ui/styles.css` | 1450 |
 | `ui/themes.css` | 129 |
-| `ui/index.html` | 196 |
+| `ui/wardrobe.css` | 172 |
+| `ui/index.html` | 201 |
 | `data/discord.json` | 7 |
 | `data/manual.json` | 51191 |
 | `data/media.json` | 3339 |
@@ -162,7 +168,7 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/audit_media.py` | 228 |
 | `scripts/build_route_grid.py` | 146 |
 | `scripts/build_site.py` | 124 |
-| `scripts/ci_pages.mjs` | 213 |
+| `scripts/ci_pages.mjs` | 362 |
 | `scripts/current_state.py` | 234 |
 | `scripts/discord_announce_release.py` | 103 |
 | `scripts/discord_assistant.py` | 393 |
@@ -187,6 +193,8 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/make_social_preview.py` | 111 |
 | `scripts/make_store_art.py` | 167 |
 | `scripts/make_trophy_icons.py` | 130 |
+| `scripts/make_wardrobe_models.py` | 314 |
+| `scripts/make_wardrobe_statues.py` | 88 |
 | `scripts/package_release.py` | 213 |
 | `scripts/package_store.py` | 313 |
 | `scripts/package_unix.py` | 158 |
@@ -199,8 +207,12 @@ Generated 2026-12-03 23:24 by `scripts/current_state.py`. Do not edit by hand.
 | `scripts/test_assistant.py` | 319 |
 | `scripts/ui_features.mjs` | 531 |
 | `scripts/ui_pages.mjs` | 817 |
+| `scripts/wardrobe_compat.py` | 199 |
+| `scripts/wardrobe_mh.py` | 226 |
+| `scripts/wardrobe_native.py` | 224 |
+| `scripts/wardrobe_parts.py` | 67 |
 | `scripts/web_map_check.mjs` | 188 |
 
 ## Top level
 
-`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `rustfmt.toml`, `scripts`, `site`, `src`, `store`, `ui`, `wallpapers`, `web`
+`.git`, `.github`, `.gitignore`, `.secrets`, `CHANGELOG.md`, `Cargo.lock`, `Cargo.toml`, `JASON AND LUCIA (GTA 6) - 7437782.zip`, `README.md`, `backups`, `build.rs`, `cache`, `data`, `discord`, `dist`, `docs`, `images`, `installer`, `node_modules`, `rustfmt.toml`, `scripts`, `shots`, `site`, `src`, `store`, `ui`, `wallpapers`, `web`
