@@ -71,9 +71,13 @@ def defender(path):
     text = (out.stdout + out.stderr).strip()
     if 'found no threats' in text:
         return True, 'no threats'
-    if out.returncode == 2 or 'found' in text and 'threat' in text:
-        return False, text.splitlines()[-1] if text else 'a threat was found'
-    return None, f'the scan did not finish (exit {out.returncode}): {text.splitlines()[-1] if text else ""}'
+    # A detection is said in words ("found 1 threats", "Threat : ..."). MpCmdRun also exits 2 when
+    # it cannot scan at all (on a CI runner whose Defender service is not started it says "Failed
+    # with hr = 0x800106ba"), so the exit code alone does not mean a threat.
+    if re.search(r'found [1-9]\d* threat|^\s*Threat\s*:', text, re.I | re.M):
+        return False, next((l for l in text.splitlines() if re.search(r'threat', l, re.I)), 'a threat was found')
+    last = text.splitlines()[-1] if text else ''
+    return None, f'could not scan (exit {out.returncode}): {last}'
 
 
 def check(path, label, scan, want):
