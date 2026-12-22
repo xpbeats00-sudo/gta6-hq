@@ -122,6 +122,7 @@ When a new version is out, the app says so. In an installed copy, **Update now**
 <a id="whats-new"></a>
 <p align="center"><img src="docs/media/readme/h-new.svg" alt="What's new" width="860"></p>
 
+- **0.4.2**: the map has 10,603 pins placed in the game's coordinates, with screenshots on pin cards, and the app catches up with December: the December 8 update, 22 news entries and new guides.
 - **0.4.1**: the Windows setup carries its name, version and publisher, and every release is checked with Microsoft Defender before it is published.
 - **0.4.0**: a Library to choose between Story Mode and GTA Online, and a GTA Online section with what Rockstar has said, what's been reported and the theories.
 - **0.3.9**: Title Update 930.087.001 in full, what it left broken, and the news from November 30 to December 3.

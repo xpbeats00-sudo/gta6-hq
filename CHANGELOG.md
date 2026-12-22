@@ -2,7 +2,7 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
-## Not yet released
+## 0.4.2 (22 December 2026)
 
 The app catches up with December: news, patches and the online game, through December 22.
 
