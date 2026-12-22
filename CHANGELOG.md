@@ -2,6 +2,19 @@
 
 Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-hq/releases). Newest first.
 
+## Not yet released
+
+The app catches up with December: news, patches and the online game, through December 22.
+
+- **The December 8 update (01.003.001):** what it fixes, what it changed without saying so, and what players still report broken. The three missions it fixes (Fully Catered, Power Play, The Cartel Heist) say so on their pages.
+- **The stash bag glitch is marked as patched** (December 8), with the new glitches players have found since, none of them patched yet.
+- **22 new news entries**, among them Game of the Year and seven more wins at The Game Awards, the biggest US game launch on record (Circana), the BAFTA longlist, bans in Iraq and Iran, Take-Two's takedowns of unofficial PC ports, Justice's score album, and why there is no holiday event or snow in GTA VI.
+- **GTA Online:** Kotaku's report that the online game may not arrive until summer 2027 or later, and two leaks, one of them disputed by a dataminer. Still nothing official.
+- **Guides caught up with the two updates:** the Field Manual's saving and "if a mission breaks" pages, and the autosave, weather and Andrew Node's Thrax pages.
+- **New finds, each with its steps and sources:** the weapons warehouse in Bluegrass, clearing a store with the manure spreader, how to get Nancy's Crawler (garage code 6156), the hidden unlock at Electric Fang, the hidden message on CircoLoco Records Radio, and a kissing trick for losing the police (one source so far).
+- **More news:** the album topping the Billboard 200, Xbox suspending players by mistake over an achievement name, GTA VI on Samsung TVs, the PlayStation Store chart, and a tattoo changed after the update.
+- **Under the hood:** the GitHub Actions the builds use are brought up to date, and so are the Rust libraries, except one held back because its new version needs extra tools to build on Windows.
+
 ## 0.4.1 (15 December 2026)
 
 A Windows fix for the setup program. Nothing else in the app changes.

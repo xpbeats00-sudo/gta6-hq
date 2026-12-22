@@ -1100,7 +1100,8 @@
       "PowerPyx and GamesRadar+ say activating any cheat disables saving, and GamesRadar+ says the game must then be quit and a save reloaded.",
       "All three guides advise keeping a save at the start and end of each of the five chapters because missions cannot be replayed; GameSpot adds that earlier homes can only be revisited this way.",
       "DayOne's review reports that resuming through the console's Quick Resume caused visual glitches which saving and reloading fixed.",
-      "Rockstar's Title Update 930.087.001 (November 30) fixes the 'unable to autosave' warning appearing when it should not."
+      "Rockstar's Title Update 930.087.001 (November 30) fixes the 'unable to autosave' warning appearing when it should not.",
+      "The December 8 update (01.003.001) lists autosave as improved, not as fixed; Swisher Post still advises saving by hand."
     ],
     "tags": [
       "autosave",
@@ -1121,9 +1122,11 @@
       "gs-tips",
       "dayone-review",
       "ppx-trophy-guide",
-      "rockstar-tu-930-087-001"
+      "rockstar-tu-930-087-001",
+      "pushsquare-patch-notes-dec",
+      "swisherpost-every-patch"
     ],
-    "verified": "2026-11-18",
+    "verified": "2026-12-22",
     "spoiler": true,
     "image": "/images/web/gamesradar-save-slots-and-the-autosave.jpg"
   },

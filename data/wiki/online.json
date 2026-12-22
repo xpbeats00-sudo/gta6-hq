@@ -518,5 +518,82 @@
       "online-egw-news-gta-6-online-is-rumored-to-launch-in"
     ],
     "verified": "2026-12-03"
+  },
+  {
+    "slug": "kotaku-online-summer-2027-or-later",
+    "name": "Kotaku: the online mode may not arrive until summer 2027 or later",
+    "summary": "Kotaku's sources say GTA VI's multiplayer mode is still in development and not close to launch, with summer 2027 the earliest some expect and others saying later.",
+    "body": [
+      "Kotaku reported on December 9, citing several unnamed sources, that rumours of a release in late December were wrong.",
+      "The original plan, it says, was roughly six months after launch, possibly as a beta like Red Dead Online. Some sources expected later than summer 2027, and one said the mode still needed substantial work.",
+      "Kotaku points to banners in in-game apartments that mention 'Summer' as a possible hint; that reading is Kotaku's own.",
+      "Rockstar did not answer its request for comment. The report rests on Kotaku alone; Push Square and Digital Trends relay it."
+    ],
+    "confidence": "corroborated",
+    "facts": {
+      "kind": "Report"
+    },
+    "tags": [
+      "gta online",
+      "report",
+      "release window"
+    ],
+    "sources": [
+      "kotaku-online-summer-2027",
+      "pushsquare-online-not-ready",
+      "digitaltrends-online-summer-2027"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "leak-online-standalone-price",
+    "name": "Leak: a $39.99 standalone online game",
+    "summary": "An X account claimed in early December that the online mode would be bundled or sold alone for $39.99, with no solo lobbies or casino at launch. It gave no source, and nothing in it is confirmed.",
+    "body": [
+      "The claims, as Game Rant relays them on December 4: bundled with the game or $39.99 on its own, no solo or private lobbies and no casino at launch, small weekly additions and larger monthly updates, and heists returning from GTA V.",
+      "The account stated no sourcing. Game Rant says none of it is confirmed."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory",
+      "leak",
+      "price"
+    ],
+    "sources": [
+      "gamerant-online-details-leak"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "leak-online-crossplay-datamine-disputed",
+    "name": "Leak: crossplay and Shark Cards in the files, disputed",
+    "summary": "A December post claimed the Xbox files show crossplay, twelve co-op missions, Shark Cards and a 'Gold Bars' currency. A well-known dataminer says the files show none of that.",
+    "body": [
+      "The claims (around December 20, relayed by Digital Trends): PS5 and Xbox crossplay with a friends-only option, twelve co-op missions, Shark Cards, a premium 'Gold Bars' currency, casino wagering and a membership at launch.",
+      "The rebuttal: the dataminer Tex2 wrote the same day that the 'crossplay' text is standard Xbox development-kit wording, that there are no multiplayer configuration files, Shark Cards or gold bars, and that a 32-player reference is left over from Red Dead Redemption 2 (VICE, Power Up Gaming).",
+      "Power Up Gaming adds that the post's list of services had 23 entries, not the 25 claimed, and that one 'multiplayer config' was a vehicle file.",
+      "Tex2's own finds from December 14 are unconfirmed too: three area types that look related to multiplayer, and an unused currency tied to safehouses."
+    ],
+    "confidence": "community",
+    "facts": {
+      "kind": "Theory"
+    },
+    "tags": [
+      "gta online",
+      "theory",
+      "leak",
+      "datamine",
+      "crossplay"
+    ],
+    "sources": [
+      "digitaltrends-online-leak",
+      "vice-online-leaks-debunked",
+      "powerup-tex2-debunks"
+    ],
+    "verified": "2026-12-22"
   }
 ]
