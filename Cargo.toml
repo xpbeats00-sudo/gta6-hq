@@ -12,7 +12,8 @@ tower-http = { version = "0.6", features = ["fs", "set-header"] }
 serde = { version = "1", features = ["derive"] }
 # preserve_order: data files keep their key order when --import rewrites them.
 serde_json = { version = "1", features = ["preserve_order"] }
-ureq = "3"
+# Held at 3.5: 3.6 switches TLS from ring to aws-lc, which needs CMake and NASM to build on Windows.
+ureq = "~3.5"
 sha2 = "0.10"
 tao = "0.37"
 wry = "0.57"

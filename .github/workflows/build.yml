@@ -27,7 +27,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Formatting
@@ -61,7 +61,7 @@ jobs:
           }
           Invoke-WebRequest http://127.0.0.1:4611/api/health -UseBasicParsing | Out-Null
           Stop-Process -InputObject $app
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           # The Edge suites use Node's built-in WebSocket.
           node-version: 22
@@ -109,7 +109,7 @@ jobs:
           $phase2 = $LASTEXITCODE
           Stop-Process -InputObject $app, $browser -ErrorAction SilentlyContinue
           if ($features -ne 0 -or $phase2 -ne 0) { exit 1 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots-windows
@@ -120,7 +120,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install the libraries the window needs
@@ -151,7 +151,7 @@ jobs:
           for i in $(seq 60); do curl --fail --silent --output /dev/null http://127.0.0.1:4612/ && break; sleep 1; done
           node scripts/ci_pages.mjs http://127.0.0.1:4612 shots
           kill %1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           # scripts/web_map_check.mjs uses Node's built-in WebSocket.
           node-version: 22
@@ -200,7 +200,7 @@ jobs:
           brightness=$(identify -format "%[fx:mean]" shots/window-linux.png)
           echo "brightness of the picture: $brightness"
           awk -v b="$brightness" 'BEGIN { exit !(b > 0.05) }' || { echo "the window is blank"; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots-linux
@@ -209,7 +209,7 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow
           python3 scripts/package_unix.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gta6-hq-linux
           path: dist/*.tar.gz
@@ -219,7 +219,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Add the Intel target
@@ -273,12 +273,12 @@ jobs:
           kill -0 "$pid"
           screencapture -x shots/window-macos.png || echo "no screen to photograph"
           kill "$pid"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots-macos
           path: shots
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gta6-hq-macos
           path: dist/*.zip
@@ -294,7 +294,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: gta6-hq-*
           path: packages
