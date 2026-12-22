@@ -16,6 +16,7 @@ mod backup;
 mod content;
 mod discord;
 mod import;
+mod mapshots;
 mod media;
 mod search;
 mod server;

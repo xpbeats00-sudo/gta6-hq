@@ -226,7 +226,9 @@ def pin_sources(pins):
     out = []
     if 'gtabase' in vias:
         out.append({'name': "Pin positions: GTABase's map, matched to the street map", 'url': 'https://www.gtabase.com/gta-6/map/'})
-    if vias - {'gtabase'}:
+    if 'open-gta6' in vias:
+        out.append({'name': 'Pin positions: Open GTA 6 Map (fbritoferreira), CC BY 4.0', 'url': 'https://github.com/fbritoferreira/gta6'})
+    if vias - {'gtabase', 'open-gta6'}:
         out.append({'name': 'Pin positions: Gamersky map via gta6-wiki.org, placed approximately', 'url': 'https://gta6-wiki.org'})
     return out
 

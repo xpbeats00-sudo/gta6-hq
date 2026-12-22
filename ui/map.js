@@ -37,6 +37,8 @@ function mapPins() {
     const hidden = (Boolean(target) && !open) || (m.spoiler === true && !showSpoilers);
     return {
       name: hidden ? 'Spoiler' : m.name, keyName: m.name, spoilerMarker: m.spoiler === true, category: m.category || 'landmarks', x: m.x, y: m.y, target, kind: m.kind || '', via: m.via || '', guide: m.guide || null,
+      // A pin moved onto a surveyed place keeps where (and under what name) it used to be, for its saved marks.
+      ox: m.ox, oy: m.oy, oname: m.oname, open: m.open || '', shot: hidden ? null : m.shot || null,
       summary: hidden ? '' : m.summary || (open ? target.entry.summary : ''),
       ref: target ? `${target.section}/${target.entry.slug}` : null,
       // The entry's picture, or one given to the marker itself (a place with no entry of its own).
@@ -98,7 +100,7 @@ function shortRun(spots, start, width, height, dist) {
 }
 
 /** A stable name for a pin, for favourites and collections: its entry, or its name and place. */
-const pinKey = (pin) => (pin.ref ? `e:${pin.ref}` : `p:${pin.keyName || pin.name}@${pin.x.toFixed(3)},${pin.y.toFixed(3)}`);
+const pinKey = (pin) => (pin.ref ? `e:${pin.ref}` : `p:${pin.oname || pin.keyName || pin.name}@${(pin.ox ?? pin.x).toFixed(3)},${(pin.oy ?? pin.y).toFixed(3)}`);
 /** What "Mark discovered" saves for a pin: its entry (shared with the entry page), or the pin itself. */
 const foundKey = (pin) => pin.ref || pinKey(pin);
 
@@ -135,11 +137,14 @@ function pinCard(pin, categoryLabel, extra = {}) {
   const related = extra.related || [];
   const seq = extra.seq; // { pos, total, prev, next } among the places of the same kind
   const kind = pin.kind || categoryLabel;
-  // Its own picture, or else an in-game picture taken at or near it (said so on the picture).
-  const banner = !pin.image && extra.banner ? extra.banner : null;
+  // Its own picture; or a screenshot of the place from Open GTA 6 Map (fetched once, then kept); or
+  // else an in-game picture taken at or near it (said so on the picture).
+  const shot = !pin.image && pin.shot && !pin.hidden ? `/map-shots/${encodeURIComponent(pin.shot)}` : '';
+  const banner = !pin.image && !shot && extra.banner ? extra.banner : null;
   const bannerLink = banner?.ref && resolve(banner.ref) ? entryLink(resolve(banner.ref).section, resolve(banner.ref).entry.slug) : link;
-  return `<div class="map-card${pin.image || banner ? ' has-image' : ''}" data-pin="${i}">
+  return `<div class="map-card${pin.image || shot || banner ? ' has-image' : ''}" data-pin="${i}">
     ${pin.image ? `<a class="map-card-pic"${link ? ` href="${link}"` : ''}><img src="${esc(pin.image)}" alt="" loading="lazy"></a>`
+    : shot ? `<a class="map-card-pic map-card-shot"><img src="${shot}" alt="" loading="lazy"><span>Screenshot: Open GTA 6 Map</span></a>`
     : banner ? `<a class="map-card-pic map-card-banner"${bannerLink ? ` href="${bannerLink}"` : ''} title="${esc(banner.credit || '')}"><img src="${esc(banner.src)}" alt="" loading="lazy"><span>${banner.ref && banner.ref === pin.ref ? esc(banner.title) : banner.loose ? `No picture of this place yet. Nearest: ${esc(banner.at || banner.title)}` : `Near here: ${esc(banner.title)}`}</span></a>` : ''}
     <div class="map-card-body">
       <h3>${link ? `<a href="${link}">${esc(pin.name)}</a>` : esc(pin.name)}</h3>
@@ -173,9 +178,17 @@ function pinCard(pin, categoryLabel, extra = {}) {
 }
 
 /** How a pin's position was found. None is surveyed in the game, so none is called exact. */
-const pinCertainty = (pin) => (pin.via === 'gamersky' ? 'Position: approximate, from Gamersky\'s map'
+const pinCertainty = (pin) => (pin.via === 'open-gta6' || pin.open ? 'Position: game coordinates, from Open GTA 6 Map'
+  : pin.via === 'gamersky' ? 'Position: approximate, from Gamersky\'s map'
   : pin.via === 'gtabase' ? 'Position: approximate, from GTABase\'s map (moved onto the official map)' : 'Position: approximate, placed by hand on Rockstar\'s map');
-const PIN_CERTAINTY_NOTE = 'No pin position in this app is a surveyed in-game coordinate, so the app gives no distances.';
+const PIN_CERTAINTY_NOTE = 'Positions from Open GTA 6 Map are in the game\'s coordinates as that project publishes them. This app has not checked them in the game, so it gives no distances.';
+// A screenshot that cannot be fetched (offline, or gone) leaves the card as one without a picture.
+document.addEventListener('error', (e) => {
+  const pic = e.target instanceof HTMLImageElement && e.target.closest('.map-card-shot');
+  if (!pic) return;
+  pic.closest('.map-card')?.classList.remove('has-image');
+  pic.remove();
+}, true);
 
 async function fillPinGuides(root, pin) {
   const slot = root?.querySelector('.map-card-guides');
@@ -314,6 +327,24 @@ const blipOf = (pin) => (pin.kind && KIND_ICON[pin.kind] ? blipFile(KIND_ICON[pi
 function renderMap(params) {
   const { map: config } = state.wiki;
   const pins = mapPins();
+  // Pins given the very same spot (missions placed on their town's pin) are drawn in a small ring
+  // around it, so each can be seen and pressed. Only the drawing moves: a pin's saved position, which
+  // "Found" and favourites are kept under, stays as it is.
+  {
+    const spots = new Map();
+    pins.forEach((pin) => { const k = `${pin.x.toFixed(4)},${pin.y.toFixed(4)}`; (spots.get(k) || spots.set(k, []).get(k)).push(pin); });
+    const ratio = (state.wiki.map?.width || 1) / (state.wiki.map?.height || 1);
+    spots.forEach((group) => {
+      if (group.length < 2) return;
+      const centre = group.find((pin) => pin.category === 'regions' || pin.category === 'districts' || !pin.kind);
+      const ring = group.filter((pin) => pin !== centre);
+      ring.forEach((pin, n) => {
+        const turn = (n / ring.length) * Math.PI * 2 - Math.PI / 2;
+        pin.dx = Math.cos(turn) * 0.0011;
+        pin.dy = Math.sin(turn) * 0.0011 * ratio;
+      });
+    });
+  }
   const categories = pinCategories(pins);
   const categoryOf = new Map(categories.map((c) => [c.key, c]));
   const dot = (pin, extra = '') => {
@@ -348,8 +379,8 @@ function renderMap(params) {
         <button type="button" class="btn btn-icon btn-small map-side-close" data-side aria-label="Close the places panel">${icon('close')}</button>
         <h1>Leonida</h1>
         <p class="muted">${config.image
-    ? 'Rockstar\'s own map. Most pins are placed from GTABase\'s street map; the older Gamersky pins are approximate.'
-    : 'The GTA VI mapping community\'s map. Most pins are placed from GTABase\'s street map; the older Gamersky pins are approximate.'}</p>
+    ? 'Rockstar\'s own map. Pins are placed in the game\'s coordinates from Open GTA 6 Map and GTABase; the few older Gamersky pins left are approximate.'
+    : 'The GTA VI mapping community\'s map. Pins are placed in the game\'s coordinates from Open GTA 6 Map and GTABase; the few older Gamersky pins left are approximate.'}</p>
         <div class="field-search">${icon('search')}
           <input type="search" class="map-filter" placeholder="Search places or kinds" aria-label="Filter pins" autocomplete="off">
           <button type="button" class="field-clear" data-clear hidden aria-label="Clear filter" data-tip="Clear">${icon('close')}</button>
@@ -595,7 +626,7 @@ function renderMap(params) {
     map.getContainer().style.setProperty('--card-max', `${Math.max(180, Math.round(box.height - top - 60))}px`);
   }
   const markers = pins.map((pin, i) => {
-    const marker = L.marker(point(pin.x, pin.y), {
+    const marker = L.marker(point(pin.x + (pin.dx || 0), pin.y + (pin.dy || 0)), {
       title: pin.name,
       alt: pin.name,
       icon: blipOf(pin)
@@ -1191,21 +1222,26 @@ function renderMap(params) {
       }).addTo(completionLayer);
     }
   }
+  // The legend explains the dashed lines only while some are on the map.
+  let linksDrawn = false;
   function drawLinks(i) {
     linkLayer.clearLayers();
     three?.links([]);
-    if (i < 0 || !overlays.has('links')) return;
+    linksDrawn = false;
+    if (i < 0 || !overlays.has('links')) { drawLegend(); return; }
     const rel = relatedOf(i);
     const colour = accentColor();
+    linksDrawn = rel.length > 0;
     rel.forEach((j) => L.polyline([point(pins[i].x, pins[i].y), point(pins[j].x, pins[j].y)], { color: colour, weight: 2.5, dashArray: '2 7', lineCap: 'round', interactive: false, className: 'rel-line' }).addTo(linkLayer));
     three?.links(rel.map((j) => [pins[i], pins[j]]));
+    drawLegend();
   }
   function drawLegend() {
     const parts = [];
-    if (overlays.has('certainty')) parts.push('<div><i class="lg-gs"></i>From Gamersky\'s map</div><div><i class="lg-hand"></i>Placed by hand on Rockstar\'s map</div><p>All positions are approximate; none is a surveyed in-game coordinate.</p>');
+    if (overlays.has('certainty')) parts.push('<div><i class="lg-gs"></i>From Gamersky\'s map</div><div><i class="lg-hand"></i>Placed by hand on Rockstar\'s map</div><p>These two are approximate. Every other pin is in the game\'s coordinates, from Open GTA 6 Map or GTABase.</p>');
     if (overlays.has('completion')) parts.push('<div><i class="lg-done"></i>Share of each region\'s 100% objectives you have marked found (red none, green all)</div>');
     if (overlays.has('density')) parts.push('<div><i class="lg-heat"></i>More places close together</div>');
-    if (overlays.has('links')) parts.push('<div><i class="lg-link"></i>Related to the open pin</div>');
+    if (overlays.has('links') && linksDrawn) parts.push('<div><i class="lg-link"></i>Related to the open pin</div>');
     legend.innerHTML = parts.join('');
     legend.hidden = !parts.length;
   }
