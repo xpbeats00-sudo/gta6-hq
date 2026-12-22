@@ -20,6 +20,7 @@ store's price is kept.
 Writes ui/wardrobe-store-items.js, images/wardrobe/store-*.webp, and records in data/media.json.
 One request a second. Needs Pillow.
 """
+import colorsys
 import collections, html, io, json, os, re, sys, time, urllib.request
 from PIL import Image
 
@@ -46,10 +47,19 @@ COLOUR = [  # colour words, longest first (as scripts' earlier generator names t
 
 def colour(text):
     t = (text or '').lower()
-    for word, hexa in COLOUR:
-        if re.search(r'(?<![a-z])' + re.escape(word) + r'(?![a-z])', t):
-            return hexa
-    return None
+    found = [(word, hexa) for word, hexa in COLOUR if re.search(r'(?<![a-z])' + re.escape(word) + r'(?![a-z])', t)]
+    if not found:
+        return None
+    # "Neon Orange" is a bright orange, not the neon yellow-green that "Neon" alone stands for.
+    rest = [f for f in found if f[0] != 'neon']
+    if len(rest) < len(found) and rest:
+        r, g, b = (int(rest[0][1][i:i + 2], 16) / 255 for i in (1, 3, 5))
+        h, l, sat = colorsys.rgb_to_hls(r, g, b)
+        if sat < 0.2:  # "Black & Neon": the first colour named is the main one
+            return rest[0][1]
+        r, g, b = colorsys.hls_to_rgb(h, min(0.62, max(l, 0.5)), 1.0)
+        return '#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))
+    return found[0][1]
 
 
 def norm(name):
@@ -71,6 +81,25 @@ def place(label, name, who):
     return at and (tuple(at) + (None,))[:4]
 
 
+def outfit(name, who):
+    """A store outfit, "Store Kind: First Piece & Second Piece", as one set: each piece placed as it
+    would be on its own, in its own slot. None if a piece has nothing to be worn on."""
+    pieces = name.split(':', 1)[-1].split('&')
+    worn = {}
+    for piece in pieces:
+        at = _place('', piece.strip(), who)
+        if not at or (len(at) > 3 and at[3]):
+            return None
+        if isinstance(at[2], dict):
+            worn.update(at[2])
+        else:
+            worn[at[1]] = at[2]
+    if len(worn) < 2:
+        return None
+    slot = 'top' if 'top' in worn else next(iter(worn))
+    return ('outfits', slot, worn)
+
+
 def _place(label, name, who):
     l, n, lucia = label.lower(), name.lower(), who == 'lucia'
     # Sections that mix kinds of thing ("Bargains", "Top", "Hats", "Jewelry"...) are read by the item's name.
@@ -78,7 +107,36 @@ def _place(label, name, who):
         l = {'hats': 'hat', 'shoes': 'shoe', 'base layers': 'base layer', 'bralettes': 'bralette', 'bras': 'bralette', 'jewelry': 'jewelry', 'outfit': 'outfit'}.get(l, '')
     has = lambda *words: any(w in l or w in n for w in words)
     dress = re.search(r'dress(es)?$', l) or re.search(r'dress(es)?$', n)  # a dress, not dress pants or a dress shirt
-    if l == 'outfit' or dress or has('swimsuit', 'bikini', 'swim trunk', 'bracelet', 'ring set', 'jumpsuit'):
+    # Wardrobe V4: one-pieces are worn as a "set" of stand-in parts, one per slot they cover (a dress
+    # is a top and a skirt drawn as one, in one colour), and a store outfit ("Shirt & Shorts") as its pieces.
+    if l == 'outfit':
+        return outfit(name, who)
+    if dress:
+        if has('t-shirt dress'):
+            top = 'tee-fitted'
+        elif has('strapless', 'tube', 'bandeau', 'martini'):
+            top = 'tube-top'
+        elif has('slip', 'strappy', 'satin', 'slit'):
+            top = 'cami'
+        elif has('cutout'):
+            top = 'keyhole-tank'
+        else:
+            top = 'tank-fitted'
+        return ('dresses', 'top', {'top': top, 'bottom': 'skirt-pencil' if has('bodycon', 'midi') else 'skirt-mini'})
+    if has('jumpsuit', 'unitard', 'catsuit'):
+        return ('dresses', 'top', {'top': 'tube-top' if has('strapless') else 'tank-fitted', 'bottom': 'leggings'})
+    if has('swimsuit'):
+        return ('swimwear', 'top', {'top': 'tank-fitted', 'bottom': 'bikini-bottom'})
+    if has('bikini'):
+        return ('swimwear', 'top', 'bikini-top')
+    if has('bracelet'):
+        return ('other', 'wrist', None, 'bracelet')
+    if has('gilet'):
+        return ('jackets', 'outer', 'gilet')
+    if has('suit') and not has('jacket', 'pants', 'trousers', 'swimsuit', 'bodysuit', 'jumpsuit', 'pursuit'):
+        return ('outfits', 'top', {'outer': 'blazer-fitted' if lucia else 'suit-jacket', 'top': 'blouse-office' if lucia else 'shirt-button',
+                                   'bottom': 'suit-trousers-fitted' if lucia else 'suit-trousers'})
+    if has('swim trunk', 'ring set'):
         return None
     if has('earring'):
         return ('earrings', 'ears', None, 'earrings')
@@ -160,7 +218,7 @@ def _place(label, name, who):
         return ('hoodies', 'outer', 'hoodie-zip')
     if has('suit jacket', 'blazer'):
         return ('jackets', 'outer', 'blazer-black' if lucia else 'blazer-navy')
-    if has('gilet', 'vest') and not has('vest top'):
+    if has('vest') and not has('vest top'):
         return None
     if has('jacket', 'windbreaker', 'bomber', 'coat'):
         if has('coat') and not has('jacket'):
@@ -269,7 +327,7 @@ def main():
         # for both only if they match, else one item each.
         by_part = collections.OrderedDict()
         for c, at in members:
-            by_part.setdefault((at[2], at[3]), []).append(c)
+            by_part.setdefault((json.dumps(at[2], sort_keys=True) if isinstance(at[2], dict) else at[2], at[3]), []).append(c)
         for (part, acc), cs in by_part.items():
             who = 'both' if len({c['who'] for c in cs}) == 2 else cs[0]['who']
             lead = cs[0]
@@ -298,7 +356,7 @@ def main():
             item_id = 'store-' + slug(first['name']) + ('' if len(by_part) == 1 else '-' + who)
             entry = {'id': item_id, 'name': first['name'], 'cat': cat, 'slot': slot, 'who': who, 'variants': variants, 'source': 'game', 'confidence': 'confirmed',
                      'ref': {'title': f'{first["name"]} in GTA 6: price and where to buy', 'publisher': 'GTA 6 Easter Eggs', 'url': f'{SITE}/gta-6/clothing/{lead["slug"]}'},
-                     **({'part': part} if part else {'acc': acc}), 'store': ' / '.join(by_store), 'evidence': 'gameplay', 'menu': lead['label']}
+                     **({'set': json.loads(part)} if part and part.startswith('{') else {'part': part} if part else {'acc': acc}), 'store': ' / '.join(by_store), 'evidence': 'gameplay', 'menu': lead['label']}
             if len(prices) == 1:
                 entry['price'] = prices[0]
             elif prices:
@@ -337,7 +395,8 @@ def main():
             '// tour (each item\'s page names the video and the moment), so `evidence` is \'gameplay\'. Name, menu\n'
             '// section, price, store, who it is for and colour names are as that page gives them; nothing is\n'
             '// invented. Each is worn on the nearest of the Wardrobe\'s stand-in garments (`part`), which is not\n'
-            '// the game\'s model. Items with no stand-in (dresses, swimwear, whole outfits) are left out.\n'
+            '// the game\'s model. A one-piece or a store outfit is a `set`: one stand-in part for each slot it\n'
+            '// covers (a dress is a top and a skirt drawn as one), and nothing else is worn in those slots.\n'
             f'// {len(items)} items, read {TODAY}. Loaded after wardrobe-game-items.js.\n'
             '(window.WARDROBE.items).push(\n')
     with open(OUT_JS, 'w', encoding='utf-8', newline='\n') as f:

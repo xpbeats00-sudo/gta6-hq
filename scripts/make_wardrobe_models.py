@@ -65,7 +65,7 @@ def pick(sel, lo, hi):
     mid = (lo + hi) / 2
     if sel[0] == 'all':
         return True
-    if sel[0] == 'above':
+    if sel[0] in ('above', 'sleeveless'):
         return mid > sel[1]
     if sel[0] == 'below':
         return mid < sel[1]
@@ -295,6 +295,7 @@ def build(tools):
         order, bone_spec, bone_weights = rig(data)
         bw = body_weights(order, bone_weights, len(rest))
         body_skin = top4(bw)
+        ARM_COLUMNS = [k for k, n in enumerate(order) if n.split('_')[0] in ARM_BONES]
 
         def pose_clothes(clo, fitted):
             per = {side: tuple((w[clo.refs] * clo.weights).sum(axis=1) for w in aw[side]) for side in ('l', 'r')}
@@ -354,8 +355,15 @@ def build(tools):
             if not faces:
                 print(f'!! {part}: nothing of {asset} matches {sel}'); continue
             tri, tuv = triangles(faces, fuv)
+            # A garment's own share of each bone, through the body points it is fitted to.
+            gw = np.einsum('nk,nkb->nb', np.asarray(clo.weights, dtype=np.float32), bw[np.asarray(clo.refs)])
+            if sel[0] == 'sleeveless':
+                # Sleeves off: drop the triangles that mostly belong to the arms.
+                arm = gw[:, ARM_COLUMNS].sum(axis=1)
+                stay = arm[tri].mean(axis=1) < 0.55
+                tri, tuv = tri[stay], tuv[stay]
             try:
-                garment_skin = top4(np.einsum('nk,nkb->nb', np.asarray(clo.weights, dtype=np.float32), bw[np.asarray(clo.refs)]))
+                garment_skin = top4(gw)
                 nv, nt = write_mesh(os.path.join(folder, f'{part}.bin'), pts, smooth_normals(pts, tri), obj.vt, tri, tuv, garment_skin)
             except ValueError as err:  # too detailed for a 16-bit mesh: left out, and said so
                 print(f'!! {part}: {err}'); continue
@@ -376,6 +384,8 @@ def build(tools):
             hidden = set(clo.delete)
             if hidden and sel[0] != 'all':
                 hidden = {v for v in hidden if lo + 0.01 <= world[v][1] <= hi - 0.01}
+            if sel[0] == 'sleeveless':  # the arms it no longer covers are drawn
+                hidden = {v for v in hidden if bw[v, ARM_COLUMNS].sum() < 0.5}
             if hidden:
                 mask = np.isin(btri, list(hidden)).any(axis=1)
                 entry['hide'] = runs(np.where(mask)[0].tolist())

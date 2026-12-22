@@ -7,14 +7,14 @@ A figure is the share of the inner points under a cloth (more than 2.5 cm from i
 
 | Character | Parts | Garments with skin showing above 3% | Layer pairs | Pairs above 3% | Broken files |
 |---|---:|---:|---:|---:|---:|
-| Jason | 117 | 7 | 599 | 279 | 0 |
-| Lucia | 117 | 6 | 623 | 272 | 0 |
+| Jason | 120 | 7 | 599 | 279 | 0 |
+| Lucia | 120 | 6 | 623 | 272 | 0 |
 
 Other rules the page applies, checked by the page test (`scripts/ci_pages.mjs`) rather than here: one item per slot; a piece for one character is refused for the other; gloves and a watch take each other off; hair is cut off under a hat (not under a visor); tall boots go over trousers; with no top or bottoms a base layer is worn.
 
 ## Jason
 
-117 parts on a body of 14,517 points (1.83 m).
+120 parts on a body of 14,517 points (1.83 m).
 
 ### Skin showing through clothes
 
@@ -126,7 +126,7 @@ Other rules the page applies, checked by the page test (`scripts/ci_pages.mjs`) 
 
 ## Lucia
 
-117 parts on a body of 14,517 points (1.68 m).
+120 parts on a body of 14,517 points (1.68 m).
 
 ### Skin showing through clothes
 

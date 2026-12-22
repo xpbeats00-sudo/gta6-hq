@@ -71,7 +71,7 @@
       if (!it || it.slot !== slot || (it.who !== 'both' && it.who !== who)) continue;
       out[slot] = [it.id, Math.min(Math.max(Number(pick[1]) || 0, 0), it.variants.length - 1)];
     }
-    return out;
+    return uncovered(out);
   }
 
   // ---------- where to buy it ----------
@@ -199,6 +199,18 @@
       const r = 0.031 * (m.height / 1.8);
       return { main: fin(W.torus(at, u, v, r, r * 0.86, 0.0065, 22, 6)), metal: fin(W.ellipsoid(at.map((x, k) => x + v[k] * r * 0.95 + u[k] * 0), [0.016, 0.016, 0.006], 12, 6)) };
     }
+    if (kind === 'bracelet') {
+      // A thin chain round the right wrist (the watch is on the left), with a few charms hanging from it.
+      const hand = J['r-hand'], elbow = J['r-elbow'];
+      const d = [hand[0] - elbow[0], hand[1] - elbow[1], hand[2] - elbow[2]];
+      const len = Math.hypot(...d); const dir = d.map((x) => x / len);
+      const at = hand.map((x, k) => x - dir[k] * 0.05);
+      const u = [dir[1], -dir[0], 0].map((x) => x / Math.hypot(dir[1], dir[0]));
+      const v = [dir[1] * u[2] - dir[2] * u[1], dir[2] * u[0] - dir[0] * u[2], dir[0] * u[1] - dir[1] * u[0]];
+      const r = 0.03 * (m.height / 1.8);
+      const charms = [0.4, 1.6, 2.8, 4.2].map((a) => W.ellipsoid(at.map((x, k) => x + (u[k] * Math.cos(a) + v[k] * Math.sin(a)) * (r + 0.004)), [0.0045, 0.0045, 0.0045], 8, 5));
+      return { metal: fin(W.merge(W.torus(at, u, v, r, r * 0.88, 0.0022, 24, 6), ...charms)) };
+    }
     if (kind === 'necklace') {
       // A chain that lies on the skin at the back of the neck and dips to the chest at the front,
       // always just outside the body or the top worn there, whichever is further out.
@@ -261,12 +273,15 @@
     return { rough: 0.85, metal: 0 };
   }
   // The bone each small piece rides on as the figure moves.
-  const ACC_BONE = { watch: 'lowerarm_l', necklace: 'spine_03', earrings: 'head', belt: 'pelvis' };
+  const ACC_BONE = { watch: 'lowerarm_l', bracelet: 'lowerarm_r', necklace: 'spine_03', earrings: 'head', belt: 'pelvis' };
   /** How a part is coloured: its own picture, or the picture's light and shade in the variant's colour. */
   async function paint(it, v, entry) {
     const vv = variantOf(it, v);
     const out = it.slot === 'hair' ? { rough: 0.55, metal: 0 } : material(`${it.name} ${vv.name} ${it.cat || ''}`);
-    if (entry.tex) {
+    // The pieces of one set (a dress drawn as a top and a skirt) are drawn in the one plain colour:
+    // each stand-in has its own picture, and two pictures would make one garment look like two.
+    if (it.of && vv.main) { out.color = rgb(vv.main); out.texMode = 2; out.tex = null; out.lum = 0.5; }
+    else if (entry.tex) {
       out.tex = TEX(entry.tex);
       if (vv.main) { out.texMode = 2; out.color = rgb(vv.main); out.lum = await W3().pictureLum(out.tex); }
       else { out.texMode = 1; out.color = [1, 1, 1]; }
@@ -291,13 +306,29 @@
   };
   /** A character's bone numbers by name (from its manifest's skeleton). */
   const skeletonIndex = (m) => (m.boneIndex ||= new Map((m.skeleton?.bones || []).map((b, k) => [b.name, k])));
+  // A set is one item worn as several pieces: a dress (a top and a skirt as one), a jumpsuit, or a
+  // store outfit sold as one thing ("shirt & shorts"). It lives in one slot (item.slot) and its
+  // `set` names a stand-in part for that slot and for each other slot it covers: nothing else can
+  // be worn in those while it is on.
+  /** The other slots a set covers (none for an ordinary item). */
+  const alsoCovers = (it) => (it?.set ? Object.keys(it.set).filter((s) => s !== it.slot) : []);
+  /** A look without anything worn in a slot a set covers. */
+  function uncovered(look) {
+    const out = { ...look };
+    for (const pick of Object.values(look)) for (const s of alsoCovers(item(pick?.[0]))) delete out[s];
+    return out;
+  }
   /** Which parts a look puts on the body, by slot: worn items, then the base layers for empty slots. */
   function wornParts(look) {
     const out = [];
+    const hidden = new Set(Object.values(look).flatMap((pick) => alsoCovers(item(pick?.[0]))));
     for (const [slot] of CAT().slots) {
       const pick = look[slot];
       const it = pick && item(pick[0]);
-      if (it) out.push({ slot, it, v: pick[1] });
+      if (!it || hidden.has(slot)) continue;
+      // A set is drawn as its pieces, each in its own slot, all in the set's colour.
+      if (it.set) for (const [s, part] of Object.entries(it.set)) out.push({ slot: s, it: { ...it, slot: s, part, set: null, of: it.id }, v: pick[1], of: it.id });
+      else out.push({ slot, it, v: pick[1] });
     }
     return out;
   }
@@ -307,6 +338,7 @@
     const m = await manifest(who);
     const body = await W.loadPart(who, m.body.mesh, m.body.skin);
     const worn = wornParts(look);
+    const wornIn = (slot) => worn.find((w) => w.slot === slot);
     const parts = [];
     const covers = [];
     const has = (slot) => worn.some((w) => w.slot === slot);
@@ -360,7 +392,7 @@
       if (!it.acc) continue;
       const t = born[slot] ? performance.now() : 0;
       const under = it.acc === 'belt' ? bottomMesh : it.acc === 'necklace' ? topMesh : null;
-      const pieces = await once(`acc:${who}:${it.acc}:${under ? (it.acc === 'belt' ? look.bottom?.[0] : look.top?.[0]) : ''}`, () => accessory(it.acc, m, body, under));
+      const pieces = await once(`acc:${who}:${it.acc}:${under ? (it.acc === 'belt' ? wornIn('bottom')?.it.part : wornIn('top')?.it.part) : ''}`, () => accessory(it.acc, m, body, under));
       const vv = variantOf(it, v);
       for (const [role, mesh] of Object.entries(pieces)) {
         parts.push({ mesh, color: rgb(role === 'metal' ? (vv.metal || vv.main) : vv.main), ...(role === 'metal' ? { rough: 0.28, metal: 1 } : material(`${it.name} ${vv.name}`)), bone: ACC_BONE[it.acc], slot, born: t });
@@ -368,7 +400,7 @@
     }
     // A top is tucked into the bottoms: cut off just below their waistband, so its hem never breaks
     // through the waistband in patches. (Jackets and coats hang over, as they should.)
-    const bottomPick = look.bottom && item(look.bottom[0]);
+    const bottomPick = wornIn('bottom')?.it;
     const bottomEntry = bottomPick && m.parts[bottomPick.part];
     if (bottomEntry?.box) for (const p of parts) if (p.slot === 'top') p.clipLow = bottomEntry.box[1][1] - (look.belt ? 0.011 : 0.025);
     // Under a jacket or coat, what of the top lies under its cloth is not drawn (W.coveredIndices), so
@@ -378,12 +410,12 @@
     if (outerPart) {
       for (const p of parts) {
         if ((p.slot === 'top' || p.slot === 'base') && !p.native && p.mesh.p.length > 9) {
-          p.indices = W.coveredIndices(p.mesh, outerPart.mesh, `${who}:${look.outer?.[0]}:${p.slot === 'top' ? look.top?.[0] : 'base'}:${p.mesh.p.length}`);
+          p.indices = W.coveredIndices(p.mesh, outerPart.mesh, `${who}:${wornIn('outer')?.it.part}:${p.slot === 'top' ? wornIn('top')?.it.part : 'base'}:${p.mesh.p.length}`);
         }
       }
     }
     // Under a hat the hair is cut off at the hat's lower edge, so none of it shows through the crown.
-    const hatPick = look.hat && item(look.hat[0]);
+    const hatPick = wornIn('hat')?.it;
     const hatEntry = hatPick && hatPick.part && m.parts[hatPick.part];
     if (hatEntry?.box && !hatPick.keepHair) for (const p of parts) if (p.slot === 'hair') p.clip = hatEntry.box[0][1] + 0.02;
     // The body, less what the clothes cover, and the face's own small parts.
@@ -407,6 +439,14 @@
       const pieces = await once(`acc:${who}:${it.acc}:`, () => accessory(it.acc, m, body, null));
       const vv = variantOf(it, v);
       return W.thumbnail(key, Object.entries(pieces).map(([role, mesh]) => ({ mesh, color: rgb(role === 'metal' ? (vv.metal || vv.main) : vv.main), shine: role === 'metal' ? 0.9 : 0.2 })));
+    }
+    if (it.set) {
+      const pieces = [];
+      for (const part of Object.values(it.set)) {
+        const e = m.parts[part];
+        if (e) pieces.push({ mesh: await W.loadPart(who, e.mesh), ...(await paint({ ...it, part, of: it.id }, v, e)) });
+      }
+      return pieces.length ? W.thumbnail(key, pieces) : '';
     }
     const entry = m.parts[it.part];
     if (!entry) return '';
@@ -648,6 +688,9 @@
         const pick = look[slot];
         const it = pick && item(pick[0]);
         const trial = st.trial && st.trial.slot === slot;
+        // A slot a worn set covers shows the set's name: it is part of that one piece.
+        const by = !it && Object.values(look).map((p) => item(p[0])).find((x) => alsoCovers(x).includes(slot));
+        if (by) return `<li class="is-worn is-covered" data-slot="${slot}"><span class="wd-slot">${esc(label)}</span><button type="button" class="wd-worn" data-goto="${by.id}"><span translate="no">${esc(by.name)}</span></button></li>`;
         return `<li class="${it ? 'is-worn' : ''}${trial ? ' is-trial' : ''}" data-slot="${slot}"><span class="wd-slot">${esc(label)}</span>
           ${it ? `<button type="button" class="wd-worn" data-goto="${it.id}"><span translate="no">${esc(it.name)}<small>${esc(it.variants[pick[1]]?.name || '')}</small></span></button>
             <button type="button" class="wd-x" data-remove="${slot}" aria-label="Take off" title="Take off">×</button>` : '<span class="muted">None</span>'}</li>`;
@@ -712,6 +755,13 @@
         if (it.slot === a && me().look[b]) { off.push(b); why = text; }
         if (it.slot === b && me().look[a]) { off.push(a); why = text.replace('the watch comes off', 'the gloves come off'); }
       }
+      // A set covers other slots: what is worn there comes off. And putting something on in a slot a
+      // worn set covers takes the set off, since it is one piece.
+      for (const s of alsoCovers(it)) if (me().look[s]) { off.push(s); why = 'This is one piece, so what it covers comes off.'; }
+      for (const [s, pick] of Object.entries(me().look)) {
+        const on = item(pick[0]);
+        if (s !== it.slot && alsoCovers(on).includes(it.slot)) { off.push(s); why = 'What was on is one piece, so all of it comes off.'; }
+      }
       st.trial = { slot: it.slot, id, v: v ?? 0, off, why };
       note('');
       drawItems(); drawEquipped(); drawTrial(); draw();
@@ -747,7 +797,7 @@
     }
     function randomLook() {
       const pickFrom = (slot, chance = 1) => {
-        const list = CAT().items.filter((it) => it.slot === slot && (it.who === 'both' || it.who === st.who));
+        const list = CAT().items.filter((it) => it.slot === slot && !it.set && (it.who === 'both' || it.who === st.who));
         if (!list.length || Math.random() > chance) return null;
         const it = list[Math.floor(Math.random() * list.length)];
         return [it.id, Math.floor(Math.random() * it.variants.length)];
