@@ -28,12 +28,13 @@
   },
   {
     "slug": "charts-december-uk-japan",
-    "name": "December charts: still first in the UK, eighth in Japan",
+    "name": "December charts: still first in the UK, slipping in Japan",
     "date": "2026-12-21",
-    "summary": "GTA VI has stayed at number one in the UK boxed chart through December and is the favourite for Christmas number one. In Japan it fell to eighth in its third week.",
+    "summary": "GTA VI has stayed at number one in the UK boxed chart through December and is the favourite for Christmas number one. In Japan it fell to eighth in its third week and out of the top 30 in its fourth.",
     "body": [
       "UK: in the chart published December 14 the top three were unchanged for a third week: GTA VI, EA Sports FC 27 and Zelda: Ocarina of Time. Games Asylum calls GTA VI 'almost guaranteed' the Christmas number one, which had not been published when this was written.",
       "Japan: in the week of November 30 to December 6, Famitsu counted 12,084 boxed copies, for 260,967 in all, putting GTA VI eighth. Dragon Quest Monsters: The Withered World was first with 290,188.",
+      "The week after (December 7 to 13), GTA VI was no longer in the Famitsu top 30, whose thirtieth place sold 3,118 copies (Gematsu).",
       "Both charts count boxed copies only, not downloads."
     ],
     "tags": [
@@ -47,7 +48,8 @@
     "sources": [
       "gamesasylum-uk-chart-dec-14",
       "gamesasylum-uk-chart-dec-21",
-      "gematsu-famitsu-dec-6"
+      "gematsu-famitsu-dec-6",
+      "gematsu-famitsu-dec-13"
     ],
     "verified": "2026-12-22"
   },
@@ -191,6 +193,30 @@
     "verified": "2026-12-22"
   },
   {
+    "slug": "xbox-achievement-suspensions",
+    "name": "Xbox suspends players by mistake over an achievement name",
+    "date": "2026-12-14",
+    "summary": "Earning the Chapter 2 achievement, whose name contains swearing, got some Xbox players a two-day suspension. Xbox Support says the suspensions were a mistake and is lifting them.",
+    "body": [
+      "The achievement unlocks on finishing Chapter 2. It posts to the activity feed, other players reported the swearing in its name, and that set off automatic suspensions of two days.",
+      "Suspended accounts could not message, join multiplayer or upload media.",
+      "Xbox Support said on December 14 that accounts had been 'incorrectly suspended by our systems', that a fix had been issued and that it had begun removing the suspensions. Neither report confirms that every account is back.",
+      "Until it is settled, achievements can be kept off the feed: Settings, Preferences, Activity Feed."
+    ],
+    "tags": [
+      "xbox",
+      "achievement",
+      "suspension",
+      "ban"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "vgc-xbox-suspensions",
+      "pcguide-xbox-suspensions"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
     "slug": "console-save-editors",
     "name": "Save editors arrive on console, with a warning",
     "date": "2026-12-14",
@@ -240,7 +266,8 @@
     "body": [
       "The album is on Ed Banger Records and Because Music.",
       "Guests include The Weeknd, Djo, Michael McDonald, Boys Noize, Gesaffelstein, Tame Impala, SZA and King Gizzard & the Lizard Wizard.",
-      "It is the score written for the game, separate from the licensed songs on the radio stations and from GTA VI: The Album."
+      "It is the score written for the game, separate from the licensed songs on the radio stations and from GTA VI: The Album.",
+      "It entered Billboard's Top Dance Albums chart at number one (chart dated December 26), with 41,000 units in its first week."
     ],
     "tags": [
       "music",
@@ -249,9 +276,10 @@
       "album",
       "soundtrack"
     ],
-    "confidence": "community",
+    "confidence": "corroborated",
     "sources": [
-      "consequence-justice-score"
+      "consequence-justice-score",
+      "billboard-justice-dance-albums"
     ],
     "verified": "2026-12-22"
   },
@@ -266,6 +294,7 @@
       "The one it lost was Best Art Direction, to The Legend of Zelda: Ocarina of Time (2026).",
       "The other Game of the Year nominees were 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and Zelda: Ocarina of Time.",
       "Rob Nelson, co-head of Rockstar North, accepted Game of the Year and thanked fans for their patience (VGC). Rockstar showed no trailer and announced nothing.",
+      "Manni L. Perez set aside her prepared speech, thanked the more than 5,000 Rockstar staff she worked with over about eight years, and said the game shows what real artists achieve together: 'Not just systems, not just AI, but people.'",
       "Since then, VGC has also named GTA VI its own Game of the Year for 2026 (December 21).",
       "A count of ten wins seen elsewhere includes the game's two earlier Most Anticipated Game awards."
     ],
@@ -280,7 +309,9 @@
       "vgc-game-awards-2026",
       "thegamer-game-awards-2026",
       "pinknews-game-awards-2026",
-      "vgc-game-of-the-year-2026"
+      "vgc-game-of-the-year-2026",
+      "polygon-perez-speech",
+      "loadout-perez-speech"
     ],
     "verified": "2026-12-22"
   },
@@ -305,6 +336,28 @@
     "sources": [
       "yahoo-alinea-60-million",
       "gamedevreports-circana-november"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "wreath-tattoo-changed",
+    "name": "Jason's Wreath tattoo is changed",
+    "date": "2026-12-09",
+    "summary": "After the December 8 update, the Wreath neck tattoo came back without the Roman numeral III above it. Players had compared the old design to extremist emblems. Rockstar has not commented.",
+    "body": [
+      "Critical Hits reports that the tattoo, an olive wreath with Roman numerals, vanished from the menu after the update and returned without the III.",
+      "Players had pointed out that the old design resembled the emblems of a German far-right group and of the US Three Percenters.",
+      "Players who applied the tattoo before the update still see the old version. The change is not in the update notes, and this rests on one outlet."
+    ],
+    "tags": [
+      "tattoo",
+      "update",
+      "undocumented",
+      "jason"
+    ],
+    "confidence": "community",
+    "sources": [
+      "criticalhits-wreath-tattoo"
     ],
     "verified": "2026-12-22"
   },
@@ -357,6 +410,29 @@
       "playerone-glitch-patched",
       "powerup-quietly-patched",
       "techtimes-unlisted-bugs"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "samsung-tv-cloud-gaming",
+    "name": "GTA VI streams to Samsung TVs without a console",
+    "date": "2026-12-08",
+    "summary": "From December 8, GTA VI can be played on select Samsung TVs from 2021 onward through Xbox Cloud Gaming, if you own the Xbox version.",
+    "body": [
+      "It runs in the Xbox app in Samsung's Gaming Hub. You need to own the Xbox version (progress carries over), a Bluetooth controller, and a connection of 20 Mbps or more.",
+      "Game Pass is not required. Games.gg lists paid cloud time at $3.99 for 10 hours in the US, and free streaming with ads in sessions of up to 30 minutes.",
+      "SamMobile says it is available in 28 countries, among them the US, UK, Canada, Australia, India and South Korea."
+    ],
+    "tags": [
+      "xbox",
+      "cloud gaming",
+      "samsung",
+      "streaming"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "sammobile-samsung-tv",
+      "gamesgg-samsung-tv"
     ],
     "verified": "2026-12-22"
   },
@@ -418,6 +494,28 @@
       "techtimes-unlisted-bugs",
       "esportsdriven-update-1004",
       "swisherpost-every-patch"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "playstation-store-november-chart",
+    "name": "Number one on the PlayStation Store for November",
+    "date": "2026-12-07",
+    "summary": "Sony's download chart for November 2026 has GTA VI first on PS5 in both the US and Canada and in Europe.",
+    "body": [
+      "In the US and Canada the next four were Call of Duty Modern Warfare 4, EA Sports FC 27, NBA 2K27 and Madden NFL 27. In Europe: EA Sports FC 27, Call of Duty Modern Warfare 4, BeamNG.drive and 007 First Light.",
+      "On the PS4 chart, Red Dead Redemption 2 was first in both regions and GTA V ninth and tenth.",
+      "Sony publishes positions only, not download numbers."
+    ],
+    "tags": [
+      "sales",
+      "playstation",
+      "chart",
+      "downloads"
+    ],
+    "confidence": "official",
+    "sources": [
+      "psblog-november-downloads"
     ],
     "verified": "2026-12-22"
   },
@@ -570,6 +668,32 @@
       "gi-holiday-radio-ads"
     ],
     "verified": "2026-12-03"
+  },
+  {
+    "slug": "album-tops-billboard-200",
+    "name": "The soundtrack album is the first from a game to top the Billboard 200",
+    "date": "2026-11-30",
+    "summary": "Grand Theft Auto VI: The Album entered the Billboard 200 at number one, the first video game soundtrack to top the chart, or to reach its top ten.",
+    "body": [
+      "It debuted at number one on the chart dated December 5, with 165,000 equivalent album units in the week ending November 26. Of those, 85,000 were album sales, 57,000 of them vinyl (Complex).",
+      "The best a game soundtrack had done before was number 26 (Complex).",
+      "Justice's Original Score followed on December 11 and entered Billboard's Top Dance Albums chart at number one (chart dated December 26) with 41,000 units; its song My Only Vice, with The Weeknd, entered the Hot 100 at 81."
+    ],
+    "tags": [
+      "music",
+      "album",
+      "billboard",
+      "chart",
+      "soundtrack",
+      "justice"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "complex-album-billboard",
+      "gameinformer-album-billboard",
+      "billboard-justice-dance-albums"
+    ],
+    "verified": "2026-12-22"
   },
   {
     "slug": "union-vote-result",

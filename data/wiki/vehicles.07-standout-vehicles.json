@@ -1701,11 +1701,15 @@
   {
     "slug": "canis-nancys-crawler",
     "name": "Canis Nancy's Crawler",
-    "summary": "A standout Crawler that GTABase's map places in the Ambrosia area.",
+    "summary": "A custom white '82 Canis Crawler kept in a locked garage. The code, 6156, is on a computer in the hut under the Manifest Canyon cell tower, which only opens on a second visit about two in-game days after the first.",
     "body": [
       "GTABase's interactive map lists the Canis Nancy's Crawler in its Standout Vehicle category, filed under the Ambrosia area.",
       "It is a standout version of the Crawler; the app's '82 Canis Crawler entry covers the regular model.",
-      "In-game stat bars (out of 10): Speed 3.3, Acceleration 5.7, Asphalt handling 3.1, Off-road handling 7.3, Strength 3.9, as read by GTABase only so far."
+      "In-game stat bars (out of 10): Speed 3.3, Acceleration 5.7, Asphalt handling 3.1, Off-road handling 7.3, Strength 3.9, as read by GTABase only so far.",
+      "How to get it, as three guides agree: go to the fenced hut at the foot of the red-and-white cell tower on a hill in Manifest Canyon, south of Grayson, and try the door. A woman on a speaker warns you off and the hut stays locked.",
+      "Leave and let about two in-game days pass (sleeping at a safehouse works), then go back: the hut opens, and the computer inside shows the garage code 6156.",
+      "Enter 6156 on the keypad of Nancy's garage. Hold to Reset and Magic Game World place it on the shore north-east of Grayson, toward Moreau; GamesHorizon describes a shed by the water beside a lone house west of Moreau. The car is free.",
+      "To keep it you have to register it: Hold to Reset gives $2,350 at a Pay 'n' Spray or with Moses, says it sells for $2,365, and that it can be done from Chapter 1 with either character."
     ],
     "tags": [
       "canis",
@@ -1733,9 +1737,12 @@
       "gtabase-map-standout",
       "gtabase-vehicle-pages",
       "r8gb-map-standout-vehicle",
-      "gtabase-vehicle-menu-art"
+      "gtabase-vehicle-menu-art",
+      "holdtoreset-nancys-crawler",
+      "magicgameworld-nancys-crawler",
+      "gameshorizon-nancys-garage"
     ],
-    "verified": "2026-11-26",
+    "verified": "2026-12-22",
     "spoiler": true,
     "image": "/images/vehicles/canis-nancys-crawler.jpg"
   },

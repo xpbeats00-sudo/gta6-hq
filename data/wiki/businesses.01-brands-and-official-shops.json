@@ -34,7 +34,10 @@
   "art": "city",
   "summary": "A tattoo parlor in Stockyard with more than 50 signature tattoos for Jason and Lucia. It opens only with the Ultimate Edition.",
   "body": [
-   "Rockstar credits the tattoo designs to the artist collective FAILE."
+   "Rockstar credits the tattoo designs to the artist collective FAILE.",
+   "The parlor is on Coral Avenue in Stockyard, in the Hub Gallery building; guides say to use the side door under the red neon sign.",
+   "A hidden unlock, as three guides describe it: visit at night (PatchCrazy says from about 9 PM), use the DELUXX arcade cabinet in the back room, then buy and apply the Butterfly Lady tattoo from the Back category. Use the cabinet again with the tattoo on: an animation plays and a free piece of clothing is unlocked, to collect at Stock 305 opposite.",
+   "TPose Gaming gives the tattoo's price as $6,620. The guides disagree on the clothing: PatchCrazy names a 'Flet Crop Top', while TPose Gaming says Jason gets a T-shirt with a wolf and FAILE lettering and Lucia a crop top. TPose Gaming notes Lucia cannot get tattoos until Chapter 2."
   ],
   "facts": {
    "type": "Tattoo parlor",
@@ -55,9 +58,12 @@
   "confidence": "official",
   "sources": [
    "rockstar-media",
-   "g6w-editions"
+   "g6w-editions",
+   "gamesgg-electric-fang-arcade",
+   "patchcrazy-electric-fang",
+   "tposegaming-secret-tattoo"
   ],
-  "verified": "2026-11-12"
+  "verified": "2026-12-22"
  },
  {
   "slug": "one-eyed-willies-mod-shop",
