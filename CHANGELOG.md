@@ -6,6 +6,9 @@ Every version is on the [releases page](https://github.com/xpbeats00-sudo/gta6-h
 
 The app catches up with December: news, patches and the online game, through December 22.
 
+- **The map: 10,603 pins, up from 6,629, placed precisely.** Pins now sit in the game's coordinates, from Open GTA 6 Map (CC BY 4.0). 827 older pins that were off by about 2% of the map's width moved onto their place; your Found marks and favourites carry over. 3,974 places are new.
+- **Screenshots on pin cards:** 8,576 pins have one. It is fetched the first time you open the pin and then kept, so the app does not get bigger.
+- **A tidier map:** no sideways scrollbar in the side panel, the legend only shows while it applies, and pins on the very same spot fan out so each can be pressed.
 - **The December 8 update (01.003.001):** what it fixes, what it changed without saying so, and what players still report broken. The three missions it fixes (Fully Catered, Power Play, The Cartel Heist) say so on their pages.
 - **The stash bag glitch is marked as patched** (December 8), with the new glitches players have found since, none of them patched yet.
 - **22 new news entries**, among them Game of the Year and seven more wins at The Game Awards, the biggest US game launch on record (Circana), the BAFTA longlist, bans in Iraq and Iran, Take-Two's takedowns of unofficial PC ports, Justice's score album, and why there is no holiday event or snow in GTA VI.
