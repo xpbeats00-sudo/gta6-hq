@@ -6187,6 +6187,20 @@
       "sourceType": "launch guide",
       "lastCheckedAt": "2026-11-25",
       "notes": "Added 2026-11-25 for the safe codes page."
+    },
+    "dec-pushsquare-patch-notes": {
+      "title": "GTA 6: Patch Notes - All Updates & Fixes (December 2026)",
+      "publisher": "Push Square",
+      "url": "https://www.pushsquare.com/guides/gta-6-patch-notes",
+      "sourceType": "secondary",
+      "lastCheckedAt": "2026-12-22"
+    },
+    "dec-swisherpost-every-patch": {
+      "title": "GTA 6 updates: Every patch so far and what comes next",
+      "publisher": "Swisher Post",
+      "url": "https://www.swisherpost.com/gaming/gta-6-updates-patch-notes-and-whats-next/",
+      "sourceType": "secondary",
+      "lastCheckedAt": "2026-12-22"
     }
   },
   "uncheckedSources": [
@@ -8159,9 +8173,11 @@
                 "r9-kotaku-autosave",
                 "r9-notebookcheck-crash-progress",
                 "dayone-review",
-                "sixthaxis-review"
+                "sixthaxis-review",
+                "dec-pushsquare-patch-notes",
+                "dec-swisherpost-every-patch"
               ],
-              "text": "||Kotaku and Notebookcheck report players losing hours of progress after crashes or switching the console off; Rockstar had not commented when they were read. DayOne's review says resuming through the console's Quick Resume caused visual glitches that saving and reloading fixed. TheSixthAxis's review says a weapon picked up in the world is lost when you quit unless it has been stored.||"
+              "text": "||Kotaku and Notebookcheck report players losing hours of progress after crashes or switching the console off; Rockstar had not commented when they were read. DayOne's review says resuming through the console's Quick Resume caused visual glitches that saving and reloading fixed. TheSixthAxis's review says a weapon picked up in the world is lost when you quit unless it has been stored. Since then two updates have touched saving: the November 30 update fixed the 'unable to autosave' warning appearing when it should not, and the December 8 update lists autosave as improved, not as fixed. Swisher Post still advises saving by hand.||"
             },
             {
               "type": "tip",
@@ -8801,9 +8817,10 @@
               "title": "If a mission breaks",
               "evidence": "launch-reported",
               "sources": [
-                "gtabase-missions"
+                "gtabase-missions",
+                "dec-pushsquare-patch-notes"
               ],
-              "text": "||GTABase reports a bug in Checking Out: dying during the motorbike chase can leave no objective and a police search area that cannot be escaped. It advises restarting the mission if that happens.||"
+              "text": "||GTABase reports a bug in Checking Out: dying during the motorbike chase can leave no objective and a police search area that cannot be escaped. It advises restarting the mission if that happens. Update the game first: the November 30 and December 8 updates fixed many missions that could get stuck, among them Fully Catered appearing twice or crashing when completed, Power Play's objective items and whiteboard, and the explosive bags vanishing in The Cartel Heist (Push Square's patch notes page).||"
             }
           ]
         },

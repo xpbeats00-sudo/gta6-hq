@@ -92,7 +92,8 @@
     "body": [
       "GTABase's interactive map lists the Truffade Andrew Node's Thrax in its Standout Vehicle category, filed under the Vice Beach area.",
       "It is a standout version of the Thrax; the app's Truffade Thrax entry covers the regular model.",
-      "In-game stat bars (out of 10): Speed 9.2, Acceleration 8.9, Asphalt handling 7.5, Off-road handling 3.8, Strength 3.0, as read by GTABase only so far."
+      "In-game stat bars (out of 10): Speed 9.2, Acceleration 8.9, Asphalt handling 7.5, Off-road handling 3.8, Strength 3.0, as read by GTABase only so far.",
+      "A shortcut that got into Andrew Node's garage early, by clipping through a wall with the phone out, stopped working with the December 8 update (01.003.001). The No Flusher questline is the way to get the car (VICE)."
     ],
     "tags": [
       "standout vehicle",
@@ -121,9 +122,10 @@
       "gtabase-map-standout",
       "gtabase-vehicle-pages",
       "r8gb-map-standout-vehicle",
-      "gtabase-vehicle-menu-art"
+      "gtabase-vehicle-menu-art",
+      "vice-money-glitch-removed"
     ],
-    "verified": "2026-11-26",
+    "verified": "2026-12-22",
     "spoiler": true,
     "image": "/images/vehicles/truffade-andrew-nodes-thrax.jpg"
   },

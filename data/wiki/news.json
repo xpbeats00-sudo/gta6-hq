@@ -503,7 +503,8 @@
       "Stash bag money glitch: ComicBook.com reports it still works after the patch. The patch's only stash bag fix was for bags that could not be picked up after a dye pack went off.",
       "Raul not calling (Chapter 4): the fan site GTA6BUGS says the call still fails for most players who reported back after the update; of 168 who said whether a fix worked, 8 got the call.",
       "MP1st's list of player reports also includes a Chapter 3 Missing Persons softlock, crashes on PS5, lost autosave progress, frame-rate dips on Xbox Series S and audio stutter.",
-      "All of these are player reports. Rockstar has no known-issues page for the game, and its update notes list only fixes."
+      "All of these are player reports. Rockstar has no known-issues page for the game, and its update notes list only fixes.",
+      "Update, December 8: the stash bag glitch named here was removed by the next update, which also lists autosave as improved. See the entries on the December 8 update."
     ],
     "tags": [
       "patch",
@@ -517,9 +518,11 @@
     "sources": [
       "comicbook-stash-dupe-patch",
       "gta6bugs-raul-call",
-      "mp1st-update-1003"
+      "mp1st-update-1003",
+      "vice-money-glitch-removed",
+      "pushsquare-patch-notes-dec"
     ],
-    "verified": "2026-12-03"
+    "verified": "2026-12-22"
   },
   {
     "slug": "sideways-expansion",
