@@ -1,5 +1,473 @@
 [
   {
+    "slug": "no-holiday-event",
+    "name": "No holiday event in GTA VI, and the snow rumour was false",
+    "date": "2026-12-22",
+    "summary": "Rockstar has announced no snow, gifts or holiday event for GTA VI this December. A rumoured snow event for December 22 did not happen. Snowy clips going round come from weather switched on with a mod.",
+    "body": [
+      "As of December 22, three outlets agree: no snow, Christmas mission or holiday event has been announced for GTA VI, and December's update added no seasonal content.",
+      "The rumour: an X account posted on December 16 that a 'Winter Snow & Holiday Event' would start on December 22, first for GTA+ members. No Rockstar source was ever found, and CTC News confirms nothing went live.",
+      "The snowy clips: a modder showed a snow-covered Leonida on December 5, saying he had only switched on weather that is already in the game's files. GamerHeadlines says it was done on a modified PS5 and looks unfinished.",
+      "His suggestion that the snow is meant for a future online mode is his own guess.",
+      "The snow Rockstar did announce this month is in GTA Online for GTA V, from December 17 to January 6. That announcement does not mention GTA VI."
+    ],
+    "tags": [
+      "holiday",
+      "christmas",
+      "snow",
+      "event",
+      "rumour"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "ctcnews-snow-not-live",
+      "gamerheadlines-christmas-event",
+      "ibtimes-christmas-update"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "charts-december-uk-japan",
+    "name": "December charts: still first in the UK, eighth in Japan",
+    "date": "2026-12-21",
+    "summary": "GTA VI has stayed at number one in the UK boxed chart through December and is the favourite for Christmas number one. In Japan it fell to eighth in its third week.",
+    "body": [
+      "UK: in the chart published December 14 the top three were unchanged for a third week: GTA VI, EA Sports FC 27 and Zelda: Ocarina of Time. Games Asylum calls GTA VI 'almost guaranteed' the Christmas number one, which had not been published when this was written.",
+      "Japan: in the week of November 30 to December 6, Famitsu counted 12,084 boxed copies, for 260,967 in all, putting GTA VI eighth. Dragon Quest Monsters: The Withered World was first with 290,188.",
+      "Both charts count boxed copies only, not downloads."
+    ],
+    "tags": [
+      "sales",
+      "charts",
+      "uk",
+      "japan",
+      "famitsu"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "gamesasylum-uk-chart-dec-14",
+      "gamesasylum-uk-chart-dec-21",
+      "gematsu-famitsu-dec-6"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "iraq-and-iran-bans",
+    "name": "Iraq and Iran ban GTA VI",
+    "date": "2026-12-20",
+    "summary": "Iraq's media regulator banned GTA VI nationwide around December 10, and Iran banned its sale and distribution about ten days later.",
+    "body": [
+      "Iraq: the Communications and Media Commission announced a nationwide ban, citing the protection of society and children from harmful content. Sellers face fines of 30 million Iraqi dinars, about $20,000. Outlets give December 9 or 10 as the date.",
+      "Iran: the decision came from a committee under the prosecutor general's office and was announced by the National Foundation for Computer Games, citing violence, nudity, sexual content, and drug and alcohol use. It covers online and physical retailers; the exact day is not stated (Gulf News says 'Saturday', which would be December 19).",
+      "Jordan's regulator is reported to be considering a block; no decision was found. Saudi Arabia and the UAE sell the game with a 21+ rating."
+    ],
+    "tags": [
+      "ban",
+      "iraq",
+      "iran",
+      "ratings"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "aljazeera-iraq-ban",
+      "gulfnews-iran-ban",
+      "screenrant-iran-ban"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "no-fourth-update-yet",
+    "name": "No fourth update yet",
+    "date": "2026-12-18",
+    "summary": "After patches on November 23, November 30 and December 8, the weekly rhythm stopped: as of December 22 there is no fourth update, no notes and no date.",
+    "body": [
+      "Swisher Post and Esports Driven both reported in the week of December 17 that Rockstar had given no notes or date for a fourth update; CTC News said the same on December 22.",
+      "'1.004' is players' shorthand for the next update, not a name Rockstar has used.",
+      "No hotfix or background update was reported in the period either, so glitches found after December 8 had not been patched when this was written."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "schedule"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "swisherpost-every-patch",
+      "esportsdriven-update-1004",
+      "ctcnews-snow-not-live"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "glitches-after-december-patch",
+    "name": "New glitches found after the December 8 update",
+    "date": "2026-12-18",
+    "summary": "Within days of the stash bag fix, players found new ways to duplicate loot, a way to rob stores without the police reacting, repeatable loot spots and a ten-slot trunk on any car. None had been patched by December 22.",
+    "body": [
+      "Stash bag, again: a 'Hand Over Bag' method between Jason and Lucia (December 9, mixed results) and a ladder method that works alone (December 17). VICE's writer made over $450,000 in two minutes with the ladder; VICE says a bag tops out near $300,000 while ComicBook.com says over $1,000,000, so the limit is disputed.",
+      "Police that ignore you: starting a Top Fun drone race at the right moment leaves the player unable to be harmed and ignored by police, with the phone and map markers switched off until a repair is paid for at a gas station (Game Rant, December 9). Its status later in the month is unknown.",
+      "Repeatable loot: a rusted car in the swamp at Cottonmouth Lake whose packages come back (GAMINGbible could repeat it once, then not), and pickup trucks by the Gellhorn Center of Praise & Purpose in Port Gellhorn whose loot cases refill (Power Up Gaming).",
+      "Vehicles: a trunk with ten slots on any car, kept across saves (ComicBook.com), and a way to register and respray the Hauners Ridgway armoured car, which normally cannot be registered (Dexerto).",
+      "LibertyCity's round-up of December 18 lists the ladder, hand-over, repeatable loot, ten-slot trunk and Ridgway methods as working, and the old drop-and-pick-up method as patched.",
+      "These are player findings relayed by the outlets named; a patch can remove any of them, and Rockstar has said nothing about them."
+    ],
+    "tags": [
+      "glitch",
+      "money glitch",
+      "stash bag",
+      "exploit",
+      "patch"
+    ],
+    "confidence": "community",
+    "sources": [
+      "powerup-hand-over-bag",
+      "vice-ladder-glitch",
+      "comicbook-ladder-glitch",
+      "gamerant-god-mode-glitch",
+      "comicbook-cottonmouth-car",
+      "gamingbible-abandoned-car",
+      "notebookcheck-two-new-glitches",
+      "powerup-repeatable-loot",
+      "comicbook-trunk-glitch",
+      "dexerto-ridgway-glitch",
+      "libertycity-glitches-still-working"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "circana-november-us-record",
+    "name": "The biggest game launch in US history, says Circana",
+    "date": "2026-12-17",
+    "summary": "Circana's November figures make GTA VI the largest US game launch ever by dollar sales, in a record $7.14 billion month for the US market.",
+    "body": [
+      "GTA VI was the best-selling game in the US in November 2026 (tracked to November 28) and the largest launch in US history by dollar sales. It is already the best-selling game to date on both PS5 and Xbox Series by dollars, and first for 2026 so far.",
+      "Total US spending on games was $7.14 billion, a November record and up 31% on last year. The previous record was $6.97 billion in 2020.",
+      "Hardware spending rose 56% to about $1.075 billion. By dollars, Xbox Series was up 207%, Switch 2 up 82% and PS5 up 26%; Switch 2 still sold the most.",
+      "GTA V climbed from 18th to 9th in the same chart.",
+      "Circana's Mat Piscatella cautioned that the month rested on two games and does not fix the market's wider problems.",
+      "Circana measures the US only. Take-Two has given no worldwide sales figure since launch day."
+    ],
+    "tags": [
+      "sales",
+      "circana",
+      "us",
+      "record",
+      "november"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "vgc-circana-november",
+      "kotaku-circana-november",
+      "gamedevreports-circana-november"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "take-two-pc-port-takedowns",
+    "name": "Take-Two's takedowns of unofficial PC ports, and what they say about a PC version",
+    "date": "2026-12-15",
+    "summary": "Take-Two has had thousands of GitHub repositories removed for attempts to run GTA VI on PC. Its notices mention its 'own commercial release' on PC, which outlets read as the first acknowledgement that one is coming. No PC version has been announced.",
+    "body": [
+      "A notice dated December 1 targets a project describing itself as an attempt at running GTA VI on PC; GitHub disabled the whole network of about 2,700 copies. A further notice dated December 15 names nine more projects and their copies.",
+      "The notices say builds for Xbox and PS5 leaked around November 20 and are being recompiled into a PC build ahead of Take-Two's own commercial release. That wording is why outlets say Take-Two has acknowledged a PC version.",
+      "On the December 1 notice, GitHub noted that it did not find enough to support the claim that the project defeats copy protection, but accepted the other copyright claims.",
+      "PC Guide counts roughly 13,800 repositories removed across the notices of November 24, December 1 and December 3, including about 1,200 tied to a general Xbox compatibility layer whose developers say it contains no game data. Counts differ between outlets.",
+      "No PC date, price or store has been announced. TheGamer's headline says 'confirms', but its article says Rockstar has announced nothing."
+    ],
+    "tags": [
+      "pc",
+      "dmca",
+      "takedown",
+      "github",
+      "take-two"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "github-dmca-take-two-dec-1",
+      "github-dmca-take-two-dec-15",
+      "pcguide-pc-ports-halted",
+      "thegamer-pc-port-crackdown"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "console-save-editors",
+    "name": "Save editors arrive on console, with a warning",
+    "date": "2026-12-14",
+    "summary": "A free fan tool edits story saves on PS5 (money, weapons, garage, appearance, outfits). Dexerto warns it may break PlayStation's terms; no bans are confirmed.",
+    "body": [
+      "Dexerto reports that the tool, Save Garage, works on PS5 saves and experimentally on Xbox, through a third-party service that decrypts the save.",
+      "Dexerto says using it may breach PlayStation's terms of service. It found no confirmed bans.",
+      "GTA 6 HQ does not read or change your game saves: everything you tick here is kept in the app itself."
+    ],
+    "tags": [
+      "saves",
+      "mods",
+      "ps5",
+      "ban risk"
+    ],
+    "confidence": "community",
+    "sources": [
+      "dexerto-save-editors"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "metacritic-98",
+    "name": "The Metacritic score slips from 99 to 98",
+    "date": "2026-12-11",
+    "summary": "A late review scored 7 out of 10 pulled GTA VI's Metascore down a point, to 98.",
+    "body": [
+      "Kotaku reports that a review published on December 10, described as a 7 out of 10, took the score from 99 to 98.",
+      "That puts it one point below The Legend of Zelda: Ocarina of Time on Nintendo 64, at 99."
+    ],
+    "tags": [
+      "reviews",
+      "metacritic",
+      "score"
+    ],
+    "confidence": "community",
+    "sources": [
+      "kotaku-metacritic-98"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "justice-original-score-album",
+    "name": "Justice's original score is released",
+    "date": "2026-12-11",
+    "summary": "Grand Theft Auto VI: Original Score, by Justice, came out on December 11: 51 tracks, about three hours.",
+    "body": [
+      "The album is on Ed Banger Records and Because Music.",
+      "Guests include The Weeknd, Djo, Michael McDonald, Boys Noize, Gesaffelstein, Tame Impala, SZA and King Gizzard & the Lizard Wizard.",
+      "It is the score written for the game, separate from the licensed songs on the radio stations and from GTA VI: The Album."
+    ],
+    "tags": [
+      "music",
+      "score",
+      "justice",
+      "album",
+      "soundtrack"
+    ],
+    "confidence": "community",
+    "sources": [
+      "consequence-justice-score"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "game-awards-2026",
+    "name": "Game of the Year at The Game Awards, and seven more",
+    "date": "2026-12-10",
+    "summary": "GTA VI won eight of its nine nominations at The Game Awards on December 10, including Game of the Year, Rockstar's first.",
+    "body": [
+      "The ceremony was on Thursday, December 10 at the Peacock Theater in Los Angeles.",
+      "The eight wins: Game of the Year, Best Game Direction, Best Narrative, Best Score and Music, Best Audio Design, Best Performance (Manni L. Perez as Lucia), Best Action/Adventure Game and Players' Voice.",
+      "The one it lost was Best Art Direction, to The Legend of Zelda: Ocarina of Time (2026).",
+      "The other Game of the Year nominees were 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and Zelda: Ocarina of Time.",
+      "Rob Nelson, co-head of Rockstar North, accepted Game of the Year and thanked fans for their patience (VGC). Rockstar showed no trailer and announced nothing.",
+      "Since then, VGC has also named GTA VI its own Game of the Year for 2026 (December 21).",
+      "A count of ten wins seen elsewhere includes the game's two earlier Most Anticipated Game awards."
+    ],
+    "tags": [
+      "awards",
+      "game awards",
+      "game of the year",
+      "manni perez"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "vgc-game-awards-2026",
+      "thegamer-game-awards-2026",
+      "pinknews-game-awards-2026",
+      "vgc-game-of-the-year-2026"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "alinea-60-million-estimate",
+    "name": "An outside estimate: about 60 million copies in three weeks",
+    "date": "2026-12-10",
+    "summary": "The analytics firm Alinea estimates GTA VI sold roughly 60 million copies in its first 21 days. It is not a Take-Two or Rockstar figure.",
+    "body": [
+      "Alinea Analytics' estimate is about 60 million copies after three weeks. Its earlier opening-weekend split was 33.7 million on PS5 and 11.2 million on Xbox Series.",
+      "A second firm, GameDiscoverCo, estimates 58.5 million for November: 45.5 million on PlayStation and 13 million on Xbox.",
+      "Both are outside estimates. The only official numbers are still those of November 20: 32.5 million units before release and $3.79 billion in day-one retail sales.",
+      "Take-Two's next figures are likely to come with its results for the quarter ending December 31."
+    ],
+    "tags": [
+      "sales",
+      "estimate",
+      "alinea",
+      "units"
+    ],
+    "confidence": "community",
+    "sources": [
+      "yahoo-alinea-60-million",
+      "gamedevreports-circana-november"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "bafta-longlist-2027",
+    "name": "GTA VI leads the BAFTA Games Awards longlist",
+    "date": "2026-12-09",
+    "summary": "GTA VI has the most entries on the BAFTA Games Awards 2027 longlist: 12, including Best Game. The ceremony is on April 14, 2027.",
+    "body": [
+      "The longlist names 60 games, chosen from 252 considered, across 17 categories.",
+      "GTA VI has 12 entries, three of them for performers. 007 First Light has 11 and Star Wars: Galactic Racer 10.",
+      "Members vote on the nominations in February 2027; the ceremony is on Wednesday, April 14, 2027."
+    ],
+    "tags": [
+      "awards",
+      "bafta",
+      "longlist"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "ggrecon-bafta-longlist",
+      "mcv-bafta-longlist"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "december-patch-undocumented-changes",
+    "name": "What the December 8 update changed without saying so",
+    "date": "2026-12-09",
+    "summary": "The stash bag duplication glitch stopped working with the December 8 update, though the notes do not mention it. The phone-clipping route to an early blue Truffade Thrax is closed too.",
+    "body": [
+      "Stash bag duplication: dropping a full bag and picking it back up no longer doubles its contents; the bag keeps its amounts (VICE, The Loadout). No outlet reports money already earned being taken away (Player.One).",
+      "Power Up Gaming notes that a few players still saw it work, possibly because their game had not updated.",
+      "The early blue Truffade Thrax: the route into Andrew Node's Starfish Island garage relied on clipping with the phone out, which the update's listed phone fix closed. The car can still be had through the No Flusher questline (VICE).",
+      "Less certain: Power Up Gaming also reports a garage first-person glitch and access to Mandy's house after Pipework as removed. Tech Times, citing Kotaku, says a first-person exploit remained, so that one is disputed.",
+      "Rockstar has not commented on any of these."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "undocumented",
+      "stash bag",
+      "money glitch",
+      "thrax"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "vice-money-glitch-removed",
+      "loadout-stash-exploit-patched",
+      "playerone-glitch-patched",
+      "powerup-quietly-patched",
+      "techtimes-unlisted-bugs"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "update-01-003-001",
+    "name": "The December 8 update (01.003.001)",
+    "date": "2026-12-08",
+    "summary": "Rockstar's third patch (01.003.001 on PS5, 1.0.3.1 on Xbox) fixes three missions and a short list of bugs, among them invisible and merged player models, clipping through the map with the phone out, and wanted levels not applying. It adds nothing new.",
+    "body": [
+      "The update went out on December 8, in stages on PS5 and the same day on Xbox Series X|S. It takes the game to 01.003.001 on PS5 and 1.0.3.1 on Xbox.",
+      "It has no title-update number of its own: outlets report that Rockstar added the notes to its existing support article for Title Update 930.087.001, the November 30 patch.",
+      "Size: about 1.77 GB on Xbox. PS5 figures differ by outlet, 612 MB (Push Square, Digital Trends) or 643 MB (Beebom); Rockstar Report says sizes vary by region.",
+      "Missions: Fully Catered no longer appears twice or crashes when it is completed; in Power Play the objective items can be photographed and the whiteboard flipped; in The Cartel Heist the explosive bags no longer vanish from the van after dying.",
+      "General fixes: autosave is 'improved' (the notes do not say fixed), a heat haze graphics problem, player models appearing merged or invisible, getting stuck in Joey's Mod Shop, clipping through the map while using the phone, wanted levels not being applied correctly, wrong links on Store Page tiles, level-of-detail pop-in, and text problems in several languages.",
+      "As of December 22 it is still the newest update. See the entries on what it changed without saying so, and on what is still reported broken."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "01.003.001",
+      "december 8",
+      "fixes"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "pushsquare-patch-notes-dec",
+      "gamerant-dec-8-patch",
+      "pslifestyle-dec-8-patch",
+      "digitaltrends-third-update",
+      "beebom-dec-8-patch",
+      "rockstarreport-patch-tracker"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "december-patch-known-issues",
+    "name": "Problems still reported after the December 8 update",
+    "date": "2026-12-08",
+    "summary": "Players still report near-permanent clear skies with no rain, and Ultimate Edition Stock 305 outfits and purchases disappearing. Neither is in the December 8 notes.",
+    "body": [
+      "Weather: some players still get clear skies almost all the time and no rain, while others say weather works for them. The December 8 notes list only a heat haze fix (VICE, Tech Times).",
+      "Clothing: Ultimate Edition 'Stock 305' outfits and purchases disappearing were reported from December 1 to 4 and are not addressed. The November 30 update had fixed owned clothing vanishing from the wardrobe, so this looks like a return of that problem (Tech Times).",
+      "Tech Times lists more bugs players report that the notes leave out: the fishing lure screen, a wardrobe softlock in Chapter 5, and Jason's body armour colours showing as 'Owned'. Its counts come from a player bug tracker and are not verified.",
+      "A softlock in the Chapter 4 mission Raul's Plan is not named in the notes either (Esports Driven, the only source for it).",
+      "Autosave is only described as 'improved'; Swisher Post advises saving by hand."
+    ],
+    "tags": [
+      "patch",
+      "update",
+      "known issues",
+      "weather",
+      "clothing",
+      "stock 305",
+      "autosave"
+    ],
+    "confidence": "community",
+    "sources": [
+      "vice-one-major-issue",
+      "techtimes-unlisted-bugs",
+      "esportsdriven-update-1004",
+      "swisherpost-every-patch"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "physical-leonida-map",
+    "name": "A printed map of Leonida from the Rockstar Store",
+    "date": "2026-12-03",
+    "summary": "The Rockstar Store began selling a double-sided printed map of Leonida with the cover art as a poster on the back, for $0.99 plus shipping.",
+    "body": [
+      "Pure Xbox reports the price as $0.99 or £0.99, or free with eligible physical purchases from the store. Shipping is extra; its UK example was £6.91.",
+      "GTA 6 HQ has the map of Leonida with every pin on it, on the Map page."
+    ],
+    "tags": [
+      "map",
+      "merchandise",
+      "rockstar store",
+      "leonida"
+    ],
+    "confidence": "community",
+    "sources": [
+      "purexbox-physical-map"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "soundtrack-licensing-cost",
+    "name": "What the radio's licensed music reportedly cost",
+    "date": "2026-12-02",
+    "summary": "The Ankler estimates Rockstar paid $11 million to $16 million, possibly more, to license over 800 existing songs for the radio stations.",
+    "body": [
+      "The Ankler's Robert Levine bases the estimate on a Rockstar licensing rate card he saw and about a dozen music industry executives, none named.",
+      "Reported rates run from $6,875 for an artist without a gold album to $20,000 for a ten-times-platinum one, with two licences per song.",
+      "The figure covers previously released songs only: not Justice's original score or the 34 tracks of GTA VI: The Album.",
+      "Rockstar and Take-Two have not commented. The original article is paywalled; the details here come from reports on it."
+    ],
+    "tags": [
+      "music",
+      "radio",
+      "soundtrack",
+      "licensing",
+      "cost"
+    ],
+    "confidence": "community",
+    "sources": [
+      "destructoid-music-licensing",
+      "gta6news-music-licensing"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
     "slug": "patch-undocumented-changes",
     "name": "Two changes the patch notes leave out",
     "date": "2026-12-01",
@@ -54,31 +522,6 @@
     "verified": "2026-12-03"
   },
   {
-    "slug": "union-vote-result",
-    "name": "Rockstar's UK staff vote against union recognition",
-    "date": "2026-11-30",
-    "summary": "In the ballot on recognising the IWGB's Rockstar Game Workers Union, 75.3% of the UK studios' staff who voted said no.",
-    "body": [
-      "Game Developer reports 1,163 votes against (75.3%) and 381 for (24.7%): 1,544 votes on a 93.2% turnout, from staff at Rockstar's UK studios in Edinburgh, Leeds, Lincoln, Dundee and London.",
-      "The vote was on formal recognition of the union for collective bargaining. It ran for about two weeks and overlapped the game's launch.",
-      "Rockstar's head of publishing, Jennifer Kolbe, said the studio was proud of its team and called the ballot fair and transparent.",
-      "On December 2 Bloomberg reported that staff feared losing their GTA VI bonuses, and pointed to tensions with organisers and the timing. It also reported that executives had warned individual pay packages would end if the union won. Rockstar has not commented on that report."
-    ],
-    "tags": [
-      "rockstar",
-      "union",
-      "iwgb",
-      "vote",
-      "studio"
-    ],
-    "confidence": "official",
-    "sources": [
-      "gd-union-vote-result",
-      "bloomberg-union-bonuses"
-    ],
-    "verified": "2026-12-03"
-  },
-  {
     "slug": "sideways-expansion",
     "name": "'Sideways expansion': more GTA VI, sooner",
     "date": "2026-12-01",
@@ -100,31 +543,6 @@
     "confidence": "community",
     "sources": [
       "purexbox-sideways-expansion"
-    ],
-    "verified": "2026-12-03"
-  },
-  {
-    "slug": "soundtrack-licensing-cost",
-    "name": "What the radio's licensed music reportedly cost",
-    "date": "2026-12-02",
-    "summary": "The Ankler estimates Rockstar paid $11 million to $16 million, possibly more, to license over 800 existing songs for the radio stations.",
-    "body": [
-      "The Ankler's Robert Levine bases the estimate on a Rockstar licensing rate card he saw and about a dozen music industry executives, none named.",
-      "Reported rates run from $6,875 for an artist without a gold album to $20,000 for a ten-times-platinum one, with two licences per song.",
-      "The figure covers previously released songs only: not Justice's original score or the 34 tracks of GTA VI: The Album.",
-      "Rockstar and Take-Two have not commented. The original article is paywalled; the details here come from reports on it."
-    ],
-    "tags": [
-      "music",
-      "radio",
-      "soundtrack",
-      "licensing",
-      "cost"
-    ],
-    "confidence": "community",
-    "sources": [
-      "destructoid-music-licensing",
-      "gta6news-music-licensing"
     ],
     "verified": "2026-12-03"
   },
@@ -151,27 +569,27 @@
     "verified": "2026-12-03"
   },
   {
-    "slug": "boxed-launch-charts",
-    "name": "Boxed sales in the UK and Japan in launch week",
-    "date": "2026-11-27",
-    "summary": "GTA VI topped the UK boxed chart with about £32 million in its first days, and sold 200,759 boxed PS5 copies in Japan in its first four days.",
+    "slug": "union-vote-result",
+    "name": "Rockstar's UK staff vote against union recognition",
+    "date": "2026-11-30",
+    "summary": "In the ballot on recognising the IWGB's Rockstar Game Workers Union, 75.3% of the UK studios' staff who voted said no.",
     "body": [
-      "UK: NielsenIQ puts boxed sales at about £32 million from November 19 to 21, around 74% of all boxed game revenue that week. UK boxes hold a download code rather than a disc.",
-      "Japan: Famitsu counts 200,759 boxed PS5 copies in the week to November 22, about four days on sale. GTA V sold 304,752 in its first week in Japan in 2013.",
-      "These are figures from chart trackers, not Take-Two. US boxed figures from Circana are reported by other sites but are not included here until they can be checked."
+      "Game Developer reports 1,163 votes against (75.3%) and 381 for (24.7%): 1,544 votes on a 93.2% turnout, from staff at Rockstar's UK studios in Edinburgh, Leeds, Lincoln, Dundee and London.",
+      "The vote was on formal recognition of the union for collective bargaining. It ran for about two weeks and overlapped the game's launch.",
+      "Rockstar's head of publishing, Jennifer Kolbe, said the studio was proud of its team and called the ballot fair and transparent.",
+      "On December 2 Bloomberg reported that staff feared losing their GTA VI bonuses, and pointed to tensions with organisers and the timing. It also reported that executives had warned individual pay packages would end if the union won. Rockstar has not commented on that report."
     ],
     "tags": [
-      "sales",
-      "charts",
-      "uk",
-      "japan",
-      "famitsu",
-      "nielseniq"
+      "rockstar",
+      "union",
+      "iwgb",
+      "vote",
+      "studio"
     ],
-    "confidence": "corroborated",
+    "confidence": "official",
     "sources": [
-      "inven-uk-launch-week",
-      "psu-famitsu-launch"
+      "gd-union-vote-result",
+      "bloomberg-union-bonuses"
     ],
     "verified": "2026-12-03"
   },
@@ -216,6 +634,53 @@
     "verified": "2026-12-03"
   },
   {
+    "slug": "boxed-launch-charts",
+    "name": "Boxed sales in the UK and Japan in launch week",
+    "date": "2026-11-27",
+    "summary": "GTA VI topped the UK boxed chart with about £32 million in its first days, and sold 200,759 boxed PS5 copies in Japan in its first four days.",
+    "body": [
+      "UK: NielsenIQ puts boxed sales at about £32 million from November 19 to 21, around 74% of all boxed game revenue that week. UK boxes hold a download code rather than a disc.",
+      "Japan: Famitsu counts 200,759 boxed PS5 copies in the week to November 22, about four days on sale. GTA V sold 304,752 in its first week in Japan in 2013.",
+      "These are figures from chart trackers, not Take-Two. US boxed figures from Circana are reported by other sites but are not included here until they can be checked."
+    ],
+    "tags": [
+      "sales",
+      "charts",
+      "uk",
+      "japan",
+      "famitsu",
+      "nielseniq"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "inven-uk-launch-week",
+      "psu-famitsu-launch"
+    ],
+    "verified": "2026-12-03"
+  },
+  {
+    "slug": "unofficial-pc-port-removed",
+    "name": "Unofficial PC port taken down",
+    "date": "2026-11-24",
+    "summary": "Take-Two had an unofficial project that ran the Xbox version on PC removed from GitHub, with 3,007 copies of it.",
+    "body": [
+      "The project went up on November 21. Take-Two's copyright notice, published November 24, had GitHub disable it and every copy made from it.",
+      "There is still no official PC version."
+    ],
+    "tags": [
+      "pc",
+      "take-two",
+      "github",
+      "takedown"
+    ],
+    "confidence": "corroborated",
+    "sources": [
+      "r16-ol-pc-port",
+      "r16-vgc-pc-port"
+    ],
+    "verified": "2026-11-24"
+  },
+  {
     "slug": "first-patch-01-002-002",
     "name": "First post-launch patch",
     "date": "2026-11-23",
@@ -237,28 +702,6 @@
       "r16-gtabase-patch1",
       "r16-gr-patch1",
       "r16-pcg-weather"
-    ],
-    "verified": "2026-11-24"
-  },
-  {
-    "slug": "day-one-sales-record",
-    "name": "$3.79 billion on day one",
-    "date": "2026-11-20",
-    "summary": "Take-Two says the game took $3.79 billion in day-one retail sales, the biggest entertainment launch on record.",
-    "body": [
-      "Take-Two's figure is its own estimate of worldwide retail sales up to the end of November 19.",
-      "It also said 32.5 million copies were sold before release, a pre-order record across every platform."
-    ],
-    "tags": [
-      "sales",
-      "record",
-      "take-two",
-      "launch"
-    ],
-    "confidence": "official",
-    "sources": [
-      "r16-t2-day-one",
-      "r16-vgc-ps-record"
     ],
     "verified": "2026-11-24"
   },
@@ -330,26 +773,27 @@
     "verified": "2026-11-24"
   },
   {
-    "slug": "unofficial-pc-port-removed",
-    "name": "Unofficial PC port taken down",
-    "date": "2026-11-24",
-    "summary": "Take-Two had an unofficial project that ran the Xbox version on PC removed from GitHub, with 3,007 copies of it.",
+    "slug": "vice-city-easter-egg-solved",
+    "name": "The Vice City easter egg is solved",
+    "date": "2026-11-23",
+    "summary": "Four days after launch, players solved a long puzzle built on GTA: Vice City's cheat codes.",
     "body": [
-      "The project went up on November 21. Take-Two's copyright notice, published November 24, had GitHub disable it and every copy made from it.",
-      "There is still no official PC version."
+      "It leads to a portal into an area drawn like a PS2-era game, where Kent Paul (Danny Dyer) waits.",
+      "The full steps are on the encyclopedia page for the easter egg."
     ],
     "tags": [
-      "pc",
-      "take-two",
-      "github",
-      "takedown"
+      "easter egg",
+      "vice city",
+      "kent paul",
+      "tommy vercetti"
     ],
     "confidence": "corroborated",
     "sources": [
-      "r16-ol-pc-port",
-      "r16-vgc-pc-port"
+      "r16-vgc-egg-solved",
+      "r16-vgc-egg-guide"
     ],
-    "verified": "2026-11-24"
+    "verified": "2026-11-24",
+    "spoiler": true
   },
   {
     "slug": "xbox-frame-rate-trick",
@@ -377,26 +821,25 @@
     "verified": "2026-11-24"
   },
   {
-    "slug": "vice-city-easter-egg-solved",
-    "name": "The Vice City easter egg is solved",
-    "date": "2026-11-23",
-    "summary": "Four days after launch, players solved a long puzzle built on GTA: Vice City's cheat codes.",
+    "slug": "day-one-sales-record",
+    "name": "$3.79 billion on day one",
+    "date": "2026-11-20",
+    "summary": "Take-Two says the game took $3.79 billion in day-one retail sales, the biggest entertainment launch on record.",
     "body": [
-      "It leads to a portal into an area drawn like a PS2-era game, where Kent Paul (Danny Dyer) waits.",
-      "The full steps are on the encyclopedia page for the easter egg."
+      "Take-Two's figure is its own estimate of worldwide retail sales up to the end of November 19.",
+      "It also said 32.5 million copies were sold before release, a pre-order record across every platform."
     ],
     "tags": [
-      "easter egg",
-      "vice city",
-      "kent paul",
-      "tommy vercetti"
+      "sales",
+      "record",
+      "take-two",
+      "launch"
     ],
-    "confidence": "corroborated",
+    "confidence": "official",
     "sources": [
-      "r16-vgc-egg-solved",
-      "r16-vgc-egg-guide"
+      "r16-t2-day-one",
+      "r16-vgc-ps-record"
     ],
-    "verified": "2026-11-24",
-    "spoiler": true
+    "verified": "2026-11-24"
   }
 ]
