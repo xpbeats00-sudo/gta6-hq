@@ -3218,7 +3218,8 @@
       "PowerPyx files it under its \"The Cartel Heist\" group of missions.",
       "PowerPyx lists it as opening after Hidden Charges.",
       "PowerPyx says it needs Hidden Charges and every other Chapter 3 main mission done.",
-      "GTABase's story list has it as mission 77, in Chapter 3."
+      "GTABase's story list has it as mission 77, in Chapter 3.",
+      "The December 8 update (01.003.001) fixes the explosive bags vanishing from the van after dying."
     ],
     "tags": [
       "chapter 3",
@@ -3240,7 +3241,8 @@
     "sources": [
       "powerpyx-walkthrough",
       "powerpyx-the-cartel-heist",
-      "gtabase-missions"
+      "gtabase-missions",
+      "pushsquare-patch-notes-dec"
     ],
     "verified": "2026-11-18",
     "spoiler": true,
@@ -4199,7 +4201,8 @@
       "PowerPyx files it under its \"VCIA Takedown\" group of missions.",
       "PowerPyx's list tags it as Lucia only.",
       "GTABase's story list has it as mission 100, in Chapter 4.",
-      "KeenGamer's walkthrough describes it as gathering intelligence for the VCIA Takedown; TechWiser's map label is Help Kordell's Crew, and TechWiser and Tech2Geek tag it Lucia only."
+      "KeenGamer's walkthrough describes it as gathering intelligence for the VCIA Takedown; TechWiser's map label is Help Kordell's Crew, and TechWiser and Tech2Geek tag it Lucia only.",
+      "The December 8 update (01.003.001) fixes the objective items that could not be photographed and the whiteboard that could not be flipped."
     ],
     "tags": [
       "chapter 4",
@@ -4220,7 +4223,8 @@
       "gtabase-missions",
       "keengamer-walkthrough",
       "techwiser-missions",
-      "tech2geek-missions"
+      "tech2geek-missions",
+      "pushsquare-patch-notes-dec"
     ],
     "verified": "2026-11-19",
     "spoiler": true,
@@ -4348,7 +4352,8 @@
       "GTABase had not published its step-by-step walkthrough for this mission when checked, so it gives no start point, reward or unlocks.",
       "PowerPyx's walkthrough hub lists it in Chapter 4 under its VCIA Takedown tag but still had no page for it when re-checked.",
       "KeenGamer's walkthrough says the job is stealing the catering vehicle needed for the airport operation; TechWiser's map label is Steal a Catering Truck.",
-      "Rockstar's Title Update 930.087.001 (November 30) addresses the mission appearing twice and becoming impossible to finish: after the update, restarting the game clears it."
+      "Rockstar's Title Update 930.087.001 (November 30) addresses the mission appearing twice and becoming impossible to finish: after the update, restarting the game clears it.",
+      "The December 8 update (01.003.001) fixes the mission appearing twice in the list and crashing when it is completed."
     ],
     "tags": [
       "chapter 4",
@@ -4369,7 +4374,8 @@
       "gtabase-fully-catered",
       "keengamer-walkthrough",
       "techwiser-missions",
-      "rockstar-tu-930-087-001"
+      "rockstar-tu-930-087-001",
+      "pushsquare-patch-notes-dec"
     ],
     "verified": "2026-11-19",
     "spoiler": true,

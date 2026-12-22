@@ -649,7 +649,10 @@
    "No host is named.",
    "GTABase says the station plays songs from CircoLoco Records, a label Rockstar Games founded with the Circoloco party brand, whose songs were earlier heard on GTA Online's Media Player.",
    "Dexerto's GTA 6 wiki says the station plays house and techno from the CircoLoco label, with DJ Seth (Seth Troxler) and DJ Antonio (Antonio Carbonaro) as hosts.",
-   "Push Square's music guide lists the same people as the station's co-hosts."
+   "Push Square's music guide lists the same people as the station's co-hosts.",
+   "A hidden message: players noticed a distorted voice in Michael Bibi's Rhythm of the Night on this station, at about 1:48 (Player.One). It speaks of driving past marshes and broken signs to the edge of the map where the radio fades, a road that should not exist, a town you should not see, a lighthouse that shows only briefly, and a city under the grass.",
+   "Nobody has found what it points to. Searches of the Grassrivers marshes have turned up nothing, and Rockstar has not commented (Player.One, Rockstar Intel).",
+   "The station's tracks are coming out as an album: CircoLoco Records announced the compilation Vice City Dreamin' on December 4, due in March 2027, with Larry Latenight's Addicted out first as a single."
   ],
   "tags": [
    "circoloco",
@@ -669,9 +672,13 @@
    "cultr-radio",
    "gtabase-circoloco",
    "r11g-dex-circoloco-records-radio",
-   "r11g-ps-radio"
+   "r11g-ps-radio",
+   "playerone-radio-message",
+   "rockstarintel-radio-message",
+   "rec0ded88-vice-city-dreamin",
+   "techjuice-vice-city-dreamin"
   ],
-  "verified": "2026-11-19",
+  "verified": "2026-12-22",
   "spoiler": true
  },
  {

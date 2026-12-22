@@ -2,13 +2,13 @@
   {
     "slug": "glitch-stash-bag-dupe",
     "name": "Glitch: stash bag duplication",
-    "summary": "Drop a full stash bag in a set way and pick it back up from the loot prompt, and the goods inside are counted twice: $1,000 of weed becomes $2,000. Found and screenshotted by GTA 6 HQ.",
+    "summary": "Patched on December 8, 2026. Before that, dropping a full stash bag in a set way and picking it back up from the loot prompt counted the goods inside twice: $1,000 of weed became $2,000. Found and screenshotted by GTA 6 HQ.",
     "body": [
-      "This is a glitch, not a feature Rockstar describes, and it was found by GTA 6 HQ in our own game rather than by a guide or news site. It works on stolen goods carried in a stash bag: narcotics such as weed, jewelry and marked bills. A patch could stop it working at any time.",
+      "This glitch no longer works: the December 8 update (01.003.001) stopped it, though the notes do not say so (VICE, The Loadout). It is kept here as a record. It was found by GTA 6 HQ in our own game rather than by a guide or news site, and worked on stolen goods carried in a stash bag: narcotics such as weed, jewelry and marked bills.",
       "The trick is in the order: drop the bag while standing still and crouched, then pick it up through the loot prompt (Y on Xbox, Triangle on PlayStation) without moving. The bag's goods are added again, doubling their value. With two bags you drop them in reverse order and pick them up in a set order, which doubles both.",
       "For the biggest profit, load the doubled bags into an SUV or van with six or more stow spaces, then sell them. Yasmani buys stolen goods at his shop, or will collect them from your garage or a drop-off point for a cut: the stash in our screenshot was worth $3,088,400 to him.",
       "Do not take in more money than your BuckMe account can hold. Rockstar says BuckMe limits only rise as the main story goes on, and payments that cannot complete because the account is full wait until it is upgraded.",
-      "ComicBook.com reports the glitch still works after Title Update 930.087.001 (November 30); the patch's only stash bag fix was for bags that could not be picked up after a dye pack went off."
+      "It survived the November 30 patch (ComicBook.com) and lasted until December 8. Players have since found other stash bag methods; see the news entry on glitches found after the December 8 update."
     ],
     "steps": [
       {
@@ -63,9 +63,100 @@
     ],
     "confidence": "community",
     "sources": [
-      "comicbook-stash-dupe-patch"
+      "comicbook-stash-dupe-patch",
+      "vice-money-glitch-removed",
+      "loadout-stash-exploit-patched"
     ],
-    "verified": "2026-11-28",
+    "verified": "2026-12-22",
     "image": "/images/gameplay/stash-dupe-6-sell-to-yasmani.jpg"
+  },
+  {
+    "slug": "glitch-bluegrass-weapons-warehouse",
+    "name": "Glitch: the weapons warehouse in Bluegrass",
+    "summary": "A locked warehouse at a construction site in Bluegrass opens if you stand at its door and keep switching between Jason and Lucia. Inside is an armoury of free weapons and body armour. Found in mid-December; a patch could close it.",
+    "body": [
+      "The warehouse is at a construction site under a railroad bridge in Bluegrass, South Vice-Dale County. Games.gg places Vice City International Airport to the north-east and Hamlet Correctional Institution to the south, with a building carrying a FOR SALE sign next door.",
+      "It needs free switching between the two leads, which Games.gg says starts at the end of Coffee Break in Chapter 2.",
+      "Inside, both guides report body armour, pistols, SMGs, rifles and grenades in a back room. Games.gg lists the KZ-59, Duke 556 and VF-G1 assault rifles, the VF5, PD-90 and Schlamm DW-9 SMGs, the M306 TMR rifle, the Girardi Super 400 shotgun and the Schlamm DRX, Duke 1922 and Kalinga .50 pistols, with knives, grenades and black body armour for both characters.",
+      "Power Up Gaming notes that none of the weapons is unique, but that the M306 TMR normally takes 42 gold medals at the shooting ranges. It says the door stays open afterwards and the stock comes back daily; Games.gg confirms the door but not the restock.",
+      "Both guides call it an unintended glitch. It had not been patched as of December 22, when no update had followed the one of December 8."
+    ],
+    "steps": [
+      {
+        "text": "Go to the construction site under the railroad bridge in Bluegrass and find the large blue sliding door."
+      },
+      {
+        "text": "Stand right against the door and switch between Jason and Lucia (hold D-pad Right and press R1 on PS5, RB on Xbox). Keep switching: there is no set number of times."
+      },
+      {
+        "text": "When the door slides open, go through to the back room and take what you want."
+      }
+    ],
+    "tags": [
+      "glitch",
+      "weapons",
+      "bluegrass",
+      "warehouse",
+      "body armor",
+      "free weapons"
+    ],
+    "facts": {
+      "type": "Glitch",
+      "shown_in": "Power Up Gaming and Games.gg, December 19, 2026"
+    },
+    "related": [
+      "gameplay/glitch-stash-bag-dupe"
+    ],
+    "confidence": "community",
+    "sources": [
+      "powerup-bluegrass-warehouse",
+      "gamesgg-bluegrass-warehouse"
+    ],
+    "verified": "2026-12-22"
+  },
+  {
+    "slug": "trick-manure-spray-robbery",
+    "name": "Trick: clearing a store with the manure spreader",
+    "summary": "Spraying manure through a shop's door from a tractor and spreader sends customers, staff and guards running, leaving the shop to loot. Shown on jewelry and liquor stores.",
+    "body": [
+      "The equipment is a tractor towing a manure spreader. From Chapter 2 it turns up in a random encounter with a drunk tractor driver east of the Starlet Motel, on the road toward Frogswater, who has you spray his former boss's house. Dexerto also points to farms north of Belville.",
+      "Dexerto says the game does not seem to treat the spray as a crime, so no wanted level comes from it. Notebookcheck does not say either way.",
+      "Limits the outlets note: alarms and cameras still have to be dealt with, guards in back rooms can stay or come back, and the tractor is slow. It has been shown on jewelry stores (all three outlets) and liquor stores (The Tab); that it works on any store is a player's claim the outlets did not test."
+    ],
+    "steps": [
+      {
+        "text": "Get a tractor with a manure spreader and drive it to the store."
+      },
+      {
+        "text": "Park with the spreader facing the entrance."
+      },
+      {
+        "text": "Choose Manure Spray on the weapon wheel and spray through the door until the people inside run."
+      },
+      {
+        "text": "Go in and loot the cases, registers and safes, watching for alarms and for guards coming back."
+      }
+    ],
+    "tags": [
+      "trick",
+      "robbery",
+      "manure",
+      "tractor",
+      "jewelry store"
+    ],
+    "facts": {
+      "type": "Glitch",
+      "shown_in": "Dexerto, Notebookcheck and The Tab, December 14 to 15, 2026"
+    },
+    "related": [
+      "gameplay/glitch-bluegrass-weapons-warehouse"
+    ],
+    "confidence": "community",
+    "sources": [
+      "dexerto-manure-trick",
+      "notebookcheck-manure-trick",
+      "thetab-manure-trick"
+    ],
+    "verified": "2026-12-22"
   }
 ]

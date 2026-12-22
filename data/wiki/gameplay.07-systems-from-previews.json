@@ -637,7 +637,8 @@
       "||Kotaku's review describes dark clouds and lightning forming in the distance, and a lightning bolt starting a small fire.||",
       "||PowerPyx says a hurricane starts during Freddie's side mission Retest Freddie's Defenses, and finishing it unlocks hurricane weather.||",
       "||Cultured Vultures says hair reacts to the weather.||",
-      "||OutputLag says Photo Studio cannot change the weather or time of day.||"
+      "||OutputLag says Photo Studio cannot change the weather or time of day.||",
+      "Since launch some players have reported weather that stops changing. The November 30 update fixed weather that stopped or changed far too fast, but after the December 8 update some still report near-permanent clear skies with no rain, while others say it works (VICE, Tech Times)."
     ],
     "tags": [
       "weather",
@@ -655,8 +656,10 @@
       "pl-kotaku-review",
       "pl-ppx-freddie",
       "pl-cv-review",
-      "pl-ol-photo"
+      "pl-ol-photo",
+      "vice-one-major-issue",
+      "techtimes-unlisted-bugs"
     ],
-    "verified": "2026-11-22"
+    "verified": "2026-12-22"
   }
 ]
