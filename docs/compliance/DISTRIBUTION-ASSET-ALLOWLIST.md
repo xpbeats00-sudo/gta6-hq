@@ -1,6 +1,6 @@
 # Distribution asset allowlist
 
-Generated 2026-12-12 14:20 by `scripts/audit_media.py`. Do not edit by hand.
+Generated 2026-12-22 13:25 by `scripts/audit_media.py`. Do not edit by hand.
 
 Only files listed under "Approved" may go into a public release package.
 
@@ -48,7 +48,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/vehicles/showroom-gts.jpg`
 - `images/weapons/gun-store-floor.jpg`
 
-## Local personal use only (3762)
+## Local personal use only (3793)
 
 - `images/achievements/a-classic-blitz-play.png`
 - `images/achievements/a-long-road.png`
@@ -3176,12 +3176,16 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-777-shorts.webp`
 - `images/wardrobe/store-aaa-don-t-make-me-t-shirt.webp`
 - `images/wardrobe/store-alien-pussycat-cap.webp`
+- `images/wardrobe/store-alpha-sports-gear-heat-t-shirt-shorts.webp`
 - `images/wardrobe/store-ankle-strap-stilettos.webp`
 - `images/wardrobe/store-atomik-t-shirt.webp`
 - `images/wardrobe/store-atomik-tank.webp`
+- `images/wardrobe/store-backless-halterneck-mini-dress.webp`
 - `images/wardrobe/store-backlot-city-cropped-tank.webp`
 - `images/wardrobe/store-balcony-bra.webp`
+- `images/wardrobe/store-bargain-world-ensemble-cuban-shirt-denim-shorts.webp`
 - `images/wardrobe/store-basic-cross-trainers.webp`
+- `images/wardrobe/store-basic-swimsuit.webp`
 - `images/wardrobe/store-basic-zipped-hoodie.webp`
 - `images/wardrobe/store-beat-102-7-t-shirt.webp`
 - `images/wardrobe/store-bigness-long-sleeve-top.webp`
@@ -3203,6 +3207,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-cross-trainers.webp`
 - `images/wardrobe/store-cushioned-mesh-runners.webp`
 - `images/wardrobe/store-d-face-t-shirt.webp`
+- `images/wardrobe/store-dainty-charm-bracelet-set.webp`
 - `images/wardrobe/store-deviant-trucker-jacket.webp`
 - `images/wardrobe/store-disclose-this-t-shirt.webp`
 - `images/wardrobe/store-distressed-regular-fit-jeans.webp`
@@ -3212,11 +3217,15 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-double-track-baseball-jacket.webp`
 - `images/wardrobe/store-eris-baseball-jacket.webp`
 - `images/wardrobe/store-eris-basics-bodysuit.webp`
+- `images/wardrobe/store-eris-basics-gear-unitard-slides.webp`
 - `images/wardrobe/store-eris-basics-sports-bra.webp`
 - `images/wardrobe/store-eris-cross-trainers.webp`
 - `images/wardrobe/store-eris-elite-bodysuit.webp`
 - `images/wardrobe/store-eris-elite-cross-strap-bra.webp`
+- `images/wardrobe/store-eris-elite-gear-unitard-runners.webp`
 - `images/wardrobe/store-eris-elite-long-sleeve-top.webp`
+- `images/wardrobe/store-eris-fitness-gear-sports-bra-sweatpants.webp`
+- `images/wardrobe/store-eris-narcos-merch-narcos-jersey-shorts.webp`
 - `images/wardrobe/store-eris-origins-cross-strap-bra.webp`
 - `images/wardrobe/store-eris-origins-half-zip-top.webp`
 - `images/wardrobe/store-eris-origins-long-sleeve-top.webp`
@@ -3229,10 +3238,15 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-eris-strife-90.webp`
 - `images/wardrobe/store-eris-track-jacket.webp`
 - `images/wardrobe/store-eris-x-lobsta-high-tops.webp`
+- `images/wardrobe/store-ferruccio-tucci-finery-fitted-suit-brogues.webp`
+- `images/wardrobe/store-ferruccio-tucci-finery-strapless-dress-stilettos.webp`
+- `images/wardrobe/store-ferruccio-tucci-mini-dress.webp`
 - `images/wardrobe/store-flying-bravo-baseball-jacket.webp`
 - `images/wardrobe/store-flying-bravo-pullover-hoodie.webp`
+- `images/wardrobe/store-front-cutouts-mini-dress.webp`
 - `images/wardrobe/store-h-strap-sandals.webp`
 - `images/wardrobe/store-heat-cushioned-runners.webp`
+- `images/wardrobe/store-hinterland-gilet.webp`
 - `images/wardrobe/store-hinterland-logger-boots.webp`
 - `images/wardrobe/store-horsebit-loafers.webp`
 - `images/wardrobe/store-hoxxoh-hoodie.webp`
@@ -3243,11 +3257,13 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-jute-tennis-shoes.webp`
 - `images/wardrobe/store-kendricks-55-baseball-jersey.webp`
 - `images/wardrobe/store-knee-high-leather-boots.webp`
+- `images/wardrobe/store-knit-mini-dress.webp`
 - `images/wardrobe/store-l-zard-cap.webp`
 - `images/wardrobe/store-larios-1-jersey.webp`
 - `images/wardrobe/store-layered-bralette.webp`
 - `images/wardrobe/store-lc-penetrators-shorts.webp`
 - `images/wardrobe/store-le-chien-high-tops.webp`
+- `images/wardrobe/store-leather-strapless-fitted-jumpsuit.webp`
 - `images/wardrobe/store-leather-work-boots.webp`
 - `images/wardrobe/store-leonida-marine-center-t-shirt.webp`
 - `images/wardrobe/store-leonida-oranges-t-shirt.webp`
@@ -3256,13 +3272,18 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-los-santos-panic-shorts.webp`
 - `images/wardrobe/store-lost-alien-top.webp`
 - `images/wardrobe/store-lure-reel-graphic-top.webp`
+- `images/wardrobe/store-map-of-leonida-t-shirt-dress.webp`
 - `images/wardrobe/store-map-of-leonida-top.webp`
+- `images/wardrobe/store-martini-glass-mini-dress.webp`
 - `images/wardrobe/store-mesh-plunge-bodysuit.webp`
 - `images/wardrobe/store-mid-high-roller-t-shirt.webp`
 - `images/wardrobe/store-mid-strike-twice-t-shirt.webp`
 - `images/wardrobe/store-modern-classic-high-tops.webp`
 - `images/wardrobe/store-nauti-gal-dirty-budy-t-shirt.webp`
+- `images/wardrobe/store-nifty-threads-ensemble-winged-lightning-t-shirt-shorts.webp`
 - `images/wardrobe/store-no-26-t-shirt.webp`
+- `images/wardrobe/store-nola-finery-gator-shirt-linen-pants.webp`
+- `images/wardrobe/store-nola-finery-snakeskin-mini-dress-boots.webp`
 - `images/wardrobe/store-old-aye-papi-sweatshirt.webp`
 - `images/wardrobe/store-old-leather-work-boots.webp`
 - `images/wardrobe/store-overthot-bricks-t-shirt.webp`
@@ -3279,7 +3300,9 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-queen-andrea-t-shirt.webp`
 - `images/wardrobe/store-retro-baseball-low-tops.webp`
 - `images/wardrobe/store-righteous-slaughter-t-shirt.webp`
+- `images/wardrobe/store-ring-linked-bikini.webp`
 - `images/wardrobe/store-ringer-t-shirt.webp`
+- `images/wardrobe/store-satin-slip-dress.webp`
 - `images/wardrobe/store-saute-long-sleeve-top.webp`
 - `images/wardrobe/store-saute-shorts.webp`
 - `images/wardrobe/store-sessanta-nove-high-tops.webp`
@@ -3289,10 +3312,12 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-shodi-t-shirt.webp`
 - `images/wardrobe/store-side-stripe-joggers.webp`
 - `images/wardrobe/store-simulating-person-tank.webp`
+- `images/wardrobe/store-single-slit-mini-dress.webp`
 - `images/wardrobe/store-skull-patches-jacket.webp`
 - `images/wardrobe/store-sleeveless-turtleneck-bodysuit.webp`
 - `images/wardrobe/store-slim-classic-cargos.webp`
 - `images/wardrobe/store-slim-stretch-chinos.webp`
+- `images/wardrobe/store-slinger-apparel-denim-shirt-slim-fit-jeans.webp`
 - `images/wardrobe/store-slinger-graphic-t-shirt.webp`
 - `images/wardrobe/store-slinger-logo-t-shirt.webp`
 - `images/wardrobe/store-slinger-regular-fit-jeans.webp`
@@ -3305,12 +3330,17 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-stacks-cap.webp`
 - `images/wardrobe/store-stained-hvy-t-shirt.webp`
 - `images/wardrobe/store-stained-t-shirt.webp`
+- `images/wardrobe/store-stock-305-fit-backless-halterneck-dress-stilettos.webp`
+- `images/wardrobe/store-strapless-fitted-jumpsuit.webp`
+- `images/wardrobe/store-strapless-mini-dress.webp`
+- `images/wardrobe/store-strappy-bodycon-dress.webp`
 - `images/wardrobe/store-stud-outline-cropped-t-shirt.webp`
 - `images/wardrobe/store-tactical-cargo-cutoffs.webp`
 - `images/wardrobe/store-tailored-pencil-skirt.webp`
 - `images/wardrobe/store-the-fib-did-it-sweatshirt.webp`
 - `images/wardrobe/store-thick-band-slides.webp`
 - `images/wardrobe/store-tiger-graphic-high-tops.webp`
+- `images/wardrobe/store-twin-shells-t-shirt-dress.webp`
 - `images/wardrobe/store-twisted-strap-stilettos.webp`
 - `images/wardrobe/store-us-flag-cap.webp`
 - `images/wardrobe/store-used-rivers-9-jersey.webp`
@@ -3330,6 +3360,7 @@ Only files listed under "Approved" may go into a public release package.
 - `images/wardrobe/store-wide-wrap-shades.webp`
 - `images/wardrobe/store-worn-barnett-85-jersey.webp`
 - `images/wardrobe/store-worn-vice-city-sweatshirt.webp`
+- `images/wardrobe/store-zkee-cutouts-mini-dress.webp`
 - `images/weapons/adb-fra.jpg`
 - `images/weapons/adb-m350.jpg`
 - `images/weapons/adb-pd-90.jpg`

@@ -1,8 +1,9 @@
 """The garments the Wardrobe uses, for scripts/make_wardrobe_models.py: which MakeHuman asset each
 3D piece comes from, and which of the asset's pieces (a "suit" is a top and trousers in one mesh).
 
-Each row is (part id, asset key, pick). pick is ('all',), ('above', y), ('below', y) or
-('between', lo, hi), with y as a fraction of the body's height. ui/wardrobe-items.js names these
+Each row is (part id, asset key, pick). pick is ('all',), ('above', y), ('below', y),
+('between', lo, hi) or ('sleeveless', y): above y with the sleeves cut off, with y as a fraction of
+the body's height. ui/wardrobe-items.js names these
 part ids. Assets are CC0 or CC-BY; scripts/make_wardrobe_models.py writes the credits.
 """
 ALL = ('all',)
@@ -64,4 +65,8 @@ def register(parts):
         ('shades-aviator', 'elvs_ladies_sunglass1', ALL), ('shades-sport', 'punkduck_sport-sunglasses', ALL), ('glasses-rimless', 'kwnet_at_optical_glasses', ALL),
         ('shades-round', 'punkduck_glasses_modern_form', ALL), ('glasses-square', 'frankyaye_glasses_library_male', ALL), ('glasses-round', 'toigo_round_glasses_leopard', ALL),
         ('gloves', 'toigo_gloves_short', ALL),
+        # Wardrobe V4: swimwear (one two-piece asset, cut into its halves) and a gilet: the casual
+        # jacket with its sleeves cut off (the triangles that belong to the arm bones).
+        ('bikini-top', 'mindfront_bikini_01', ('above', 0.6)), ('bikini-bottom', 'mindfront_bikini_01', ('between', 0.4, 0.6)),
+        ('gilet', 'male_casualsuit05', ('sleeveless', 0.5)),
     )

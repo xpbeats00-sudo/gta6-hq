@@ -24,10 +24,12 @@
       ['upper', 'Upper body', [['tees', 'T-shirts'], ['tops', 'Tops'], ['shirts', 'Shirts'], ['hoodies', 'Hoodies'], ['jackets', 'Jackets'], ['coats', 'Coats']]],
       ['lower', 'Lower body', [['jeans', 'Jeans'], ['trousers', 'Trousers'], ['shorts', 'Shorts'], ['skirts', 'Skirts']]],
       ['feet', 'Footwear', [['sneakers', 'Sneakers'], ['boots', 'Boots'], ['dress-shoes', 'Dress shoes'], ['sandals', 'Sandals']]],
+      // V4: one item worn as several pieces (ui/wardrobe.js, "sets").
+      ['sets', 'One-pieces and outfits', [['dresses', 'Dresses and jumpsuits'], ['swimwear', 'Swimwear'], ['outfits', 'Store outfits']]],
       ['acc', 'Accessories', [['glasses', 'Glasses'], ['watches', 'Watches'], ['necklaces', 'Necklaces'], ['earrings', 'Earrings'], ['belts', 'Belts'], ['other', 'Other accessories']]],
     ],
     slots: [['hat', 'Hat'], ['hair', 'Hair'], ['top', 'Top'], ['outer', 'Over the top'], ['bottom', 'Bottoms'], ['shoes', 'Shoes'],
-      ['glasses', 'Glasses'], ['watch', 'Watch'], ['neck', 'Neck'], ['ears', 'Earrings'], ['belt', 'Belt'], ['hands', 'Hands']],
+      ['glasses', 'Glasses'], ['watch', 'Watch'], ['neck', 'Neck'], ['ears', 'Earrings'], ['belt', 'Belt'], ['hands', 'Hands'], ['wrist', 'Bracelet']],
     // What each character wears when the wardrobe is first opened, or reset: their looks in
     // Rockstar's trailers and artwork, as near as these pieces come.
     defaults: {

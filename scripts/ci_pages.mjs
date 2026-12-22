@@ -311,13 +311,37 @@ await visit('#/outfits', 'wardrobe', ['Outfits', '#outfits-studio .wd-card'], as
       const ids = new Set(all.map((x) => x.id));
       if (ids.size !== all.length) out.push('two wardrobe items share an id');
       const m = await window.Wardrobe3D.loadManifest('jason');
-      const bad = store.filter((x) => !x.ref?.url || !x.store || !x.image || x.evidence !== 'gameplay' || !(x.acc || m.parts[x.part]) || !x.variants.length);
+      const bad = store.filter((x) => !x.ref?.url || !x.store || !x.image || x.evidence !== 'gameplay' || !(x.acc || (x.set ? Object.values(x.set).every((part) => m.parts[part]) : m.parts[x.part])) || !x.variants.length);
       if (bad.length) out.push(`store items missing a source, store, picture or stand-in: ${bad.slice(0, 3).map((x) => x.id).join(', ')}`);
       const boots = store.find((x) => x.slot === 'shoes' && x.who !== 'lucia');
       w.tryOn(boots.id, 0);
       await sleep(600);
       if (w.shown().shoes?.[0] !== boots.id) out.push('a store item could not be tried on');
       w.putBack();
+      // V4 sets: one item worn as several pieces (a store outfit, a dress). Wearing one puts a piece in
+      // each slot it covers and takes off what was there; wearing something in a covered slot takes the set off.
+      window.__wdStep = 'Sets (V4): a store outfit covers its slots and comes off as one piece';
+      const outfit = store.find((x) => x.set && x.set.bottom && x.who !== 'lucia');
+      if (!outfit) out.push('no store outfit for Jason was loaded');
+      else {
+        const before = JSON.stringify(w.all.jason.look);
+        w.tryOn(outfit.id, 0);
+        await sleep(900);
+        const look = w.shown();
+        if (look.top?.[0] !== outfit.id || look.bottom) out.push('wearing a set did not take off what it covers');
+        const drawn = window.wardrobeView.scene.filter((p) => ['top', 'bottom'].includes(p.slot)).map((p) => p.slot);
+        if (window.wardrobeView.ok && !(drawn.includes('top') && drawn.includes('bottom'))) out.push(`a set did not draw all its pieces (drew ${drawn.join(', ') || 'none'})`);
+        if (window.wardrobeView.scene.some((p) => p.slot === 'base')) out.push('a base layer was drawn under a set that covers it');
+        root.querySelector('[data-act="keep"]').click();
+        const jeans = all.find((x) => x.slot === 'bottom' && !x.set && x.who !== 'lucia');
+        w.tryOn(jeans.id, 0);
+        await sleep(600);
+        if (w.shown().top?.[0] === outfit.id) out.push('putting on bottoms did not take the set off');
+        w.putBack();
+        w.all.jason.look = JSON.parse(before);
+        w.chooseWho('lucia'); w.chooseWho('jason');
+        await sleep(400);
+      }
     }
     // Camera: the wheel zooms and the view buttons turn the figure.
     window.__wdStep = 'Camera: the wheel zooms and the view buttons turn the figure';

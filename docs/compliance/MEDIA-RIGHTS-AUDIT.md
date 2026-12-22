@@ -1,13 +1,13 @@
 # Media rights audit
 
-Generated 2026-12-12 14:20 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
+Generated 2026-12-22 13:25 by `scripts/audit_media.py` from the files on disk and `data/media.json`. Do not edit by hand.
 
 ## Summary
 
 | Check | Result |
 |---|---|
-| Media files on disk (`images/`, `wallpapers/`) | 3840 |
-| Records in `data/media.json` | 3840 |
+| Media files on disk (`images/`, `wallpapers/`) | 3871 |
+| Records in `data/media.json` | 3871 |
 | Files with no record | 0 |
 | Records with no file | 0 |
 | Groups of identical files | 8 |
@@ -22,7 +22,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | Decision | Files | Meaning |
 |---|---|---|
 | approved_for_distribution | 41 | Cleared to ship in a public package |
-| local_personal_use_only | 3762 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
+| local_personal_use_only | 3793 | Copyright Rockstar Games; fine on the owner's own machine, not cleared to redistribute |
 | unknown | 37 | Origin or rights not established |
 | rejected | 0 | Must not be used |
 
@@ -35,7 +35,7 @@ The decision is derived from each record's `rights_status`. Nothing here is lega
 | evidence_frame | 23 |
 | official_illustration | 142 |
 | owner_supplied_unverified | 238 |
-| third_party_screenshot | 3423 |
+| third_party_screenshot | 3454 |
 | unrecorded_source | 14 |
 
 `evidence_frame`: a frame of Rockstar's official video, used as evidence in the manual or as an entry picture. `official_illustration`: a Rockstar screenshot or artwork taken from one of Rockstar's own sites or accounts. `third_party_screenshot`: game imagery taken from another site (a wiki, a database or a news site), even when that site credits Rockstar; it is not counted as official. `owner_supplied_unverified`: supplied by the app owner, or cut from such a file; where it first came from is not recorded. `unrecorded_source`: no web address in the recorded source.
