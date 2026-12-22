@@ -287,7 +287,7 @@ await check('Switching back to 2D keeps the chosen place open', async () => {
 // ---------- the pin card ----------
 await check('Pin card: a place with no picture of its own shows an in-game picture taken there; no Street Explorer is left', async () => {
   await run(`document.querySelector('.leaflet-popup-close-button')?.click(); true`); await sleep(300);
-  const i = await run(`(() => { const ps = (state.wiki.map.photos || []).filter((f) => { const t = f.ref && resolve(f.ref); return !t || !isHidden(t.section, t.entry); }); const r = state.wiki.map.height / state.wiki.map.width; return mapPins().findIndex((p) => !p.image && !p.hidden && ps.some((f) => (p.ref && f.ref === p.ref) || (['pin', 'landmark'].includes(f.precision) && Math.hypot(f.x - p.x, (f.y - p.y) * r) < 0.008))); })()`);
+  const i = await run(`(() => { const ps = (state.wiki.map.photos || []).filter((f) => { const t = f.ref && resolve(f.ref); return !t || !isHidden(t.section, t.entry); }); const r = state.wiki.map.height / state.wiki.map.width; return mapPins().findIndex((p) => !p.image && !p.shot && !p.hidden && ps.some((f) => (p.ref && f.ref === p.ref) || (['pin', 'landmark'].includes(f.precision) && Math.hypot(f.x - p.x, (f.y - p.y) * r) < 0.008))); })()`);
   if (i < 0) throw new Error('no pin without a picture has an in-game picture at or beside it');
   const name = await run(`mapPins()[${i}].name`);
   await run(`const f = document.querySelector('.map-filter'); f.value = ${JSON.stringify(name)}; f.dispatchEvent(new Event('input')); true`); await sleep(400);
@@ -303,6 +303,8 @@ await check('Pin card: a place with no picture of its own shows an in-game pictu
 // ---------- entry pages ----------
 await check('Entry page has actions and nearby places', async () => {
   await go('#/wiki/businesses/fleeca', 1500);
+  // The page lists the places near each branch; with more pins on the map that can take longer.
+  await waitFor(`document.querySelectorAll('.entry-acts .chip-btn').length >= 3`).catch(() => {});
   const acts = await run(`document.querySelectorAll('.entry-acts .chip-btn').length`);
   const near = await run(`document.querySelectorAll('.entry-near li').length`);
   await shot('entry');

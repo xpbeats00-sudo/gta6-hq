@@ -23,7 +23,7 @@ use serde_json::Value;
 use tower::ServiceBuilder;
 use tower_http::{services::ServeDir, set_header::SetResponseHeaderLayer};
 
-use crate::{backup, content, discord, media, search, settings, tiles, update, userdata, validate};
+use crate::{backup, content, discord, mapshots, media, search, settings, tiles, update, userdata, validate};
 
 #[derive(Clone)]
 pub struct AppState {
@@ -149,6 +149,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/update/progress", get(update_progress))
         .route("/api/update/install", post(update_install))
         .route("/tiles/{z}/{y}/{file}", get(tile))
+        .route("/map-shots/{file}", get(map_shot))
         .nest_service("/images", ServeDir::new(root.join("images")))
         .nest_service("/wallpapers", ServeDir::new(root.join("wallpapers")))
         // The UI is small and local: always revalidate so edits show up at once.
@@ -482,6 +483,24 @@ async fn tile(State(state): State<AppState>, Path((z, y, file)): Path<(u8, u32, 
             .into_response(),
         Ok(Err(tiles::TileError::NotFound)) => StatusCode::NOT_FOUND.into_response(),
         // Offline or the provider is unhappy: tell the map so it can say so.
+        _ => StatusCode::BAD_GATEWAY.into_response(),
+    }
+}
+
+/// A map pin's screenshot, fetched once from Open GTA 6 Map and then kept (see `mapshots`).
+async fn map_shot(State(state): State<AppState>, Path(file): Path<String>) -> Response {
+    let root = state.root.clone();
+    let fetched = tokio::task::spawn_blocking(move || mapshots::get(&root, &file)).await;
+    match fetched {
+        Ok(Ok((bytes, kind))) => (
+            [
+                (header::CONTENT_TYPE, kind),
+                (header::CACHE_CONTROL, "public, max-age=604800"),
+            ],
+            bytes,
+        )
+            .into_response(),
+        Ok(Err(mapshots::ShotError::NotFound)) => StatusCode::NOT_FOUND.into_response(),
         _ => StatusCode::BAD_GATEWAY.into_response(),
     }
 }
