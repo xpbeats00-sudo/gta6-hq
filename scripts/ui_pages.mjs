@@ -547,6 +547,8 @@ await check('Place pages: "Missions here", and a collectible family opens the tr
 
 await check('Search filters show counts that add up, and pressing one keeps focus', async () => {
   await go('#/search?q=vice', 1500);
+  // The counts arrive with the results: wait for them (up to 10 s) instead of trusting a fixed pause.
+  await waitFor(`(() => { const b = [...document.querySelectorAll('#search-filter [data-section]')]; const n = (x) => Number(x.querySelector('.chip-count')?.textContent); return b.length > 1 && n(b[0]) > 0 && b.slice(1).every((x) => (n(x) === 0) === x.hidden); })()`).catch(() => {});
   const sums = await run(`(() => {
     const n = (b) => Number(b.querySelector('.chip-count').textContent);
     const buttons = [...document.querySelectorAll('#search-filter [data-section]')];
