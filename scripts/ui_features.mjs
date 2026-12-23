@@ -224,7 +224,9 @@ await check('Hide all / Show all switch every category', async () => {
 });
 await check('Choosing a place flies to it and opens its card with actions and nearby places', async () => {
   await run(`const f = document.querySelector('.map-filter'); f.value = 'Fleeca Bank (Downtown)'; f.dispatchEvent(new Event('input')); true`); await sleep(400);
-  await openPin('[data-marker]');
+  // The pin is chosen by its own number: the list of results is redrawn a moment after the filter is
+  // typed, and with more pins on the map the first row can still be another place when it is pressed.
+  await openPin(`.map-lists [data-marker="${await run(`mapPins().findIndex((p) => p.name === 'Fleeca Bank (Downtown)')`)}"]`);
   const acts = await run(`document.querySelectorAll('.leaflet-popup .map-card [data-act]').length`);
   const near = await run(`document.querySelectorAll('.leaflet-popup .map-card-near li').length`);
   await shot('card-2d');
@@ -273,7 +275,7 @@ await check('3D map loads MapLibre and draws', async () => {
 });
 await check('Choosing a place in 3D highlights it and opens its card', async () => {
   await run(`const f = document.querySelector('.map-filter'); f.value = 'Fleeca Bank (Downtown)'; f.dispatchEvent(new Event('input')); true`); await sleep(400);
-  await openPin('[data-marker]', '.map3d-popup');
+  await openPin(`.map-lists [data-marker="${await run(`mapPins().findIndex((p) => p.name === 'Fleeca Bank (Downtown)')`)}"]`, '.map3d-popup');
   await shot('card-3d');
   return run(`!!document.querySelector('.map3d-popup .map-card [data-act]')`);
 });
